@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garmin Index Sleep Monitor and Index S2: how to read your sleep and scale data</title>
+<meta name="description" content="How to wear Garmin Index Sleep Monitor, when skin temperature and HRV Status appear, and how to get consistent body composition readings on Index S2.">
+<link rel="canonical" href="https://fizkult.ai/en/garmin/index-sleep-monitor-and-scales">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/index-sleep-monitor-and-scales">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/index-sleep-monitor-and-scales">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/index-sleep-monitor-and-scales">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fizkult">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Garmin Index Sleep Monitor and Index S2: how to read your sleep and scale data">
+<meta property="og:description" content="How to wear Garmin Index Sleep Monitor, when skin temperature and HRV Status appear, and how to get consistent body composition readings on Index S2.">
+<meta property="og:url" content="https://fizkult.ai/en/garmin/index-sleep-monitor-and-scales">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fizkult — a personal coach in Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Garmin Index Sleep Monitor and Index S2: how to read your sleep and scale data">
+<meta name="twitter:description" content="How to wear Garmin Index Sleep Monitor, when skin temperature and HRV Status appear, and how to get consistent body composition readings on Index S2.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .dl { display:inline-flex; align-items:center; gap:10px; margin:0 0 32px; padding:12px 18px;
+    background:var(--panel); border:1.5px solid var(--line); text-decoration:none; color:var(--ink);
+    font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; font-weight:500; }
+  .dl:hover { background:var(--ink); color:var(--bg); }
+  .dl span { color:var(--muted); }
+  .dl:hover span { color:var(--bg); }
+  .tcap { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    text-transform:uppercase; margin:28px 0 8px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:440px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  blockquote { margin:24px 0; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); }
+  blockquote p { margin:0 0 10px; font-size:16px; }
+  blockquote cite { font-style:normal; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .src li { margin-bottom:10px; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Garmin Index Sleep Monitor and Index S2: how to read your sleep and scale data",
+      "description": "How to wear Garmin Index Sleep Monitor, when skin temperature and HRV Status appear, and how to get consistent body composition readings on Index S2.",
+      "inLanguage": "en",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "mainEntityOfPage": "https://fizkult.ai/en/garmin/index-sleep-monitor-and-scales",
+      "image": "https://fizkult.ai/assets/og/og-share-en-v2.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Fizkult",
+        "url": "https://fizkult.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Fizkult",
+        "url": "https://fizkult.ai/"
+      },
+      "about": [
+        "Index Sleep Monitor and smart scales",
+        "Garmin"
+      ],
+      "citation": [
+        "https://www8.garmin.com/manuals/webhelp/GUID-4462687B-8DF5-4719-872E-E16754F9D4B0/EN-US/GUID-F1F61DE5-C774-4692-BBB1-5E8247B298E5.html",
+        "https://support.garmin.com/en-CA/?faq=smI2B4FHYq6nfjdp4agPn9",
+        "https://support.garmin.com/en-GB/?faq=bvSbfslQVC1dwx2wEzjPw6",
+        "https://www8.garmin.com/manuals-apac/webhelp/indexsleepmonitor/EN-SG/GUID-12159F6D-CA9C-436D-9B78-B18071836F34-5899.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-4462687B-8DF5-4719-872E-E16754F9D4B0/EN-US/GUID-3A2A006C-6A24-4E26-8170-6294134AE035.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-0BADEBCF-960D-4961-856C-86B9204BC169/EN-GB/GUID-CB348359-1E39-491B-86B5-79CB12FB6A8C.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-0BADEBCF-960D-4961-856C-86B9204BC169/EN-GB/GUID-87608AFE-7C37-4318-8C5F-360E4CD682E5.html"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Fizkult",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Garmin metric explainers",
+          "item": "https://fizkult.ai/en/garmin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Index Sleep Monitor and smart scales",
+          "item": "https://fizkult.ai/en/garmin/index-sleep-monitor-and-scales"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I wear the Index Sleep Monitor on my wrist?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Garmin instructs you to wear the band on the upper arm above the elbow. If sleeping on the module leaves gaps in your data, reposition it or try the other arm."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When will Garmin Index Sleep Monitor show skin temperature and HRV Status?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Skin temperature takes three consecutive nights. HRV Status needs about three weeks of regular recordings from scratch. With an existing baseline from a compatible wearable, Status can update after the first night."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did my Index S2 body fat percentage change after a workout?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hydration and fluid distribution can affect the impedance reading. Garmin recommends measuring under similar conditions and waiting two hours after exercise, eating, drinking, bathing or using a sauna."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Explainers · Garmin metrics</div>
+    <div class="ends">
+      <a class="home" href="/" aria-label="Home">FIZKULT.AI</a>
+      <a class="lang" href="/garmin/index-sleep-monitor-and-scales" hreflang="ru" lang="ru" aria-label="Переключиться на русский">RU</a>
+    </div>
+  </div>
+
+  <h1>Garmin Index Sleep Monitor and Index S2: how to read your sleep and scale data</h1>
+
+  <p class="lead">After one night with your Garmin Index Sleep Monitor, you may have an HRV graph while skin temperature is still building its baseline. On the Index S2, weight appears right away, but your estimated body fat can shift after a workout or a spell in the sauna. The sleep band needs time to learn your baseline. The scale needs you to measure under similar conditions.</p>
+
+  <a class="dl" href="/en/garmin/index-sleep-monitor-and-scales.pdf">Download as PDF <span>· 3 pages</span></a>
+
+  <h2>How to wear the sleep band</h2>
+  <p>Wear the Index™ Sleep Monitor on your upper arm, above the elbow. Keep the module flat against your skin without folding or overtightening the fabric. Garmin recommends a position where you are unlikely to lie on the sensor. If you regularly see gaps, move the module or try the other arm. Garmin lists pressure on the sensor as one cause of gaps. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a></p>
+
+  <h2>When HRV Status and skin temperature show up</h2>
+  <p>Garmin Connect™ shows sleep duration and stages, overnight heart rate and heart rate variability (HRV). Nightly HRV and <strong>HRV Status</strong> follow different timelines. The overnight graph and nightly average are available while the device builds the baseline it needs for Status. If you are starting from scratch, Garmin calls for three weeks of regular overnight recordings. If you already have a baseline from a compatible wearable, Garmin says Status can update after the first night with the band. <a href="#source-2">[2]</a><a href="#source-4">[4]</a></p><p>Skin temperature takes three consecutive nights to establish a baseline. Once it appears, the app shows the average overnight change relative to your usual skin temperature. Pay attention to the conditions you slept in over several nights before interpreting one jump. <a href="#source-2">[2]</a><a href="#source-5">[5]</a></p>
+
+  <h2>What the Index S2 estimates</h2>
+  <p>The Index S2 measures weight and uses bioelectrical impedance to estimate body composition. It passes a small current from one foot to the other, then uses the signal to estimate body fat and water percentages, skeletal muscle mass and bone mass. It calculates BMI separately from height and weight. <a href="#source-6">[6]</a></p><p>The amount of fluid in your body and how it is distributed can affect the estimate. If you weighed first thing yesterday and stepped on the scale right after a long ride today, you changed the conditions. Garmin recommends weighing at roughly the same time of day and waiting two hours after eating, drinking, exercising, bathing or using a sauna. The scale’s weight trend widget uses your last reading for each day, so a later measurement can replace the morning one on that graph. <a href="#source-6">[6]</a></p><p>Garmin advises against using the scale if you have a pacemaker or another implanted medical device. Garmin advises consulting a physician before use if you are pregnant or might be pregnant. <a href="#source-7">[7]</a></p>
+
+  <h2>Set up a routine you can repeat</h2>
+  <p>For sleep, first get a few nights with a good sensor fit and no obvious gaps. Stick with one arm if the fit is comfortable and you are unlikely to lie on the module. For the scale, pick a time that fits your usual routine and compare days measured under similar conditions. It is easier to spot a repeated change when you can account for the unusual days. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-6">[6]</a></p><p>For help making sense of your own training, open <a href="https://t.me/fizkult_ai_bot">Fizkult in Telegram</a>.</p>
+
+  <h2>Frequently asked questions</h2>
+  <p><b>Can I wear the Index Sleep Monitor on my wrist?</b><br>Garmin instructs you to wear the band on the upper arm above the elbow. If sleeping on the module leaves gaps in your data, reposition it or try the other arm.</p>
+  <p><b>When will Garmin Index Sleep Monitor show skin temperature and HRV Status?</b><br>Skin temperature takes three consecutive nights. HRV Status needs about three weeks of regular recordings from scratch. With an existing baseline from a compatible wearable, Status can update after the first night.</p>
+  <p><b>Why did my Index S2 body fat percentage change after a workout?</b><br>Hydration and fluid distribution can affect the impedance reading. Garmin recommends measuring under similar conditions and waiting two hours after exercise, eating, drinking, bathing or using a sauna.</p>
+
+  <h2>Related explainers</h2>
+  <ul>
+    <li><a href="/en/garmin/sleep-score">Sleep Score</a></li>
+    <li><a href="/en/garmin/hrv-status">HRV Status</a></li>
+  </ul>
+  <h2>Sources</h2>
+  <ol class="src">
+    <li id="source-1">Garmin Index Sleep Monitor owner’s manual — Putting On the Sleep Band. <a href="https://www8.garmin.com/manuals/webhelp/GUID-4462687B-8DF5-4719-872E-E16754F9D4B0/EN-US/GUID-F1F61DE5-C774-4692-BBB1-5E8247B298E5.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-2">Garmin Support — Sleep Tracking with the Index Sleep Monitor. <a href="https://support.garmin.com/en-CA/?faq=smI2B4FHYq6nfjdp4agPn9" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-3">Garmin Support — Best Practices When Wearing the Index Sleep Monitor. <a href="https://support.garmin.com/en-GB/?faq=bvSbfslQVC1dwx2wEzjPw6" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-4">Garmin Index Sleep Monitor owner’s manual — Heart Rate Variability Status. <a href="https://www8.garmin.com/manuals-apac/webhelp/indexsleepmonitor/EN-SG/GUID-12159F6D-CA9C-436D-9B78-B18071836F34-5899.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-5">Garmin Index Sleep Monitor owner’s manual — Skin Temperature. <a href="https://www8.garmin.com/manuals/webhelp/GUID-4462687B-8DF5-4719-872E-E16754F9D4B0/EN-US/GUID-3A2A006C-6A24-4E26-8170-6294134AE035.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-6">Garmin Index S2 owner’s manual — Measurements. <a href="https://www8.garmin.com/manuals/webhelp/GUID-0BADEBCF-960D-4961-856C-86B9204BC169/EN-GB/GUID-CB348359-1E39-491B-86B5-79CB12FB6A8C.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-7">Garmin Index S2 owner’s manual — Getting Started and safety warnings. <a href="https://www8.garmin.com/manuals/webhelp/GUID-0BADEBCF-960D-4961-856C-86B9204BC169/EN-GB/GUID-87608AFE-7C37-4318-8C5F-360E4CD682E5.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+  </ol>
+
+  <p class="note">Part of the Garmin metrics series, based on primary sources. Fizkult is not affiliated with Garmin. Product and technology names belong to their respective owners.</p>
+
+  <div class="cta">
+    <h2>Fizkult on Telegram</h2>
+    <p>Open the bot to meet Fizkult, your personal training coach.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_garmin_index_sleep_monitor_and_scales">Open Fizkult on Telegram →</a>
+  </div>
+
+  <a class="back" href="/en/garmin/">← Garmin metrics explained</a>
+  <a class="back" href="/en/" style="margin-left:18px">Home</a>
+</div>
+</body>
+</html>

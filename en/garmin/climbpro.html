@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garmin ClimbPro: how Edge detects and categorizes climbs</title>
+<meta name="description" content="How Garmin calculates the ClimbPro score, why climbs go missing, and what the remaining gradient tells you once you are on the hill.">
+<link rel="canonical" href="https://fizkult.ai/en/garmin/climbpro">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/climbpro">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/climbpro">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/climbpro">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fizkult">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Garmin ClimbPro: how Edge detects and categorizes climbs">
+<meta property="og:description" content="How Garmin calculates the ClimbPro score, why climbs go missing, and what the remaining gradient tells you once you are on the hill.">
+<meta property="og:url" content="https://fizkult.ai/en/garmin/climbpro">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fizkult — a personal coach in Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Garmin ClimbPro: how Edge detects and categorizes climbs">
+<meta name="twitter:description" content="How Garmin calculates the ClimbPro score, why climbs go missing, and what the remaining gradient tells you once you are on the hill.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .dl { display:inline-flex; align-items:center; gap:10px; margin:0 0 32px; padding:12px 18px;
+    background:var(--panel); border:1.5px solid var(--line); text-decoration:none; color:var(--ink);
+    font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; font-weight:500; }
+  .dl:hover { background:var(--ink); color:var(--bg); }
+  .dl span { color:var(--muted); }
+  .dl:hover span { color:var(--bg); }
+  .tcap { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    text-transform:uppercase; margin:28px 0 8px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:440px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  blockquote { margin:24px 0; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); }
+  blockquote p { margin:0 0 10px; font-size:16px; }
+  blockquote cite { font-style:normal; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .src li { margin-bottom:10px; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Garmin ClimbPro: how Edge detects and categorizes climbs",
+      "description": "How Garmin calculates the ClimbPro score, why climbs go missing, and what the remaining gradient tells you once you are on the hill.",
+      "inLanguage": "en",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "mainEntityOfPage": "https://fizkult.ai/en/garmin/climbpro",
+      "image": "https://fizkult.ai/assets/og/og-share-en-v2.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Fizkult",
+        "url": "https://fizkult.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Fizkult",
+        "url": "https://fizkult.ai/"
+      },
+      "about": [
+        "ClimbPro",
+        "Garmin"
+      ],
+      "citation": [
+        "https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-US/GUID-EBAEC138-B55A-4730-8C10-DF21A40302A9.html",
+        "https://support.garmin.com/en-US/?faq=KKRLD2Fo6MAlCXOzUZb1e9",
+        "https://www.garmin.com/en-XD/garmin-technology/cycling-science/physiological-measurements/climbpro/"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Fizkult",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Garmin metric explainers",
+          "item": "https://fizkult.ai/en/garmin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ClimbPro",
+          "item": "https://fizkult.ai/en/garmin/climbpro"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does Garmin ClimbPro need a course?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the Edge model. The Edge 1050 manual lists an Always mode for all rides and a When Navigating mode for navigation. Garmin uses supplementary climb maps for course-free detection."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did ClimbPro miss a steep climb?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check the length, average grade and climb-size filter. Garmin specifies a minimum length of 500 m and a minimum average grade of 3%. A loaded course also needs elevation data."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I estimate a ClimbPro category?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Multiply the climb length in metres by the average gradient written as a percentage number. For 3,000 m at 6%, the score is 18,000. That is Category 3 on the Edge 1050 chart."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Explainers · Garmin metrics</div>
+    <div class="ends">
+      <a class="home" href="/" aria-label="Home">FIZKULT.AI</a>
+      <a class="lang" href="/garmin/climbpro" hreflang="ru" lang="ru" aria-label="Переключиться на русский">RU</a>
+    </div>
+  </div>
+
+  <h1>Garmin ClimbPro: how Edge detects and categorizes climbs</h1>
+
+  <p class="lead">Take two climbs: 2 km averaging 5% and 4 km averaging 4%. Both land in Category 4 on the Edge 1050 chart. The second still has more ascent and takes twice as long at the same speed. Here is where Garmin gets the category and what to look at on the way up.</p>
+
+  <a class="dl" href="/en/garmin/climbpro.pdf">Download as PDF <span>· 3 pages</span></a>
+
+  <h2>What ClimbPro shows</h2>
+  <p>Before you ride a course, Edge shows where the climbs are, their average gradients, and total ascent. During a climb, the Edge 1050 screen shows the distance, ascent and average gradient remaining, plus your current gradient. After you save the ride, you can review climb splits in the ride history. <a href="#source-1">[1]</a></p><p>The overall average is useful before you start. Partway up, look at the two grades separately. If the road is currently at 5% and the rest of the climb averages 8%, the road ahead is steeper on average. Check the color profile to see where the steeper pitches start.</p>
+
+  <h2>How Edge calculates the ClimbPro score</h2>
+  <p>Multiply the length in metres by the average gradient written as a percentage number. A 2,000 m climb at 5% scores 2,000 × 5 = 10,000. A 4,000 m climb at 4% scores 16,000. Garmin lists three detection requirements: at least 500 m long, at least 3% average grade, and a score of at least 1,500. These are the strict category cutoffs published in the Edge 1050 manual. <a href="#source-1">[1]</a><a href="#source-2">[2]</a></p><div class="scroll"><table><thead><tr><th scope="col">Category</th><th scope="col">Score above</th></tr></thead><tbody><tr><th scope="row">HC (hors catégorie)</th><td>80,000</td></tr><tr><th scope="row">1</th><td>64,000</td></tr><tr><th scope="row">2</th><td>32,000</td></tr><tr><th scope="row">3</th><td>16,000</td></tr><tr><th scope="row">4</th><td>8,000</td></tr><tr><th scope="row">Uncategorized</th><td>1,500</td></tr></tbody></table></div><p>Garmin uses two phrasings at the bottom of the scale. Support gives 1,500 as the minimum detection score. The Edge 1050 chart says the uncategorized range starts above 1,500. Treat a climb right on that cutoff as a borderline case. <a href="#source-1">[1]</a><a href="#source-2">[2]</a></p>
+
+  <h2>Why a steep hill can go missing</h2>
+  <p>A 400 m ramp at 10% scores 4,000 and still falls short on length. A 700 m hill at 4% scores 2,800 and can disappear when your activity profile is set to show large climbs only. Garmin puts that filter above 8,000 points. <a href="#source-2">[2]</a><a href="#source-3">[3]</a></p><p>For a course, first check whether it contains elevation data, then check Climb Detection in your activity profile. For a free ride, check whether your model supports course-free detection and has the relevant climb maps installed. On the Edge 1050, <em>Always</em> enables ClimbPro for all rides, whereas <em>When Navigating</em> enables it during navigation. The Climb Explore widget shows nearby climbs. <a href="#source-1">[1]</a><a href="#source-3">[3]</a></p>
+
+  <h2>Use the profile to pace the next hill</h2>
+  <p>Before you set off, scan the course for a long climb late in the ride. If you are on 5% now and the rest averages 8%, leave yourself something for the steeper section. Use the colour profile to see where it starts and get into an easier gear before you reach it. If you want the shorter hills in the preview, choose the setting that shows all qualifying climbs. <a href="#source-1">[1]</a><a href="#source-3">[3]</a></p><p>For help making sense of your own rides, open <a href="https://t.me/fizkult_ai_bot">Fizkult in Telegram</a>.</p>
+
+  <h2>Frequently asked questions</h2>
+  <p><b>Does Garmin ClimbPro need a course?</b><br>It depends on the Edge model. The Edge 1050 manual lists an Always mode for all rides and a When Navigating mode for navigation. Garmin uses supplementary climb maps for course-free detection.</p>
+  <p><b>Why did ClimbPro miss a steep climb?</b><br>Check the length, average grade and climb-size filter. Garmin specifies a minimum length of 500 m and a minimum average grade of 3%. A loaded course also needs elevation data.</p>
+  <p><b>How can I estimate a ClimbPro category?</b><br>Multiply the climb length in metres by the average gradient written as a percentage number. For 3,000 m at 6%, the score is 18,000. That is Category 3 on the Edge 1050 chart.</p>
+
+  <h2>Related explainers</h2>
+  <ul>
+    <li><a href="/en/garmin/endurance-hill-score">Endurance Score and Hill Score</a></li>
+    <li><a href="/en/garmin/cycling-dynamics">Cycling Dynamics</a></li>
+  </ul>
+  <h2>Sources</h2>
+  <ol class="src">
+    <li id="source-1">Garmin Edge 1050 owner’s manual — Using ClimbPro. <a href="https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-US/GUID-EBAEC138-B55A-4730-8C10-DF21A40302A9.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-2">Garmin Support — How Edge detects climbs. <a href="https://support.garmin.com/en-US/?faq=KKRLD2Fo6MAlCXOzUZb1e9" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-3">Garmin Technology — ClimbPro. <a href="https://www.garmin.com/en-XD/garmin-technology/cycling-science/physiological-measurements/climbpro/" rel="nofollow noopener" target="_blank">www.garmin.com</a></li>
+  </ol>
+
+  <p class="note">Part of the Garmin metrics series, based on primary sources. Fizkult is not affiliated with Garmin. Product and technology names belong to their respective owners.</p>
+
+  <div class="cta">
+    <h2>Fizkult on Telegram</h2>
+    <p>Open the bot to meet Fizkult, your personal training coach.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_garmin_climbpro">Open Fizkult on Telegram →</a>
+  </div>
+
+  <a class="back" href="/en/garmin/">← Garmin metrics explained</a>
+  <a class="back" href="/en/" style="margin-left:18px">Home</a>
+</div>
+</body>
+</html>

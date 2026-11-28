@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FTP в Garmin: откуда берутся ватты и когда им менять зоны</title>
+<meta name="description" content="Как Garmin оценивает FTP, какое отношение к числу имеют 20 минут и 95%, зачем рядом показаны Вт/кг и что проверить перед сменой зон.">
+<link rel="canonical" href="https://fizkult.ai/garmin/ftp">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/ftp">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/ftp">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/ftp">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Физкульт">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="FTP в Garmin: откуда берутся ватты и когда им менять зоны">
+<meta property="og:description" content="Как Garmin оценивает FTP, какое отношение к числу имеют 20 минут и 95%, зачем рядом показаны Вт/кг и что проверить перед сменой зон.">
+<meta property="og:url" content="https://fizkult.ai/garmin/ftp">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Физкульт — личный тренер в Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FTP в Garmin: откуда берутся ватты и когда им менять зоны">
+<meta name="twitter:description" content="Как Garmin оценивает FTP, какое отношение к числу имеют 20 минут и 95%, зачем рядом показаны Вт/кг и что проверить перед сменой зон.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .dl { display:inline-flex; align-items:center; gap:10px; margin:0 0 32px; padding:12px 18px;
+    background:var(--panel); border:1.5px solid var(--line); text-decoration:none; color:var(--ink);
+    font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; font-weight:500; }
+  .dl:hover { background:var(--ink); color:var(--bg); }
+  .dl span { color:var(--muted); }
+  .dl:hover span { color:var(--bg); }
+  .tcap { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    text-transform:uppercase; margin:28px 0 8px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:440px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  blockquote { margin:24px 0; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); }
+  blockquote p { margin:0 0 10px; font-size:16px; }
+  blockquote cite { font-style:normal; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .src li { margin-bottom:10px; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "FTP в Garmin: откуда берутся ватты и когда им менять зоны",
+      "description": "Как Garmin оценивает FTP, какое отношение к числу имеют 20 минут и 95%, зачем рядом показаны Вт/кг и что проверить перед сменой зон.",
+      "inLanguage": "ru",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "mainEntityOfPage": "https://fizkult.ai/garmin/ftp",
+      "image": "https://fizkult.ai/assets/og/og-share-v2.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "about": [
+        "FTP",
+        "Garmin"
+      ],
+      "citation": [
+        "https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-US/GUID-52BC6E7F-5F9E-4919-9AE3-6A865614E748.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-B40A5128-C382-4F10-AD38-39649C42EF35.html",
+        "https://support.garmin.com/en-IE/?faq=i96M1HykRy4LgvA6bORZC9",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-1F58FA8E-09FF-4E51-B9B4-C4B83ED1D6CE.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-US/GUID-A0889B67-8402-4D03-A50C-35866AC2B47C.html"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Физкульт",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Разборы метрик Garmin",
+          "item": "https://fizkult.ai/garmin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "FTP",
+          "item": "https://fizkult.ai/garmin/ftp"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Нужен ли измеритель мощности для FTP в Garmin?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Для оценки по заезду на Edge 1050 и Forerunner 970 нужен совместимый измеритель мощности. Edge 1050 также может дать стартовую оценку по данным профиля."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Обязателен ли нагрудный датчик для автоопределения FTP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Edge 1050 требует подключённый пульсометр для описанного в руководстве автоопределения. Forerunner 970 рекомендует пульсометр для лучшего результата на интенсивных заездах. Сверь тип поддерживаемого датчика в руководстве к своему устройству."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Всегда ли FTP равен 95% от средней мощности за 20 минут?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Garmin указывает 95% от 20-минутной мощности как одно из условий автоопределения для части устройств. Это условие само по себе не описывает итоговый расчёт на всех моделях."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Почему изменились Вт/кг, хотя порог в ваттах тот же?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Вт/кг — это ватты, поделённые на массу тела. Изменение массы в профиле меняет отношение даже при том же FTP в ваттах."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Разборы · Метрики Garmin</div>
+    <div class="ends">
+      <a class="lang" href="/en/garmin/ftp" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+      <a class="home" href="/" aria-label="На главную">FIZKULT.AI</a>
+    </div>
+  </div>
+
+  <h1>FTP в Garmin: откуда берутся ватты и когда им менять зоны</h1>
+
+  <p class="lead">После заезда Garmin предложил новый FTP. Прежде чем принять число, посмотри, откуда оно взялось. На Edge 1050 первая оценка может прийти из профиля, а следующая — из записи заезда. От этого зависит, сколько доверия отдать цифре, по которой завтра поедешь интервалы.</p>
+
+  <a class="dl" href="/garmin/ftp.pdf">Скачать разбор в PDF <span>· 3 полосы</span></a>
+
+  <h2>Что показывает FTP</h2>
+  <p>FTP, или функциональная пороговая мощность, — рабочий ориентир для длительного интенсивного усилия на велосипеде. Garmin описывает его через мощность, которую можно удерживать около часа. Ватты здесь относятся к усилию, которое ты способен поддерживать. Пиковый рывок и средняя мощность всего заезда отвечают на другие вопросы. <a href="#source-3">[3]</a></p><p>В велотренировке FTP задаёт точку отсчёта. Если велокомпьютер рассчитывает зоны по FTP, то после обновления порога прежние 220 Вт могут оказаться ближе к нижней границе твоей рабочей зоны. Крутить педали от этого легче не станет, зато изменится цель, которую устройство задаёт для следующего отрезка. <a href="#source-5">[5]</a></p>
+
+  <h2>Откуда берётся первая оценка</h2>
+  <p>Edge 1050 оценивает FTP по данным, которые ты указал при настройке профиля. На Forerunner 970 Garmin описывает другой порядок: часы требуют подключённый измеритель мощности и оценку велосипедного VO₂max, а для стартовой оценки используют профиль и VO₂max. Поэтому два совместимых прибора могут показать первый FTP в разные дни. [1, 2]</p><p>На Edge 1050 число ищи в <strong>My Stats → Power → FTP</strong>. На Forerunner 970 открой виджет показателей производительности и пролистай до FTP. Запомни, откуда взялось текущее значение: профиль, автоопределение, известный результат, введённый вручную. Это пригодится, когда появится предложение обновить зоны. [1, 2, 5]</p>
+
+  <h2>Что означают 20 минут и 95%</h2>
+  <p>Для ручного запуска автоопределения на Edge 1050 руководство просит подключить измеритель мощности и пульсометр, включить <strong>Auto Detect FTP</strong>, проехать на улице не менее 20 минут с ровной высокой интенсивностью и сохранить заезд. Для Forerunner 970 руководство описывает автоматическое определение на ровных интенсивных заездах с измерителем мощности и рекомендует пульсометр для лучшего результата. Смотри требования к своей модели. [1, 2]</p><p>В справке Garmin для части устройств 95% от средней мощности за 20-минутный отрезок названы одним из условий обнаружения нового FTP: получившееся значение должно превышать текущую настройку. Например, 95% от 280 Вт — 266 Вт. При текущих 270 Вт это конкретное условие не выполнится. Пример проверяет одно условие справки. Точную формулу итоговой оценки для всех моделей из него вывести нельзя. <a href="#source-3">[3]</a></p>
+
+  <h2>Зачем показывают и ватты, и Вт/кг</h2>
+  <p>Ватты годятся для выставления мощности на тренировке. Ватты на килограмм показывают мощность относительно массы. При 240 Вт и 80 кг получится 3,00 Вт/кг, а при 240 Вт и 75 кг — 3,20 Вт/кг. Во втором случае выше относительное число, хотя абсолютный FTP остался прежним.</p><p>Forerunner 970 выводит оба числа и отметку на цветной шкале. Таблицу уровней Вт/кг Garmin приводит отдельно для мужчин и женщин и указывает её источник — книгу Хантера Аллена и Эндрю Коггана о тренировках с измерителем мощности. Цвет — место в этой таблице. Для выставления зоны на велокомпьютере нужен порог в ваттах. [2, 4, 5]</p>
+
+  <h2>Что проверить перед обновлением зон</h2>
+  <p>Если новый FTP удивил, начни с заезда, после которого он появился. Проверь, записалась ли мощность на всём рабочем отрезке и можно ли его сопоставить с прошлым усилием. Сравни ровные отрезки, а не пики на коротком подъёме. Если в новом заезде есть пропуск мощности на рабочем отрезке, оставь прежний порог до следующей сопоставимой записи. Если оба отрезка записаны целиком, сравни среднюю мощность и ощущение усилия на отрезках одинаковой длительности.</p><p>Если устройство поддерживает ручной ввод и у тебя есть известный FTP, внеси его в настройки и проверь, пересчитались ли зоны, если они у тебя заданы в процентах от FTP. На Edge 1050 Garmin позволяет использовать введённое значение для автоматического расчёта зон и вручную менять сами зоны. После правки открой ближайшую велотренировку и проверь привычную цель в ваттах. <a href="#source-5">[5]</a></p>
+
+  <h2>Частые вопросы</h2>
+  <p><b>Нужен ли измеритель мощности для FTP в Garmin?</b><br>Для оценки по заезду на Edge 1050 и Forerunner 970 нужен совместимый измеритель мощности. Edge 1050 также может дать стартовую оценку по данным профиля.</p>
+  <p><b>Обязателен ли нагрудный датчик для автоопределения FTP?</b><br>Edge 1050 требует подключённый пульсометр для описанного в руководстве автоопределения. Forerunner 970 рекомендует пульсометр для лучшего результата на интенсивных заездах. Сверь тип поддерживаемого датчика в руководстве к своему устройству.</p>
+  <p><b>Всегда ли FTP равен 95% от средней мощности за 20 минут?</b><br>Garmin указывает 95% от 20-минутной мощности как одно из условий автоопределения для части устройств. Это условие само по себе не описывает итоговый расчёт на всех моделях.</p>
+  <p><b>Почему изменились Вт/кг, хотя порог в ваттах тот же?</b><br>Вт/кг — это ватты, поделённые на массу тела. Изменение массы в профиле меняет отношение даже при том же FTP в ваттах.</p>
+
+  <h2>Читайте также</h2>
+  <ul>
+    <li><a href="/garmin/cycling-dynamics">Велодинамика</a></li>
+    <li><a href="/garmin/vo2max">МПК</a></li>
+  </ul>
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="source-1">Garmin, Edge 1050 — оценка и автоопределение FTP. <a href="https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-US/GUID-52BC6E7F-5F9E-4919-9AE3-6A865614E748.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-2">Garmin, Forerunner 970 — оценка FTP. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-B40A5128-C382-4F10-AD38-39649C42EF35.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-3">Справка Garmin — FTP и условия автоопределения. <a href="https://support.garmin.com/en-IE/?faq=i96M1HykRy4LgvA6bORZC9" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-4">Garmin, Forerunner 970 — шкала FTP в Вт/кг. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-1F58FA8E-09FF-4E51-B9B4-C4B83ED1D6CE.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-5">Garmin, Edge 1050 — настройка зон мощности. <a href="https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-US/GUID-A0889B67-8402-4D03-A50C-35866AC2B47C.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+  </ol>
+
+  <p class="note">Серия разборов «Метрики Garmin» по первоисточникам. Физкульт не связан с Garmin. Названия продуктов и технологий принадлежат их владельцам.</p>
+
+  <div class="cta">
+    <h2>Физкульт в Telegram</h2>
+    <p>Открой бота, чтобы познакомиться с личным тренером Физкульт.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_garmin_ftp">Открыть Физкульт в Telegram →</a>
+  </div>
+
+  <a class="back" href="/garmin/">← Разборы метрик Garmin</a>
+  <a class="back" href="/" style="margin-left:18px">На главную</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Performance Condition в Garmin: что означает минус на разминке</title>
+<meta name="description" content="Как читать спортивное состояние Garmin, когда появляется балл от −20 до +20 и что проверить на пробежке или велотренировке.">
+<link rel="canonical" href="https://fizkult.ai/garmin/performance-condition">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/performance-condition">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/performance-condition">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/performance-condition">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Физкульт">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Performance Condition в Garmin: что означает минус на разминке">
+<meta property="og:description" content="Как читать спортивное состояние Garmin, когда появляется балл от −20 до +20 и что проверить на пробежке или велотренировке.">
+<meta property="og:url" content="https://fizkult.ai/garmin/performance-condition">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Физкульт — личный тренер в Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Performance Condition в Garmin: что означает минус на разминке">
+<meta name="twitter:description" content="Как читать спортивное состояние Garmin, когда появляется балл от −20 до +20 и что проверить на пробежке или велотренировке.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .dl { display:inline-flex; align-items:center; gap:10px; margin:0 0 32px; padding:12px 18px;
+    background:var(--panel); border:1.5px solid var(--line); text-decoration:none; color:var(--ink);
+    font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; font-weight:500; }
+  .dl:hover { background:var(--ink); color:var(--bg); }
+  .dl span { color:var(--muted); }
+  .dl:hover span { color:var(--bg); }
+  .tcap { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    text-transform:uppercase; margin:28px 0 8px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:440px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  blockquote { margin:24px 0; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); }
+  blockquote p { margin:0 0 10px; font-size:16px; }
+  blockquote cite { font-style:normal; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .src li { margin-bottom:10px; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Performance Condition в Garmin: что означает минус на разминке",
+      "description": "Как читать спортивное состояние Garmin, когда появляется балл от −20 до +20 и что проверить на пробежке или велотренировке.",
+      "inLanguage": "ru",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "mainEntityOfPage": "https://fizkult.ai/garmin/performance-condition",
+      "image": "https://fizkult.ai/assets/og/og-share-v2.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "about": [
+        "Performance Condition",
+        "Garmin"
+      ],
+      "citation": [
+        "https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/RU-RU/GUID-901ACCFC-FB0D-414E-B80C-54970AF4E357.html",
+        "https://support.garmin.com/en-IE/?faq=A28UA4k16v1qjjGuvSFgo8",
+        "https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-3BFA3493-11F9-4CCC-8394-6440CE6A93D7.html"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Физкульт",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Разборы метрик Garmin",
+          "item": "https://fizkult.ai/garmin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Performance Condition",
+          "item": "https://fizkult.ai/garmin/performance-condition"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Что означает Performance Condition −5?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "По шкале Garmin текущая оценка примерно на 5% ниже твоего базового VO₂max. Это расчёт по ходу конкретной тренировки. Сопоставь его с пульсом, темпом или мощностью и ощущением усилия."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Через сколько появляется Performance Condition?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Руководство fēnix 8 указывает первые 6–20 минут занятия. Чтобы следить за числом дальше, добавь поле на экран данных."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Performance Condition и Training Effect — одно и то же?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет. Performance Condition показывает отклонение текущей оценки от твоей базы по VO₂max по ходу занятия. Training Effect описывает тренировочный эффект работы."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Обязателен ли нагрудный датчик для Performance Condition?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Руководство fēnix 8 допускает пульс с запястья или совместимый нагрудный пульсометр. Для расчёта Garmin также нужен уже установленный VO₂max."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Разборы · Метрики Garmin</div>
+    <div class="ends">
+      <a class="lang" href="/en/garmin/performance-condition" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+      <a class="home" href="/" aria-label="На главную">FIZKULT.AI</a>
+    </div>
+  </div>
+
+  <h1>Performance Condition в Garmin: что означает минус на разминке</h1>
+
+  <p class="lead">На разминке часы показали −5. Пока ты бежишь, Garmin сравнивает текущую оценку с твоим привычным уровнем по VO₂max. Минус показывает, с какой стороны от этого уровня оказалась оценка. Чтобы понять, что с этим делать, посмотри, как тебе даётся само усилие.</p>
+
+  <a class="dl" href="/garmin/performance-condition.pdf">Скачать разбор в PDF <span>· 3 полосы</span></a>
+
+  <h2>О чём говорит балл</h2>
+  <p>Шкала Performance Condition идёт от −20 до +20. В районе нуля текущая оценка близка к базовой оценке VO₂max, плюс означает, что она выше базы, минус — ниже. В справке Garmin один балл соответствует примерно одному проценту от базового VO₂max. При −5 речь примерно о пяти процентах по этой шкале. Из числа нельзя напрямую вывести ни скорость, которую стоит держать, ни величину падения твоей формы за неделю. [1, 2]</p><p>Расчёт идёт по ходу занятия. На fēnix 8 значение появляется через 6–20 минут. Garmin предлагает вывести его отдельным полем и смотреть дальше по ходу тренировки. Первая цифра описывает то, что часы успели увидеть на начальном отрезке. Со временем у тебя появится больше материала для сравнения. <a href="#source-1">[1]</a></p>
+
+  <h2>На пробежке и на велосипеде часы смотрят на разное</h2>
+  <p>На беге Garmin использует темп, пульс и вариабельность пульса. Для велосипеда справка называет мощность, пульс и его вариабельность. Пульс показывает частоту ударов, вариабельность — насколько различаются интервалы между ними. Рядом с этими сигналами прибору нужен показатель выполненной работы, поэтому в описании бега стоит темп, а в описании езды — мощность. <a href="#source-2">[2]</a></p><p>Балл полезнее сравнивать на одном типе тренировки. Представь две пробежки. Вчера первые минуты прошли по плоскому, сегодня сразу начался подъём. Если число различается, у тебя есть очевидная разница между отрезками. Для следующего сравнения выбери знакомый ровный участок и посмотри, что покажут часы при похожем усилии. Из одного балла причину отклонения не узнать.</p>
+
+  <h2>Что делать, если на разминке минус</h2>
+  <p>Дай себе время размяться. На знакомом ровном участке сопоставь три вещи: темп или мощность, пульс и ощущение усилия. Если при привычной мощности педали идут тяжелее и пульс выше твоего обычного для такого отрезка, начни первый рабочий повтор с нижней границы запланированной мощности или темпа. Если усилие по-прежнему непривычно тяжёлое, сократи число повторов. Если темп, пульс и ощущения такие же, как обычно, отметь балл и продолжай следить за усилием при выполнении плана.</p><p>На длинной тренировке полезно посмотреть, как меняется само число. Garmin пишет, что оно может служить признаком усталости ближе к концу длительного бега или заезда. Сравни движение балла с тем, как менялись мощность или темп при похожем усилии. У такого сравнения больше опоры, чем у одного всплывшего числа. <a href="#source-1">[1]</a></p>
+
+  <h2>Почему поле пустое</h2>
+  <p>Для расчёта Garmin нужен уже установленный VO₂max и данные пульса с совместимых часов или нагрудного датчика. На fēnix 8 добавь поле «Спортивное состояние» на экран данных бега или велотренировки. В русской версии руководства сам раздел называется «Эффективность тренировки», поэтому при поиске в меню и инструкции можно встретить разные названия. [1, 2]</p><p>Если прошла только короткая разминка, дай прибору время. Если поле остаётся пустым после обычной тренировки, проверь, был ли записан пульс, есть ли оценка VO₂max для нужного вида спорта и включена ли функция в настройках занятия. Для велосипеда отдельно проверь, записалась ли мощность. [1, 2, 3]</p>
+
+  <h2>Частые вопросы</h2>
+  <p><b>Что означает Performance Condition −5?</b><br>По шкале Garmin текущая оценка примерно на 5% ниже твоего базового VO₂max. Это расчёт по ходу конкретной тренировки. Сопоставь его с пульсом, темпом или мощностью и ощущением усилия.</p>
+  <p><b>Через сколько появляется Performance Condition?</b><br>Руководство fēnix 8 указывает первые 6–20 минут занятия. Чтобы следить за числом дальше, добавь поле на экран данных.</p>
+  <p><b>Performance Condition и Training Effect — одно и то же?</b><br>Нет. Performance Condition показывает отклонение текущей оценки от твоей базы по VO₂max по ходу занятия. Training Effect описывает тренировочный эффект работы.</p>
+  <p><b>Обязателен ли нагрудный датчик для Performance Condition?</b><br>Руководство fēnix 8 допускает пульс с запястья или совместимый нагрудный пульсометр. Для расчёта Garmin также нужен уже установленный VO₂max.</p>
+
+  <h2>Читайте также</h2>
+  <ul>
+    <li><a href="/garmin/vo2max">МПК</a></li>
+    <li><a href="/garmin/training-effect">Тренировочный эффект</a></li>
+  </ul>
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="source-1">Garmin, fēnix 8 — эффективность тренировки и поле «Спортивное состояние». <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/RU-RU/GUID-901ACCFC-FB0D-414E-B80C-54970AF4E357.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-2">Справка Garmin — Performance Condition для бега и велосипеда. <a href="https://support.garmin.com/en-IE/?faq=A28UA4k16v1qjjGuvSFgo8" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-3">Garmin, fēnix 8 — настройки занятий. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-3BFA3493-11F9-4CCC-8394-6440CE6A93D7.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+  </ol>
+
+  <p class="note">Серия разборов «Метрики Garmin» по первоисточникам. Физкульт не связан с Garmin. Названия продуктов и технологий принадлежат их владельцам.</p>
+
+  <div class="cta">
+    <h2>Физкульт в Telegram</h2>
+    <p>Открой бота, чтобы познакомиться с личным тренером Физкульт.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_garmin_performance_condition">Открыть Физкульт в Telegram →</a>
+  </div>
+
+  <a class="back" href="/garmin/">← Разборы метрик Garmin</a>
+  <a class="back" href="/" style="margin-left:18px">На главную</a>
+</div>
+</body>
+</html>

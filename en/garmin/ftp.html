@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garmin FTP explained: where the watts come from and when to update your zones</title>
+<meta name="description" content="How Garmin estimates cycling FTP, where the 20-minute and 95% rules come from, what W/kg means, and what to check before changing your power zones.">
+<link rel="canonical" href="https://fizkult.ai/en/garmin/ftp">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/ftp">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/ftp">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/ftp">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fizkult">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Garmin FTP explained: where the watts come from and when to update your zones">
+<meta property="og:description" content="How Garmin estimates cycling FTP, where the 20-minute and 95% rules come from, what W/kg means, and what to check before changing your power zones.">
+<meta property="og:url" content="https://fizkult.ai/en/garmin/ftp">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fizkult — a personal coach in Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Garmin FTP explained: where the watts come from and when to update your zones">
+<meta name="twitter:description" content="How Garmin estimates cycling FTP, where the 20-minute and 95% rules come from, what W/kg means, and what to check before changing your power zones.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .dl { display:inline-flex; align-items:center; gap:10px; margin:0 0 32px; padding:12px 18px;
+    background:var(--panel); border:1.5px solid var(--line); text-decoration:none; color:var(--ink);
+    font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; font-weight:500; }
+  .dl:hover { background:var(--ink); color:var(--bg); }
+  .dl span { color:var(--muted); }
+  .dl:hover span { color:var(--bg); }
+  .tcap { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    text-transform:uppercase; margin:28px 0 8px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:440px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  blockquote { margin:24px 0; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); }
+  blockquote p { margin:0 0 10px; font-size:16px; }
+  blockquote cite { font-style:normal; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .src li { margin-bottom:10px; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Garmin FTP explained: where the watts come from and when to update your zones",
+      "description": "How Garmin estimates cycling FTP, where the 20-minute and 95% rules come from, what W/kg means, and what to check before changing your power zones.",
+      "inLanguage": "en",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "mainEntityOfPage": "https://fizkult.ai/en/garmin/ftp",
+      "image": "https://fizkult.ai/assets/og/og-share-en-v2.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Fizkult",
+        "url": "https://fizkult.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Fizkult",
+        "url": "https://fizkult.ai/"
+      },
+      "about": [
+        "FTP",
+        "Garmin"
+      ],
+      "citation": [
+        "https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-US/GUID-52BC6E7F-5F9E-4919-9AE3-6A865614E748.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-B40A5128-C382-4F10-AD38-39649C42EF35.html",
+        "https://support.garmin.com/en-IE/?faq=i96M1HykRy4LgvA6bORZC9",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-1F58FA8E-09FF-4E51-B9B4-C4B83ED1D6CE.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-US/GUID-A0889B67-8402-4D03-A50C-35866AC2B47C.html"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Fizkult",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Garmin metric explainers",
+          "item": "https://fizkult.ai/en/garmin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "FTP",
+          "item": "https://fizkult.ai/en/garmin/ftp"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need a power meter to get FTP on Garmin?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "To estimate FTP from a ride, the Edge 1050 and Forerunner 970 need a compatible power meter. The Edge 1050 can also give an initial estimate based on your profile."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a chest strap for Garmin FTP auto detection?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Edge 1050 manual requires a paired heart rate monitor for its auto-detection procedure. The Forerunner 970 manual recommends a heart rate monitor for best results on hard rides. Check your model’s manual for compatible sensors."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Garmin always take 95% of my 20-minute power?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Garmin lists 95% of 20-minute power as one auto-detection condition for some devices. That condition alone does not describe the calculation used across all models."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did W/kg change when my FTP in watts stayed the same?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "W/kg is power divided by body mass. A change in your profile weight changes this ratio even when your FTP in watts stays the same."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Explainers · Garmin metrics</div>
+    <div class="ends">
+      <a class="home" href="/" aria-label="Home">FIZKULT.AI</a>
+      <a class="lang" href="/garmin/ftp" hreflang="ru" lang="ru" aria-label="Переключиться на русский">RU</a>
+    </div>
+  </div>
+
+  <h1>Garmin FTP explained: where the watts come from and when to update your zones</h1>
+
+  <p class="lead">Garmin suggests a new FTP after your ride. Before you accept it, find out where it came from. An Edge 1050 can start with an estimate based on your profile and later produce one from a recorded ride. That difference matters when you are about to use the number to set tomorrow’s intervals.</p>
+
+  <a class="dl" href="/en/garmin/ftp.pdf">Download as PDF <span>· 3 pages</span></a>
+
+  <h2>What FTP tells you</h2>
+  <p>Functional threshold power, or FTP, is a benchmark for sustained hard cycling. Garmin describes it in terms of the effort you can hold for about an hour. The watts describe sustained power. Your highest sprint and your average across an entire ride answer different questions. <a href="#source-3">[3]</a></p><p>FTP gives you a reference for power targets. If your bike computer bases its zones on FTP, a higher setting could move the same 220 watts closer to the bottom of your working range. The pedals will feel the same at 220 watts, but the target your computer sets for the next interval may change. <a href="#source-5">[5]</a></p>
+
+  <h2>Where the first estimate comes from</h2>
+  <p>The Edge 1050 can estimate FTP using the information you entered during setup. The Forerunner 970 manual describes a different starting point. The watch requires a paired power meter and a cycling VO₂ max estimate, then uses your profile and VO₂ max to estimate FTP. Two compatible devices can therefore show their first FTP estimate on different days. [1, 2]</p><p>On the Edge 1050, look under <strong>My Stats → Power → FTP</strong>. On the Forerunner 970, open the performance glance and scroll to FTP. Keep track of how the current number got there, whether it came from your profile, auto detection, or a known result you entered yourself. That gives you a starting point when the device offers a new value. [1, 2, 5]</p>
+
+  <h2>Where 20 minutes and 95% come in</h2>
+  <p>To run the Edge 1050 auto-detection procedure described in the manual, pair a power meter and heart rate monitor, enable <strong>Auto Detect FTP</strong>, ride outdoors at a steady, high intensity for at least 20 minutes, then save the ride. The Forerunner 970 manual describes automatic detection on steady, hard rides with a power meter and recommends a heart rate monitor for best results. Check the instructions for your model. [1, 2]</p><p>For one group of devices, Garmin Support lists 95% of average power over a 20-minute segment as one detection condition. That value has to exceed your current FTP setting. For example, 95% of a 280-watt average is 266 watts. With FTP already set to 270 watts, that particular condition is unmet. This checks one condition in the support article. It tells you little about how every Garmin model calculates the final estimate. <a href="#source-3">[3]</a></p>
+
+  <h2>Why you see watts and watts per kilogram</h2>
+  <p>Use watts to set a workout target. Watts per kilogram express power relative to body mass. A 240-watt FTP at 80 kg works out to 3.00 W/kg. At 75 kg, the same 240 watts comes to 3.20 W/kg. Relative power has gone up in the second example, while absolute threshold power holds steady.</p><p>The Forerunner 970 shows both values alongside a color rating. Garmin publishes separate W/kg ratings for men and women and credits Hunter Allen and Andrew Coggan’s <em>Training and Racing with a Power Meter</em>. The color tells you where you sit in that table. To set a zone on the bike computer, use your threshold in watts. [2, 4, 5]</p>
+
+  <h2>What to check before you change zones</h2>
+  <p>If a new FTP surprises you, start with the ride that produced it. Check whether the device recorded power throughout the hard segment and whether you have a similar effort to compare it with. Compare sustained stretches of work. A short peak on a hill gives you a different yardstick. If the new ride has a power dropout during the hard segment, keep your current threshold until the next comparable recording. If both recordings are complete, compare average power and perceived effort over stretches of the same duration.</p><p>If your device accepts manual entry and you know your FTP, enter it and check how your zones respond if they are set as a percentage of FTP. The Edge 1050 can calculate zones from an entered threshold, and you can edit them directly. After the change, open your next planned workout and check a familiar target in watts. <a href="#source-5">[5]</a></p>
+
+  <h2>Frequently asked questions</h2>
+  <p><b>Do I need a power meter to get FTP on Garmin?</b><br>To estimate FTP from a ride, the Edge 1050 and Forerunner 970 need a compatible power meter. The Edge 1050 can also give an initial estimate based on your profile.</p>
+  <p><b>Do I need a chest strap for Garmin FTP auto detection?</b><br>The Edge 1050 manual requires a paired heart rate monitor for its auto-detection procedure. The Forerunner 970 manual recommends a heart rate monitor for best results on hard rides. Check your model’s manual for compatible sensors.</p>
+  <p><b>Does Garmin always take 95% of my 20-minute power?</b><br>Garmin lists 95% of 20-minute power as one auto-detection condition for some devices. That condition alone does not describe the calculation used across all models.</p>
+  <p><b>Why did W/kg change when my FTP in watts stayed the same?</b><br>W/kg is power divided by body mass. A change in your profile weight changes this ratio even when your FTP in watts stays the same.</p>
+
+  <h2>Related explainers</h2>
+  <ul>
+    <li><a href="/en/garmin/cycling-dynamics">Cycling Dynamics</a></li>
+    <li><a href="/en/garmin/vo2max">VO₂ max</a></li>
+  </ul>
+  <h2>Sources</h2>
+  <ol class="src">
+    <li id="source-1">Garmin Edge 1050 — getting your FTP estimate. <a href="https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-US/GUID-52BC6E7F-5F9E-4919-9AE3-6A865614E748.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-2">Garmin Forerunner 970 — getting your FTP estimate. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-B40A5128-C382-4F10-AD38-39649C42EF35.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-3">Garmin Support — FTP and auto-detection requirements. <a href="https://support.garmin.com/en-IE/?faq=i96M1HykRy4LgvA6bORZC9" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-4">Garmin Forerunner 970 — FTP ratings. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-1F58FA8E-09FF-4E51-B9B4-C4B83ED1D6CE.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-5">Garmin Edge 1050 — setting power zones. <a href="https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-US/GUID-A0889B67-8402-4D03-A50C-35866AC2B47C.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+  </ol>
+
+  <p class="note">Part of the Garmin metrics series, based on primary sources. Fizkult is not affiliated with Garmin. Product and technology names belong to their respective owners.</p>
+
+  <div class="cta">
+    <h2>Fizkult on Telegram</h2>
+    <p>Open the bot to meet Fizkult, your personal training coach.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_garmin_ftp">Open Fizkult on Telegram →</a>
+  </div>
+
+  <a class="back" href="/en/garmin/">← Garmin metrics explained</a>
+  <a class="back" href="/en/" style="margin-left:18px">Home</a>
+</div>
+</body>
+</html>

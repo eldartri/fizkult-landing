@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garmin Running Power: Where the Watts Come From</title>
+<meta name="description" content="See how Garmin estimates running power, where wind data comes from, and what to check before comparing watts across runs.">
+<link rel="canonical" href="https://fizkult.ai/en/garmin/running-power">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/running-power">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/running-power">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/running-power">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fizkult">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Garmin Running Power: Where the Watts Come From">
+<meta property="og:description" content="See how Garmin estimates running power, where wind data comes from, and what to check before comparing watts across runs.">
+<meta property="og:url" content="https://fizkult.ai/en/garmin/running-power">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fizkult — a personal coach in Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Garmin Running Power: Where the Watts Come From">
+<meta name="twitter:description" content="See how Garmin estimates running power, where wind data comes from, and what to check before comparing watts across runs.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .dl { display:inline-flex; align-items:center; gap:10px; margin:0 0 32px; padding:12px 18px;
+    background:var(--panel); border:1.5px solid var(--line); text-decoration:none; color:var(--ink);
+    font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; font-weight:500; }
+  .dl:hover { background:var(--ink); color:var(--bg); }
+  .dl span { color:var(--muted); }
+  .dl:hover span { color:var(--bg); }
+  .tcap { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    text-transform:uppercase; margin:28px 0 8px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:440px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  blockquote { margin:24px 0; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); }
+  blockquote p { margin:0 0 10px; font-size:16px; }
+  blockquote cite { font-style:normal; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .src li { margin-bottom:10px; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Garmin Running Power: Where the Watts Come From",
+      "description": "See how Garmin estimates running power, where wind data comes from, and what to check before comparing watts across runs.",
+      "inLanguage": "en",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "mainEntityOfPage": "https://fizkult.ai/en/garmin/running-power",
+      "image": "https://fizkult.ai/assets/og/og-share-en-v2.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Fizkult",
+        "url": "https://fizkult.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Fizkult",
+        "url": "https://fizkult.ai/"
+      },
+      "about": [
+        "Running power",
+        "Garmin"
+      ],
+      "citation": [
+        "https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html",
+        "https://www.garmin.com/en-US/garmin-technology/running-science/running-dynamics/running-power/"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Fizkult",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Garmin metric explainers",
+          "item": "https://fizkult.ai/en/garmin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Running power",
+          "item": "https://fizkult.ai/en/garmin/running-power"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need a chest strap for Garmin running power?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A fēnix 8 can use its built-in sensors or a compatible accessory. Check the manual for your model if you use a different watch."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Garmin know the wind?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "With wind data enabled, the fēnix 8 combines available wind information from your phone with speed, heading and barometer readings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my power zone feel too easy or too hard?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The defaults use broad reference values. Check how power compares with pace, heart rate and perceived effort on a familiar stretch before using it to set a target."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Explainers · Garmin metrics</div>
+    <div class="ends">
+      <a class="home" href="/" aria-label="Home">FIZKULT.AI</a>
+      <a class="lang" href="/garmin/running-power" hreflang="ru" lang="ru" aria-label="Переключиться на русский">RU</a>
+    </div>
+  </div>
+
+  <h1>Garmin Running Power: Where the Watts Come From</h1>
+
+  <p class="lead">Your pace can fall on a hill while your watts rise. Garmin estimates running power from your motion, body mass, conditions and sensor data. Here is how to use those watts to gauge effort and what to check before comparing runs.</p>
+
+  <a class="dl" href="/en/garmin/running-power.pdf">Download as PDF <span>· 2 pages</span></a>
+
+  <h2>What the watch estimates</h2>
+  <p>The fēnix 8 displays estimated running power in watts. Garmin uses running dynamics, the body mass in your profile, environmental data and other sensor readings. Elevation readings from the barometer help account for hills. Speed and changes in speed help describe forward motion and acceleration. Garmin describes several components in its documentation, while the full equation that produces the number is unpublished in these sources. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html">[1]</a> <a href="https://www.garmin.com/en-US/garmin-technology/running-science/running-dynamics/running-power/">[3]</a></p><p>Holding the same pace uphill can take more effort. Watts give you another way to follow that change. Heart rate shows how your body responds. After a sharp turn into a climb, put the two charts alongside the elevation profile to see when each reading changed.</p>
+
+  <h2>How wind gets into the power estimate</h2>
+  <p>You can enable wind data in the fēnix 8 running power settings. With it on, the watch combines speed, heading and barometer readings with available wind data from your phone. A weather service supplies part of the input. A sheltered street and an exposed waterfront can feel quite different under the same forecast. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html">[2]</a> <a href="https://www.garmin.com/en-US/garmin-technology/running-science/running-dynamics/running-power/">[3]</a></p><p>On an out-and-back, compare two flat stretches at the same pace in opposite directions. Check how the wind felt and confirm whether the wind setting was on. Those two passes help you relate the numbers to the conditions. Keep the setting consistent across runs you plan to compare.</p>
+
+  <h2>Which sensor supplies the motion data</h2>
+  <p>The fēnix 8 supports power from its own sensors or a compatible accessory. In Smart Mode, the watch uses the accessory when connected and switches to wrist-based power when the accessory is unavailable. If the power chart looks different after an otherwise familiar run, check the source. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html">[1]</a> <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html">[2]</a></p><p>When you switch sensors or platforms, record a few familiar runs with the new setup. Check the readings on familiar stretches before carrying over a power target from the old setup.</p>
+
+  <h2>Find a useful reference for your own running</h2>
+  <p>Garmin gives the fēnix 8 default running power zones based on gender, weight and typical ability. You can adjust the boundaries on the watch or in Garmin Connect™. The zone colour becomes more useful once you know what entering it feels like for you. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html">[1]</a></p><p>Start on a familiar flat loop. Add average lap power and check it after several normal easy runs. Record pace, heart rate and perceived effort alongside it. On a rolling route, see whether that reference helps you ease off on climbs and keep the run easy.</p>
+
+  <h2>Frequently asked questions</h2>
+  <p><b>Do I need a chest strap for Garmin running power?</b><br>A fēnix 8 can use its built-in sensors or a compatible accessory. Check the manual for your model if you use a different watch.</p>
+  <p><b>How does Garmin know the wind?</b><br>With wind data enabled, the fēnix 8 combines available wind information from your phone with speed, heading and barometer readings.</p>
+  <p><b>Why does my power zone feel too easy or too hard?</b><br>The defaults use broad reference values. Check how power compares with pace, heart rate and perceived effort on a familiar stretch before using it to set a target.</p>
+
+  <h2>Related explainers</h2>
+  <ul>
+    <li><a href="/en/garmin/running-dynamics">Running dynamics</a></li>
+    <li><a href="/en/garmin/chest-strap">Chest heart rate monitors</a></li>
+  </ul>
+  <h2>Sources</h2>
+  <ol class="src">
+    <li id="source-1">Garmin fēnix 8 owner&#x27;s manual: Running Power. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-2">Garmin fēnix 8 owner&#x27;s manual: Running Power Settings. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-3">Garmin Technology — Running Power. <a href="https://www.garmin.com/en-US/garmin-technology/running-science/running-dynamics/running-power/" rel="nofollow noopener" target="_blank">www.garmin.com</a></li>
+  </ol>
+
+  <p class="note">Part of the Garmin metrics series, based on primary sources. Fizkult is not affiliated with Garmin. Product and technology names belong to their respective owners.</p>
+
+  <div class="cta">
+    <h2>Fizkult on Telegram</h2>
+    <p>Open the bot to meet Fizkult, your personal training coach.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_garmin_running_power">Open Fizkult on Telegram →</a>
+  </div>
+
+  <a class="back" href="/en/garmin/">← Garmin metrics explained</a>
+  <a class="back" href="/en/" style="margin-left:18px">Home</a>
+</div>
+</body>
+</html>

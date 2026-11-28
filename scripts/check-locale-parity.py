@@ -125,6 +125,66 @@ ARTICLE_PAIRS = [
         "/en/garmin/lactate-threshold",
         "/garmin/lactate-threshold",
     ),
+    (
+        "garmin/ftp.html",
+        "en/garmin/ftp.html",
+        "/en/garmin/ftp",
+        "/garmin/ftp",
+    ),
+    (
+        "garmin/performance-condition.html",
+        "en/garmin/performance-condition.html",
+        "/en/garmin/performance-condition",
+        "/garmin/performance-condition",
+    ),
+    (
+        "garmin/why-metric-missing.html",
+        "en/garmin/why-metric-missing.html",
+        "/en/garmin/why-metric-missing",
+        "/garmin/why-metric-missing",
+    ),
+    (
+        "garmin/running-dynamics.html",
+        "en/garmin/running-dynamics.html",
+        "/en/garmin/running-dynamics",
+        "/garmin/running-dynamics",
+    ),
+    (
+        "garmin/running-power.html",
+        "en/garmin/running-power.html",
+        "/en/garmin/running-power",
+        "/garmin/running-power",
+    ),
+    (
+        "garmin/endurance-hill-score.html",
+        "en/garmin/endurance-hill-score.html",
+        "/en/garmin/endurance-hill-score",
+        "/garmin/endurance-hill-score",
+    ),
+    (
+        "garmin/climbpro.html",
+        "en/garmin/climbpro.html",
+        "/en/garmin/climbpro",
+        "/garmin/climbpro",
+    ),
+    (
+        "garmin/cycling-dynamics.html",
+        "en/garmin/cycling-dynamics.html",
+        "/en/garmin/cycling-dynamics",
+        "/garmin/cycling-dynamics",
+    ),
+    (
+        "garmin/chest-strap.html",
+        "en/garmin/chest-strap.html",
+        "/en/garmin/chest-strap",
+        "/garmin/chest-strap",
+    ),
+    (
+        "garmin/index-sleep-monitor-and-scales.html",
+        "en/garmin/index-sleep-monitor-and-scales.html",
+        "/en/garmin/index-sleep-monitor-and-scales",
+        "/garmin/index-sleep-monitor-and-scales",
+    ),
 ]
 
 

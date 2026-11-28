@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Беговая мощность Garmin: откуда берутся ватты</title>
+<meta name="description" content="Как Garmin считает беговую мощность, зачем часам данные о ветре и как сравнивать ватты на двух пробежках.">
+<link rel="canonical" href="https://fizkult.ai/garmin/running-power">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/running-power">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/running-power">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/running-power">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Физкульт">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Беговая мощность Garmin: откуда берутся ватты">
+<meta property="og:description" content="Как Garmin считает беговую мощность, зачем часам данные о ветре и как сравнивать ватты на двух пробежках.">
+<meta property="og:url" content="https://fizkult.ai/garmin/running-power">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Физкульт — личный тренер в Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Беговая мощность Garmin: откуда берутся ватты">
+<meta name="twitter:description" content="Как Garmin считает беговую мощность, зачем часам данные о ветре и как сравнивать ватты на двух пробежках.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .dl { display:inline-flex; align-items:center; gap:10px; margin:0 0 32px; padding:12px 18px;
+    background:var(--panel); border:1.5px solid var(--line); text-decoration:none; color:var(--ink);
+    font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; font-weight:500; }
+  .dl:hover { background:var(--ink); color:var(--bg); }
+  .dl span { color:var(--muted); }
+  .dl:hover span { color:var(--bg); }
+  .tcap { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    text-transform:uppercase; margin:28px 0 8px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:440px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  blockquote { margin:24px 0; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); }
+  blockquote p { margin:0 0 10px; font-size:16px; }
+  blockquote cite { font-style:normal; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .src li { margin-bottom:10px; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Беговая мощность Garmin: откуда берутся ватты",
+      "description": "Как Garmin считает беговую мощность, зачем часам данные о ветре и как сравнивать ватты на двух пробежках.",
+      "inLanguage": "ru",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "mainEntityOfPage": "https://fizkult.ai/garmin/running-power",
+      "image": "https://fizkult.ai/assets/og/og-share-v2.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "about": [
+        "Беговая мощность",
+        "Garmin"
+      ],
+      "citation": [
+        "https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html",
+        "https://www.garmin.com/en-US/garmin-technology/running-science/running-dynamics/running-power/"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Физкульт",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Разборы метрик Garmin",
+          "item": "https://fizkult.ai/garmin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Беговая мощность",
+          "item": "https://fizkult.ai/garmin/running-power"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Нужен ли нагрудный датчик для беговой мощности Garmin?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "На fēnix 8 достаточно датчиков в часах. Подходит и совместимый аксессуар. Условия на других моделях проверь в их руководствах."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Откуда Garmin знает ветер?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "При включённой поправке fēnix 8 объединяет доступные данные о ветре с телефона со скоростью, направлением движения и показаниями барометра."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Почему зона мощности кажется слишком лёгкой или тяжёлой?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Границы по умолчанию опираются на общие ориентиры. Для сравнения своих тренировок проверь, как ватты соотносятся с темпом, пульсом и ощущением усилия на знакомых отрезках."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Разборы · Метрики Garmin</div>
+    <div class="ends">
+      <a class="lang" href="/en/garmin/running-power" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+      <a class="home" href="/" aria-label="На главную">FIZKULT.AI</a>
+    </div>
+  </div>
+
+  <h1>Беговая мощность Garmin: откуда берутся ватты</h1>
+
+  <p class="lead">На подъёме темп может упасть, а ватты — вырасти. Garmin оценивает усилие по движению, массе бегуна, условиям и показаниям датчиков. Разберём, когда эти ватты помогают держать усилие и какие настройки стоит проверить перед сравнением.</p>
+
+  <a class="dl" href="/garmin/running-power.pdf">Скачать разбор в PDF <span>· 2 полосы</span></a>
+
+  <h2>Что оценивают часы</h2>
+  <p>На fēnix 8 Garmin выводит беговую мощность в ваттах. В расчёт входят беговая динамика, масса из профиля, данные об условиях и другие показания датчиков. Например, высота по барометру помогает учесть подъём или спуск, а темп и его изменения — движение вперёд и разгон. Производитель описывает отдельные составляющие, но в приведённых документах не приводит формулу, которая даёт итоговое число. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html">[1]</a> <a href="https://www.garmin.com/en-US/garmin-technology/running-science/running-dynamics/running-power/">[3]</a></p><p>Что это меняет на пробежке? На подъёме удержание темпа может потребовать больше усилия, и ватты дадут ещё один ориентир. Пульс рядом показывает, как организм ответил на эту работу. После поворота в гору полезно читать оба графика вместе с профилем высоты.</p>
+
+  <h2>Как в ватты попадает ветер</h2>
+  <p>В настройках беговой мощности fēnix 8 можно включить учёт ветра. Тогда часы используют свою скорость, направление движения и данные барометра вместе с доступными данными о ветре с телефона. Часть входных данных приходит из погодного сервиса. За домами и на открытой набережной ветер может ощущаться по-разному, даже если телефон получил один и тот же прогноз. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html">[2]</a> <a href="https://www.garmin.com/en-US/garmin-technology/running-science/running-dynamics/running-power/">[3]</a></p><p>На маршруте туда и обратно одинаковый темп даёт удобную проверку. Сравни два ровных отрезка в противоположных направлениях, посмотри, какой ветер был на каждом, и проверь, включён ли его учёт. Два прохода помогут связать график с условиями. Для сравнения тренировок оставь настройку одинаковой.</p>
+
+  <h2>Откуда приходят данные о движении</h2>
+  <p>На fēnix 8 для беговой мощности подходят и встроенные датчики, и совместимый аксессуар. В режиме Smart Mode часы автоматически выбирают аксессуар, если он подключён, и переходят на данные с запястья, когда подключения нет. Поэтому после пробежки с непривычным графиком стоит проверить, какой источник был доступен. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html">[1]</a> <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html">[2]</a></p><p>Если переходишь на другой датчик или другую платформу, запиши несколько привычных пробежек с новой настройкой. Прежде чем использовать старый порог в ваттах, посмотри, какие числа даёт новое устройство на знакомых отрезках.</p>
+
+  <h2>Как выбрать свой ориентир в ваттах</h2>
+  <p>На fēnix 8 Garmin задаёт начальные зоны мощности по полу, массе и типичному для такого профиля уровню. Границы можно менять на часах или в Garmin Connect™. Поэтому цвет зоны удобно использовать после того, как ты знаешь, на каком усилии в неё попадаешь. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html">[1]</a></p><p>Начни со знакомого ровного круга. Выведи среднюю мощность за круг и посмотри её после нескольких привычных лёгких пробежек. Запиши рядом темп, пульс и ощущение усилия. Затем на волнистом маршруте проверь, помогает ли этот ориентир сбавить на подъёме и сохранить лёгкий характер пробежки.</p>
+
+  <h2>Частые вопросы</h2>
+  <p><b>Нужен ли нагрудный датчик для беговой мощности Garmin?</b><br>На fēnix 8 достаточно датчиков в часах. Подходит и совместимый аксессуар. Условия на других моделях проверь в их руководствах.</p>
+  <p><b>Откуда Garmin знает ветер?</b><br>При включённой поправке fēnix 8 объединяет доступные данные о ветре с телефона со скоростью, направлением движения и показаниями барометра.</p>
+  <p><b>Почему зона мощности кажется слишком лёгкой или тяжёлой?</b><br>Границы по умолчанию опираются на общие ориентиры. Для сравнения своих тренировок проверь, как ватты соотносятся с темпом, пульсом и ощущением усилия на знакомых отрезках.</p>
+
+  <h2>Читайте также</h2>
+  <ul>
+    <li><a href="/garmin/running-dynamics">Беговая динамика</a></li>
+    <li><a href="/garmin/chest-strap">Нагрудные датчики</a></li>
+  </ul>
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="source-1">Garmin fēnix 8 — беговая мощность. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-2">Garmin fēnix 8 — настройки беговой мощности. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-3">Garmin Technology — Running Power. <a href="https://www.garmin.com/en-US/garmin-technology/running-science/running-dynamics/running-power/" rel="nofollow noopener" target="_blank">www.garmin.com</a></li>
+  </ol>
+
+  <p class="note">Серия разборов «Метрики Garmin» по первоисточникам. Физкульт не связан с Garmin. Названия продуктов и технологий принадлежат их владельцам.</p>
+
+  <div class="cta">
+    <h2>Физкульт в Telegram</h2>
+    <p>Открой бота, чтобы познакомиться с личным тренером Физкульт.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_garmin_running_power">Открыть Физкульт в Telegram →</a>
+  </div>
+
+  <a class="back" href="/garmin/">← Разборы метрик Garmin</a>
+  <a class="back" href="/" style="margin-left:18px">На главную</a>
+</div>
+</body>
+</html>

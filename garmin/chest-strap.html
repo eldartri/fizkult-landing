@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Нагрудный пульсометр Garmin: какие данные появятся с датчиком</title>
+<meta name="description" content="Что даёт нагрудный пульсометр Garmin в беге и плавании. Чем различаются HRM-Dual, HRM-Fit, HRM-Pro Plus и HRM 600, и какие часы нужны.">
+<link rel="canonical" href="https://fizkult.ai/garmin/chest-strap">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/chest-strap">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/chest-strap">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/chest-strap">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Физкульт">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Нагрудный пульсометр Garmin: какие данные появятся с датчиком">
+<meta property="og:description" content="Что даёт нагрудный пульсометр Garmin в беге и плавании. Чем различаются HRM-Dual, HRM-Fit, HRM-Pro Plus и HRM 600, и какие часы нужны.">
+<meta property="og:url" content="https://fizkult.ai/garmin/chest-strap">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Физкульт — личный тренер в Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Нагрудный пульсометр Garmin: какие данные появятся с датчиком">
+<meta name="twitter:description" content="Что даёт нагрудный пульсометр Garmin в беге и плавании. Чем различаются HRM-Dual, HRM-Fit, HRM-Pro Plus и HRM 600, и какие часы нужны.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .dl { display:inline-flex; align-items:center; gap:10px; margin:0 0 32px; padding:12px 18px;
+    background:var(--panel); border:1.5px solid var(--line); text-decoration:none; color:var(--ink);
+    font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; font-weight:500; }
+  .dl:hover { background:var(--ink); color:var(--bg); }
+  .dl span { color:var(--muted); }
+  .dl:hover span { color:var(--bg); }
+  .tcap { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    text-transform:uppercase; margin:28px 0 8px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:440px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  blockquote { margin:24px 0; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); }
+  blockquote p { margin:0 0 10px; font-size:16px; }
+  blockquote cite { font-style:normal; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .src li { margin-bottom:10px; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Нагрудный пульсометр Garmin: какие данные появятся с датчиком",
+      "description": "Что даёт нагрудный пульсометр Garmin в беге и плавании. Чем различаются HRM-Dual, HRM-Fit, HRM-Pro Plus и HRM 600, и какие часы нужны.",
+      "inLanguage": "ru",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "mainEntityOfPage": "https://fizkult.ai/garmin/chest-strap",
+      "image": "https://fizkult.ai/assets/og/og-share-v2.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "about": [
+        "Нагрудные датчики",
+        "Garmin"
+      ],
+      "citation": [
+        "https://www8.garmin.com/manuals/webhelp/GUID-8C2C402F-55AC-431F-9CF2-1442B89CE149/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-B0181685-1501-4D08-AA9E-759D07CF5FB6/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html",
+        "https://support.garmin.com/en-US/?faq=2dHRQGwu9G7u5yfFkNDIV7",
+        "https://www8.garmin.com/manuals/webhelp/hrm-dual/EN-GB/GUID-C244CDC5-9480-41B8-83A6-B6BBC86F5E42.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-F5B2BF3A-C6BB-4C9F-98D2-C0CB99E0B4AC/EN-GB/GUID-6CA7C8F9-DBB1-4B30-833D-5A618A17A5C3.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-F5B2BF3A-C6BB-4C9F-98D2-C0CB99E0B4AC/EN-GB/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html",
+        "https://support.garmin.com/en-US/?faq=BatdMMuLrk703sVqdI5069",
+        "https://www8.garmin.com/manuals/webhelp/GUID-57B75051-8E96-44B8-A89E-470B3E3BCD32/EN-US/GUID-B9A99283-7709-455D-B89F-5DDDEBF39516.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-B0181685-1501-4D08-AA9E-759D07CF5FB6/EN-US/GUID-D1E23435-AB42-4781-B122-FF2D4F03A4D7.html",
+        "https://www8.garmin.com/manuals-apac/webhelp/hrm600/EN-SG/GUID-8DB7D1DE-24C9-424B-9A9E-45D549D6FF34-6285.html",
+        "https://www8.garmin.com/manuals/webhelp/fenix66s6xpro/EN-US/GUID-6F1082A9-D190-420E-A31D-C4474A015322.html"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Физкульт",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Разборы метрик Garmin",
+          "item": "https://fizkult.ai/garmin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Нагрудные датчики",
+          "item": "https://fizkult.ai/garmin/chest-strap"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Обязательно ли покупать нагрудный датчик для беговой динамики?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Смотря какое поле нужно и какие у тебя часы. Например, vívoactive 6 считает несколько показателей с запястья. Баланс времени контакта с землёй требует совместимого аксессуара беговой динамики."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Увижу ли пульс с ремня прямо во время плавания?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Когда ремень под водой, он не передаёт данные на часы. Модели с памятью, такие как HRM-Pro Plus и HRM 600, записывают пульс и передают историю на совместимые часы после заплыва."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Может ли HRM 600 записать тренировку без часов?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. В Garmin Connect можно запустить отдельную запись на HRM 600 до 24 часов. После запуска телефон можно оставить вне зоны связи."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Разборы · Метрики Garmin</div>
+    <div class="ends">
+      <a class="lang" href="/en/garmin/chest-strap" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+      <a class="home" href="/" aria-label="На главную">FIZKULT.AI</a>
+    </div>
+  </div>
+
+  <h1>Нагрудный пульсометр Garmin: какие данные появятся с датчиком</h1>
+
+  <p class="lead">Ты надел нагрудный датчик, пульс появился, а поле баланса времени контакта левой и правой ног с землёй по-прежнему пустое. Для пульса достаточно совместимого пульсометра. Для баланса контакта с землёй часам нужен аксессуар, который умеет читать беговое движение, и совместимый режим подключения. При покупке стоит начать с поля, которое хочешь увидеть.</p>
+
+  <a class="dl" href="/garmin/chest-strap.pdf">Скачать разбор в PDF <span>· 3 полосы</span></a>
+
+  <h2>Какие беговые метрики требуют аксессуара</h2>
+  <p>В руководстве vívoactive 6 каденс, длину шага, вертикальные колебания, вертикальное соотношение и время контакта с землёй можно получить с часов или с совместимого аксессуара. Баланс времени контакта с землёй — отдельное поле, которое показывает доли левой и правой ноги. Для него требуется совместимый аксессуар. Для беговой динамики с HRM 600 руководство vívoactive 6 указывает защищённый Bluetooth. Для HRM-Fit и серии HRM-Pro оно указывает ANT+. Если такой датчик не подключён, vívoactive 6 автоматически считает доступную беговую динамику по запястью. Поэтому заполненные графики каденса и времени контакта сами по себе не подтверждают, что сработал нагрудник. <a href="#source-1">[1]</a></p><p>У HRM 600 есть ещё два поля потери скорости при постановке ноги: в сантиметрах в секунду и в процентах от скорости бега. Они требуют часов, которые умеют принимать именно эти поля. Проверь модель часов в справке Garmin, даже если пульс с ремня уже приходит. <a href="#source-2">[2]</a><a href="#source-3">[3]</a></p>
+
+  <h2>Как различаются четыре модели</h2>
+  <p><strong>HRM-Dual™</strong> передаёт пульс по ANT+ или Bluetooth на совместимое устройство. Если нужна только кривая пульса, это простой вариант. Для баланса времени контакта ищи модель, у которой заявлена беговая динамика. <a href="#source-1">[1]</a><a href="#source-4">[4]</a></p><p><strong>HRM-Fit™</strong> крепится клипсами к совместимому спортивному бюстгальтеру и передаёт беговую динамику на подходящие часы. Для этой функции его руководство указывает ANT+. Garmin не рекомендует HRM-Fit для плавания. <a href="#source-5">[5]</a><a href="#source-6">[6]</a><a href="#source-7">[7]</a></p><p><strong>HRM-Pro™ Plus</strong> записывает пульс во время заплыва и передаёт его совместимым часам после сохранения. Руководство указывает ANT+ и рекомендует эту модель преимущественно для открытой воды. <a href="#source-8">[8]</a></p><p><strong>HRM 600</strong> умеет записать отдельную тренировку продолжительностью до 24 часов. Запусти запись через приложение Garmin Connect™, после чего можешь отойти от телефона. Для добавления пульса к заплыву Garmin описывает другой сценарий: запусти тренировку на совместимых часах, а пульс подтянется с ремня при сохранении. <a href="#source-9">[9]</a><a href="#source-10">[10]</a></p>
+
+  <h2>Что происходит с сигналом под водой</h2>
+  <p>HRM 600 и HRM-Pro Plus сохраняют пульс в памяти, пока датчик под водой. Для загрузки истории вынеси ремень из воды и оставь его рядом с часами к моменту сохранения. Защищённый Bluetooth указан для HRM 600 наряду с ANT+. Для HRM-Pro Plus Garmin указывает ANT+. Правило из руководства одной модели здесь не переносится на другую. <a href="#source-8">[8]</a><a href="#source-10">[10]</a></p>
+
+  <h2>Как проверить связку до покупки</h2>
+  <p>Сначала найди нужное поле в руководствах к часам и датчику. Если можешь взять ремень на пробу, добавь поле на экран и запиши короткую тренировку. Для беговой динамики проверь подключение и поле баланса на бегу. Для плавания критерий другой: открой именно сохранённый заплыв и посмотри, появился ли ряд пульса. Если цель — тест вариабельности на старых часах, ищи конкретно HRV Stress Test в руководстве. Например, fēnix 6 Pro проводит этот трёхминутный тест стоя и требует нагрудный датчик Garmin. Ночной статус вариабельности в часах — отдельная функция. <a href="#source-1">[1]</a><a href="#source-8">[8]</a><a href="#source-10">[10]</a><a href="#source-11">[11]</a></p><p>Для разбора своих тренировок открой <a href="https://t.me/fizkult_ai_bot">Физкульт в Telegram</a>.</p>
+
+  <h2>Частые вопросы</h2>
+  <p><b>Обязательно ли покупать нагрудный датчик для беговой динамики?</b><br>Смотря какое поле нужно и какие у тебя часы. Например, vívoactive 6 считает несколько показателей с запястья. Баланс времени контакта с землёй требует совместимого аксессуара беговой динамики.</p>
+  <p><b>Увижу ли пульс с ремня прямо во время плавания?</b><br>Когда ремень под водой, он не передаёт данные на часы. Модели с памятью, такие как HRM-Pro Plus и HRM 600, записывают пульс и передают историю на совместимые часы после заплыва.</p>
+  <p><b>Может ли HRM 600 записать тренировку без часов?</b><br>Да. В Garmin Connect можно запустить отдельную запись на HRM 600 до 24 часов. После запуска телефон можно оставить вне зоны связи.</p>
+
+  <h2>Читайте также</h2>
+  <ul>
+    <li><a href="/garmin/running-dynamics">Беговая динамика</a></li>
+    <li><a href="/garmin/why-metric-missing">Отсутствующие метрики</a></li>
+  </ul>
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="source-1">Garmin vívoactive 6 — Running Dynamics. <a href="https://www8.garmin.com/manuals/webhelp/GUID-8C2C402F-55AC-431F-9CF2-1442B89CE149/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-2">Garmin HRM 600 — Running Dynamics. <a href="https://www8.garmin.com/manuals/webhelp/GUID-B0181685-1501-4D08-AA9E-759D07CF5FB6/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-3">Поддержка Garmin — беговая динамика и совместимые модели. <a href="https://support.garmin.com/en-US/?faq=2dHRQGwu9G7u5yfFkNDIV7" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-4">Garmin HRM-Dual — Linking to Fitness Equipment. <a href="https://www8.garmin.com/manuals/webhelp/hrm-dual/EN-GB/GUID-C244CDC5-9480-41B8-83A6-B6BBC86F5E42.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-5">Garmin HRM-Fit — как закрепить датчик. <a href="https://www8.garmin.com/manuals/webhelp/GUID-F5B2BF3A-C6BB-4C9F-98D2-C0CB99E0B4AC/EN-GB/GUID-6CA7C8F9-DBB1-4B30-833D-5A618A17A5C3.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-6">Garmin HRM-Fit — Running Dynamics. <a href="https://www8.garmin.com/manuals/webhelp/GUID-F5B2BF3A-C6BB-4C9F-98D2-C0CB99E0B4AC/EN-GB/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-7">Поддержка Garmin — память нагрудных пульсометров. <a href="https://support.garmin.com/en-US/?faq=BatdMMuLrk703sVqdI5069" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-8">Garmin HRM-Pro Plus — Heart Rate While Swimming. <a href="https://www8.garmin.com/manuals/webhelp/GUID-57B75051-8E96-44B8-A89E-470B3E3BCD32/EN-US/GUID-B9A99283-7709-455D-B89F-5DDDEBF39516.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-9">Garmin HRM 600 — запись тренировки. <a href="https://www8.garmin.com/manuals/webhelp/GUID-B0181685-1501-4D08-AA9E-759D07CF5FB6/EN-US/GUID-D1E23435-AB42-4781-B122-FF2D4F03A4D7.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-10">Garmin HRM 600 — Heart Rate While Swimming. <a href="https://www8.garmin.com/manuals-apac/webhelp/hrm600/EN-SG/GUID-8DB7D1DE-24C9-424B-9A9E-45D549D6FF34-6285.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-11">Garmin fēnix 6 Pro — тест HRV Stress. <a href="https://www8.garmin.com/manuals/webhelp/fenix66s6xpro/EN-US/GUID-6F1082A9-D190-420E-A31D-C4474A015322.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+  </ol>
+
+  <p class="note">Серия разборов «Метрики Garmin» по первоисточникам. Физкульт не связан с Garmin. Названия продуктов и технологий принадлежат их владельцам.</p>
+
+  <div class="cta">
+    <h2>Физкульт в Telegram</h2>
+    <p>Открой бота, чтобы познакомиться с личным тренером Физкульт.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_garmin_chest_strap">Открыть Физкульт в Telegram →</a>
+  </div>
+
+  <a class="back" href="/garmin/">← Разборы метрик Garmin</a>
+  <a class="back" href="/" style="margin-left:18px">На главную</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garmin Index Sleep Monitor и весы Index S2: как читать ночные данные и состав тела</title>
+<meta name="description" content="Где носить Index Sleep Monitor, когда появятся температура кожи и статус ВСР, и как получить сопоставимые замеры на весах Garmin Index S2.">
+<link rel="canonical" href="https://fizkult.ai/garmin/index-sleep-monitor-and-scales">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/index-sleep-monitor-and-scales">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/index-sleep-monitor-and-scales">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/index-sleep-monitor-and-scales">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Физкульт">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Garmin Index Sleep Monitor и весы Index S2: как читать ночные данные и состав тела">
+<meta property="og:description" content="Где носить Index Sleep Monitor, когда появятся температура кожи и статус ВСР, и как получить сопоставимые замеры на весах Garmin Index S2.">
+<meta property="og:url" content="https://fizkult.ai/garmin/index-sleep-monitor-and-scales">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Физкульт — личный тренер в Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Garmin Index Sleep Monitor и весы Index S2: как читать ночные данные и состав тела">
+<meta name="twitter:description" content="Где носить Index Sleep Monitor, когда появятся температура кожи и статус ВСР, и как получить сопоставимые замеры на весах Garmin Index S2.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .dl { display:inline-flex; align-items:center; gap:10px; margin:0 0 32px; padding:12px 18px;
+    background:var(--panel); border:1.5px solid var(--line); text-decoration:none; color:var(--ink);
+    font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; font-weight:500; }
+  .dl:hover { background:var(--ink); color:var(--bg); }
+  .dl span { color:var(--muted); }
+  .dl:hover span { color:var(--bg); }
+  .tcap { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    text-transform:uppercase; margin:28px 0 8px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:440px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  blockquote { margin:24px 0; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); }
+  blockquote p { margin:0 0 10px; font-size:16px; }
+  blockquote cite { font-style:normal; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .src li { margin-bottom:10px; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Garmin Index Sleep Monitor и весы Index S2: как читать ночные данные и состав тела",
+      "description": "Где носить Index Sleep Monitor, когда появятся температура кожи и статус ВСР, и как получить сопоставимые замеры на весах Garmin Index S2.",
+      "inLanguage": "ru",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "mainEntityOfPage": "https://fizkult.ai/garmin/index-sleep-monitor-and-scales",
+      "image": "https://fizkult.ai/assets/og/og-share-v2.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "about": [
+        "Index Sleep Monitor и весы",
+        "Garmin"
+      ],
+      "citation": [
+        "https://www8.garmin.com/manuals/webhelp/GUID-4462687B-8DF5-4719-872E-E16754F9D4B0/EN-US/GUID-F1F61DE5-C774-4692-BBB1-5E8247B298E5.html",
+        "https://support.garmin.com/en-CA/?faq=smI2B4FHYq6nfjdp4agPn9",
+        "https://support.garmin.com/en-GB/?faq=bvSbfslQVC1dwx2wEzjPw6",
+        "https://www8.garmin.com/manuals-apac/webhelp/indexsleepmonitor/EN-SG/GUID-12159F6D-CA9C-436D-9B78-B18071836F34-5899.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-4462687B-8DF5-4719-872E-E16754F9D4B0/EN-US/GUID-3A2A006C-6A24-4E26-8170-6294134AE035.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-0BADEBCF-960D-4961-856C-86B9204BC169/EN-GB/GUID-CB348359-1E39-491B-86B5-79CB12FB6A8C.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-0BADEBCF-960D-4961-856C-86B9204BC169/EN-GB/GUID-87608AFE-7C37-4318-8C5F-360E4CD682E5.html"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Физкульт",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Разборы метрик Garmin",
+          "item": "https://fizkult.ai/garmin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Index Sleep Monitor и весы",
+          "item": "https://fizkult.ai/garmin/index-sleep-monitor-and-scales"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Можно ли носить Index Sleep Monitor на запястье?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Garmin предписывает носить браслет на плече выше локтя. Если ложишься на модуль во сне и в графиках есть пропуски, попробуй изменить его положение или выбрать другую руку."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Когда Index Sleep Monitor покажет температуру кожи и статус ВСР?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Для температуры кожи нужно носить браслет три ночи подряд. Для статуса ВСР с нуля нужно около трёх недель регулярных записей. При уже установленной норме с совместимого устройства статус может обновиться после первой ночи."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Почему процент жира на весах Index S2 изменился после тренировки?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "На биоимпеданс влияет количество и распределение жидкости. Garmin советует повторять замеры в одинаковых условиях и выждать два часа после нагрузки, а также после еды, питья, душа или сауны."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Разборы · Метрики Garmin</div>
+    <div class="ends">
+      <a class="lang" href="/en/garmin/index-sleep-monitor-and-scales" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+      <a class="home" href="/" aria-label="На главную">FIZKULT.AI</a>
+    </div>
+  </div>
+
+  <h1>Garmin Index Sleep Monitor и весы Index S2: как читать ночные данные и состав тела</h1>
+
+  <p class="lead">У браслета Garmin Index Sleep Monitor после первой ночи уже может быть график вариабельности пульса, а температура кожи ещё ждёт личной нормы. У весов Index S2 вес появится сразу, но процент жира может сдвинуться после тренировки или сауны. В первом случае прибор набирает личную норму. Во втором важнее повторить замер в привычных условиях.</p>
+
+  <a class="dl" href="/garmin/index-sleep-monitor-and-scales.pdf">Скачать разбор в PDF <span>· 3 полосы</span></a>
+
+  <h2>Сон на плече: как надеть браслет</h2>
+  <p>Браслет Index™ Sleep Monitor надевают на плечо выше локтя. Модуль должен лежать ровно на коже, без складок и сильного натяжения. Garmin рекомендует выбрать такое положение, чтобы ночью не лежать на модуле. Если в записи регулярно есть пропуски, попробуй сместить модуль или надеть браслет на другую руку. Давление на датчик — одна из причин пропусков, которые указывает Garmin. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a></p>
+
+  <h2>Когда появятся вариабельность и температура кожи</h2>
+  <p>В Garmin Connect™ можно смотреть длительность и стадии сна, ночной пульс и вариабельность пульса (ВСР). Ночная ВСР и <strong>статус ВСР</strong> появляются по разным правилам. График и среднее за ночь доступны, пока устройство собирает данные для статуса. Если личной нормы ещё нет, Garmin отводит на статус три недели регулярных ночных записей. Если норма уже есть на совместимом устройстве, Garmin указывает, что статус может обновиться после первой ночи с браслетом. <a href="#source-2">[2]</a><a href="#source-4">[4]</a></p><p>Для температуры кожи надо носить браслет три ночи подряд. Затем приложение показывает среднее изменение за ночь относительно твоей обычной температуры кожи. Это отклонение от личной нормы в месте, где надет браслет. Сопоставь несколько ночей с тем, как менялись условия сна, прежде чем делать вывод по одному скачку. <a href="#source-2">[2]</a><a href="#source-5">[5]</a></p>
+
+  <h2>Что оценивают весы Index S2</h2>
+  <p>Index S2 измеряет вес и оценивает состав тела методом биоимпеданса. Весы пропускают слабый ток от одной стопы к другой и по прошедшему сигналу оценивают процент жира и воды, массу скелетных мышц и костей. ИМТ считают отдельно, из веса и роста. <a href="#source-6">[6]</a></p><p>У сигнала есть важная особенность: жидкость и её распределение влияют на результат. Если вчера встал на весы утром, а сегодня вечером сразу после длинной тренировки, две оценки доли жира получены в разных условиях. Для ряда измерений Garmin советует держаться примерно одного времени суток и выждать два часа после еды, питья, тренировки, душа или сауны. На графике веса в виджете остаётся последнее измерение за день, поэтому утренний замер может смениться вечерним. <a href="#source-6">[6]</a></p><p>Garmin указывает, что весы не следует использовать с кардиостимулятором или другим имплантированным медицинским устройством. При беременности или подозрении на неё Garmin рекомендует обратиться к врачу до использования весов. <a href="#source-7">[7]</a></p>
+
+  <h2>Как получить сравнимые записи</h2>
+  <p>Начни с нескольких ночей без пропусков в записи. Оставь браслет на одной руке, если положение удобно и датчик не прижимается к матрасу. Для весов выбери обычное время взвешивания и сравнивай дни, когда условия получились похожими. Так заметнее, что повторяется, а что появилось один раз после необычного дня. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-6">[6]</a></p><p>Для разбора своих тренировок открой <a href="https://t.me/fizkult_ai_bot">Физкульт в Telegram</a>.</p>
+
+  <h2>Частые вопросы</h2>
+  <p><b>Можно ли носить Index Sleep Monitor на запястье?</b><br>Garmin предписывает носить браслет на плече выше локтя. Если ложишься на модуль во сне и в графиках есть пропуски, попробуй изменить его положение или выбрать другую руку.</p>
+  <p><b>Когда Index Sleep Monitor покажет температуру кожи и статус ВСР?</b><br>Для температуры кожи нужно носить браслет три ночи подряд. Для статуса ВСР с нуля нужно около трёх недель регулярных записей. При уже установленной норме с совместимого устройства статус может обновиться после первой ночи.</p>
+  <p><b>Почему процент жира на весах Index S2 изменился после тренировки?</b><br>На биоимпеданс влияет количество и распределение жидкости. Garmin советует повторять замеры в одинаковых условиях и выждать два часа после нагрузки, а также после еды, питья, душа или сауны.</p>
+
+  <h2>Читайте также</h2>
+  <ul>
+    <li><a href="/garmin/sleep-score">Оценка сна</a></li>
+    <li><a href="/garmin/hrv-status">Статус вариабельности пульса</a></li>
+  </ul>
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="source-1">Garmin Index Sleep Monitor — как надеть браслет. <a href="https://www8.garmin.com/manuals/webhelp/GUID-4462687B-8DF5-4719-872E-E16754F9D4B0/EN-US/GUID-F1F61DE5-C774-4692-BBB1-5E8247B298E5.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-2">Поддержка Garmin — данные сна и сроки появления показателей Index Sleep Monitor. <a href="https://support.garmin.com/en-CA/?faq=smI2B4FHYq6nfjdp4agPn9" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-3">Поддержка Garmin — как носить Index Sleep Monitor. <a href="https://support.garmin.com/en-GB/?faq=bvSbfslQVC1dwx2wEzjPw6" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-4">Garmin Index Sleep Monitor — Heart Rate Variability Status. <a href="https://www8.garmin.com/manuals-apac/webhelp/indexsleepmonitor/EN-SG/GUID-12159F6D-CA9C-436D-9B78-B18071836F34-5899.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-5">Garmin Index Sleep Monitor — Skin Temperature. <a href="https://www8.garmin.com/manuals/webhelp/GUID-4462687B-8DF5-4719-872E-E16754F9D4B0/EN-US/GUID-3A2A006C-6A24-4E26-8170-6294134AE035.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-6">Garmin Index S2 — измерения и условия взвешивания. <a href="https://www8.garmin.com/manuals/webhelp/GUID-0BADEBCF-960D-4961-856C-86B9204BC169/EN-GB/GUID-CB348359-1E39-491B-86B5-79CB12FB6A8C.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-7">Garmin Index S2 — меры предосторожности в начале руководства. <a href="https://www8.garmin.com/manuals/webhelp/GUID-0BADEBCF-960D-4961-856C-86B9204BC169/EN-GB/GUID-87608AFE-7C37-4318-8C5F-360E4CD682E5.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+  </ol>
+
+  <p class="note">Серия разборов «Метрики Garmin» по первоисточникам. Физкульт не связан с Garmin. Названия продуктов и технологий принадлежат их владельцам.</p>
+
+  <div class="cta">
+    <h2>Физкульт в Telegram</h2>
+    <p>Открой бота, чтобы познакомиться с личным тренером Физкульт.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_garmin_index_sleep_monitor_and_scales">Открыть Физкульт в Telegram →</a>
+  </div>
+
+  <a class="back" href="/garmin/">← Разборы метрик Garmin</a>
+  <a class="back" href="/" style="margin-left:18px">На главную</a>
+</div>
+</body>
+</html>

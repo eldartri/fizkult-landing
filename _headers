@@ -48,6 +48,26 @@
   Link: <https://fizkult.ai/garmin/race-predictor>; rel="canonical"
 /garmin/lactate-threshold.pdf
   Link: <https://fizkult.ai/garmin/lactate-threshold>; rel="canonical"
+/garmin/ftp.pdf
+  Link: <https://fizkult.ai/garmin/ftp>; rel="canonical"
+/garmin/performance-condition.pdf
+  Link: <https://fizkult.ai/garmin/performance-condition>; rel="canonical"
+/garmin/why-metric-missing.pdf
+  Link: <https://fizkult.ai/garmin/why-metric-missing>; rel="canonical"
+/garmin/running-dynamics.pdf
+  Link: <https://fizkult.ai/garmin/running-dynamics>; rel="canonical"
+/garmin/running-power.pdf
+  Link: <https://fizkult.ai/garmin/running-power>; rel="canonical"
+/garmin/endurance-hill-score.pdf
+  Link: <https://fizkult.ai/garmin/endurance-hill-score>; rel="canonical"
+/garmin/climbpro.pdf
+  Link: <https://fizkult.ai/garmin/climbpro>; rel="canonical"
+/garmin/cycling-dynamics.pdf
+  Link: <https://fizkult.ai/garmin/cycling-dynamics>; rel="canonical"
+/garmin/chest-strap.pdf
+  Link: <https://fizkult.ai/garmin/chest-strap>; rel="canonical"
+/garmin/index-sleep-monitor-and-scales.pdf
+  Link: <https://fizkult.ai/garmin/index-sleep-monitor-and-scales>; rel="canonical"
 
 # Английские PDF появились 22.11.2026 — они собираются прямо со своих страниц,
 # и канонический адрес у них тот же: английская страница разбора.
@@ -85,3 +105,23 @@
   Link: <https://fizkult.ai/en/garmin/race-predictor>; rel="canonical"
 /en/garmin/lactate-threshold.pdf
   Link: <https://fizkult.ai/en/garmin/lactate-threshold>; rel="canonical"
+/en/garmin/ftp.pdf
+  Link: <https://fizkult.ai/en/garmin/ftp>; rel="canonical"
+/en/garmin/performance-condition.pdf
+  Link: <https://fizkult.ai/en/garmin/performance-condition>; rel="canonical"
+/en/garmin/why-metric-missing.pdf
+  Link: <https://fizkult.ai/en/garmin/why-metric-missing>; rel="canonical"
+/en/garmin/running-dynamics.pdf
+  Link: <https://fizkult.ai/en/garmin/running-dynamics>; rel="canonical"
+/en/garmin/running-power.pdf
+  Link: <https://fizkult.ai/en/garmin/running-power>; rel="canonical"
+/en/garmin/endurance-hill-score.pdf
+  Link: <https://fizkult.ai/en/garmin/endurance-hill-score>; rel="canonical"
+/en/garmin/climbpro.pdf
+  Link: <https://fizkult.ai/en/garmin/climbpro>; rel="canonical"
+/en/garmin/cycling-dynamics.pdf
+  Link: <https://fizkult.ai/en/garmin/cycling-dynamics>; rel="canonical"
+/en/garmin/chest-strap.pdf
+  Link: <https://fizkult.ai/en/garmin/chest-strap>; rel="canonical"
+/en/garmin/index-sleep-monitor-and-scales.pdf
+  Link: <https://fizkult.ai/en/garmin/index-sleep-monitor-and-scales>; rel="canonical"

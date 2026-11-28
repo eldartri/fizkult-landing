@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Почему Garmin не показывает метрику: что проверить по модели, записи и истории</title>
+<meta name="description" content="Почему в Garmin пропали VO₂max, статус ВСР, статус тренировок и другие показатели. Какие условия проверить на Forerunner и Edge.">
+<link rel="canonical" href="https://fizkult.ai/garmin/why-metric-missing">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/why-metric-missing">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/why-metric-missing">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/why-metric-missing">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Физкульт">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Почему Garmin не показывает метрику: что проверить по модели, записи и истории">
+<meta property="og:description" content="Почему в Garmin пропали VO₂max, статус ВСР, статус тренировок и другие показатели. Какие условия проверить на Forerunner и Edge.">
+<meta property="og:url" content="https://fizkult.ai/garmin/why-metric-missing">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Физкульт — личный тренер в Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Почему Garmin не показывает метрику: что проверить по модели, записи и истории">
+<meta name="twitter:description" content="Почему в Garmin пропали VO₂max, статус ВСР, статус тренировок и другие показатели. Какие условия проверить на Forerunner и Edge.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .dl { display:inline-flex; align-items:center; gap:10px; margin:0 0 32px; padding:12px 18px;
+    background:var(--panel); border:1.5px solid var(--line); text-decoration:none; color:var(--ink);
+    font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; font-weight:500; }
+  .dl:hover { background:var(--ink); color:var(--bg); }
+  .dl span { color:var(--muted); }
+  .dl:hover span { color:var(--bg); }
+  .tcap { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    text-transform:uppercase; margin:28px 0 8px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:440px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  blockquote { margin:24px 0; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); }
+  blockquote p { margin:0 0 10px; font-size:16px; }
+  blockquote cite { font-style:normal; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .src li { margin-bottom:10px; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Почему Garmin не показывает метрику: что проверить по модели, записи и истории",
+      "description": "Почему в Garmin пропали VO₂max, статус ВСР, статус тренировок и другие показатели. Какие условия проверить на Forerunner и Edge.",
+      "inLanguage": "ru",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "mainEntityOfPage": "https://fizkult.ai/garmin/why-metric-missing",
+      "image": "https://fizkult.ai/assets/og/og-share-v2.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "about": [
+        "Отсутствующие метрики",
+        "Garmin"
+      ],
+      "citation": [
+        "https://support.garmin.com/en-US/?faq=HnFAR4oFRF4kHeqYme3bU6",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-C3205D96-DAB6-4C93-A225-5B8D7B5A5621.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-200689D7-F65C-40F0-BB82-3C51236C676A.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-CF3B3A75-7707-49EC-9177-ABC1B772A787.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-015C6746-435D-48E0-8ED8-CA2C81684E38.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-E17003DB-1F26-483E-A8B4-BBF04B4E3A9B.html",
+        "https://support.garmin.com/en-IE/?faq=A28UA4k16v1qjjGuvSFgo8",
+        "https://support.garmin.com/en-CA/?faq=iK5cTU5TXn8LFtzx05CUx7",
+        "https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-US/GUID-F06E7A82-09FB-4F48-A5CD-7BBCBA897369.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-6E986507-83A1-4051-9F28-EB79400940A5.html",
+        "https://www.garmin.com/en-US/garmin-technology/running-science/physiological-measurements/lactate-threshold/",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-A805A45B-D4A6-468B-A2E4-77325B876F52.html",
+        "https://support.garmin.com/en-US/?faq=EjPECQK58qA0xzJ5X74vm7",
+        "https://support.garmin.com/en-MY/?faq=VxKazDQ2mkAmDoQbJriEBA",
+        "https://support.garmin.com/en-US/?faq=lWqSVlq3w76z5WoihLy5f8"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Физкульт",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Разборы метрик Garmin",
+          "item": "https://fizkult.ai/garmin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Отсутствующие метрики",
+          "item": "https://fizkult.ai/garmin/why-metric-missing"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Почему есть ночная ВСР, а статуса ВСР ещё нет?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Статусу нужен твой обычный диапазон. Garmin отводит около трёх недель на начальную калибровку и просит носить часы не менее четырёх ночей в неделю."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Почему Garmin не обновил VO₂max после заезда?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Проверь, записались ли мощность и пульс, совпали ли профиль занятия, интенсивность и длительность с требованиями твоего устройства. Велосипедная оценка считается отдельно от беговой."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Сколько Garmin набирает историю для нагрузки?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Для Forerunner 970 Garmin указывает от семи дней для фокуса нагрузки, две недели для соотношения нагрузок и четыре недели для более подробных целей фокуса нагрузки."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Почему статус тренировок виден на одном Garmin, но не на другом?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "После записи тренировки устройствам может понадобиться синхронизация. Если используешь часы и велокомпьютер, проверь совместимость с Unified Training Status и какой прибор выбран основным для тренировок."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Разборы · Метрики Garmin</div>
+    <div class="ends">
+      <a class="lang" href="/en/garmin/why-metric-missing" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+      <a class="home" href="/" aria-label="На главную">FIZKULT.AI</a>
+    </div>
+  </div>
+
+  <h1>Почему Garmin не показывает метрику: что проверить по модели, записи и истории</h1>
+
+  <p class="lead">Часы записали тренировку, в Garmin Connect есть график пульса, а нового VO₂max нет. Разные показатели ждут разных данных. Чтобы найти причину, начни с модели устройства и нужной метрики. Затем проверь, есть ли подходящая запись и достаточно ли истории для сравнения.</p>
+
+  <a class="dl" href="/garmin/why-metric-missing.pdf">Скачать разбор в PDF <span>· 4 полосы</span></a>
+
+  <h2>Если не хватает истории</h2>
+  <p><strong>Быстрая проверка.</strong> Если число есть на часах, начни с синхронизации. Если его нет ни на часах, ни в приложении, проверь сценарий по метрике: для ночного статуса считай записанные ночи, для оценки после тренировки открой саму запись и найди нужные графики.</p><p><strong>Статус вариабельности пульса.</strong> Garmin отводит примерно три недели на то, чтобы установить твой обычный диапазон. Справка уточняет режим ношения в этот период: не менее четырёх ночей в неделю. Поэтому отдельная ночная запись может уже быть, а статус ещё ждёт свою базу. Если часы давно у тебя, проверь, какие ночи они действительно записали. <a href="#source-1">[1]</a></p><p><strong>Фокус и соотношение нагрузки.</strong> Для Forerunner 970 руководство называет три разных срока. Фокусу нагрузки нужно не менее семи дней, чтобы оценить нагрузку. Подробные цели появляются после четырёх недель истории. Соотношение нагрузки становится видимым после двух недель тренировок. Поэтому один показатель может уже работать, пока другой экран всё ещё пуст. [2, 3]</p><p><strong>Статус тренировок.</strong> В подсказках для Forerunner 970 Garmin пишет об одной-двух неделях использования и советует получать как минимум одну оценку VO₂max в неделю. В общей справке Garmin уточняет, что на многих устройствах острая нагрузка может использоваться вместе с VO₂max или статусом ВСР. Если статус не появился, проверь условия своей модели и посмотри, была ли хотя бы одна подходящая запись, вместо того чтобы просто считать дни с покупки. [4, 14]</p>
+
+  <h2>Если есть тренировка, но нет нового VO₂max</h2>
+  <p>На Forerunner 970 для беговой оценки Garmin описывает уличный бег с записью пульса. Руководство говорит сохранять запись после как минимум 15 минут и достичь 70% максимального пульса. Общая справка Garmin уточняет, что этот пульс нужно поддерживать на отрезке. Один короткий пик не подтверждает, что тренировка подошла. Для трейла и ультрабега запись VO₂max можно отдельно отключить. Справка Garmin описывает разные требования по моделям, поэтому универсальной длительности не ищи. [5, 15]</p><p>Для велосипедной оценки на Forerunner 970 нужны подключённый измеритель мощности и пульс с запястья или совместимого нагрудного датчика. Руководство описывает ровное интенсивное усилие с достижением не менее 70% максимального пульса и сохранение записи после 15 минут или дольше. Беговой VO₂max не заменяет велосипедный. Открой заезд и проверь, есть ли в нём графики и мощности, и пульса. [6, 15]</p>
+
+  <h2>Если показателю нужен датчик или особый отрезок</h2>
+  <p><strong>Performance Condition.</strong> На совместимом устройстве показатель появляется по ходу занятия, после первых 6–20 минут. Garmin требует установленный VO₂max и данные пульса. На беге используется темп, на велосипеде — мощность. Короткая запись может закончиться раньше, чем прибор покажет балл. <a href="#source-7">[7]</a></p><p><strong>Кривая мощности и Cycling Ability.</strong> Справка Garmin Connect просит подходящую запись длительностью не менее часа и запись за последние 90 дней, чтобы кривая оставалась доступной. На Edge 1050 Cycling Ability дополнительно ждёт семидневную историю тренировок, оценку VO₂max в профиле и данные кривой мощности с подключённого измерителя. Новая поездка может быть в ленте, а Cycling Ability всё ещё ждёт один из этих входов. [8, 9]</p><p><strong>Экономичность бега, лактатный порог и Hill Score.</strong> Для экономичности на Forerunner 970 нужны несколько уличных пробежек или занятий на стадионе с совместимым датчиком, который измеряет потерю скорости на шаге, например HRM 600. Для лактатного порога Garmin допускает пульс с запястья на отдельных моделях, поэтому условие ищи в руководстве к своим часам. Для Hill Score Forerunner 970 ищет уличные подъёмы от 2% на беге, ходьбе или в походе и опирается на историю тренировок и оценку VO₂max за последние два месяца. [10, 11, 12]</p>
+
+  <h2>Если число есть на часах, а в Garmin Connect пусто</h2>
+  <p>Синхронизируй устройство и снова открой нужный экран. Если пишешь заезды на Edge, а бегаешь с часами, проверь, какой прибор в Garmin Connect выбран основным для тренировок и поддерживают ли твои устройства Unified Training Status. Garmin описывает последовательность, в которой основной прибор получает запись, пересчитывает поддерживаемые показатели и передаёт обновление в приложение. Проверь синхронизацию обоих устройств. [13, 14]</p><p>Дальше проверяй условия в одном порядке. Сначала найди метрику в руководстве своей модели. Затем открой фактическую запись и посмотри, попали ли в неё нужные сигналы. Если сигналы есть, проверь, подходил ли профиль занятия и набралась ли нужная история. Когда знаешь, какого условия не хватает, следующую тренировку можно провести по плану и заодно собрать нужную запись.</p>
+
+  <h2>Частые вопросы</h2>
+  <p><b>Почему есть ночная ВСР, а статуса ВСР ещё нет?</b><br>Статусу нужен твой обычный диапазон. Garmin отводит около трёх недель на начальную калибровку и просит носить часы не менее четырёх ночей в неделю.</p>
+  <p><b>Почему Garmin не обновил VO₂max после заезда?</b><br>Проверь, записались ли мощность и пульс, совпали ли профиль занятия, интенсивность и длительность с требованиями твоего устройства. Велосипедная оценка считается отдельно от беговой.</p>
+  <p><b>Сколько Garmin набирает историю для нагрузки?</b><br>Для Forerunner 970 Garmin указывает от семи дней для фокуса нагрузки, две недели для соотношения нагрузок и четыре недели для более подробных целей фокуса нагрузки.</p>
+  <p><b>Почему статус тренировок виден на одном Garmin, но не на другом?</b><br>После записи тренировки устройствам может понадобиться синхронизация. Если используешь часы и велокомпьютер, проверь совместимость с Unified Training Status и какой прибор выбран основным для тренировок.</p>
+
+  <h2>Читайте также</h2>
+  <ul>
+    <li><a href="/garmin/hrv-status">Статус вариабельности пульса</a></li>
+    <li><a href="/garmin/chest-strap">Нагрудные датчики</a></li>
+  </ul>
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="source-1">Справка Garmin — статус вариабельности пульса. <a href="https://support.garmin.com/en-US/?faq=HnFAR4oFRF4kHeqYme3bU6" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-2">Garmin, Forerunner 970 — фокус нагрузки. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-C3205D96-DAB6-4C93-A225-5B8D7B5A5621.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-3">Garmin, Forerunner 970 — соотношение нагрузок. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-200689D7-F65C-40F0-BB82-3C51236C676A.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-4">Garmin, Forerunner 970 — как получить статус тренировок. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-CF3B3A75-7707-49EC-9177-ABC1B772A787.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-5">Garmin, Forerunner 970 — беговой VO₂max. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-015C6746-435D-48E0-8ED8-CA2C81684E38.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-6">Garmin, Forerunner 970 — велосипедный VO₂max. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-E17003DB-1F26-483E-A8B4-BBF04B4E3A9B.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-7">Справка Garmin — Performance Condition. <a href="https://support.garmin.com/en-IE/?faq=A28UA4k16v1qjjGuvSFgo8" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-8">Справка Garmin — кривая мощности. <a href="https://support.garmin.com/en-CA/?faq=iK5cTU5TXn8LFtzx05CUx7" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-9">Garmin, Edge 1050 — Cycling Ability. <a href="https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-US/GUID-F06E7A82-09FB-4F48-A5CD-7BBCBA897369.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-10">Garmin, Forerunner 970 — экономичность бега. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-6E986507-83A1-4051-9F28-EB79400940A5.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-11">Garmin — лактатный порог. <a href="https://www.garmin.com/en-US/garmin-technology/running-science/physiological-measurements/lactate-threshold/" rel="nofollow noopener" target="_blank">www.garmin.com</a></li>
+    <li id="source-12">Garmin, Forerunner 970 — Hill Score. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-A805A45B-D4A6-468B-A2E4-77325B876F52.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-13">Справка Garmin — Unified Training Status. <a href="https://support.garmin.com/en-US/?faq=EjPECQK58qA0xzJ5X74vm7" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-14">Справка Garmin — статус тренировок. <a href="https://support.garmin.com/en-MY/?faq=VxKazDQ2mkAmDoQbJriEBA" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-15">Справка Garmin — требования к оценке VO₂max. <a href="https://support.garmin.com/en-US/?faq=lWqSVlq3w76z5WoihLy5f8" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+  </ol>
+
+  <p class="note">Серия разборов «Метрики Garmin» по первоисточникам. Физкульт не связан с Garmin. Названия продуктов и технологий принадлежат их владельцам.</p>
+
+  <div class="cta">
+    <h2>Физкульт в Telegram</h2>
+    <p>Открой бота, чтобы познакомиться с личным тренером Физкульт.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_garmin_why_metric_missing">Открыть Физкульт в Telegram →</a>
+  </div>
+
+  <a class="back" href="/garmin/">← Разборы метрик Garmin</a>
+  <a class="back" href="/" style="margin-left:18px">На главную</a>
+</div>
+</body>
+</html>
