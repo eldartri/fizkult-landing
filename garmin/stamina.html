@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Запас сил в Garmin: почему текущий процент растёт, пока потенциальный падает</title>
+<meta name="description" content="Два показателя Real-Time Stamina, часы на текущем усилии и требование к велодатчикам. Сверяем Forerunner 970 и Edge 1050.">
+<link rel="canonical" href="https://fizkult.ai/garmin/stamina">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/stamina">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/stamina">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/stamina">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Физкульт">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Запас сил в Garmin: почему текущий процент растёт, пока потенциальный падает">
+<meta property="og:description" content="Два показателя Real-Time Stamina, часы на текущем усилии и требование к велодатчикам. Сверяем Forerunner 970 и Edge 1050.">
+<meta property="og:url" content="https://fizkult.ai/garmin/stamina">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Физкульт — личный тренер в Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Запас сил в Garmin: почему текущий процент растёт, пока потенциальный падает">
+<meta name="twitter:description" content="Два показателя Real-Time Stamina, часы на текущем усилии и требование к велодатчикам. Сверяем Forerunner 970 и Edge 1050.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .dl { display:inline-flex; align-items:center; gap:10px; margin:0 0 32px; padding:12px 18px;
+    background:var(--panel); border:1.5px solid var(--line); text-decoration:none; color:var(--ink);
+    font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; font-weight:500; }
+  .dl:hover { background:var(--ink); color:var(--bg); }
+  .dl span { color:var(--muted); }
+  .dl:hover span { color:var(--bg); }
+  .tcap { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    text-transform:uppercase; margin:28px 0 8px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:440px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  blockquote { margin:24px 0; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); }
+  blockquote p { margin:0 0 10px; font-size:16px; }
+  blockquote cite { font-style:normal; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .src li { margin-bottom:10px; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Запас сил в Garmin: почему текущий процент растёт, пока потенциальный падает",
+      "description": "Два показателя Real-Time Stamina, часы на текущем усилии и требование к велодатчикам. Сверяем Forerunner 970 и Edge 1050.",
+      "inLanguage": "ru",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "mainEntityOfPage": "https://fizkult.ai/garmin/stamina",
+      "image": "https://fizkult.ai/assets/og/og-share-v2.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "about": [
+        "Запас сил в реальном времени",
+        "Garmin"
+      ],
+      "citation": [
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-B215CD18-C1E0-4A47-A6C4-7D864CF800CE.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-US/GUID-7AF5563D-FD32-4DB6-94CE-9631E044E3CD.html",
+        "https://support.garmin.com/sl-SI/?faq=inhCVaetBJ2tPhxNI8awl6",
+        "https://www.garmin.com/en-US/blog/outdoor/introducing-the-garmin-real-time-stamina-feature/",
+        "https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-AU/GUID-E7F8B9B6-ED95-49A6-998F-B21DB8DA4734.html",
+        "https://www.garmin.com/en-CA/garmin-technology/running-science/physiological-measurements/real-time-stamina/",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-3C951E2D-47D7-4626-9285-F5238B7CBFF0.html"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Физкульт",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Разборы метрик Garmin",
+          "item": "https://fizkult.ai/garmin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Запас сил в реальном времени",
+          "item": "https://fizkult.ai/garmin/stamina"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Почему запас сил вырос на ходу?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Текущая оценка может расти, когда сбрасываешь усилие. Garmin ограничивает её потенциальным запасом. Проверь обе линии: рост первой не отменяет изменения второй."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Какие числа есть на экране Stamina?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "На Forerunner 970 главное поле можно переключить между текущим процентом, оставшейся дистанцией и временем. Потенциальная и текущая оценки также подписаны на специальном экране. У Edge 1050 меню настраивается отдельно в велосипедном профиле."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Почему время до истощения увеличилось, хотя я всё это время ехал?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Это оценка при текущем усилии. После замедления условия прогноза изменились. Прежнее число нельзя вычитать из нового как показания секундомера."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Нужен ли велодатчик мощности?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Для показа Stamina актуальная справка Garmin рекомендует мощность, но не ставит её в список обязательных входов. Для получения собственной велооценки МПК по инструкции Edge 1050 нужны пульс и мощность."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Что значит 0% текущего запаса?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "По Garmin, интенсивная работа около нуля становится труднее. Умеренное усилие может оставаться доступным, пока есть потенциальный запас. Проверять предел по одному экрану не нужно."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Разборы · Метрики Garmin</div>
+    <div class="ends">
+      <a class="lang" href="/en/garmin/stamina" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+      <a class="home" href="/" aria-label="На главную">FIZKULT.AI</a>
+    </div>
+  </div>
+
+  <h1>Запас сил в Garmin: почему текущий процент растёт, пока потенциальный падает</h1>
+
+  <p class="lead">После подъёма Garmin показывает 59% текущего запаса и 78% потенциального. Ты сбрасываешь усилие. Через лёгкий отрезок первый показатель поднимается до 71%, второй опускается до 76%. Так и может работать Real-Time Stamina: <b>быстрый резерв вернулся частично, а общий за тренировку продолжил снижаться.</b> По руководствам Forerunner 970 и Edge 1050 разбираем, зачем на экране два числа, почему минуты до истощения могут прибавиться на ходу и где велокомпьютеру всё-таки нужен измеритель мощности. Проценты в примере условные.</p>
+
+  <a class="dl" href="/garmin/stamina.pdf">Скачать разбор в PDF <span>· 6 полос</span></a>
+
+  <h2>Что сказано прямо</h2>
+  <p>У Real-Time Stamina две оценки. <b>Текущий запас</b> учитывает накопленную за тренировку усталость и то, как недавняя интенсивная работа ограничивает следующий рывок. <b>Потенциальный запас</b> отражает более общий запас для продолжительной работы. Garmin при запуске функции указал 0–100% для обеих оценок. В справке есть простое правило: текущий запас может подняться до потенциального, который служит ему потолком. <a href="#source-3">[3]</a><a href="#source-4">[4]</a><a href="#source-6">[6]</a></p><blockquote><p>Текущий запас может восстановиться до потенциального, но не может его превысить.</p><cite>Garmin Support, «What Is Real-Time Stamina on Garmin Devices?» Наш перевод. <a href="#source-3">[3]</a></cite></blockquote><p>Руководство Edge 1050 специально называет спринты, подъёмы и атаки. По объяснению Garmin Technology, когда усилие растёт выше порога — лактатного в беге или FTP в вело, — текущий запас уходит быстрее потенциального. Когда сбавляешь, он может вновь приблизиться к нему. Это модель поведения спортсмена, а не замер топлива в мышцах. <a href="#source-2">[2]</a><a href="#source-6">[6]</a></p>
+
+  <h2>Подъём закончился, а разница осталась</h2>
+  <p>Возьмём условную запись. До подъёма обе линии показывают 82%. После сильного отрезка между ними 19 процентных пунктов. На облегчении текущий запас прибавляет 12 пунктов, потенциальный за то же время теряет два. Разница сокращается до пяти пунктов. Цифры иллюстрируют правило Garmin и не взяты с прибора. <a href="#source-2">[2]</a><a href="#source-3">[3]</a><a href="#source-4">[4]</a></p><div class="scroll"><table><thead><tr><th scope="col">Момент</th><th scope="col">Текущий</th><th scope="col">Потенциальный</th><th scope="col">Разница</th></tr></thead><tbody><tr><th scope="row">До ускорения</th><td>82%</td><td>82%</td><td>0 п. п.</td></tr><tr><th scope="row">После ускорения</th><td>59%</td><td>78%</td><td>19 п. п.</td></tr><tr><th scope="row">После лёгкого отрезка</th><td>71%</td><td>76%</td><td>5 п. п.</td></tr></tbody></table></div><p><b>Наше прочтение.</b> В последней строке стало легче снова прибавить, но резерв на остаток тренировки меньше прежнего. Смотри, что произошло с каждой линией: разница сама по себе могла уменьшиться и потому, что снизился потолок. Из этих пяти пунктов нельзя вычислить, на сколько минут хватит следующего подъёма. Garmin не определяет разницу как отдельную метрику. <a href="#source-3">[3]</a><a href="#source-4">[4]</a></p>
+
+  <h2>Что показывает зелёный цвет</h2>
+  <p>Оба руководства описывают одну и ту же легенду текущего запаса. Красный — убывает, оранжевый — держится, зелёный — восстанавливается. Это <b>направление изменения</b>, а не диапазон процентов. Зелёный при 71% в нашем примере означает подъём текущей оценки в эту минуту. Цвет ничего не обещает про готовность к ещё одному подъёму. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a></p>
+
+  <h2>Минуты до истощения могут прибавиться</h2>
+  <p>В главном поле на Forerunner 970 можно вывести процент, оставшуюся дистанцию или время. Для двух последних вариантов условие стоит в справочнике полей Garmin и в руководстве Edge: <b>при нынешнем усилии</b>. В описании первоначального прогноза Garmin отдельно оговаривает предположение об умеренной работе в начале. По мере записи оценка обновляется. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a><a href="#source-4">[4]</a><a href="#source-7">[7]</a></p><p>Пример чтения, не замер: экран показывал 18 минут на подъёме, а после двух минут лёгкой работы — 27. На тренировке прошло две минуты, просто прибор пересчитал оценку при другом усилии. Применять её к следующему подъёму можно только как ориентир с оговоркой: там нагрузка снова меняется. И сравнивай одинаковое поле. На замедлении время и дистанция могут вести себя по-разному, ведь расстояние связано ещё и со скоростью.</p>
+
+  <h2>Процент, километры или минуты: где искать поле</h2>
+  <p>Сверили американские веб-руководства Forerunner 970 v7 и Edge 1050 v9, обе редакции ноября 2026 года. У часов в подписи рисунка прямо названы проценты. У велокомпьютера в шаге выбора основного поля названы время и дистанция. Это различие между двумя инструкциями по настройке экрана, а не утверждение, что Edge нигде не показывает процент. Общую шкалу 0–100% Garmin описывает отдельно. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-4">[4]</a><a href="#source-6">[6]</a></p><div class="scroll"><table><thead><tr><th scope="col">Что сверили</th><th scope="col">Что говорит Garmin</th><th scope="col">Что проверить на своём приборе</th></tr></thead><tbody><tr><th scope="row">Forerunner 970, v7</th><td>Главное поле на выбор: текущий процент, дистанция или время.</td><td>Профиль бега или велосипеда → экраны данных → добавить Stamina.</td></tr><tr><th scope="row">Edge 1050, v9</th><td>В инструкции к главному полю назван выбор дистанции или времени. Для текущего усилия есть отдельная настройка.</td><td>В профиле велосипеда включить экран Stamina и проверить оба показателя.</td></tr><tr><th scope="row">Garmin Support</th><td>Нужны совместимый прибор, актуальная оценка МПК и пульс в занятии. Измеритель мощности рекомендован для вело.</td><td>Сначала найти, какой из обязательных входов отсутствует.</td></tr></tbody></table></div>
+
+  <h2>Зачем измеритель мощности, если Stamina может появиться и без него</h2>
+  <p>В текущей справке Garmin для Stamina нужны совместимый прибор, актуальная оценка МПК (VO₂max) и пульс во время занятия. Измеритель мощности для велосипеда рекомендован. В руководстве Edge 1050 есть более конкретный совет для лучших результатов: две-три недели регулярно записывать заезды с мощностью, меняя их интенсивность и длительность. Это совет по данным, из которых прибор учится, без обещания, что поле включится после определённого числа дней. <a href="#source-2">[2]</a><a href="#source-3">[3]</a></p><p>Соседний раздел руководства Edge под названием «Getting Your VO2 Max. Estimate» описывает <b>другую задачу</b>. Чтобы получить велооценку МПК по этой процедуре, прибор просит сопрячь пульсометр и измеритель мощности, затем сохранить заезд с ровным интенсивным усилием не менее 20 минут. Если поле пустое и самой велооценки ещё нет, проверь сначала её. Справка о технике показа Stamina не отменяет требования к получению входной оценки. <a href="#source-3">[3]</a><a href="#source-5">[5]</a></p>
+
+  <h2>Почему 0% и 100% стоит читать без буквальности</h2>
+  <p>По описанию Garmin, у нуля по текущему запасу обычно тяжело продолжать интенсивную работу. Умеренное усилие может оставаться посильным, если потенциальный запас ещё есть. При низком потенциальном продолжать умеренную работу тоже становится сложнее. Ноль на экране не требует проверять, сколько ты выдержишь. Руководство по запуску также объясняет старт ниже 100% остаточной усталостью после прошлой нагрузки. По одному этому числу невозможно установить причину плохого самочувствия или назначить день отдыха. <a href="#source-4">[4]</a><a href="#source-6">[6]</a></p>
+
+  <h2>Одна проверка на знакомой тренировке</h2>
+  <ol><li><b>Добавь экран в нужном профиле.</b> Поставь рядом текущий и потенциальный запас и убедись, что пульс записывается. Если поле пустое, проверь совместимость, выбранный профиль и наличие оценки МПК. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a></li><li><b>Используй обычную тренировку с уже запланированным ускорением.</b> Запиши обе оценки до, после и на лёгком участке. Не меняй тренировку ради цифры и не отвлекайся на прибор в трафике.</li><li><b>Сравни снимки в процентных пунктах.</b> Отдельно отметь, снизилось ли усилие по темпу или мощности. Если верхнее поле в минутах, анализируй его отдельно. По нему видно изменение прогноза, а не изменение процента.</li><li><b>Когда оценки не сходятся с ощущениями, проверь исходные данные.</b> Посмотри на график пульса, актуальность профиля и то, что прибор увидел предыдущие заезды. При повторе сравни тот же профиль и похожий участок. <a href="#source-2">[2]</a><a href="#source-3">[3]</a><a href="#source-4">[4]</a></li></ol>
+
+  <h2>Связь с соседними разборами</h2>
+  <p><a href="/garmin/performance-condition">Performance Condition</a> сравнивает, как идёт работа, с твоим обычным уровнем формы. Stamina оценивает, сколько ещё можно продолжать при данном усилии. У <a href="/garmin/recovery-time">времени восстановления</a> другой вопрос: сколько ждать до следующей тяжёлой тренировки. Свежесть оценки <a href="/garmin/vo2max">МПК</a> важна здесь как качество входа, а <a href="/garmin/ftp">FTP</a> на велосипеде помогает понимать, почему высокое усилие быстрее раздвигает линии. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-6">[6]</a></p>
+
+  <h2>Частые вопросы</h2>
+  <p><b>Почему запас сил вырос на ходу?</b><br>Текущая оценка может расти, когда сбрасываешь усилие. Garmin ограничивает её потенциальным запасом. Проверь обе линии: рост первой не отменяет изменения второй.</p>
+  <p><b>Какие числа есть на экране Stamina?</b><br>На Forerunner 970 главное поле можно переключить между текущим процентом, оставшейся дистанцией и временем. Потенциальная и текущая оценки также подписаны на специальном экране. У Edge 1050 меню настраивается отдельно в велосипедном профиле.</p>
+  <p><b>Почему время до истощения увеличилось, хотя я всё это время ехал?</b><br>Это оценка при текущем усилии. После замедления условия прогноза изменились. Прежнее число нельзя вычитать из нового как показания секундомера.</p>
+  <p><b>Нужен ли велодатчик мощности?</b><br>Для показа Stamina актуальная справка Garmin рекомендует мощность, но не ставит её в список обязательных входов. Для получения собственной велооценки МПК по инструкции Edge 1050 нужны пульс и мощность.</p>
+  <p><b>Что значит 0% текущего запаса?</b><br>По Garmin, интенсивная работа около нуля становится труднее. Умеренное усилие может оставаться доступным, пока есть потенциальный запас. Проверять предел по одному экрану не нужно.</p>
+
+  <h2>Коротко</h2>
+  <ul><li>У Garmin две шкалы 0–100%. Текущая может восстановиться до потенциальной.</li><li>На верхнем поле в минутах или километрах действует оговорка «при текущем усилии».</li><li>Зелёный показывает, что текущая оценка растёт. Он не обозначает высокий уровень запаса.</li><li>Показать Stamina и впервые получить велооценку МПК — разные задачи с разными требованиями к мощности.</li></ul>
+
+  <h2>Где проходит граница</h2>
+  <p>Таблица и последовательность нажатий относятся к указанным редакциям и моделям. Общие принципы взяты из справки и материалов Garmin о самой функции. Цифры трёх отметок и минут до истощения придуманы как проверка чтения, а не получены испытанием. В этих источниках Garmin называет входы и поведение шкал, но не публикует уравнение и погрешность для отдельной тренировки. Отдельно измерить по проценту остаток гликогена, цену конкретного спринта или время до отказа нельзя.</p>
+
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="source-1">Руководство Garmin Forerunner 970, Viewing Your Real-Time Stamina. v7, ноябрь 2026. Входы, настройка экрана, три варианта главного поля и легенда цвета. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-B215CD18-C1E0-4A47-A6C4-7D864CF800CE.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-2">Руководство Garmin Edge 1050, Viewing Your Real-Time Stamina. v9, ноябрь 2026. Текущее усилие, потенциальный запас и совет записывать заезды с мощностью две-три недели. <a href="https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-US/GUID-7AF5563D-FD32-4DB6-94CE-9631E044E3CD.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-3">Garmin Support, What Is Real-Time Stamina on Garmin Devices?. Требования к показу оценки, правило потолка, цвета и совместимость. Английский текст на региональном сайте Garmin. <a href="https://support.garmin.com/sl-SI/?faq=inhCVaetBJ2tPhxNI8awl6" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-4">Garmin Stories, Introducing the Garmin Real-time Stamina Feature. 20 января 2022 года. Обе шкалы 0–100%, начальный прогноз, восстановление и трактовка значений около нуля. <a href="https://www.garmin.com/en-US/blog/outdoor/introducing-the-garmin-real-time-stamina-feature/" rel="nofollow noopener" target="_blank">www.garmin.com</a></li>
+    <li id="source-5">Руководство Garmin Edge 1050, Getting Your VO2 Max. Estimate. Отдельная процедура получения велооценки МПК с пульсом и мощностью. <a href="https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-AU/GUID-E7F8B9B6-ED95-49A6-998F-B21DB8DA4734.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-6">Garmin Technology, Real-time Stamina. Модель потенциала, влияние усилия выше лактатного порога или FTP, механика двух оценок. <a href="https://www.garmin.com/en-CA/garmin-technology/running-science/physiological-measurements/real-time-stamina/" rel="nofollow noopener" target="_blank">www.garmin.com</a></li>
+    <li id="source-7">Руководство Garmin Forerunner 970, Data Fields. Справочник полей Stamina. Время и дистанция обозначены как оценка при текущем усилии. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-3C951E2D-47D7-4626-9285-F5238B7CBFF0.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+  </ol>
+
+  <p class="note">Серия разборов «Метрики Garmin» по первоисточникам. Физкульт не связан с Garmin. Названия продуктов и технологий принадлежат их владельцам.</p>
+
+  <div class="cta">
+    <div class="kicker">Подключи Garmin к fizkult.ai</div>
+    <h2>Посмотри, как менялось усилие между подъёмами</h2>
+    <p>Физкульт разбирает записи тренировок в Telegram. Подключи Garmin, чтобы читать свою работу по записанному темпу, пульсу или мощности, когда эти данные есть в тренировке.</p>
+    <p>Физкульт читает записи с Garmin и разбирает тренировки в Telegram. Подключи часы, чтобы начать.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_garmin_stamina">Подключить часы в Telegram →</a>
+  </div>
+
+  <a class="back" href="/garmin/">← Разборы метрик Garmin</a>
+  <a class="back" href="/" style="margin-left:18px">На главную</a>
+</div>
+</body>
+</html>

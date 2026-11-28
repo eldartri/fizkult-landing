@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Беговая толерантность Garmin: почему неделя обнулилась, а нагрузка осталась</title>
+<meta name="description" content="Как Garmin считает ударные мили, почему острая нагрузка убывает и что происходит с недельным счётчиком в понедельник.">
+<link rel="canonical" href="https://fizkult.ai/garmin/running-tolerance">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/running-tolerance">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/running-tolerance">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/running-tolerance">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Физкульт">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Беговая толерантность Garmin: почему неделя обнулилась, а нагрузка осталась">
+<meta property="og:description" content="Как Garmin считает ударные мили, почему острая нагрузка убывает и что происходит с недельным счётчиком в понедельник.">
+<meta property="og:url" content="https://fizkult.ai/garmin/running-tolerance">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Физкульт — личный тренер в Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Беговая толерантность Garmin: почему неделя обнулилась, а нагрузка осталась">
+<meta name="twitter:description" content="Как Garmin считает ударные мили, почему острая нагрузка убывает и что происходит с недельным счётчиком в понедельник.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .dl { display:inline-flex; align-items:center; gap:10px; margin:0 0 32px; padding:12px 18px;
+    background:var(--panel); border:1.5px solid var(--line); text-decoration:none; color:var(--ink);
+    font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; font-weight:500; }
+  .dl:hover { background:var(--ink); color:var(--bg); }
+  .dl span { color:var(--muted); }
+  .dl:hover span { color:var(--bg); }
+  .tcap { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    text-transform:uppercase; margin:28px 0 8px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:440px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  blockquote { margin:24px 0; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); }
+  blockquote p { margin:0 0 10px; font-size:16px; }
+  blockquote cite { font-style:normal; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .src li { margin-bottom:10px; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Беговая толерантность Garmin: почему неделя обнулилась, а нагрузка осталась",
+      "description": "Как Garmin считает ударные мили, почему острая нагрузка убывает и что происходит с недельным счётчиком в понедельник.",
+      "inLanguage": "ru",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "mainEntityOfPage": "https://fizkult.ai/garmin/running-tolerance",
+      "image": "https://fizkult.ai/assets/og/og-share-v2.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "about": [
+        "Допустимая беговая нагрузка",
+        "Garmin"
+      ],
+      "citation": [
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-C83A37F8-1ECE-4FDD-A852-03764F1ECCFF.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-C83A37F8-1ECE-4FDD-A852-03764F1ECCFF.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-C83A37F8-1ECE-4FDD-A852-03764F1ECCFF.html",
+        "https://www.garmin.com/en-GB/garmin-technology/running-science/physiological-measurements/running-tolerance/",
+        "https://support.garmin.com/id-ID/?faq=3mwCGGAK8hAoAfYtirhr67",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-AEDB0872-C5A1-4378-86D5-2239734B59E8.html",
+        "https://www.garmin.com/en-IE/garmin-technology/running-science/physiological-measurements/training-status/"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Физкульт",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Разборы метрик Garmin",
+          "item": "https://fizkult.ai/garmin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Допустимая беговая нагрузка",
+          "item": "https://fizkult.ai/garmin/running-tolerance"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Почему после пяти миль часы показывают восемь миль нагрузки?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Здесь две шкалы. Пять миль — расстояние по записи. Восемь ударных миль означают, что модель оценила механическую нагрузку как эквивалент восьми миль лёгкого ровного бега. Это пример Garmin для тяжёлых холмов, у каждой записи оценка своя."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Острая ударная нагрузка сбрасывается с началом недели?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Новый период получает недельная сумма. По описанию Garmin вклад отдельных пробежек в острую нагрузку постепенно уменьшается с течением времени. Поэтому недавняя пробежка может быть видна в острой оценке уже после смены недели."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Если я иду внутри пробежки, этот отрезок записывается в ударную нагрузку?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Garmin описывает распознанные отрезки ходьбы внутри бега как дающие половину механического вклада базового бега. Проверь график своей записи. Для отдельно записанной ходьбы из этого правила нельзя сделать вывод."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно вычесть недельную сумму из толерантности и получить километры на завтра?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Проверь, какое число вычитаешь. Недельная сумма накапливается по календарю, а Garmin описывает толерантность как ориентир для острой нагрузки. Дистанцию будущей пробежки нельзя вывести из разности двух этих полей."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Разборы · Метрики Garmin</div>
+    <div class="ends">
+      <a class="lang" href="/en/garmin/running-tolerance" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+      <a class="home" href="/" aria-label="На главную">FIZKULT.AI</a>
+    </div>
+  </div>
+
+  <h1>Беговая толерантность Garmin: почему неделя обнулилась, а нагрузка осталась</h1>
+
+  <p class="lead">Представь две пробежки. В воскресенье часы показали 8 миль ударной нагрузки. В понедельник в графе «за неделю» осталось только 2,5 после лёгкой пробежки. При этом острая нагрузка всё ещё может учитывать часть воскресной. <b>У трёх чисел Running Tolerance разные правила.</b> Разбираем, как часы пересчитывают дистанцию, почему смена недели обнуляет её счётчик и где искать след недавнего бега.</p>
+
+  <a class="dl" href="/garmin/running-tolerance.pdf">Скачать разбор в PDF <span>· 6 полос</span></a>
+
+  <h2>Что сказано прямо</h2>
+  <p>Garmin называет этот раздел <b>Running Tolerance</b>. В русской инструкции Forerunner 970 он называется «Беговая толерантность», а поля Impact Load переведены как «динамическая нагрузка». Дальше мы используем «ударная нагрузка», чтобы подчеркнуть, что речь о механической нагрузке при беге. Перед поиском цифр в меню стоит знать обе формулировки. <a href="#source-1">[1]</a><a href="#source-2">[2]</a></p><blockquote><p>Динамическая нагрузка (мили или километры)</p><cite>Руководство Forerunner 970, RU-RU, v6, сентябрь 2026. <a href="#source-2">[2]</a></cite></blockquote><p>База сравнения — лёгкий бег по ровной поверхности. Именно с ним Garmin сравнивает сумму механической нагрузки твоей пробежки. В английских руководствах Forerunner 970 v7 и fēnix 8 v10 один и тот же пример. Пять миль тяжёлого бега по холмам могут дать 8 миль ударной нагрузки. Три спокойные мили могут дать 2,5. Это примеры из руководства. Они показывают направление пересчёта и допускают другой результат на твоём маршруте. <a href="#source-1">[1]</a><a href="#source-3">[3]</a></p>
+
+  <h2>Почему спуск и ходьба оставляют разный след</h2>
+  <p>На каждом шаге земля давит на стопу в ответ на то, как ты ставишь ногу. Garmin обучил модель оценивать эту силу реакции опоры. Часы берут скорость и интенсивность, учитывают вес, уклон, частоту шагов и время контакта с землёй. Они складывают оценённый механический вклад шагов и выражают его в эквиваленте лёгкого бега. Благодаря этому отрезок быстрого спуска может дать заметный вклад даже на пробежке, где средний темп и пульс выглядели обычно. <a href="#source-4">[4]</a><a href="#source-5">[5]</a></p><p>В описании Garmin ходьба, которую часы распознали <b>внутри беговой записи</b>, даёт половину удара по сравнению с базовым бегом. Если на крутой тропе ты перешёл на шаг, этот кусок всё равно может внести вклад в общую нагрузку. Формулировка касается сегмента внутри пробежки. Как в конкретной модели учитывается отдельная запись ходьбы, по ней определить нельзя. <a href="#source-1">[1]</a><a href="#source-4">[4]</a></p><p class="note">График после пробежки ставит рядом фактическую дистанцию и оценку ударной нагрузки. Сравни, где линии расходятся, и посмотри на высоту или темп на этом участке. По одному графику нельзя узнать, сколько нагрузки пришлось на каждое отдельное сухожилие. <a href="#source-1">[1]</a><a href="#source-4">[4]</a></p>
+
+  <h2>Три числа и два способа считать время</h2>
+  <p class="tcap">Поля Running Tolerance в руководствах Forerunner 970 и fēnix 8. <a href="#source-1">[1]</a><a href="#source-3">[3]</a><a href="#source-4">[4]</a></p><div class="scroll"><table><thead><tr><th scope="col">Что показывает</th><th scope="col">Как меняется</th><th scope="col">Где смотреть</th></tr></thead><tbody><tr><th scope="row">Ударная нагрузка пробежки</th><td>Часы складывают механический вклад шагов за одну запись</td><td>История пробежки, рядом с фактической дистанцией</td></tr><tr><th scope="row">Острая ударная нагрузка</th><td>Новая пробежка входит целиком. Вклад ранее записанных пробежек постепенно убывает</td><td>Мини-виджет на сегодня</td></tr><tr><th scope="row">Недельная ударная нагрузка</th><td>Обычная сумма пробежек, попавших в выбранную неделю</td><td>Текущая неделя и недельный график</td></tr><tr><th scope="row">Беговая толерантность</th><td>Garmin пересматривает ориентир в начале недели по истории пробежек</td><td>Рядом с недельным графиком и острой нагрузкой</td></tr></tbody></table></div><p>Пауза без бега действует на эти поля по-разному. Пока неделя ещё идёт, два свободных дня не вычитают миль из её суммы. Зато прежние пробежки постепенно теряют вес в острой нагрузке. В начале новой недели у недельного поля меняется период, а у толерантности может измениться сам ориентир. Руководства описывают снижение острой нагрузки по времени. Правило обнуления этого числа по календарю в них не описано. <a href="#source-1">[1]</a><a href="#source-3">[3]</a><a href="#source-4">[4]</a></p>
+
+  <h2>Воскресенье и понедельник на одном графике</h2>
+  <p>Возьмём две пробежки из примеров Garmin и расставим их в календаре. Пять миль по холмам в воскресенье дали 8 миль ударной нагрузки. Три лёгкие мили в понедельник дали 2,5. Ниже наша арифметика по описанным правилам, а не выгрузка с часов. <a href="#source-1">[1]</a><a href="#source-3">[3]</a></p><p class="tcap">Один и тот же бег при двух границах недели. Наш пример. <a href="#source-1">[1]</a><a href="#source-3">[3]</a></p><div class="scroll"><table><thead><tr><th scope="col">Когда начинается неделя</th><th scope="col">Дистанция текущей недели после понедельника</th><th scope="col">Ударная нагрузка текущей недели</th></tr></thead><tbody><tr><th scope="row">В понедельник</th><td>3 мили</td><td>2,5 ударной мили</td></tr><tr><th scope="row">В воскресенье</th><td>8 миль</td><td>10,5 ударной мили</td></tr></tbody></table></div><p>Две пробежки в обоих случаях дали 8 фактических миль. При начале недели в понедельник воскресная запись просто относится к предыдущей неделе. В острой нагрузке понедельника учитываются 2,5 новой пробежки и та часть воскресних 8, которая ещё осталась по модели Garmin. Подставить конкретное число вместо этой части нельзя: в источниках здесь нет весов по часам или дням. <a href="#source-1">[1]</a><a href="#source-4">[4]</a></p><p>Та же арифметика помогает прочитать неделю с запланированным отдыхом. Если две записи попали в одну неделю, перестановка второй с понедельника на среду не меняет итог 10,5 при тех же двух значениях пробежек. Перед второй пробежкой после более длинной паузы у первой будет меньше веса в острой оценке. Поэтому в похожих по сумме неделях важно смотреть, где пробежки стояли рядом. <a href="#source-1">[1]</a><a href="#source-3">[3]</a><a href="#source-4">[4]</a></p>
+
+  <h2>Острая тренировочная нагрузка считает другое</h2>
+  <p>На Forerunner 970 есть соседний показатель <a href="/garmin/training-load">Acute Load</a>, острая тренировочная нагрузка. Garmin связывает его с EPOC — оценкой дополнительного потребления кислорода после нагрузки. В его основе нагрузка записанных занятий, которую совместимые часы оценивают по пульсу. В Running Tolerance в острую ударную нагрузку входят оценки механического вклада недавних пробежек. Поэтому после велосипедной тренировки читай острую тренировочную нагрузку, а вклад бега по спускам ищи на графике ударной нагрузки самой пробежки. <a href="#source-1">[1]</a><a href="#source-4">[4]</a><a href="#source-6">[6]</a><a href="#source-7">[7]</a></p><p>Эти показатели могут встретиться в одном решении. Garmin пишет, что накопленная ударная нагрузка иногда продлевает рекомендацию по <a href="/garmin/recovery-time">времени восстановления</a>, например после необычно длинной пробежки или большего числа спусков. Сколько часов добавится в конкретном случае, по милям нагрузки не посчитать. <a href="#source-4">[4]</a></p>
+
+  <h2>Как проверить цифры на своих часах</h2>
+  <ol><li><b>Найди уже записанные пробежки.</b> Возьми лёгкую ровную и холмистую, желательно близкие по дистанции. В истории каждой запиши фактическую дистанцию и ударную нагрузку. Это сравнение твоих двух записей, а не опыт, который позволяет отдельно измерить влияние уклона, темпа или покрытия. <a href="#source-1">[1]</a><a href="#source-4">[4]</a></li><li><b>Проверь границу недели в Garmin Connect.</b> Найди две записи по разные стороны от неё. Сверь, попали ли обе в недельный итог. Особая тренировка для проверки не нужна. <a href="#source-1">[1]</a><a href="#source-3">[3]</a></li><li><b>Посмотри на обычный день отдыха.</b> Запиши недельное и острое число до паузы и после неё. Если граница недели не прошла и новых пробежек не было, недельный итог должен остаться тем же. Сравнение острой оценки покажет, виден ли спад с учётом округления на экране. <a href="#source-1">[1]</a><a href="#source-4">[4]</a></li><li><b>Решай по тому, что составило нагрузку.</b> Если несколько тяжёлых отрезков наложились друг на друга, посмотри на интервалы между пробежками и на то, как ощущаются ноги. При планировании следующего занятия можно проверить, где есть место обычному лёгкому бегу или дню без бега. <a href="#source-4">[4]</a></li></ol>
+
+  <h2>Связь с другими метриками</h2>
+  <ul>
+    <li><a href="/garmin/training-load">Тренировочная нагрузка</a></li>
+    <li><a href="/garmin/running-dynamics">Беговая динамика</a></li>
+  </ul>
+  <h2>Частые вопросы</h2>
+  <p><b>Почему после пяти миль часы показывают восемь миль нагрузки?</b><br>Здесь две шкалы. Пять миль — расстояние по записи. Восемь ударных миль означают, что модель оценила механическую нагрузку как эквивалент восьми миль лёгкого ровного бега. Это пример Garmin для тяжёлых холмов, у каждой записи оценка своя.</p>
+  <p><b>Острая ударная нагрузка сбрасывается с началом недели?</b><br>Новый период получает недельная сумма. По описанию Garmin вклад отдельных пробежек в острую нагрузку постепенно уменьшается с течением времени. Поэтому недавняя пробежка может быть видна в острой оценке уже после смены недели.</p>
+  <p><b>Если я иду внутри пробежки, этот отрезок записывается в ударную нагрузку?</b><br>Garmin описывает распознанные отрезки ходьбы внутри бега как дающие половину механического вклада базового бега. Проверь график своей записи. Для отдельно записанной ходьбы из этого правила нельзя сделать вывод.</p>
+  <p><b>Можно вычесть недельную сумму из толерантности и получить километры на завтра?</b><br>Проверь, какое число вычитаешь. Недельная сумма накапливается по календарю, а Garmin описывает толерантность как ориентир для острой нагрузки. Дистанцию будущей пробежки нельзя вывести из разности двух этих полей.</p>
+
+  <h2>Коротко</h2>
+  <ul><li>Ударные мили выражают оценку механической нагрузки через эквивалент лёгкого бега по ровной поверхности. Реальная дистанция остаётся в истории.</li><li>Недельный итог складывает полные значения пробежек в выбранной неделе. Острая оценка сохраняет постепенно убывающий вклад недавних записей.</li><li>Толерантность — меняющийся ориентир по истории бега. Сверяй его с острой оценкой и тем, как составлена твоя неделя.</li></ul>
+
+  <h2>Где проходит граница</h2>
+  <p>Поля и примеры сверены по конкретным редакциям руководств Forerunner 970 и fēnix 8. Для других часов начни с руководства своей модели. Пример с воскресеньем и понедельником опирается на описанные правила сложения. Веса убывания, точная сумма острой нагрузки и показания конкретных часов из него не следуют. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a><a href="#source-4">[4]</a><a href="#source-5">[5]</a></p><p>Ударная нагрузка — оценка механического вклада, а толерантность — ориентир из истории. По ним нельзя оценить вероятность травмы у конкретного бегуна или получить разрешение бежать с болью. Если боль меняет шаг, прекрати пробежку и оцени состояние. Если она не проходит или возвращается при нагрузке, обратись к врачу. <a href="#source-4">[4]</a></p>
+
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="source-1">Garmin Forerunner 970, Running Tolerance, v7, ноябрь 2026. Определения четырёх полей, примеры 5 → 8 и 3 → 2,5, настройка недели и просмотр графика. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-C83A37F8-1ECE-4FDD-A852-03764F1ECCFF.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-2">Garmin Forerunner 970, «Беговая толерантность», v6, сентябрь 2026. Русские названия показателей и те же определения недельной и острой нагрузки. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-C83A37F8-1ECE-4FDD-A852-03764F1ECCFF.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-3">Garmin fēnix 8 Series, Running Tolerance, v10, ноябрь 2026. Второе руководство с той же механикой и теми же примерами. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-C83A37F8-1ECE-4FDD-A852-03764F1ECCFF.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-4">Garmin Technology, Running Tolerance. Входы модели, реакция опоры, накопление нагрузки, вклад ходьбы внутри бега и связь со временем восстановления. <a href="https://www.garmin.com/en-GB/garmin-technology/running-science/physiological-measurements/running-tolerance/" rel="nofollow noopener" target="_blank">www.garmin.com</a></li>
+    <li id="source-5">Garmin Support, What Is Running Tolerance?. Объясняет, что показывают три величины в мини-виджете. Для совместимости отправляет к руководству конкретных часов. <a href="https://support.garmin.com/id-ID/?faq=3mwCGGAK8hAoAfYtirhr67" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-6">Garmin Forerunner 970, Acute Load. Соседний показатель острой тренировочной нагрузки на основе EPOC. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-AEDB0872-C5A1-4378-86D5-2239734B59E8.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-7">Garmin Technology, Training Status. С помощью пульса часы оценивают нагрузку отдельного занятия. Эта оценка входит в острую тренировочную нагрузку. <a href="https://www.garmin.com/en-IE/garmin-technology/running-science/physiological-measurements/training-status/" rel="nofollow noopener" target="_blank">www.garmin.com</a></li>
+  </ol>
+
+  <p class="note">Серия разборов «Метрики Garmin» по первоисточникам. Физкульт не связан с Garmin. Названия продуктов и технологий принадлежат их владельцам.</p>
+
+  <div class="cta">
+    <div class="kicker">Подключи Garmin к fizkult.ai</div>
+    <h2>Поставь записи бега рядом с тем, как ты восстановился</h2>
+    <p>Физкульт помогает читать свою тренировочную историю по записям с часов. Подключи Garmin в Telegram.</p>
+    <p>Физкульт читает записи с Garmin и разбирает тренировки в Telegram. Подключи часы, чтобы начать.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_garmin_running_tolerance">Подключить часы в Telegram →</a>
+  </div>
+
+  <a class="back" href="/garmin/">← Разборы метрик Garmin</a>
+  <a class="back" href="/" style="margin-left:18px">На главную</a>
+</div>
+</body>
+</html>

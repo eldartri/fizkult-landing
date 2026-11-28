@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garmin Real-Time Stamina: why current stamina can rise as potential falls</title>
+<meta name="description" content="Read the two Real-Time Stamina gauges, understand the time estimate and check power-meter requirements on Forerunner 970 and Edge 1050.">
+<link rel="canonical" href="https://fizkult.ai/en/garmin/stamina">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/stamina">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/stamina">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/stamina">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fizkult">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Garmin Real-Time Stamina: why current stamina can rise as potential falls">
+<meta property="og:description" content="Read the two Real-Time Stamina gauges, understand the time estimate and check power-meter requirements on Forerunner 970 and Edge 1050.">
+<meta property="og:url" content="https://fizkult.ai/en/garmin/stamina">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fizkult — a personal coach in Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Garmin Real-Time Stamina: why current stamina can rise as potential falls">
+<meta name="twitter:description" content="Read the two Real-Time Stamina gauges, understand the time estimate and check power-meter requirements on Forerunner 970 and Edge 1050.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .dl { display:inline-flex; align-items:center; gap:10px; margin:0 0 32px; padding:12px 18px;
+    background:var(--panel); border:1.5px solid var(--line); text-decoration:none; color:var(--ink);
+    font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; font-weight:500; }
+  .dl:hover { background:var(--ink); color:var(--bg); }
+  .dl span { color:var(--muted); }
+  .dl:hover span { color:var(--bg); }
+  .tcap { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    text-transform:uppercase; margin:28px 0 8px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:440px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  blockquote { margin:24px 0; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); }
+  blockquote p { margin:0 0 10px; font-size:16px; }
+  blockquote cite { font-style:normal; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .src li { margin-bottom:10px; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Garmin Real-Time Stamina: why current stamina can rise as potential falls",
+      "description": "Read the two Real-Time Stamina gauges, understand the time estimate and check power-meter requirements on Forerunner 970 and Edge 1050.",
+      "inLanguage": "en",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "mainEntityOfPage": "https://fizkult.ai/en/garmin/stamina",
+      "image": "https://fizkult.ai/assets/og/og-share-en-v2.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Fizkult",
+        "url": "https://fizkult.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Fizkult",
+        "url": "https://fizkult.ai/"
+      },
+      "about": [
+        "Real-Time Stamina",
+        "Garmin"
+      ],
+      "citation": [
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-B215CD18-C1E0-4A47-A6C4-7D864CF800CE.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-US/GUID-7AF5563D-FD32-4DB6-94CE-9631E044E3CD.html",
+        "https://support.garmin.com/sl-SI/?faq=inhCVaetBJ2tPhxNI8awl6",
+        "https://www.garmin.com/en-US/blog/outdoor/introducing-the-garmin-real-time-stamina-feature/",
+        "https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-AU/GUID-E7F8B9B6-ED95-49A6-998F-B21DB8DA4734.html",
+        "https://www.garmin.com/en-CA/garmin-technology/running-science/physiological-measurements/real-time-stamina/",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-3C951E2D-47D7-4626-9285-F5238B7CBFF0.html"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Fizkult",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Garmin metric explainers",
+          "item": "https://fizkult.ai/en/garmin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Real-Time Stamina",
+          "item": "https://fizkult.ai/en/garmin/stamina"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why did current stamina rise while I was still moving?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "As you ease off, current stamina can recover toward potential stamina. Look at both gauges. One can rise while the other is lower than before."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which numbers are on the Stamina screen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On a Forerunner 970, you can select current percentage, distance remaining or time remaining in the primary field. Dedicated callouts identify current and potential. An Edge 1050 has its own setup in the cycling profile."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did time to exhaustion increase even though I kept riding?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is a forecast at the current effort. Once you eased off, the estimate was recalculated. Treat it differently from a stopwatch."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a cycling power meter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Garmin Support recommends one for Stamina but does not list it as mandatory for that screen. For generating a cycling VO₂max estimate by the Edge 1050 procedure, you need both a heart-rate monitor and a power meter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does zero current stamina mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Garmin says hard efforts become more difficult near zero. Moderate work may still be possible if there is potential stamina left. There is no reason to test a hard limit just because the device shows a number."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Explainers · Garmin metrics</div>
+    <div class="ends">
+      <a class="home" href="/" aria-label="Home">FIZKULT.AI</a>
+      <a class="lang" href="/garmin/stamina" hreflang="ru" lang="ru" aria-label="Переключиться на русский">RU</a>
+    </div>
+  </div>
+
+  <h1>Garmin Real-Time Stamina: why current stamina can rise as potential falls</h1>
+
+  <p class="lead">At the top of a climb, Garmin shows 59% current stamina and 78% potential. You ease off. After an easier section, current stamina rises to 71% while potential slips to 76%. Real-Time Stamina can behave exactly that way: <b>some capacity for harder work has returned while the broader reserve continues to fall.</b> We compare the Forerunner 970 and Edge 1050 manuals to explain the two numbers, why estimated minutes can increase mid-session and when an Edge really does need a power meter. The example percentages are illustrative.</p>
+
+  <a class="dl" href="/en/garmin/stamina.pdf">Download as PDF <span>· 5 pages</span></a>
+
+  <h2>What Garmin actually says</h2>
+  <p>Real-Time Stamina provides two estimates. <b>Current stamina</b> reflects accumulated fatigue and the effect of recent high-intensity work on your ability to surge again. <b>Potential stamina</b> reflects the broader reserve for sustained work. Garmin specified a 0–100% scale for each when it launched the feature. The support article gives a useful rule: potential stamina is the ceiling that current stamina can recover toward. <a href="#source-3">[3]</a><a href="#source-4">[4]</a><a href="#source-6">[6]</a></p><blockquote><p>Your current stamina can recover toward your potential stamina, but it cannot go above it.</p><cite>Garmin Support, “What Is Real-Time Stamina on Garmin Devices?” <a href="#source-3">[3]</a></cite></blockquote><p>The Edge 1050 manual names sprints, climbs and attacks. Garmin Technology says that when you exceed your running lactate threshold or cycling FTP, current stamina drains faster than potential. Easing off can bring the two closer again. The gauges model performance capacity. They do not measure fuel in your muscles. <a href="#source-2">[2]</a><a href="#source-6">[6]</a></p>
+
+  <h2>The climb is over and the gap remains</h2>
+  <p>In this worked example, both gauges show 82% before a climb. After the harder section, they are 19 percentage points apart. On the easier section, current stamina goes up by 12 points while potential falls by two. The gap narrows to five points. These numbers illustrate Garmin’s rule and are not device readings. <a href="#source-2">[2]</a><a href="#source-3">[3]</a><a href="#source-4">[4]</a></p><div class="scroll"><table><thead><tr><th scope="col">Moment</th><th scope="col">Current</th><th scope="col">Potential</th><th scope="col">Gap</th></tr></thead><tbody><tr><th scope="row">Before the surge</th><td>82%</td><td>82%</td><td>0 pp</td></tr><tr><th scope="row">After the surge</th><td>59%</td><td>78%</td><td>19 pp</td></tr><tr><th scope="row">After easing off</th><td>71%</td><td>76%</td><td>5 pp</td></tr></tbody></table></div><p><b>Our reading.</b> At the last snapshot, harder work may feel more manageable again, but the broader reserve has continued to fall. Follow both lines: the gap could also narrow because the ceiling came down. The five points do not tell you how long your next climb will take. Garmin does not define the difference as a separate metric. <a href="#source-3">[3]</a><a href="#source-4">[4]</a></p>
+
+  <h2>What green on the gauge means</h2>
+  <p>Both manuals give the same colour key for current stamina. Red means falling, orange steady, green recovering. The colour describes <b>direction</b>, rather than a range of values. Green at 71% in our example means the current estimate is rising. It does not establish that you are ready for another hard climb. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a></p>
+
+  <h2>Minutes to exhaustion can go up</h2>
+  <p>On the Forerunner 970 you can choose percentage, distance remaining or time remaining for the primary field. The individual field descriptions and Edge manual give the qualification for time and distance: <b>at your current effort</b>. Garmin explains that the first estimate assumes a moderate effort; it updates as the device sees how you actually ride or run. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a><a href="#source-4">[4]</a><a href="#source-7">[7]</a></p><p>Imagine 18 minutes on a climb and 27 after two easier minutes. Two minutes did elapse. The device updated the forecast for a different effort. Treat the new estimate as conditional when the next climb again changes your effort. Also compare like with like. After easing off, the time and distance fields may move in different directions because you are covering ground more slowly.</p>
+
+  <h2>Percentage, time or distance: where to find the field</h2>
+  <p>We checked the US web manuals for the Forerunner 970 v7 and Edge 1050 v9, both dated November 2026. The watch manual names percentage in the callout to the primary field. The bike computer’s primary-field setup names time and distance. This is a difference in how those two manuals describe the screen. It does not establish that Edge shows no percentages anywhere. Garmin publishes the overall scale separately. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-4">[4]</a><a href="#source-6">[6]</a></p><div class="scroll"><table><thead><tr><th scope="col">Source checked</th><th scope="col">What Garmin says</th><th scope="col">What to check on your device</th></tr></thead><tbody><tr><th scope="row">Forerunner 970, v7</th><td>Choose current percentage, remaining distance or remaining time for the main field.</td><td>In a run or bike profile, open Data Screens and add Stamina.</td></tr><tr><th scope="row">Edge 1050, v9</th><td>The primary-field instructions name distance or time. The current-effort setting is listed separately.</td><td>Enable the Stamina screen in the cycling profile and check both estimates.</td></tr><tr><th scope="row">Garmin Support</th><td>Requires a compatible device, a current VO₂max estimate, and heart-rate data. Cycling power is recommended.</td><td>Look for a missing prerequisite first.</td></tr></tbody></table></div>
+
+  <h2>When a power meter makes the difference</h2>
+  <p>Garmin’s current support article requires a compatible device, a current VO₂max estimate and heart-rate data during the activity. Cycling power is recommended. The Edge 1050 manual adds a more specific note for best results: record rides with power regularly for two to three weeks and vary intensity and duration. That is a recommendation about the quality and variety of input, with no countdown to unlock the field. <a href="#source-2">[2]</a><a href="#source-3">[3]</a></p><p>The Edge manual’s separate “Getting Your VO2 Max. Estimate” section describes <b>a different task</b>. To generate the cycling estimate with that procedure, pair heart-rate and power sensors, then save a ride with at least 20 minutes of steady high intensity. If Stamina is blank and you have no cycling VO₂max estimate, check the missing input. The support article’s requirements for displaying Stamina do not change the procedure for generating that input. <a href="#source-3">[3]</a><a href="#source-5">[5]</a></p>
+
+  <h2>What 0% and 100% mean in use</h2>
+  <p>Garmin describes hard work as increasingly difficult near zero current stamina. Moderate work may still be manageable if there is potential stamina left. Low potential can make moderate work difficult too. There is no need to ride or run down to zero to test this. Garmin’s launch article also explains that you can start below 100% after a previous activity. The starting value alone cannot diagnose poor recovery or tell you when to take a rest day. <a href="#source-4">[4]</a><a href="#source-6">[6]</a></p>
+
+  <h2>One check on a familiar workout</h2>
+  <ol><li><b>Add the screen to the activity profile you use.</b> Put current and potential on the same screen and confirm your heart rate is recording. If you get blank fields, check device compatibility, the activity profile and whether you have a VO₂max estimate. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a></li><li><b>Use a regular session with a harder effort already in the plan.</b> Note both readings before, after and during the easier section. Keep your workout unchanged and do not watch the device in traffic.</li><li><b>Compare the readings in percentage points.</b> Note separately whether your pace or power came down. If the main field is minutes, keep that comparison separate: it describes a forecast, whereas the percentages describe the gauges.</li><li><b>Check the inputs if the screen disagrees with how you feel.</b> Review the heart-rate trace, your profile and which earlier rides the device recorded. Repeat on a familiar section in the same activity profile. <a href="#source-2">[2]</a><a href="#source-3">[3]</a><a href="#source-4">[4]</a></li></ol>
+
+  <h2>How it connects to other Garmin metrics</h2>
+  <p><a href="/en/garmin/performance-condition">Performance Condition</a> compares how you are performing with your usual fitness level. Stamina estimates how much longer the current effort is sustainable. <a href="/en/garmin/recovery-time">Recovery Time</a> asks how long to wait before the next hard workout. A current <a href="/en/garmin/vo2max">VO₂max</a> estimate matters as an input, while <a href="/en/garmin/ftp">FTP</a> helps explain why those lines may separate faster at hard cycling efforts. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-6">[6]</a></p>
+
+  <h2>Frequently asked questions</h2>
+  <p><b>Why did current stamina rise while I was still moving?</b><br>As you ease off, current stamina can recover toward potential stamina. Look at both gauges. One can rise while the other is lower than before.</p>
+  <p><b>Which numbers are on the Stamina screen?</b><br>On a Forerunner 970, you can select current percentage, distance remaining or time remaining in the primary field. Dedicated callouts identify current and potential. An Edge 1050 has its own setup in the cycling profile.</p>
+  <p><b>Why did time to exhaustion increase even though I kept riding?</b><br>It is a forecast at the current effort. Once you eased off, the estimate was recalculated. Treat it differently from a stopwatch.</p>
+  <p><b>Do I need a cycling power meter?</b><br>Garmin Support recommends one for Stamina but does not list it as mandatory for that screen. For generating a cycling VO₂max estimate by the Edge 1050 procedure, you need both a heart-rate monitor and a power meter.</p>
+  <p><b>What does zero current stamina mean?</b><br>Garmin says hard efforts become more difficult near zero. Moderate work may still be possible if there is potential stamina left. There is no reason to test a hard limit just because the device shows a number.</p>
+
+  <h2>In brief</h2>
+  <ul><li>Garmin has two 0–100% gauges. Current stamina can recover toward potential.</li><li>The time and distance fields estimate what is left at the current effort.</li><li>Green means the current estimate is rising, regardless of how high it is.</li><li>Displaying Stamina and generating a cycling VO₂max estimate are separate tasks with different power-meter requirements.</li></ul>
+
+  <h2>Where the evidence stops</h2>
+  <p>The screen options apply to the two manuals and revisions named above. The general interpretation comes from Garmin’s support and technical material. The readings in the worked example are hypothetical. Garmin describes inputs and expected behaviour, but the sources we checked give neither a public equation nor a session-level error bound. The percentage is not a reading of muscle fuel, a measure of the exact cost of a sprint or a deadline for failure.</p>
+
+  <h2>Sources</h2>
+  <ol class="src">
+    <li id="source-1">Garmin Forerunner 970 Owner’s Manual, Viewing Your Real-Time Stamina. v7, November 2026. Inputs, screen setup, three choices for the primary field and the colour key. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-B215CD18-C1E0-4A47-A6C4-7D864CF800CE.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-2">Garmin Edge 1050 Owner’s Manual, Viewing Your Real-Time Stamina. v9, November 2026. Current effort, potential and the recommendation to record varied rides with power for two to three weeks. <a href="https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-US/GUID-7AF5563D-FD32-4DB6-94CE-9631E044E3CD.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-3">Garmin Support, What Is Real-Time Stamina on Garmin Devices?. Display requirements, the ceiling, colour key and compatible devices. English article on a regional Garmin site. <a href="https://support.garmin.com/sl-SI/?faq=inhCVaetBJ2tPhxNI8awl6" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-4">Garmin Stories, Introducing the Garmin Real-time Stamina Feature. January 20, 2022. Both 0–100% scales, the initial forecast, recovery and what near-zero readings may mean. <a href="https://www.garmin.com/en-US/blog/outdoor/introducing-the-garmin-real-time-stamina-feature/" rel="nofollow noopener" target="_blank">www.garmin.com</a></li>
+    <li id="source-5">Garmin Edge 1050 Owner’s Manual, Getting Your VO2 Max. Estimate. Separate procedure to generate a cycling VO₂max estimate with heart rate and power. <a href="https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-AU/GUID-E7F8B9B6-ED95-49A6-998F-B21DB8DA4734.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-6">Garmin Technology, Real-time Stamina. Potential, exertion above lactate threshold or FTP and how the two gauges move. <a href="https://www.garmin.com/en-CA/garmin-technology/running-science/physiological-measurements/real-time-stamina/" rel="nofollow noopener" target="_blank">www.garmin.com</a></li>
+    <li id="source-7">Garmin Forerunner 970 Owner’s Manual, Data Fields. Stamina fields, specifying that estimated time and distance use current effort. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-3C951E2D-47D7-4626-9285-F5238B7CBFF0.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+  </ol>
+
+  <p class="note">Part of the Garmin metrics series, based on primary sources. Fizkult is not affiliated with Garmin. Product and technology names belong to their respective owners.</p>
+
+  <div class="cta">
+    <div class="kicker">Connect Garmin to fizkult.ai</div>
+    <h2>See how your effort changed between climbs</h2>
+    <p>Fizkult reviews recorded workouts in Telegram. Connect Garmin to read your session alongside the pace, heart rate or power recorded in that workout.</p>
+    <p>Fizkult reads your Garmin records and reviews your training on Telegram. Connect your watch to get started.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_garmin_stamina">Connect your watch on Telegram →</a>
+  </div>
+
+  <a class="back" href="/en/garmin/">← Garmin metrics explained</a>
+  <a class="back" href="/en/" style="margin-left:18px">Home</a>
+</div>
+</body>
+</html>

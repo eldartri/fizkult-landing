@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garmin Sleep Coach: why editing an old night can change its score but leave the advice alone</title>
+<meta name="description" content="Garmin’s 24-hour edit rule, seven- to nine-hour range and the difference between Sleep Coach, Sleep Score and Sleep Alignment.">
+<link rel="canonical" href="https://fizkult.ai/en/garmin/sleep-coach">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/sleep-coach">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/sleep-coach">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/sleep-coach">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fizkult">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Garmin Sleep Coach: why editing an old night can change its score but leave the advice alone">
+<meta property="og:description" content="Garmin’s 24-hour edit rule, seven- to nine-hour range and the difference between Sleep Coach, Sleep Score and Sleep Alignment.">
+<meta property="og:url" content="https://fizkult.ai/en/garmin/sleep-coach">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fizkult — a personal coach in Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Garmin Sleep Coach: why editing an old night can change its score but leave the advice alone">
+<meta name="twitter:description" content="Garmin’s 24-hour edit rule, seven- to nine-hour range and the difference between Sleep Coach, Sleep Score and Sleep Alignment.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .dl { display:inline-flex; align-items:center; gap:10px; margin:0 0 32px; padding:12px 18px;
+    background:var(--panel); border:1.5px solid var(--line); text-decoration:none; color:var(--ink);
+    font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; font-weight:500; }
+  .dl:hover { background:var(--ink); color:var(--bg); }
+  .dl span { color:var(--muted); }
+  .dl:hover span { color:var(--bg); }
+  .tcap { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    text-transform:uppercase; margin:28px 0 8px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:440px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  blockquote { margin:24px 0; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); }
+  blockquote p { margin:0 0 10px; font-size:16px; }
+  blockquote cite { font-style:normal; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .src li { margin-bottom:10px; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Garmin Sleep Coach: why editing an old night can change its score but leave the advice alone",
+      "description": "Garmin’s 24-hour edit rule, seven- to nine-hour range and the difference between Sleep Coach, Sleep Score and Sleep Alignment.",
+      "inLanguage": "en",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "mainEntityOfPage": "https://fizkult.ai/en/garmin/sleep-coach",
+      "image": "https://fizkult.ai/assets/og/og-share-en-v2.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Fizkult",
+        "url": "https://fizkult.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Fizkult",
+        "url": "https://fizkult.ai/"
+      },
+      "about": [
+        "Sleep Coach",
+        "Garmin"
+      ],
+      "citation": [
+        "https://support.garmin.com/en-IN/?faq=mBRMf4ks7XAQ03qtsbI8J6",
+        "https://www.garmin.com/en-GB/blog/five-factors-garmin-sleep-coach-uses-to-find-your-sleep-needs/",
+        "https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-GB/GUID-70D41BFB-2BB2-4933-BF95-47FF63140112.html",
+        "https://www8.garmin.com/manuals-apac/webhelp/fenix8series/EN-SG/GUID-88FD69EB-36BB-4FCF-8D48-0A551C844B42-4461.html",
+        "https://support.garmin.com/en-US/?faq=2icqqZFq3YAX5K9VGU2CQ9",
+        "https://www.garmin.com/en-GB/garmin-technology/health-science/nap-detection/",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-GB/GUID-70D41BFB-2BB2-4933-BF95-47FF63140112.html"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Fizkult",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Garmin metric explainers",
+          "item": "https://fizkult.ai/en/garmin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Sleep Coach",
+          "item": "https://fizkult.ai/en/garmin/sleep-coach"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why did my recommendation stay the same after I edited my sleep?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Garmin says you can update the sleep score on an existing record more than 24 hours old without updating Sleep Coach. For newer edits, that rule does not guarantee the displayed number will move."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where can I check whether Garmin recorded my nap?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open Sleep Coach in the Garmin Connect sleep section and look for a nap under its factors or the Naps view. The available screens depend on device support."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why didn’t a short nap come off my sleep need minute for minute?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sleep Coach considers naps along with other inputs, and Garmin gives no fixed deduction in these documents. The recommendation moves in ten-minute steps."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to wait three weeks for Sleep Coach?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The three-week requirement in the cited support article refers to the Sleep Alignment baseline. Check model compatibility for the Sleep Coach recommendation itself."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I add a missing night by hand and get the score?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Garmin Connect will record the duration you entered. It does not generate a sleep score or detected sleep data from that entry."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Explainers · Garmin metrics</div>
+    <div class="ends">
+      <a class="home" href="/" aria-label="Home">FIZKULT.AI</a>
+      <a class="lang" href="/garmin/sleep-coach" hreflang="ru" lang="ru" aria-label="Переключиться на русский">RU</a>
+    </div>
+  </div>
+
+  <h1>Garmin Sleep Coach: why editing an old night can change its score but leave the advice alone</h1>
+
+  <p class="lead">You corrected the sleep time from two nights ago. Its score changed, but Sleep Coach still says 8 hours 10 minutes. Garmin Support gives a precise reason: <b>an edit to a night more than 24 hours old updates the sleep score without updating the recommendation</b>. There are two more details worth knowing. The recommendation can change during the day, and two manuals for the same fēnix 8 describe its inputs differently. Here is what applies to your last night, what applies to tonight and what you can check on your watch.</p>
+
+  <a class="dl" href="/en/garmin/sleep-coach.pdf">Download as PDF <span>· 5 pages</span></a>
+
+  <h2>What Garmin actually says</h2>
+  <p>Sleep Coach gives you a number for the upcoming night. Garmin Support starts with an age-based baseline and lists adjustments for training load, HRV status, sleep history and naps. The recommendation is displayed in ten-minute steps. <a href="#source-1">[1]</a><a href="#source-2">[2]</a></p><blockquote><p>Editing sleep times older than 24 hours will update your sleep score but will not update sleep coach recommendations.</p><cite>Garmin Support, Garmin Sleep Tracking, Editing Sleep. <a href="#source-1">[1]</a></cite></blockquote><p>Those are two different uses of the same record. One describes a night already logged. The other helps plan an upcoming night. Garmin’s edit rule allows the first value to move on its own. A steady 8:10 after an edit to an older night is therefore consistent with the documentation. <a href="#source-1">[1]</a></p>
+
+  <h2>Three numbers, three questions</h2>
+  <p class="tcap">The past night and two forward-looking views. <a href="#source-1">[1]</a><a href="#source-2">[2]</a></p><div class="scroll"><table><thead><tr><th>Screen</th><th>What it tells you</th><th>Check first</th></tr></thead><tbody><tr><td>Sleep Score</td><td>How the watch rated the recorded night</td><td>Start and end times, whether sleep was tracked</td></tr><tr><td>Sleep Coach</td><td>How much sleep it suggests for the upcoming night</td><td>Age baseline, adjustments and record date</td></tr><tr><td>Sleep Alignment</td><td>How your schedule fits the estimated internal rhythm</td><td>Device support and the baseline history</td></tr></tbody></table></div><p>Sleep Alignment appears inside the Sleep Coach section of Garmin Connect, which makes it easy to mistake it for another label on the duration recommendation. Garmin Support describes it separately and specifies three weeks to build its baseline. That waiting period is for Sleep Alignment. It does not establish when the first Sleep Coach duration will appear. <a href="#source-1">[1]</a></p>
+
+  <h2>Why one manual mentions circadian rhythm</h2>
+  <p>The UK fēnix 8 manual names sleep and activity history, circadian rhythm, HRV status and naps. The Singapore manual for the same family leaves circadian rhythm out of that sentence. The UK Forerunner 970 manual lists it in the same place as the UK fēnix 8 version. <a href="#source-3">[3]</a><a href="#source-4">[4]</a><a href="#source-7">[7]</a></p><p class="tcap">The lists in three Garmin manuals, checked 28 November 2026. <a href="#source-3">[3]</a><a href="#source-4">[4]</a><a href="#source-7">[7]</a></p><div class="scroll"><table><thead><tr><th>Manual</th><th>Circadian rhythm named?</th><th>Inputs in common</th></tr></thead><tbody><tr><td>fēnix 8, EN-GB</td><td>Yes</td><td>Sleep and activity history, HRV status, naps</td></tr><tr><td>fēnix 8, EN-SG</td><td>Not listed separately</td><td>The same four inputs</td></tr><tr><td>Forerunner 970, EN-GB</td><td>Yes</td><td>The same four inputs</td></tr></tbody></table></div><p class="note">These are differences in the published descriptions. They cannot establish that two fēnix 8 units calculate the recommendation differently. Age appears in Garmin Support even when the one-line manual description leaves it implicit. These documents do not give numerical weights. <a href="#source-1">[1]</a><a href="#source-3">[3]</a><a href="#source-4">[4]</a></p>
+
+  <h2>Where ten minutes go after a nap</h2>
+  <p>Garmin describes an initial morning recommendation that can change during the day with activity and logged naps. It puts the recommendation between seven and nine hours. Seeing 8:10 tells you the display step. It does not tell you that the estimate of your own sleep need is accurate to ten minutes. <a href="#source-2">[2]</a></p><p>A twenty-minute nap does not give you a rule to subtract twenty minutes from the night. Garmin names naps as an input without giving a fixed deduction in these sources. Support tells you where to find the recorded nap in Sleep Coach. It also limits manual nap additions and edits to the current calendar day. Garmin Technology treats naps as separate from the usual overnight sleep window. <a href="#source-5">[5]</a><a href="#source-6">[6]</a></p><p>If you saw 8:10 in the morning and 8:00 after lunch, check for a recorded nap and see whether a workout was saved in between. You can reconstruct what changed in the record. One observation cannot tell you how much each factor contributed. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-5">[5]</a></p>
+
+  <h2>What a manual edit actually changes</h2>
+  <p>Garmin Connect gives you two different paths. You can enter a night that was missing, or correct the times of a night already recorded. A manual entry gives you duration without sleep data or a score. For an edit to a night more than 24 hours old, Support explicitly says the sleep score updates and the Sleep Coach recommendation does not. <a href="#source-1">[1]</a></p><p class="tcap">The edit outcomes Garmin documents. <a href="#source-1">[1]</a><a href="#source-5">[5]</a></p><div class="scroll"><table><thead><tr><th>Action</th><th>What updates</th><th>Boundary</th></tr></thead><tbody><tr><td>Add a night by hand</td><td>Sleep duration</td><td>No sleep score from that entry</td></tr><tr><td>Edit an older tracked night</td><td>Sleep score</td><td>Older than 24 hours: no recommendation update</td></tr><tr><td>Add or edit a nap</td><td>Nap record</td><td>Support offers this for the current calendar day</td></tr></tbody></table></div><p>To check an older night, write down its score and the current recommendation separately. Then make the genuine correction. To check a nap, open the nap itself and confirm it belongs to the date you are looking at. These checks show whether the recorded inputs make sense. They do not measure how much sleep your body will need tonight. <a href="#source-1">[1]</a><a href="#source-5">[5]</a></p>
+
+  <h2>Turn the recommendation into a time on the clock</h2>
+  <p>With a 07:00 alarm and a recommendation of 8:10, counting back gives 22:50 as a planning time for falling asleep. That is our arithmetic, not another Garmin screen. If you usually take around twenty minutes to fall asleep after getting into bed, you can leave room for that and start winding down around 22:30. With the same assumptions, a ten-minute change in the recommendation shifts that time by ten minutes. <a href="#source-2">[2]</a></p><p>The number helps you see early whether your plans leave room for sleep. If you get to bed later, the recommendation is still one piece of context. Look at several nights alongside how you feel and what you have been doing before drawing a training conclusion.</p>
+
+  <h2>What to check this evening</h2>
+  <ol><li><b>Separate the two screens.</b> Write down last night’s sleep score and the advice for tonight. <a href="#source-1">[1]</a></li><li><b>Check the date on the record.</b> An edit older than 24 hours can change the score. A missing night added by hand gives you duration. <a href="#source-1">[1]</a></li><li><b>If the recommendation moved during the day, look at its factors.</b> Check whether there is a nap or a newly saved activity. Compare after syncing on the same device. <a href="#source-2">[2]</a><a href="#source-5">[5]</a></li><li><b>Count back from your alarm.</b> Subtract the recommended duration and leave room for the time you usually take to fall asleep.</li></ol>
+
+  <h2>How it connects to other metrics</h2>
+  <p><a href='/en/garmin/sleep-score'>Sleep Score</a> is Garmin’s assessment of a night already recorded. <a href='/en/garmin/hrv-status'>HRV Status</a> compares night-time readings with a personal baseline. Both can sit beside the Sleep Coach number. Each answers a different question.</p>
+
+  <h2>Frequently asked questions</h2>
+  <p><b>Why did my recommendation stay the same after I edited my sleep?</b><br>Garmin says you can update the sleep score on an existing record more than 24 hours old without updating Sleep Coach. For newer edits, that rule does not guarantee the displayed number will move.</p>
+  <p><b>Where can I check whether Garmin recorded my nap?</b><br>Open Sleep Coach in the Garmin Connect sleep section and look for a nap under its factors or the Naps view. The available screens depend on device support.</p>
+  <p><b>Why didn’t a short nap come off my sleep need minute for minute?</b><br>Sleep Coach considers naps along with other inputs, and Garmin gives no fixed deduction in these documents. The recommendation moves in ten-minute steps.</p>
+  <p><b>Do I need to wait three weeks for Sleep Coach?</b><br>The three-week requirement in the cited support article refers to the Sleep Alignment baseline. Check model compatibility for the Sleep Coach recommendation itself.</p>
+  <p><b>Can I add a missing night by hand and get the score?</b><br>Garmin Connect will record the duration you entered. It does not generate a sleep score or detected sleep data from that entry.</p>
+
+  <h2>In brief</h2>
+  <ul><li>Sleep Coach recommends a duration for the upcoming night, in ten-minute steps between seven and nine hours. <a href="#source-1">[1]</a><a href="#source-2">[2]</a></li><li>An edit to a tracked night more than 24 hours old updates the score without updating the recommendation. <a href="#source-1">[1]</a></li><li>Activity and tracked naps can move the recommendation. Garmin does not give a fixed nap deduction in these sources. <a href="#source-2">[2]</a><a href="#source-5">[5]</a></li><li>The three-week baseline in the support article applies to Sleep Alignment, which shares a section with Sleep Coach. <a href="#source-1">[1]</a></li></ul>
+
+  <h2>Where the evidence stops</h2>
+  <ul><li>We compared fēnix 8 and Forerunner 970 manuals and Garmin Support. Regional wording differences do not establish a different algorithm.</li><li>The range and step describe a displayed recommendation. The 07:00 and 8:10 example is a scheduling calculation, not a measurement of personal sleep need.</li><li>Use the article to read your watch. If sleep problems or daytime sleepiness persist, discuss them with a clinician.</li></ul>
+
+  <h2>Sources</h2>
+  <ol class="src">
+    <li id="source-1">Garmin Support, Garmin Sleep Tracking. Age baseline, four adjustments and the ten-minute step. Adding or Editing Sleep Times and Sleep Alignment give the edit rule and the separate three-week baseline. <a href="https://support.garmin.com/en-IN/?faq=mBRMf4ks7XAQ03qtsbI8J6" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-2">Garmin Blog, Five Factors Garmin Sleep Coach Uses to Find Your Sleep Needs, 28 February 2025. The seven- to nine-hour range, daytime updates and what goes into the recommendation. <a href="https://www.garmin.com/en-GB/blog/five-factors-garmin-sleep-coach-uses-to-find-your-sleep-needs/" rel="nofollow noopener" target="_blank">www.garmin.com</a></li>
+    <li id="source-3">fēnix 8 Series, Sleep Tracking, EN-GB. The description that includes circadian rhythm and the setting for normal sleep hours. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-GB/GUID-70D41BFB-2BB2-4933-BF95-47FF63140112.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-4">fēnix 8 Series, Sleep Tracking, EN-SG. The regional description that does not list circadian rhythm separately. <a href="https://www8.garmin.com/manuals-apac/webhelp/fenix8series/EN-SG/GUID-88FD69EB-36BB-4FCF-8D48-0A551C844B42-4461.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-5">Garmin Support, Frequently Asked Questions About Tracking Naps. Where to see naps, same-day editing and the link between tracked naps and Sleep Coach. <a href="https://support.garmin.com/en-US/?faq=2icqqZFq3YAX5K9VGU2CQ9" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-6">Garmin Technology, Nap Detection. The timing window Garmin describes for naps and how it relates to Sleep Coach. <a href="https://www.garmin.com/en-GB/garmin-technology/health-science/nap-detection/" rel="nofollow noopener" target="_blank">www.garmin.com</a></li>
+    <li id="source-7">Forerunner 970, Sleep Tracking, EN-GB. A second manual that lists circadian rhythm among the inputs. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-GB/GUID-70D41BFB-2BB2-4933-BF95-47FF63140112.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+  </ol>
+
+  <p class="note">Part of the Garmin metrics series, based on primary sources. Fizkult is not affiliated with Garmin. Product and technology names belong to their respective owners.</p>
+
+  <div class="cta">
+    <div class="kicker">Connect Garmin to fizkult.ai</div>
+    <h2>Read the night alongside the day before it</h2>
+    <p>A duration recommendation helps you plan the evening. The next morning you can look at how the night actually went alongside the training you did the day before.</p>
+    <p>Fizkult reads your Garmin records and reviews your training on Telegram. Connect your watch to get started.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_garmin_sleep_coach">Connect your watch on Telegram →</a>
+  </div>
+
+  <a class="back" href="/en/garmin/">← Garmin metrics explained</a>
+  <a class="back" href="/en/" style="margin-left:18px">Home</a>
+</div>
+</body>
+</html>

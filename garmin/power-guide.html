@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garmin Power Guide: почему Edge 1040 видит подъём даже без «учёта высоты»</title>
+<meta name="description" content="Как Edge строит цели по мощности, чем рельеф отличается от акклиматизации и где проверить план на одном знакомом маршруте.">
+<link rel="canonical" href="https://fizkult.ai/garmin/power-guide">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/power-guide">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/power-guide">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/power-guide">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Физкульт">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Garmin Power Guide: почему Edge 1040 видит подъём даже без «учёта высоты»">
+<meta property="og:description" content="Как Edge строит цели по мощности, чем рельеф отличается от акклиматизации и где проверить план на одном знакомом маршруте.">
+<meta property="og:url" content="https://fizkult.ai/garmin/power-guide">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Физкульт — личный тренер в Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Garmin Power Guide: почему Edge 1040 видит подъём даже без «учёта высоты»">
+<meta name="twitter:description" content="Как Edge строит цели по мощности, чем рельеф отличается от акклиматизации и где проверить план на одном знакомом маршруте.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .dl { display:inline-flex; align-items:center; gap:10px; margin:0 0 32px; padding:12px 18px;
+    background:var(--panel); border:1.5px solid var(--line); text-decoration:none; color:var(--ink);
+    font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; font-weight:500; }
+  .dl:hover { background:var(--ink); color:var(--bg); }
+  .dl span { color:var(--muted); }
+  .dl:hover span { color:var(--bg); }
+  .tcap { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    text-transform:uppercase; margin:28px 0 8px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:440px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  blockquote { margin:24px 0; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); }
+  blockquote p { margin:0 0 10px; font-size:16px; }
+  blockquote cite { font-style:normal; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .src li { margin-bottom:10px; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Garmin Power Guide: почему Edge 1040 видит подъём даже без «учёта высоты»",
+      "description": "Как Edge строит цели по мощности, чем рельеф отличается от акклиматизации и где проверить план на одном знакомом маршруте.",
+      "inLanguage": "ru",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "mainEntityOfPage": "https://fizkult.ai/garmin/power-guide",
+      "image": "https://fizkult.ai/assets/og/og-share-v2.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "about": [
+        "Power Guide",
+        "Garmin"
+      ],
+      "citation": [
+        "https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-US/GUID-62E9EA93-7721-4ECB-91CE-5900580BB73C.html?scroll=GUID-62E9EA93-7721-4ECB-91CE-5900580BB73C",
+        "https://www8.garmin.com/manuals/webhelp/GUID-0083D0A0-EA6E-41F0-8207-3F1498875E61/EN-US/GUID-62E9EA93-7721-4ECB-91CE-5900580BB73C.html",
+        "https://support.garmin.com/en-IN/?faq=0deYy3g7Pq0jnStyMuRdm6",
+        "https://www.garmin.com/en-CA/garmin-technology/cycling-science/physiological-measurements/power-guide-feature/",
+        "https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-US/GUID-A0889B67-8402-4D03-A50C-35866AC2B47C.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-GB/GUID-7AF5563D-FD32-4DB6-94CE-9631E044E3CD.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-GB/GUID-A8806E0A-2CAE-4932-BF43-ECCF3E99C957.html",
+        "https://www.garmin.com/en-US/newsroom/press-release/sports-fitness/garmin-announces-feature-updates-for-select-smartwatches-and-cycling-computers/",
+        "https://www.garmin.com/en-US/newsroom/press-release/sports-fitness/garmin-unveils-its-brightest-and-smartest-cycling-computer-ever-the-edge-1050/"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Физкульт",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Разборы метрик Garmin",
+          "item": "https://fizkult.ai/garmin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Power Guide",
+          "item": "https://fizkult.ai/garmin/power-guide"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Учитывает ли Edge 1040 подъёмы без Consider Altitude?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Профиль высот назван в описании Power Guide на Edge 1040. Сноска Garmin исключает серию 1040 из отдельной поправки на акклиматизацию к высоте."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Нужен ли датчик пульса для Power Guide?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "В инструкции Edge 1050 для основной функции указан сопряжённый датчик мощности. Датчик пульса справка отдельно требует для Consider Stamina. Для Consider Wind нужен подключённый телефон."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли поставить цель «100 километров за четыре часа»?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "На Edge 1050 комбинация дистанции и времени задаётся в режиме Training Target. Power Guide использует предполагаемое время при расчёте ватт для маршрута. Это два отдельных режима."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Могу ли я ослабить рекомендации уже на маршруте?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. В обоих руководствах Garmin пишет, что выбранное усилие можно менять во время поездки. Зарегистрированные ватты при этом остаются измерениями твоего датчика."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Почему при том же FTP цель меняется?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "FTP — один вход. Power Guide распределяет работу по частям маршрута. На результат влияют профиль и выбранное усилие, а в поддерживаемых режимах могут учитываться ветер, запас сил и акклиматизация к высоте."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Разборы · Метрики Garmin</div>
+    <div class="ends">
+      <a class="lang" href="/en/garmin/power-guide" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+      <a class="home" href="/" aria-label="На главную">FIZKULT.AI</a>
+    </div>
+  </div>
+
+  <h1>Garmin Power Guide: почему Edge 1040 видит подъём даже без «учёта высоты»</h1>
+
+  <p class="lead">В справке Garmin у Edge 1040 стоит сноска «без учёта высоты». Открой руководство к тому же прибору: в первом абзаце Power Guide профиль высот уже входит в расчёт. Эти строки говорят о разных вещах. Одна описывает гору перед тобой, другая — поправку на твою акклиматизацию. От этого различия зависит, чего ждать от плана на знакомом подъёме, какие датчики нужны и почему прогноз времени здесь не работает как обещание финиша.</p>
+
+  <a class="dl" href="/garmin/power-guide.pdf">Скачать разбор в PDF <span>· 5 полос</span></a>
+
+  <h2>Что Garmin строит до старта</h2>
+  <p>Сохраняешь маршрут, выбираешь, насколько тяжело собираешься ехать, и получаешь разбивку по участкам. В руководствах Edge 1040 и Edge 1050 у расчёта названы три входа: твой функциональный порог мощности (FTP), профиль высот маршрута и ожидаемое время прохождения. Garmin Technology уточняет, что при разбивке учитываются дистанция и рельеф, а для оценки сопротивления используются вес велосипедиста и велосипеда, посадка и покрытие. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-4">[4]</a></p>
+<blockquote><p>…чтобы помочь тебе проехать маршрут с учётом твоих возможностей</p><cite>Руководство Edge 1050, Power Guide · перевод фрагмента <a href="#source-1">[1]</a></cite></blockquote>
+<p>Две одинаковые мощности на разной дороге дают разную скорость. На коротком подъёме часть работы уходит на набор высоты, на ровной открытой дороге больше значит сопротивление воздуха. Garmin оценивает, сколько будет длиться работа, и распределяет целевые ватты по участкам. Если выбрать более тяжёлое усилие, прибор поднимет рекомендации. Выбрать более лёгкое можно и по ходу поездки. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a><a href="#source-4">[4]</a></p>
+
+  <h2>Профиль высот и поправка на высоту входят в разные части расчёта</h2>
+  <p>В справке Garmin рядом с серией Edge 1040 стоит сноска «без учёта высоты». Если читать её отдельно от руководства, получится, что Power Guide на 1040 не видит гору. Открой абзац Power Guide в руководствах 1040 и 1050. У обоих профиль высот уже есть среди исходных данных. Сноска относится к отдельному переключателю <b>Consider Altitude</b>. В анонсе обновления Garmin описывает его через акклиматизацию к высоте. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a><a href="#source-8">[8]</a></p>
+<p>Представь два условных подъёма по 5 км со средним уклоном 5%. Первый начинается у отметки 200 м, второй — на 2 200 м над уровнем моря. В грубом расчёте дорога набирает около 250 м в обоих случаях. Профиль дороги описывает этот набор. Поправка на акклиматизацию отвечает на другой вопрос: как высота над уровнем моря влияет на усилие, которое ты сможешь держать. Баллы и целевые ватты для такого примера Garmin не публикует. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a><a href="#source-8">[8]</a></p>
+<p class="tcap">Из чего складывается Power Guide на Edge 1040 и 1050. По руководствам и справке Garmin <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a><a href="#source-8">[8]</a></p>
+<div class="scroll"><table><thead><tr><th scope="col">Параметр</th><th scope="col">Edge 1040</th><th scope="col">Edge 1050</th></tr></thead><tbody>
+<tr><th scope="row">Профиль высот маршрута</th><td>Входит в основной расчёт</td><td>Входит в основной расчёт</td></tr>
+<tr><th scope="row">Consider Wind</th><td>Поддерживается. Нужно подключение к телефону</td><td>Поддерживается. Нужно подключение к телефону</td></tr>
+<tr><th scope="row">Consider Stamina</th><td>Поддерживается. Нужен датчик пульса</td><td>Поддерживается. Нужен датчик пульса</td></tr>
+<tr><th scope="row">Consider Altitude</th><td>Справка исключает серию 1040</td><td>Модель есть в списке совместимых без исключения</td></tr></tbody></table></div>
+<p class="note">У серий 540 и 840 в той же справке стоит такое же исключение по высоте. Таблица описывает поддержку функции, а не наличие переключателей на любой версии прошивки. <a href="#source-3">[3]</a></p>
+
+  <h2>Три числа, которые легко перепутать</h2>
+  <p><b>Зона мощности</b> показывает, где твоё усилие на личной шкале. Предположим, FTP равен 240 Вт. Тогда 180 Вт составляют 75% FTP и на равнине, и на подъёме. Это обычное деление, а не расчёт Power Guide. На Edge 1050 зоны можно править в ваттах или процентах FTP. <a href="#source-5">[5]</a></p>
+<p><b>Цель Power Guide</b> относится к месту на маршруте. На экран выводятся рекомендации для отдельных участков. Garmin описывает кривую выносливости, смоделированную по данным велосипедистов Garmin Connect, которая работает вместе с твоим FTP. Это ещё одна причина, по которой даже один и тот же FTP не превращает всю поездку в одно число ватт. Формулу и веса отдельных входов Garmin в этих источниках не раскрывает. <a href="#source-1">[1]</a><a href="#source-3">[3]</a><a href="#source-4">[4]</a></p>
+<p><b>Real-Time Stamina</b> оценивает оставшийся запас сил по ходу поездки. Это отдельный экран. В руководстве Edge 1050 среди его входов названы пульс, МПК и история тренировок. На совместимом Edge текущий запас может попасть обратно в Power Guide как один из факторов пересчёта целей. Для этого у источника отдельно указан датчик пульса. Сравнивай, какое поле перед глазами: оценка запаса или рекомендация по ваттам на участке. <a href="#source-3">[3]</a><a href="#source-6">[6]</a><a href="#source-9">[9]</a></p>
+
+  <h2>Ожидаемое время и финиш к определённому часу</h2>
+  <p>Ожидаемое время нужно расчёту. На него влияют посадка, вес и покрытие, потому что они меняют то, как быстро проедешь участок при том же усилии. В инструкции Edge 1050 шаг создания предлагает выбрать <i>riding position</i> и <i>gear weight</i>. Речь о посадке и весе снаряжения. Переключатель передачи здесь не выбирают. <a href="#source-1">[1]</a><a href="#source-3">[3]</a><a href="#source-4">[4]</a></p>
+<p>Если задача — проехать заданную дистанцию за указанное время, Garmin описывает отдельный режим <b>Training Target</b> с Virtual Partner. Там можно задать комбинацию дистанции и времени или дистанции и скорости. Power Guide привязан к маршруту и предлагает усилие по его участкам. Руководство отдельно указывает, что его нельзя использовать вместе с тренировкой или сегментом. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-7">[7]</a></p>
+<p>Практическое следствие для длинного заезда: смотри на ожидаемое время как на оценку при выбранных настройках. Число на экране может разойтись с тем, что получится с остановками, на мокрой дороге или в группе. В этом случае полезнее разобрать промах по участкам, чем одновременно менять FTP, вес и уровень усилия.</p>
+
+  <h2>Проверка на одном знакомом маршруте</h2>
+  <ol><li>На Edge 1040 или 1050 подключи датчик мощности, проверь FTP и создай Power Guide для сохранённого маршрута. В меню выбери <i>Training</i>, затем <i>Power Guide</i>. Запиши, какую посадку и вес снаряжения указал. Для чистого сравнения в планах используй одинаковые настройки ветра, запаса сил и высоты. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a></li>
+<li>Создай две версии одного маршрута с разным уровнем усилия. Выпиши цели на двух узнаваемых местах, например на открытой равнине и перед длинным подъёмом. Сравнивай один и тот же участок. Тогда увидишь, что поменял выбор усилия, до того как вмешались погода или усталость. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a></li>
+<li>После поездки выбери в записи один ровный участок и один подъём, на которых успел проехать без остановок. Сопоставь среднюю мощность на каждом участке с его целью, отметь ветер и езду в группе. Затем реши, где снизить уровень усилия на следующем заезде. Для проверки отдельной поправки оставь уровень прежним и поменяй только один переключатель. <a href="#source-3">[3]</a><a href="#source-9">[9]</a></li></ol>
+<p class="note">Средняя мощность за весь выезд может скрыть разницу. Условные 160 Вт на десяти минутах равнины и 220 Вт на пяти минутах подъёма дают 180 Вт за 15 минут. Эти 180 Вт не описывают ни ту равнину, ни тот подъём. Числа приведены для проверки арифметики и не являются значениями Garmin или советом по тренировке.</p>
+
+  <h2>Связь с другими метриками</h2>
+  <p><a href="/garmin/ftp">FTP</a> даёт исходное число для расчёта. <a href="/garmin/climbpro">ClimbPro</a> рассказывает, какой подъём ждёт впереди, сколько осталось и где меняется уклон. Power Guide отвечает на вопрос, с какой мощностью проезжать участки по маршруту. Поэтому для знакомой горы можно сперва открыть профиль и только потом решить, подходит ли предложенная нагрузка на сегодня.</p>
+
+  <h2>Частые вопросы</h2>
+  <p><b>Учитывает ли Edge 1040 подъёмы без Consider Altitude?</b><br>Да. Профиль высот назван в описании Power Guide на Edge 1040. Сноска Garmin исключает серию 1040 из отдельной поправки на акклиматизацию к высоте.</p>
+  <p><b>Нужен ли датчик пульса для Power Guide?</b><br>В инструкции Edge 1050 для основной функции указан сопряжённый датчик мощности. Датчик пульса справка отдельно требует для Consider Stamina. Для Consider Wind нужен подключённый телефон.</p>
+  <p><b>Можно ли поставить цель «100 километров за четыре часа»?</b><br>На Edge 1050 комбинация дистанции и времени задаётся в режиме Training Target. Power Guide использует предполагаемое время при расчёте ватт для маршрута. Это два отдельных режима.</p>
+  <p><b>Могу ли я ослабить рекомендации уже на маршруте?</b><br>Да. В обоих руководствах Garmin пишет, что выбранное усилие можно менять во время поездки. Зарегистрированные ватты при этом остаются измерениями твоего датчика.</p>
+  <p><b>Почему при том же FTP цель меняется?</b><br>FTP — один вход. Power Guide распределяет работу по частям маршрута. На результат влияют профиль и выбранное усилие, а в поддерживаемых режимах могут учитываться ветер, запас сил и акклиматизация к высоте.</p>
+
+  <h2>Коротко</h2>
+  <ul><li>Power Guide раскладывает нагрузку по маршруту. Датчик мощности нужен для функции, датчик пульса — дополнительно для учёта Stamina.</li><li>Профиль высот входит в обычный расчёт на 1040 и 1050. Поправка <i>Consider Altitude</i> отдельно учитывает акклиматизацию и для серии 1040 не заявлена.</li><li>Предполагаемое время помогает посчитать усилие. Задание «дистанция за такое-то время» Garmin описывает в отдельном режиме.</li><li>Чтобы проверить настройки, сперва сравни две версии одного маршрута. После поездки сравни мощность по участкам.</li></ul>
+
+  <h2>Где проходит граница</h2>
+  <p>Разбор опирается на веб-руководства Edge 1040 и 1050 и таблицу поддержки Garmin. У других моделей и версий прошивки проверяй меню своей модели. Справка называет входы функции, объявление о выпуске подтверждает обновление целей в пути. Из этих источников нельзя восстановить конкретную прибавку ватт при данном ветре или на заданной высоте. Примеры с подъёмами и мощностью придуманы, чтобы показать разницу между расчётами. Мы не проводили полевых испытаний этих приборов.</p>
+
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="source-1">Garmin Edge 1050, Power Guide. Входы, ожидаемое время, шкала усилия и условия запуска. В подразделе создания названы посадка и вес снаряжения. <a href="https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-US/GUID-62E9EA93-7721-4ECB-91CE-5900580BB73C.html?scroll=GUID-62E9EA93-7721-4ECB-91CE-5900580BB73C" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-2">Garmin Edge 1040, Power Guide, v12. Руководство 1040, ноябрь 2026. Подтверждает, что профиль высот входит в основной расчёт. <a href="https://www8.garmin.com/manuals/webhelp/GUID-0083D0A0-EA6E-41F0-8207-3F1498875E61/EN-US/GUID-62E9EA93-7721-4ECB-91CE-5900580BB73C.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-3">Garmin Support, Garmin Cycling Power Guide. Список моделей с ветром, выносливостью и поправкой на высоту. Сноска исключает серии 540, 840 и 1040 из последней поправки. Здесь же условия для телефона и датчика пульса. <a href="https://support.garmin.com/en-IN/?faq=0deYy3g7Pq0jnStyMuRdm6" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-4">Garmin Technology, Power Guide Feature. Модель кривой выносливости, параметры сопротивления и разбиение маршрута на участки. <a href="https://www.garmin.com/en-CA/garmin-technology/cycling-science/physiological-measurements/power-guide-feature/" rel="nofollow noopener" target="_blank">www.garmin.com</a></li>
+    <li id="source-5">Garmin Edge 1050, Setting Your Power Zones. Чем задаются границы зон и где редактировать их в ваттах или процентах FTP. <a href="https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-US/GUID-A0889B67-8402-4D03-A50C-35866AC2B47C.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-6">Garmin Edge 1050, Viewing Your Real-Time Stamina. Отдельный экран, который оценивает выносливость по ходу заезда. <a href="https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-GB/GUID-7AF5563D-FD32-4DB6-94CE-9631E044E3CD.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-7">Garmin Edge 1050, Setting a Training Target. Дистанция и время могут быть заданием для Virtual Partner. Это отдельный режим. <a href="https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-GB/GUID-A8806E0A-2CAE-4932-BF43-ECCF3E99C957.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-8">Garmin Newsroom, Feature updates for select smartwatches and cycling computers, 18 November 2025. Поправка к целевой мощности описана именно через акклиматизацию к высоте. <a href="https://www.garmin.com/en-US/newsroom/press-release/sports-fitness/garmin-announces-feature-updates-for-select-smartwatches-and-cycling-computers/" rel="nofollow noopener" target="_blank">www.garmin.com</a></li>
+    <li id="source-9">Garmin Newsroom, Edge 1050 launch, 25 June 2024. Ветер и текущий запас сил названы причинами пересчёта целей по ходу заезда на Edge 1050. <a href="https://www.garmin.com/en-US/newsroom/press-release/sports-fitness/garmin-unveils-its-brightest-and-smartest-cycling-computer-ever-the-edge-1050/" rel="nofollow noopener" target="_blank">www.garmin.com</a></li>
+  </ol>
+
+  <p class="note">Серия разборов «Метрики Garmin» по первоисточникам. Физкульт не связан с Garmin. Названия продуктов и технологий принадлежат их владельцам.</p>
+
+  <div class="cta">
+    <div class="kicker">Подключи Garmin к fizkult.ai</div>
+    <h2>Проверь, как проехал знакомый подъём</h2>
+    <p>На знакомой горе легко вспомнить, где расходовал силы. Сохрани поездку с Garmin. Подключи часы к Физкульту, чтобы тренер мог разобрать записанную тренировку в Telegram.</p>
+    <p>Физкульт читает записи с Garmin и разбирает тренировки в Telegram. Подключи часы, чтобы начать.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_garmin_power_guide">Подключить часы в Telegram →</a>
+  </div>
+
+  <a class="back" href="/garmin/">← Разборы метрик Garmin</a>
+  <a class="back" href="/" style="margin-left:18px">На главную</a>
+</div>
+</body>
+</html>

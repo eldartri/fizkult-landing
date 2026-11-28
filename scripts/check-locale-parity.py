@@ -126,6 +126,30 @@ ARTICLE_PAIRS = [
         "/garmin/lactate-threshold",
     ),
     (
+        "garmin/sleep-coach.html",
+        "en/garmin/sleep-coach.html",
+        "/en/garmin/sleep-coach",
+        "/garmin/sleep-coach",
+    ),
+    (
+        "garmin/stamina.html",
+        "en/garmin/stamina.html",
+        "/en/garmin/stamina",
+        "/garmin/stamina",
+    ),
+    (
+        "garmin/power-guide.html",
+        "en/garmin/power-guide.html",
+        "/en/garmin/power-guide",
+        "/garmin/power-guide",
+    ),
+    (
+        "garmin/running-tolerance.html",
+        "en/garmin/running-tolerance.html",
+        "/en/garmin/running-tolerance",
+        "/garmin/running-tolerance",
+    ),
+    (
         "garmin/ftp.html",
         "en/garmin/ftp.html",
         "/en/garmin/ftp",
