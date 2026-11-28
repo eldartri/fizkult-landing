@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Результат выполнения тренировки Garmin: что значит процент после финиша</title>
+<meta name="description" content="Что учитывает Workout Execution Score: цели и этапы, почему заминка не меняет балл и как понять низкий процент после тренировки.">
+<link rel="canonical" href="https://fizkult.ai/garmin/workout-execution-score">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/workout-execution-score">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/workout-execution-score">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/workout-execution-score">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Физкульт">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Результат выполнения тренировки Garmin: что значит процент после финиша">
+<meta property="og:description" content="Что учитывает Workout Execution Score: цели и этапы, почему заминка не меняет балл и как понять низкий процент после тренировки.">
+<meta property="og:url" content="https://fizkult.ai/garmin/workout-execution-score">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Физкульт — личный тренер в Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Результат выполнения тренировки Garmin: что значит процент после финиша">
+<meta name="twitter:description" content="Что учитывает Workout Execution Score: цели и этапы, почему заминка не меняет балл и как понять низкий процент после тренировки.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .dl { display:inline-flex; align-items:center; gap:10px; margin:0 0 32px; padding:12px 18px;
+    background:var(--panel); border:1.5px solid var(--line); text-decoration:none; color:var(--ink);
+    font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; font-weight:500; }
+  .dl:hover { background:var(--ink); color:var(--bg); }
+  .dl span { color:var(--muted); }
+  .dl:hover span { color:var(--bg); }
+  .tcap { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    text-transform:uppercase; margin:28px 0 8px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:440px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  blockquote { margin:24px 0; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); }
+  blockquote p { margin:0 0 10px; font-size:16px; }
+  blockquote cite { font-style:normal; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .src li { margin-bottom:10px; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Результат выполнения тренировки Garmin: что значит процент после финиша",
+      "description": "Что учитывает Workout Execution Score: цели и этапы, почему заминка не меняет балл и как понять низкий процент после тренировки.",
+      "inLanguage": "ru",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "mainEntityOfPage": "https://fizkult.ai/garmin/workout-execution-score",
+      "image": "https://fizkult.ai/assets/og/og-share-v2.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "about": [
+        "Результат выполнения тренировки",
+        "Garmin"
+      ],
+      "citation": [
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-FD71D73A-C744-4779-A6C3-2FA9AB89B228.html",
+        "https://www8.garmin.com/manuals-apac/webhelp/forerunner955/EN-SG/GUID-E83C2558-FBF3-450A-9EB6-B415D28C54E3-2211.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-9D99A9D4-467A-4F1A-A0EA-023184FEA3DD/EN-US/GUID-FD71D73A-C744-4779-A6C3-2FA9AB89B228.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-US/GUID-DBCE75E7-82CD-4439-8F81-CC921C9476A1.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-7275629E-743A-4658-A284-C84F42A66AE5.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-3AA7B50B-EBE5-4A29-A15A-316849BA9BDB.html"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Физкульт",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Разборы метрик Garmin",
+          "item": "https://fizkult.ai/garmin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Результат выполнения тренировки",
+          "item": "https://fizkult.ai/garmin/workout-execution-score"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Что означает 67% выполнения тренировки в Garmin?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "На Forerunner 970 это начало зелёного диапазона 67–100%. Балл учитывает, как выполнены этапы и насколько усилие совпало с их целями. Это не обязательно 67% времени в диапазоне. [1]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Почему балл упал, хотя я пробежал все интервалы?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Garmin учитывает и завершение этапов, и попадание в цель на рабочих отрезках. Проверь, какой повтор вышел из заданного диапазона. [1]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Повлияет ли медленная заминка на процент?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "В руководствах Forerunner 970 и Edge 1050 Garmin пишет, что заминка не меняет балл. Разминка и восстановление имеют меньший вес, чем рабочие отрезки. [1] [4]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Почему велокомпьютер Garmin не показал результат?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "У Edge 1050 балл появляется у тренировок с целью по пульсу, скорости, темпу или мощности. Проверь, запустил ли нужное задание и была ли задана такая цель. У других устройств начни с их инструкции. [4]"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Разборы · Метрики Garmin</div>
+    <div class="ends">
+      <a class="lang" href="/en/garmin/workout-execution-score" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+      <a class="home" href="/" aria-label="На главную">FIZKULT.AI</a>
+    </div>
+  </div>
+
+  <h1>Результат выполнения тренировки Garmin: что значит процент после финиша</h1>
+
+  <p class="lead">Представь, что четыре интервала ты пробежал в заданном темпе, а на пятом сбавил на подъёме. После финиша Garmin показал жёлтый результат. Чтобы понять, нужна ли правка плана, открой сам интервал: часы сверяют пробежку с заданием, а решение замедлиться могло быть правильным.</p>
+
+  <a class="dl" href="/garmin/workout-execution-score.pdf">Скачать разбор в PDF <span>· 4 полосы</span></a>
+
+  <h2>Какие этапы меняют процент</h2>
+  <p>Workout Execution Score в русском руководстве Forerunner 970 называется <b>«Результат выполнения тренировки»</b>. По завершении занятия часы смотрят, насколько ты держался цели на рабочих отрезках и все ли этапы выполнил. Рабочие отрезки имеют самый большой вес, разминка и восстановление между отрезками — меньший. <a href="#source-1">[1]</a></p>
+<blockquote><p>Этап заминки совсем не влияет на результат выполнения тренировки.</p><cite>Руководство Garmin Forerunner 970 <a href="#source-1">[1]</a></cite></blockquote>
+<p>Возьмём пример бегового задания: 12 минут разминки, 5 × 3 минуты в заданном темпе с двухминутным восстановлением между повторами и 10 минут заминки. Так Garmin описывает вклад частей этой тренировки. <a href="#source-1">[1]</a></p>
+<div class="scroll"><table><thead><tr><th>Этап</th><th>Что важно для оценки</th><th>Как читать отклонение</th></tr></thead><tbody><tr><td>Рабочие отрезки</td><td>Самый большой вес. Garmin учитывает попадание в цель и завершение этапов.</td><td>Сначала проверь пятый повтор. Ты закончил его медленнее или завершил раньше?</td></tr><tr><td>Разминка и восстановление</td><td>Влияют на результат слабее.</td><td>Если рабочая часть прошла по заданию, посмотри цели этих этапов и как они записались.</td></tr><tr><td>Заминка</td><td>Не влияет на балл.</td><td>Держи её лёгкой, как задумано. Ускорение ради процента ничего не даст.</td></tr></tbody></table></div>
+<p>У Forerunner 970 зелёный диапазон — 67–100%, жёлтый — 34–66%, красный — 0–33%. Цвет показывает, в какую часть шкалы Garmin попал результат. По цвету не узнать, какой этап снизил балл. Два зелёных занятия могут отличаться по тому, где ты отклонился от задания. <a href="#source-1">[1]</a></p>
+
+  <h2>Почему 83% не всегда означают 50 минут из 60</h2>
+  <p>В сингапурском руководстве Forerunner 955 Garmin приводит простой пример: из 60 минут с целью по темпу бегун провёл в диапазоне 50, итог — 83%. В американском руководстве тех же часов описано, как отличаются по весу рабочие отрезки, разминка, восстановление и заминка. Точных весов и формулы, по которой можно пересчитать отрезки в балл, там нет. <a href="#source-2">[2]</a> <a href="#source-3">[3]</a></p>
+<p>Из примера на 60 минут нельзя вывести, сколько процентов стоит пятый повтор в нашей серии. Если весь последний отрезок прошёл чуть медленнее заданного, посмотри, был ли он полной длины. Если ты остановил повтор раньше, проверь, сколько времени по плану осталось. Оба случая меняют картину выполнения, но документация не позволяет посчитать, на сколько изменится балл. <a href="#source-1">[1]</a> <a href="#source-3">[3]</a></p>
+
+  <h2>Почему результата может не быть</h2>
+  <p>Forerunner 970 показывает этот процент для беговых и велотренировок. В инструкции велокомпьютера Edge 1050 есть другое уточнение: оценка появляется у занятий с целевыми показателями пульса, скорости, темпа или мощности. Если на Edge записана поездка, а в задании стояла только длительность, рассчитывать на процент по этому правилу не стоит. <a href="#source-1">[1]</a> <a href="#source-4">[4]</a></p>
+<p>Начни с задания на устройстве. На Forerunner 970 выбери беговое или велозанятие, нажми нижнюю левую кнопку и открой «Тренировка». Сохранённое задание лежит в «Библиотеке тренировок», запланированное — в «Календаре тренировок». После запуска часы показывают этапы и цели, если они заданы. Если ожидал интервалы, а на экране идёт только обычная запись пробежки, сначала проверь, запустил ли тренировку из библиотеки или календаря. <a href="#source-6">[6]</a></p>
+
+  <h2>Как разобрать отрезок, где сбился темп</h2>
+  <ol><li><b>Открой первоначальное задание.</b> Сверь цель, длительность и количество повторов. На одном занятии можно держать темп, на другом — мощность или пульс. Смотри на тот показатель, который был задан. <a href="#source-1">[1]</a> <a href="#source-4">[4]</a></li><li><b>Найди отклонение в записи.</b> На пятом повторе ты сбавил на подъёме, поставил запись на паузу или закончил раньше? Посмотри время и показания отрезка, а затем вспомни, что было на маршруте. Средний темп всей пробежки легко скроет один медленный повтор.</li><li><b>Сверь отклонение с задачей.</b> Если требовался ровный темп, в следующий раз выбери участок без подъёма. Если задача — держать ровное усилие, на подъёме можно снова сбавить и заранее подобрать цель, подходящую маршруту. Решение принимай по тому, что хотел получить от тренировки.</li></ol>
+
+  <h2>Чем отличается Training Effect</h2>
+  <p>Процент выполнения отвечает на вопрос «Насколько близко я держался задания?». Training Effect оценивает влияние занятия на аэробную и анаэробную подготовку. Для этого Garmin смотрит на то, как прошла нагрузка, и учитывает профиль и историю тренировок. Так, спокойная пробежка может получить высокий процент за точное попадание в лёгкий темп. По одному этому проценту нельзя сказать, насколько большой получилась нагрузка. <a href="#source-1">[1]</a> <a href="#source-5">[5]</a></p>
+
+  <h2>Связь с другими метриками</h2>
+  <ul>
+    <li><a href="/garmin/daily-suggested-workouts">Ежедневные тренировки Garmin</a></li>
+    <li><a href="/garmin/training-effect">Тренировочный эффект</a></li>
+  </ul>
+  <h2>Частые вопросы</h2>
+  <p><b>Что означает 67% выполнения тренировки в Garmin?</b><br>На Forerunner 970 это начало зелёного диапазона 67–100%. Балл учитывает, как выполнены этапы и насколько усилие совпало с их целями. Это не обязательно 67% времени в диапазоне. <a href="#source-1">[1]</a></p>
+  <p><b>Почему балл упал, хотя я пробежал все интервалы?</b><br>Garmin учитывает и завершение этапов, и попадание в цель на рабочих отрезках. Проверь, какой повтор вышел из заданного диапазона. <a href="#source-1">[1]</a></p>
+  <p><b>Повлияет ли медленная заминка на процент?</b><br>В руководствах Forerunner 970 и Edge 1050 Garmin пишет, что заминка не меняет балл. Разминка и восстановление имеют меньший вес, чем рабочие отрезки. <a href="#source-1">[1]</a> <a href="#source-4">[4]</a></p>
+  <p><b>Почему велокомпьютер Garmin не показал результат?</b><br>У Edge 1050 балл появляется у тренировок с целью по пульсу, скорости, темпу или мощности. Проверь, запустил ли нужное задание и была ли задана такая цель. У других устройств начни с их инструкции. <a href="#source-4">[4]</a></p>
+
+  <h2>Коротко</h2>
+  <p>Workout Execution Score ставит на первое место рабочие этапы и попадание в их цели. Если процент удивил, сравни задание с конкретным повтором. Заминку делай по плану: на процент Forerunner 970 она не влияет. <a href="#source-1">[1]</a></p>
+
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="source-1">Garmin Forerunner 970, «Результат выполнения тренировки». Приоритет этапов, диапазоны баллов и виды занятий. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-FD71D73A-C744-4779-A6C3-2FA9AB89B228.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-2">Garmin Forerunner 955, руководство для Сингапура. Пример 50 минут в диапазоне темпа за 60 минут тренировки. <a href="https://www8.garmin.com/manuals-apac/webhelp/forerunner955/EN-SG/GUID-E83C2558-FBF3-450A-9EB6-B415D28C54E3-2211.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-3">Garmin Forerunner 955, руководство для США. Вклад рабочих отрезков, разминки, восстановления и заминки. <a href="https://www8.garmin.com/manuals/webhelp/GUID-9D99A9D4-467A-4F1A-A0EA-023184FEA3DD/EN-US/GUID-FD71D73A-C744-4779-A6C3-2FA9AB89B228.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-4">Garmin Edge 1050, «Результат выполнения тренировки». Типы целей, при которых велокомпьютер показывает процент. <a href="https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-US/GUID-DBCE75E7-82CD-4439-8F81-CC921C9476A1.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-5">Garmin Forerunner 970, «О функции Training Effect». Назначение и входные данные аэробной и анаэробной оценки. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-7275629E-743A-4658-A284-C84F42A66AE5.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-6">Garmin Forerunner 970, запуск тренировки. Библиотека, календарь, отображение этапов и целей. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-3AA7B50B-EBE5-4A29-A15A-316849BA9BDB.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+  </ol>
+
+  <p class="note">Серия разборов «Метрики Garmin» по первоисточникам. Физкульт не связан с Garmin. Названия продуктов и технологий принадлежат их владельцам.</p>
+
+  <div class="cta">
+    <div class="kicker">Подключи Garmin к fizkult.ai</div>
+    <h2>Посмотри, что было на рабочем отрезке</h2>
+    <p>Сопоставь запланированный темп с тем, как прошёл конкретный повтор. Так проще решить, что поправить в следующем задании.</p>
+    <p>Физкульт читает записи с Garmin и разбирает тренировки в Telegram. Подключи часы, чтобы начать.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_garmin_workout_execution_score">Подключить часы в Telegram →</a>
+  </div>
+
+  <a class="back" href="/garmin/">← Разборы метрик Garmin</a>
+  <a class="back" href="/" style="margin-left:18px">На главную</a>
+</div>
+</body>
+</html>

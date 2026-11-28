@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Акклиматизация Garmin к жаре и высоте: когда часы делают поправку</title>
+<meta name="description" content="Когда Garmin учитывает жару и высоту в оценке VO2 max и статусе тренировки, какие данные нужны и где проверить акклиматизацию.">
+<link rel="canonical" href="https://fizkult.ai/garmin/heat-altitude-acclimation">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/heat-altitude-acclimation">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/heat-altitude-acclimation">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/heat-altitude-acclimation">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Физкульт">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Акклиматизация Garmin к жаре и высоте: когда часы делают поправку">
+<meta property="og:description" content="Когда Garmin учитывает жару и высоту в оценке VO2 max и статусе тренировки, какие данные нужны и где проверить акклиматизацию.">
+<meta property="og:url" content="https://fizkult.ai/garmin/heat-altitude-acclimation">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Физкульт — личный тренер в Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Акклиматизация Garmin к жаре и высоте: когда часы делают поправку">
+<meta name="twitter:description" content="Когда Garmin учитывает жару и высоту в оценке VO2 max и статусе тренировки, какие данные нужны и где проверить акклиматизацию.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .dl { display:inline-flex; align-items:center; gap:10px; margin:0 0 32px; padding:12px 18px;
+    background:var(--panel); border:1.5px solid var(--line); text-decoration:none; color:var(--ink);
+    font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; font-weight:500; }
+  .dl:hover { background:var(--ink); color:var(--bg); }
+  .dl span { color:var(--muted); }
+  .dl:hover span { color:var(--bg); }
+  .tcap { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    text-transform:uppercase; margin:28px 0 8px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:440px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  blockquote { margin:24px 0; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); }
+  blockquote p { margin:0 0 10px; font-size:16px; }
+  blockquote cite { font-style:normal; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .src li { margin-bottom:10px; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Акклиматизация Garmin к жаре и высоте: когда часы делают поправку",
+      "description": "Когда Garmin учитывает жару и высоту в оценке VO2 max и статусе тренировки, какие данные нужны и где проверить акклиматизацию.",
+      "inLanguage": "ru",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "mainEntityOfPage": "https://fizkult.ai/garmin/heat-altitude-acclimation",
+      "image": "https://fizkult.ai/assets/og/og-share-v2.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "about": [
+        "Акклиматизация к жаре и высоте",
+        "Garmin"
+      ],
+      "citation": [
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-70386BCC-5682-4C5C-9A87-C32AF9B6473B.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/RU-RU/GUID-70386BCC-5682-4C5C-9A87-C32AF9B6473B.html",
+        "https://support.garmin.com/en-HK/?faq=PQCtbgWxJ65nRatXoHCmy7",
+        "https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-GB/GUID-70386BCC-5682-4C5C-9A87-C32AF9B6473B.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-44C7BB4B-EFF7-4A42-AC03-8A6AABB94807.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-97EA1540-A780-480F-BA4D-9A9E147FB225.html",
+        "https://www.garmin.com/en-US/blog/outdoor/understanding-altitude-sickness-and-tracking-your-altitude-acclimation/"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Физкульт",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Разборы метрик Garmin",
+          "item": "https://fizkult.ai/garmin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Акклиматизация к жаре и высоте",
+          "item": "https://fizkult.ai/garmin/heat-altitude-acclimation"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Нужны и жара, и высота одновременно?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет. Для жары Garmin проверяет, было ли выше 22 °C в начале записи. Для высотной поправки подробный раздел справки указывает среднюю высоту выше 800 м за 24 часа. [1][3]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Почему в жару часы не показали акклиматизацию?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Проверь поддержку на своей модели, запись с GPS, подключение телефона и данные Garmin о погоде у точки старта. Для жары нужна температура выше 22 °C в начале записи. [1][3]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Почему термометр показал больше 22 °C, а Garmin не учёл жару?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Для этой функции Garmin берёт погоду с подключённого телефона. Число со встроенного датчика устройства или отдельного термометра может отличаться от этих данных. [1][3]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Что значит 100% акклиматизации к жаре в Garmin?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Это верхняя отметка шкалы Garmin. По справке Garmin ей предшествуют минимум четыре тренировочных дня, которые устройство засчитало. Привыкание человека к жаре по этой отметке отдельно не проверяют. [3]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Где смотреть акклиматизацию к высоте?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "На Forerunner 970 открой мини-виджет статуса тренировки. Выше 800 м у часов есть данные в отдельном мини-виджете высотной акклиматизации. График пульсоксиметрии требует включить измерение Pulse Ox на весь день. [1][3][6]"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Разборы · Метрики Garmin</div>
+    <div class="ends">
+      <a class="lang" href="/en/garmin/heat-altitude-acclimation" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+      <a class="home" href="/" aria-label="На главную">FIZKULT.AI</a>
+    </div>
+  </div>
+
+  <h1>Акклиматизация Garmin к жаре и высоте: когда часы делают поправку</h1>
+
+  <p class="lead">На сборах ты бежишь медленнее, чем дома, а Garmin показывает другую оценку VO2 max. Прежде чем судить о форме, проверь погоду на старте и высоту за сутки. Garmin учитывает жару и высоту по разным правилам.</p>
+
+  <a class="dl" href="/garmin/heat-altitude-acclimation.pdf">Скачать разбор в PDF <span>· 4 полосы</span></a>
+
+  <h2>Два условия и два порога</h2>
+  <p>Для жары Garmin смотрит на температуру <b>выше 22 °C на старте записи</b>. Для высоты Garmin называет порог <b>выше 800 м над уровнем моря</b>. Во введении справки Garmin упоминает высоту на старте, а в подробном разделе о высоте уточняет условие поправки: средняя высота за 24 часа должна превышать 800 м. Поэтому прохладный день в горах и жаркая пробежка у моря могут учитываться по отдельности. Функция есть у Forerunner 970, fēnix 8 и Edge 1050. Для других моделей проверь руководство своей версии. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a><a href="#source-4">[4]</a></p>
+<blockquote><p>«Функция акклиматизации к жаре доступна только для занятий с использованием GPS при наличии метеоданных, передаваемых с подключенного телефона».</p><cite>Руководство Forerunner 970 <a href="#source-1">[1]</a></cite></blockquote>
+<p>Для поправки на жару важна погода, которую Garmin получил с подключённого телефона. Датчик на часах и показания термометра на стадионе её не заменяют. Если пробежка прошла на дорожке в помещении, высокая температура в зале сама по себе не даст часам учесть жару. <a href="#source-1">[1]</a><a href="#source-3">[3]</a></p>
+
+  <h2>Три тренировки в разных условиях</h2>
+  <p class="tcap">Условный пример для совместимого устройства. Занятия с GPS, погода поступает с телефона.</p>
+<div class="scroll"><table><thead><tr><th>Условия</th><th>Что Garmin учитывает по порогам</th></tr></thead><tbody>
+<tr><td>Побережье, 28 °C и 30 м при старте</td><td>Жару</td></tr>
+<tr><td>Горы, 14 °C и 1 650 м при старте, средняя высота за сутки выше 800 м</td><td>Высоту</td></tr>
+<tr><td>Равнина, 21 °C при старте, через полчаса 26 °C</td><td>Жара в середине пробежки сама по себе не выполняет условие на старте</td></tr>
+</tbody></table></div>
+<p>Если съездил в горы только на тренировку и вернулся вниз, посмотри, что часы показывают за день. Высоты у точки старта для такого вывода недостаточно. Пороги объясняют, когда Garmin может учесть среду. Они не гарантируют новую оценку VO2 max после каждого занятия. Для сравнения своих тренировок запиши, где и в каких условиях начал. Сопоставь темп или мощность с пульсом и ощущением усилия. Если горный бег вышел медленнее домашнего, подожди ещё одной похожей тренировки, прежде чем менять план. <a href="#source-1">[1]</a><a href="#source-3">[3]</a><a href="#source-5">[5]</a></p>
+
+  <h2>Что меняется на экране</h2>
+  <p>На Forerunner 970 Garmin описывает поправки к расчётному VO2 max и статусу тренировки. В статус входят и другие сигналы, в том числе острая нагрузка и статус вариабельности пульса. По одной метке после пробежки нельзя понять, насколько повлияла высота или жара. В этих руководствах Garmin не приводит формулу поправки. <a href="#source-1">[1]</a><a href="#source-4">[4]</a><a href="#source-5">[5]</a></p>
+<p>В мини-виджете статуса тренировки можно проверить, что устройство показывает по акклиматизации. Жару Garmin выводит в процентах. На высоте выше 800 м в отдельном мини-виджете Forerunner 970 есть семидневные графики пульса в покое и частоты дыхания с поправкой на высоту. График пульсоксиметрии появляется при включённом измерении Pulse Ox в течение всего дня. Garmin также описывает оценочную высоту акклиматизации в метрах. Если видишь на одном экране текущую высоту и высоту акклиматизации, первая показывает, где ты сейчас, вторая — оценку, которую Garmin вывел по твоим данным. <a href="#source-1">[1]</a><a href="#source-3">[3]</a><a href="#source-6">[6]</a><a href="#source-7">[7]</a></p>
+<p>По справке Garmin, до 100% на шкале жары нужно как минимум четыре дня с тренировками, которые часы засчитали, иногда дольше. Это правило шкалы, а не срок, за который любой атлет привыкнет к жаре. Даже на 100% держи в уме цель тренировки и собственное усилие. <a href="#source-3">[3]</a></p>
+
+  <h2>Как проверить запись после тренировки</h2>
+  <ol>
+<li><b>Начни с модели.</b> Найди в её руководстве раздел об акклиматизации к жаре и высоте. На Forerunner 970 это раздел «Статус тренировки». <a href="#source-1">[1]</a></li>
+<li><b>Проверь погоду до выхода.</b> Для жары нужны активность с GPS, подключённый телефон и данные о погоде. Проверь доступ Garmin Connect к местоположению. В справке Garmin рекомендует режим «Всегда» или «Разрешить всё время». <a href="#source-1">[1]</a><a href="#source-3">[3]</a></li>
+<li><b>Разведи погоду на старте и высоту за сутки.</b> Для оценки жары проверь место и время старта. Для высоты Garmin рекомендует носить часы и оставлять их подключёнными к телефону, чтобы они собирали данные за все 24 часа. Общий набор высоты показывает, сколько метров подъёма было в тренировке. <a href="#source-3">[3]</a></li>
+<li><b>Разбери один результат и сравни серию.</b> В статусе тренировки посмотри на данные об акклиматизации. Темп и пульс сравнивай на похожих маршрутах и при похожей погоде. Сохрани ощущения, если условия заметно различались. <a href="#source-1">[1]</a><a href="#source-5">[5]</a></li>
+</ol>
+
+  <h2>Связь с другими метриками</h2>
+  <ul>
+    <li><a href="/garmin/vo2max">Оценка МПК</a></li>
+    <li><a href="/garmin/training-status">Статус тренировок</a></li>
+  </ul>
+  <h2>Частые вопросы</h2>
+  <p><b>Нужны и жара, и высота одновременно?</b><br>Нет. Для жары Garmin проверяет, было ли выше 22 °C в начале записи. Для высотной поправки подробный раздел справки указывает среднюю высоту выше 800 м за 24 часа. <a href="#source-1">[1]</a><a href="#source-3">[3]</a></p>
+  <p><b>Почему в жару часы не показали акклиматизацию?</b><br>Проверь поддержку на своей модели, запись с GPS, подключение телефона и данные Garmin о погоде у точки старта. Для жары нужна температура выше 22 °C в начале записи. <a href="#source-1">[1]</a><a href="#source-3">[3]</a></p>
+  <p><b>Почему термометр показал больше 22 °C, а Garmin не учёл жару?</b><br>Для этой функции Garmin берёт погоду с подключённого телефона. Число со встроенного датчика устройства или отдельного термометра может отличаться от этих данных. <a href="#source-1">[1]</a><a href="#source-3">[3]</a></p>
+  <p><b>Что значит 100% акклиматизации к жаре в Garmin?</b><br>Это верхняя отметка шкалы Garmin. По справке Garmin ей предшествуют минимум четыре тренировочных дня, которые устройство засчитало. Привыкание человека к жаре по этой отметке отдельно не проверяют. <a href="#source-3">[3]</a></p>
+  <p><b>Где смотреть акклиматизацию к высоте?</b><br>На Forerunner 970 открой мини-виджет статуса тренировки. Выше 800 м у часов есть данные в отдельном мини-виджете высотной акклиматизации. График пульсоксиметрии требует включить измерение Pulse Ox на весь день. <a href="#source-1">[1]</a><a href="#source-3">[3]</a><a href="#source-6">[6]</a></p>
+
+  <h2>Коротко</h2>
+  <p>Garmin начинает учитывать жару при температуре выше 22 °C на старте по погоде с телефона. Для высотной поправки справка указывает среднюю высоту выше 800 м за 24 часа. Поправки относятся к оценке VO2 max и статусу тренировки. Чтобы судить о том, как прошла работа, сопоставь запись с похожими тренировками.</p>
+
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="source-1">Garmin Forerunner 970, «Акклиматизация к жаре и высоте во время тренировок». Пороги, поправки к метрикам и условие GPS с погодой с телефона. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-70386BCC-5682-4C5C-9A87-C32AF9B6473B.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-2">Garmin fēnix 8, «Акклиматизация к жаре и высоте во время тренировок». Условия для второй модели часов. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/RU-RU/GUID-70386BCC-5682-4C5C-9A87-C32AF9B6473B.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-3">Справка Garmin, What Is Heat and Altitude Performance Acclimation?. Температура на старте, средняя высота за 24 часа, доступ к геоданным и шкала жары. <a href="https://support.garmin.com/en-HK/?faq=PQCtbgWxJ65nRatXoHCmy7" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-4">Garmin Edge 1050, Heat and Altitude Performance Acclimation. Подтверждение функции для велокомпьютера. <a href="https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-GB/GUID-70386BCC-5682-4C5C-9A87-C32AF9B6473B.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-5">Garmin Forerunner 970, «Статус тренировки». Как Garmin описывает статус и оценочный VO2 max. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-44C7BB4B-EFF7-4A42-AC03-8A6AABB94807.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-6">Garmin Forerunner 970, «Мини-виджеты». Что отображается в отдельном высотном мини-виджете. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-97EA1540-A780-480F-BA4D-9A9E147FB225.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-7">Garmin, Understanding altitude sickness and tracking your altitude acclimation. Оценка высоты акклиматизации по тренировочным данным. <a href="https://www.garmin.com/en-US/blog/outdoor/understanding-altitude-sickness-and-tracking-your-altitude-acclimation/" rel="nofollow noopener" target="_blank">www.garmin.com</a></li>
+  </ol>
+
+  <p class="note">Серия разборов «Метрики Garmin» по первоисточникам. Физкульт не связан с Garmin. Названия продуктов и технологий принадлежат их владельцам.</p>
+
+  <div class="cta">
+    <div class="kicker">Подключи Garmin к fizkult.ai</div>
+    <h2>Сверь тренировку с похожей</h2>
+    <p>Возьми знакомый маршрут и сравни темп, пульс и усилие. На сборах такая пара говорит больше, чем одна оценка Garmin.</p>
+    <p>Физкульт читает записи с Garmin и разбирает тренировки в Telegram. Подключи часы, чтобы начать.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_garmin_heat_altitude_acclimation">Подключить часы в Telegram →</a>
+  </div>
+
+  <a class="back" href="/garmin/">← Разборы метрик Garmin</a>
+  <a class="back" href="/" style="margin-left:18px">На главную</a>
+</div>
+</body>
+</html>

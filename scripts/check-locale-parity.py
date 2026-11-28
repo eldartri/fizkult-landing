@@ -126,6 +126,30 @@ ARTICLE_PAIRS = [
         "/garmin/lactate-threshold",
     ),
     (
+        "garmin/workout-execution-score.html",
+        "en/garmin/workout-execution-score.html",
+        "/en/garmin/workout-execution-score",
+        "/garmin/workout-execution-score",
+    ),
+    (
+        "garmin/heat-altitude-acclimation.html",
+        "en/garmin/heat-altitude-acclimation.html",
+        "/en/garmin/heat-altitude-acclimation",
+        "/garmin/heat-altitude-acclimation",
+    ),
+    (
+        "garmin/power-curve.html",
+        "en/garmin/power-curve.html",
+        "/en/garmin/power-curve",
+        "/garmin/power-curve",
+    ),
+    (
+        "garmin/morning-evening-report.html",
+        "en/garmin/morning-evening-report.html",
+        "/en/garmin/morning-evening-report",
+        "/garmin/morning-evening-report",
+    ),
+    (
         "garmin/recovery-heart-rate.html",
         "en/garmin/recovery-heart-rate.html",
         "/en/garmin/recovery-heart-rate",

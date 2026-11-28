@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Утренний и вечерний отчёты Garmin: где их открыть и как настроить</title>
+<meta name="description" content="Как настроить утренний и вечерний отчёты Garmin, поменять время, вернуть пропущенный отчёт на Forerunner 970 и разобраться с прочерками.">
+<link rel="canonical" href="https://fizkult.ai/garmin/morning-evening-report">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/morning-evening-report">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/morning-evening-report">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/morning-evening-report">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Физкульт">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Утренний и вечерний отчёты Garmin: где их открыть и как настроить">
+<meta property="og:description" content="Как настроить утренний и вечерний отчёты Garmin, поменять время, вернуть пропущенный отчёт на Forerunner 970 и разобраться с прочерками.">
+<meta property="og:url" content="https://fizkult.ai/garmin/morning-evening-report">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Физкульт — личный тренер в Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Утренний и вечерний отчёты Garmin: где их открыть и как настроить">
+<meta name="twitter:description" content="Как настроить утренний и вечерний отчёты Garmin, поменять время, вернуть пропущенный отчёт на Forerunner 970 и разобраться с прочерками.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .dl { display:inline-flex; align-items:center; gap:10px; margin:0 0 32px; padding:12px 18px;
+    background:var(--panel); border:1.5px solid var(--line); text-decoration:none; color:var(--ink);
+    font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; font-weight:500; }
+  .dl:hover { background:var(--ink); color:var(--bg); }
+  .dl span { color:var(--muted); }
+  .dl:hover span { color:var(--bg); }
+  .tcap { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    text-transform:uppercase; margin:28px 0 8px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:440px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  blockquote { margin:24px 0; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); }
+  blockquote p { margin:0 0 10px; font-size:16px; }
+  blockquote cite { font-style:normal; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .src li { margin-bottom:10px; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Утренний и вечерний отчёты Garmin: где их открыть и как настроить",
+      "description": "Как настроить утренний и вечерний отчёты Garmin, поменять время, вернуть пропущенный отчёт на Forerunner 970 и разобраться с прочерками.",
+      "inLanguage": "ru",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "mainEntityOfPage": "https://fizkult.ai/garmin/morning-evening-report",
+      "image": "https://fizkult.ai/assets/og/og-share-v2.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "about": [
+        "Утренний и вечерний отчёты",
+        "Garmin"
+      ],
+      "citation": [
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-4D26FDDC-63BD-4910-95B8-98937FEC2545.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-4F0239D5-32FF-4E79-8828-4617A6C0C23F.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-9144B94C-458F-42CC-8003-D0D79E776F57.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-70D41BFB-2BB2-4933-BF95-47FF63140112.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-E33A342A-6C7F-4D5D-8143-0516942A8610.html",
+        "https://forums.garmin.com/sports-fitness/running-multisport/f/forerunner-970/425666/forerunner-970---software-version-15-16---100",
+        "https://support.garmin.com/en-IN/?faq=6LL2ZOEJry3z69WKK9Ymd9"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Физкульт",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Разборы метрик Garmin",
+          "item": "https://fizkult.ai/garmin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Утренний и вечерний отчёты",
+          "item": "https://fizkult.ai/garmin/morning-evening-report"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Как снова открыть утренний отчёт Garmin на Forerunner 970?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Garmin добавил отчёты в центр уведомлений в версии 15.16. С циферблата проведи вниз и проверь список. Срок, в течение которого отчёт там доступен, в записи об обновлении не указан. [5] [6]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как изменить время утреннего отчёта Garmin?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Открой «Настройки часов» → «Режимы фокусировки» → «Сон» → «Расписание» и проверь время подъёма. На Forerunner 970 можно задать время подъёма для разных групп дней. Руководство связывает появление утреннего отчёта с обычным подъёмом. [1] [4]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли перенести вечерний отчёт Garmin раньше?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, на Forerunner 970 пункт «Запланировать отчет» задаёт интервал между показом вечернего отчёта и началом сна. Проверь также время отбоя в расписании сна. [3] [4]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Почему в отчёте Garmin вместо погоды прочерки?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Справка Garmin указывает, что прочерки появляются при отсутствии данных. Если отчёт открылся, но пусто одно поле, начни с проверки данных этой карточки. [7]"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Разборы · Метрики Garmin</div>
+    <div class="ends">
+      <a class="lang" href="/en/garmin/morning-evening-report" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+      <a class="home" href="/" aria-label="На главную">FIZKULT.AI</a>
+    </div>
+  </div>
+
+  <h1>Утренний и вечерний отчёты Garmin: где их открыть и как настроить</h1>
+
+  <p class="lead">Встал позже обычного и не увидел утренний отчёт? На Forerunner 970 стоит заглянуть в центр уведомлений. Garmin добавил туда оба отчёта в прошивке 15.16. Если же часы регулярно показывают их слишком рано, начни с расписания сна. Это две разные ситуации, и проверяются они в разных меню.</p>
+
+  <a class="dl" href="/garmin/morning-evening-report.pdf">Скачать разбор в PDF <span>· 4 полосы</span></a>
+
+  <h2>Что появляется утром и вечером</h2>
+  <blockquote><p>На часах можно посмотреть утренний отчет, основанный на вашем обычном времени пробуждения.</p><cite>Руководство Garmin Forerunner 970 <a href="#source-1">[1]</a></cite></blockquote>
+<p>Утренний отчёт собирает то, что полезно посмотреть после подъёма: сон, ночную вариабельность пульса и погоду. Вечерний появляется перед сном. В нём часы могут показать Body Battery, завтрашнюю тренировку, прогноз погоды и рекомендацию Sleep Coach. На Forerunner 970 состав и порядок карточек можно менять в каждом отчёте отдельно. <a href="#source-1">[1]</a> <a href="#source-2">[2]</a> <a href="#source-3">[3]</a></p>
+<div class="scroll"><table><thead><tr><th>Отчёт</th><th>К чему привязано время</th><th>Зачем открыть</th></tr></thead><tbody><tr><td>Утренний</td><td>К обычному времени подъёма</td><td>Посмотреть, как прошла ночь, и решить, что учесть перед тренировкой</td></tr><tr><td>Вечерний</td><td>К началу сна. Интервал до него можно менять</td><td>Проверить завтрашнее занятие и погоду и подготовить экипировку</td></tr></tbody></table></div>
+
+  <h2>Где найти пропущенный отчёт</h2>
+  <p>Garmin добавил на Forerunner 970 доступ к обоим отчётам из центра уведомлений в версии 15.16. С циферблата проведи пальцем вниз и проверь, есть ли нужный отчёт в списке. В записи об обновлении Garmin указывает сам способ доступа, а срок хранения отчётов в ней не назван. <a href="#source-5">[5]</a> <a href="#source-6">[6]</a></p>
+<p>Общая справка Garmin по утреннему отчёту описывает поведение, при котором закрытый отчёт в этот день уже не открыть. Для Forerunner 970 учитывай примечание к обновлению: сначала проверь центр уведомлений. С другой моделью проверь её руководство и версию прошивки. Если нужной сводки там нет, данные сна можно посмотреть через виджет сна или в Garmin Connect после синхронизации. <a href="#source-4">[4]</a> <a href="#source-6">[6]</a> <a href="#source-7">[7]</a></p>
+
+  <h2>Как подстроить время под свой день</h2>
+  <p>Представь, что в будни встаёшь в 06:30, а в выходные — в 08:00. У Forerunner 970 расписание сна позволяет задать группы дней и время подъёма и отбоя для каждой. Если отчёты привязаны к прежнему распорядку, проверь обе границы. Утренний ориентируется на обычный подъём, вечерний — на начало сна. <a href="#source-1">[1]</a> <a href="#source-3">[3]</a> <a href="#source-4">[4]</a></p>
+<ol><li><b>Проверь, что оба отчёта включены.</b> На циферблате удерживай среднюю левую кнопку. Открой «Настройки часов» → «Уведомления и оповещения» → «Настройки отчета». Выбери нужный отчёт и проверь «Показать отчет». <a href="#source-1">[1]</a> <a href="#source-3">[3]</a></li><li><b>Настрой расписание сна.</b> Открой «Настройки часов» → «Режимы фокусировки» → «Сон» → «Расписание». Задай время отбоя и подъёма отдельно для будней и выходных, если режим различается. <a href="#source-4">[4]</a></li><li><b>Поставь полезное время для вечерней сводки.</b> В пункте «Запланировать отчет» выбери подходящий интервал до начала сна. Если хочешь успеть посмотреть завтрашнюю погоду и приготовить экипировку, оставь себе на это время. <a href="#source-3">[3]</a></li><li><b>Передвинь главные карточки вверх.</b> В «Редактировать отчет» выбери нужные данные и порядок. Утром начни с сна, если он влияет на решение о тренировке. Вечером можно поставить выше завтрашнее занятие или погоду. <a href="#source-1">[1]</a> <a href="#source-3">[3]</a></li></ol>
+
+  <h2>Если в карточке прочерк</h2>
+  <p>Сначала выясни, пропал отчёт целиком или пусто одно поле. Когда сводка есть, а вместо погоды стоят прочерки, Garmin объясняет их отсутствием данных. Если так выглядит карточка сна, открой ночную запись на часах или в Garmin Connect после синхронизации. Если сна нет и там, начни с проверки того, была ли записана ночь. Перестановка карточек меняет вид отчёта, а данные в них приходят из соответствующих функций Garmin. <a href="#source-1">[1]</a> <a href="#source-4">[4]</a> <a href="#source-7">[7]</a></p>
+<p>В утренний отчёт Forerunner 970 можно добавить собственный текст через настройки ежедневных сообщений. Например, напоминание «возьми вторую бутылку». Такой текст вводишь ты сам. <a href="#source-1">[1]</a></p>
+
+  <h2>Связь с другими метриками</h2>
+  <ul>
+    <li><a href="/garmin/hrv-status">Статус ВСР</a></li>
+    <li><a href="/garmin/sleep-coach">Sleep Coach</a></li>
+  </ul>
+  <h2>Частые вопросы</h2>
+  <p><b>Как снова открыть утренний отчёт Garmin на Forerunner 970?</b><br>Garmin добавил отчёты в центр уведомлений в версии 15.16. С циферблата проведи вниз и проверь список. Срок, в течение которого отчёт там доступен, в записи об обновлении не указан. <a href="#source-5">[5]</a> <a href="#source-6">[6]</a></p>
+  <p><b>Как изменить время утреннего отчёта Garmin?</b><br>Открой «Настройки часов» → «Режимы фокусировки» → «Сон» → «Расписание» и проверь время подъёма. На Forerunner 970 можно задать время подъёма для разных групп дней. Руководство связывает появление утреннего отчёта с обычным подъёмом. <a href="#source-1">[1]</a> <a href="#source-4">[4]</a></p>
+  <p><b>Можно ли перенести вечерний отчёт Garmin раньше?</b><br>Да, на Forerunner 970 пункт «Запланировать отчет» задаёт интервал между показом вечернего отчёта и началом сна. Проверь также время отбоя в расписании сна. <a href="#source-3">[3]</a> <a href="#source-4">[4]</a></p>
+  <p><b>Почему в отчёте Garmin вместо погоды прочерки?</b><br>Справка Garmin указывает, что прочерки появляются при отсутствии данных. Если отчёт открылся, но пусто одно поле, начни с проверки данных этой карточки. <a href="#source-7">[7]</a></p>
+
+  <h2>Коротко</h2>
+  <p>На Forerunner 970 проверь расписание сна, если отчёт появляется в неудобное время. Если пропустил показ, открой центр уведомлений. Когда вместо цифры прочерк, ищи исходные данные соответствующей карточки.</p>
+
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="source-1">Forerunner 970, «Утренний отчет». Время, состав и настройка утреннего отчёта. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-4D26FDDC-63BD-4910-95B8-98937FEC2545.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-2">Forerunner 970, «Вечерний отчет». Содержание вечернего отчёта. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-4F0239D5-32FF-4E79-8828-4617A6C0C23F.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-3">Forerunner 970, «Настройка вечернего отчета». Включение, порядок карточек и интервал до сна. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-9144B94C-458F-42CC-8003-D0D79E776F57.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-4">Forerunner 970, «Отслеживание сна». Расписание и просмотр записи сна. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-70D41BFB-2BB2-4933-BF95-47FF63140112.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-5">Forerunner 970, «Просмотр уведомлений». Как открыть центр уведомлений. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-E33A342A-6C7F-4D5D-8143-0516942A8610.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-6">Garmin, выпуск прошивки Forerunner 970 15.16. Доступ к отчётам из центра уведомлений. <a href="https://forums.garmin.com/sports-fitness/running-multisport/f/forerunner-970/425666/forerunner-970---software-version-15-16---100" rel="nofollow noopener" target="_blank">forums.garmin.com</a></li>
+    <li id="source-7">Справка Garmin, Using the Morning Report. Поведение утреннего отчёта и прочерки при отсутствии данных. <a href="https://support.garmin.com/en-IN/?faq=6LL2ZOEJry3z69WKK9Ymd9" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+  </ol>
+
+  <p class="note">Серия разборов «Метрики Garmin» по первоисточникам. Физкульт не связан с Garmin. Названия продуктов и технологий принадлежат их владельцам.</p>
+
+  <div class="cta">
+    <div class="kicker">Подключи Garmin к fizkult.ai</div>
+    <h2>Свяжи данные ночи с тренировками</h2>
+    <p>Быстрая сводка помогает сориентироваться. Когда захочешь вернуться к подробностям занятий, открой их записи.</p>
+    <p>Физкульт читает записи с Garmin и разбирает тренировки в Telegram. Подключи часы, чтобы начать.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_garmin_morning_evening_report">Подключить часы в Telegram →</a>
+  </div>
+
+  <a class="back" href="/garmin/">← Разборы метрик Garmin</a>
+  <a class="back" href="/" style="margin-left:18px">На главную</a>
+</div>
+</body>
+</html>
