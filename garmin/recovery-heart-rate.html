@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Восстановление пульса Garmin: что значит число через две минуты</title>
+<meta name="description" content="Как Garmin считает Recovery Heart Rate, где запустить замер на часах и как сравнивать падение пульса после тренировок.">
+<link rel="canonical" href="https://fizkult.ai/garmin/recovery-heart-rate">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/recovery-heart-rate">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/recovery-heart-rate">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/recovery-heart-rate">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Физкульт">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Восстановление пульса Garmin: что значит число через две минуты">
+<meta property="og:description" content="Как Garmin считает Recovery Heart Rate, где запустить замер на часах и как сравнивать падение пульса после тренировок.">
+<meta property="og:url" content="https://fizkult.ai/garmin/recovery-heart-rate">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Физкульт — личный тренер в Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Восстановление пульса Garmin: что значит число через две минуты">
+<meta name="twitter:description" content="Как Garmin считает Recovery Heart Rate, где запустить замер на часах и как сравнивать падение пульса после тренировок.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .dl { display:inline-flex; align-items:center; gap:10px; margin:0 0 32px; padding:12px 18px;
+    background:var(--panel); border:1.5px solid var(--line); text-decoration:none; color:var(--ink);
+    font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; font-weight:500; }
+  .dl:hover { background:var(--ink); color:var(--bg); }
+  .dl span { color:var(--muted); }
+  .dl:hover span { color:var(--bg); }
+  .tcap { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    text-transform:uppercase; margin:28px 0 8px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:440px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  blockquote { margin:24px 0; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); }
+  blockquote p { margin:0 0 10px; font-size:16px; }
+  blockquote cite { font-style:normal; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .src li { margin-bottom:10px; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Восстановление пульса Garmin: что значит число через две минуты",
+      "description": "Как Garmin считает Recovery Heart Rate, где запустить замер на часах и как сравнивать падение пульса после тренировок.",
+      "inLanguage": "ru",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "mainEntityOfPage": "https://fizkult.ai/garmin/recovery-heart-rate",
+      "image": "https://fizkult.ai/assets/og/og-share-v2.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "about": [
+        "Восстановление пульса",
+        "Garmin"
+      ],
+      "citation": [
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-4A13852E-C46C-47A7-B552-F6CF50E526EE.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-996CC115-E86F-4FA9-8C13-1405A9A7485F.html",
+        "https://support.garmin.com/en-ZA/?faq=3HTTUrSoRF51m8vGUtMhY9&identifier=886785&tab=topics",
+        "https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-GB/GUID-4A13852E-C46C-47A7-B552-F6CF50E526EE.html",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3761860/",
+        "https://www.nejm.org/doi/full/10.1056/NEJM199910283411804",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-DAC27D10-886A-4EA8-8339-674479E9574A.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-GB/GUID-9282196F-D969-404D-B678-F48A13D8D0CB.html"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Физкульт",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Разборы метрик Garmin",
+          "item": "https://fizkult.ai/garmin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Восстановление пульса",
+          "item": "https://fizkult.ai/garmin/recovery-heart-rate"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Что означает Recovery Heart Rate 46 уд/мин?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "За две минуты после остановки пульс снизился на 46 уд/мин. Например, со 162 до 116. [1]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Почему Garmin не показал восстановление пульса?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Проверь, есть ли функция на твоей модели и доступна ли она для выбранного занятия. На часах с соответствующим пунктом выбери его до сохранения, на других совместимых моделях дождись двух минут после остановки. Сохранение сразу или режим «Завершить позже» могут оставить занятие без показателя. [1][2][3]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Есть ли у Garmin замер через одну минуту?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Функция Recovery Heart Rate в руководствах Garmin для Forerunner 970 и fēnix 8 описана как разница через две минуты. В исследованиях встречаются иные интервалы, например одна минута в работе Cole и коллег. Эти числа надо читать в рамках их протоколов. [1][4][6]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли идти пешком во время замера?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Garmin рекомендует на две минуты прекратить движение. Если один раз ты шёл, а другой ждал без движения, относись к ним как к разным условиям, даже если часы показали результат в обоих случаях. [1][5]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Это то же самое, что время восстановления?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Recovery Heart Rate показывает, на сколько ударов в минуту успел снизиться пульс. Recovery Time показывает оценку времени до следующей тяжёлой тренировки. [1][7]"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Разборы · Метрики Garmin</div>
+    <div class="ends">
+      <a class="lang" href="/en/garmin/recovery-heart-rate" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+      <a class="home" href="/" aria-label="На главную">FIZKULT.AI</a>
+    </div>
+  </div>
+
+  <h1>Восстановление пульса Garmin: что значит число через две минуты</h1>
+
+  <p class="lead">В конце пробежки часы показали 162 уд/мин. Через две минуты — 116. В поле <b>Recovery Heart Rate</b> ты увидишь 46 уд/мин: столько пульс сбавил с момента остановки. Если в другой день закончишь запись после заминки, отсчёт может начаться с более низкого пульса. Вот почему сравнение начинается с вопроса: в какой момент ты нажал «стоп»?</p>
+
+  <a class="dl" href="/garmin/recovery-heart-rate.pdf">Скачать разбор в PDF <span>· 5 полос</span></a>
+
+  <h2>Что сказано прямо</h2>
+  <blockquote><p>«Частота пульса восстановления — это разница между частотой пульса при выполнении упражнения и частотой пульса через две минуты после его прекращения».</p><cite>Garmin, руководство Forerunner 970 <a href="#source-1">[1]</a></cite></blockquote><p>На практике нужны два значения: пульс в конце записи и пульс через две минуты после остановки. Из первого Garmin вычитает второе. В руководстве Forerunner 970 часы могут читать пульс с запястья или с совместимого нагрудного датчика. <a href="#source-1">[1]</a><a href="#source-2">[2]</a></p>
+
+  <h2>Почему после заминки число может быть меньше</h2>
+  <p>Представь две пробежки. В обоих случаях через две минуты после остановки записи пульс 116 уд/мин. В первой ты нажал «стоп» с пульсом 162, во второй сделал заминку и остановил запись при 132. Второе число меньше на 30 уд/мин ровно потому, что отсчёт начался с пульса на 30 уд/мин ниже. По такому сравнению нельзя понять, как изменилось восстановление после одинаковой нагрузки.</p><div class="scroll"><table><thead><tr><th scope="col">Когда остановил запись</th><th scope="col">Пульс на остановке</th><th scope="col">Пульс через 2 мин</th><th scope="col">Разница</th></tr></thead><tbody><tr><td>После рабочего отрезка</td><td>162 уд/мин</td><td>116 уд/мин</td><td>46 уд/мин</td></tr><tr><td>После заминки</td><td>132 уд/мин</td><td>116 уд/мин</td><td>16 уд/мин</td></tr></tbody></table></div><p>Это пример арифметики. Заминку сохраняй как часть тренировки, если она есть в плане. Если всегда меряешь после неё, сравнивай результаты, снятые в той же точке.</p>
+
+  <h2>Где смотреть на часах и в Garmin Connect</h2>
+  <p>На Forerunner 970 нажми верхнюю правую кнопку, чтобы остановить запись. Перед сохранением выбери «Частота пульса восстановления» и дождись результата по таймеру. Garmin советует на время замера прекратить движение. <a href="#source-1">[1]</a><a href="#source-2">[2]</a></p><p>На некоторых моделях пункта в меню нет. Поддержка Garmin указывает другой путь для таких часов: остановить запись и выждать две минуты перед сохранением. Если сохранить сразу или выбрать «Завершить позже» (Resume Later), показателя может не быть. Для Forerunner 265 в справке Garmin Connect описан раздел «Статистика» → «Пульс» в карточке занятия. Для других моделей начинай с инструкции к своим часам. <a href="#source-3">[3]</a></p><p>Руководства Forerunner 970 и fēnix 8 отдельно называют йогу примером занятий, для которых часы не рассчитывают показатель. По этой оговорке нельзя составить полный список профилей для всех моделей. <a href="#source-1">[1]</a><a href="#source-4">[4]</a></p>
+
+  <h2>Почему важны движение и положение тела</h2>
+  <p>Как только нагрузка заканчивается, пульс меняется вместе с тем, сколько работы ещё делают мышцы и как нервная система управляет сердцем. В опыте с нагрузкой на велоэргометре пульс за первую минуту в положении лёжа снижался сильнее, чем сидя. Если участники продолжали крутить педали, он снижался слабее, чем когда они оставались сидеть без движения. Исследователи сравнивали конкретные условия велотеста. Для пробежки вывод практический: повторяй привычное положение и учитывай ходьбу в первые две минуты. Garmin советует прекратить движение, но в руководстве 970 не задаёт позу, в которой нужно ждать. <a href="#source-1">[1]</a><a href="#source-5">[5]</a></p>
+
+  <h2>Что проверить на следующей пробежке</h2>
+  <ol><li>Выбери занятие, которое и так повторяется, например ровную пробежку по знакомому маршруту. Старайся завершать её с сопоставимым усилием. Абсолютно одинаковый темп не нужен.</li><li>Останавливай запись на одном и том же этапе занятия. По возможности оставь тот же датчик, так же проведи две минуты после остановки и пользуйся тем же способом замера на часах. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a><a href="#source-5">[5]</a></li><li>Запиши оба числа, если их видишь, и отдельно пометь, была ли заминка до остановки или движение после. Если в контролируемых условиях картина повторяется, сравнивай её с привычными для тебя значениями. Один необычный результат сначала проверь по обстоятельствам финиша.</li></ol>
+
+  <h2>Три метрики, три разных вопроса</h2>
+  <div class="scroll"><table><thead><tr><th scope="col">Показатель</th><th scope="col">Что показывает</th><th scope="col">В чём измеряется</th></tr></thead><tbody><tr><td>Recovery Heart Rate</td><td>На сколько снизился пульс за две минуты после остановки. <a href="#source-1">[1]</a></td><td>Удары в минуту</td></tr><tr><td>Recovery Time</td><td>Сколько времени, по оценке Garmin, осталось до следующей тяжёлой тренировки. <a href="#source-7">[7]</a></td><td>Время</td></tr><tr><td>HRV Status</td><td>Как средняя ночная вариабельность пульса за семь дней соотносится с личным диапазоном. <a href="#source-8">[8]</a></td><td>ВСР в миллисекундах и статус</td></tr></tbody></table></div><p>Вариабельность пульса показывает, насколько меняются интервалы между соседними ударами сердца. Recovery Heart Rate сравнивает частоту пульса в двух точках. Можно увидеть заметное падение пульса после финиша и одновременно получить длинную оценку времени восстановления: у этих чисел разные задачи. <a href="#source-1">[1]</a><a href="#source-7">[7]</a><a href="#source-8">[8]</a></p>
+
+  <h2>Связь с другими метриками</h2>
+  <ul>
+    <li><a href="/garmin/recovery-time">Время восстановления</a></li>
+    <li><a href="/garmin/chest-strap">Нагрудные датчики</a></li>
+  </ul>
+  <h2>Частые вопросы</h2>
+  <p><b>Что означает Recovery Heart Rate 46 уд/мин?</b><br>За две минуты после остановки пульс снизился на 46 уд/мин. Например, со 162 до 116. <a href="#source-1">[1]</a></p>
+  <p><b>Почему Garmin не показал восстановление пульса?</b><br>Проверь, есть ли функция на твоей модели и доступна ли она для выбранного занятия. На часах с соответствующим пунктом выбери его до сохранения, на других совместимых моделях дождись двух минут после остановки. Сохранение сразу или режим «Завершить позже» могут оставить занятие без показателя. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a></p>
+  <p><b>Есть ли у Garmin замер через одну минуту?</b><br>Функция Recovery Heart Rate в руководствах Garmin для Forerunner 970 и fēnix 8 описана как разница через две минуты. В исследованиях встречаются иные интервалы, например одна минута в работе Cole и коллег. Эти числа надо читать в рамках их протоколов. <a href="#source-1">[1]</a><a href="#source-4">[4]</a><a href="#source-6">[6]</a></p>
+  <p><b>Можно ли идти пешком во время замера?</b><br>Garmin рекомендует на две минуты прекратить движение. Если один раз ты шёл, а другой ждал без движения, относись к ним как к разным условиям, даже если часы показали результат в обоих случаях. <a href="#source-1">[1]</a><a href="#source-5">[5]</a></p>
+  <p><b>Это то же самое, что время восстановления?</b><br>Recovery Heart Rate показывает, на сколько ударов в минуту успел снизиться пульс. Recovery Time показывает оценку времени до следующей тяжёлой тренировки. <a href="#source-1">[1]</a><a href="#source-7">[7]</a></p>
+
+  <h2>Коротко</h2>
+  <p>Recovery Heart Rate Garmin — разница между пульсом на остановке и через две минуты. Чтобы увидеть изменения от тренировки к тренировке, повторяй условия финиша и смотри на оба исходных числа. На часах с пунктом «Частота пульса восстановления» открой его до сохранения занятия. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a></p>
+
+  <h2>Где проходит граница</h2>
+  <p>В клинической работе Cole и коллег снижение пульса измеряли от пикового значения через одну минуту. Участники проходили нагрузочную пробу на дорожке и продолжали идти по заданному протоколу. Численные пороги такого теста нельзя переносить на двухминутную разницу Garmin после обычной тренировки. Часы помогают описать, как менялся пульс в этом замере. Оценивать симптомы и назначать обследование — задача врача. <a href="#source-1">[1]</a><a href="#source-6">[6]</a></p>
+
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="source-1">Garmin Forerunner 970, «Частота пульса восстановления». Два значения пульса, совместимые датчики, совет прекратить движение и пример с йогой. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-4A13852E-C46C-47A7-B552-F6CF50E526EE.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-2">Garmin Forerunner 970, «Остановка занятия». Точное название пункта, кнопка остановки и ожидание результата. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-996CC115-E86F-4FA9-8C13-1405A9A7485F.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-3">Garmin Support, Recovery Heart Rate Feature on Garmin Watches. Ожидание до сохранения на моделях без пункта меню, пропуск замера и статистика занятия. <a href="https://support.garmin.com/en-ZA/?faq=3HTTUrSoRF51m8vGUtMhY9&amp;identifier=886785&amp;tab=topics" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-4">Garmin fēnix 8, Recovery Heart Rate. Двухминутный замер, совет по движению и пример с йогой для другой линейки. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-GB/GUID-4A13852E-C46C-47A7-B552-F6CF50E526EE.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-5">Barak и соавт., Journal of Sports Science and Medicine, 2011. Первичное исследование положения тела и движения после субмаксимальной работы на велоэргометре. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3761860/" rel="nofollow noopener" target="_blank">pmc.ncbi.nlm.nih.gov</a></li>
+    <li id="source-6">Cole и соавт., New England Journal of Medicine, 1999. Одноминутный клинический протокол с заданной ходьбой на дорожке. <a href="https://www.nejm.org/doi/full/10.1056/NEJM199910283411804" rel="nofollow noopener" target="_blank">www.nejm.org</a></li>
+    <li id="source-7">Garmin Forerunner 970, Recovery Time. Определение времени до следующей тяжёлой тренировки. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-DAC27D10-886A-4EA8-8339-674479E9574A.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-8">Garmin Forerunner 970, Heart Rate Variability Status. Ночные измерения ВСР, семидневное среднее и личный диапазон. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-GB/GUID-9282196F-D969-404D-B678-F48A13D8D0CB.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+  </ol>
+
+  <p class="note">Серия разборов «Метрики Garmin» по первоисточникам. Физкульт не связан с Garmin. Названия продуктов и технологий принадлежат их владельцам.</p>
+
+  <div class="cta">
+    <div class="kicker">Подключи Garmin к fizkult.ai</div>
+    <h2>Начни с пульса в конце занятия</h2>
+    <p>После следующей знакомой пробежки посмотри на пульс при остановке и через две минуты. Два исходных числа помогут понять, откуда взялась разница.</p>
+    <p>Физкульт читает записи с Garmin и разбирает тренировки в Telegram. Подключи часы, чтобы начать.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_garmin_recovery_heart_rate">Подключить часы в Telegram →</a>
+  </div>
+
+  <a class="back" href="/garmin/">← Разборы метрик Garmin</a>
+  <a class="back" href="/" style="margin-left:18px">На главную</a>
+</div>
+</body>
+</html>

@@ -18,6 +18,8 @@
   3. каждая цена из SoftwareApplication встречается на самой странице;
   4. карта сайта и страницы сходятся: всё из `sitemap.xml` отвечает сама за
      себя `canonical`, ничего закрытого `noindex` в карте нет.
+  5. у каждой статьи Garmin есть Article, BreadcrumbList и две языковые
+     версии в карте сайта. Оглавления и llms.txt включают все статьи.
 
 Выход 0 — сходится. Выход 1 — расхождение, каждое названо поимённо.
 """
@@ -75,6 +77,10 @@ SITEMAP_FILES = {
     "https://fizkult.ai/garmin/training-load": "garmin/training-load.html",
     "https://fizkult.ai/garmin/race-predictor": "garmin/race-predictor.html",
     "https://fizkult.ai/garmin/lactate-threshold": "garmin/lactate-threshold.html",
+    "https://fizkult.ai/garmin/recovery-heart-rate": "garmin/recovery-heart-rate.html",
+    "https://fizkult.ai/garmin/swolf": "garmin/swolf.html",
+    "https://fizkult.ai/garmin/intensity-minutes": "garmin/intensity-minutes.html",
+    "https://fizkult.ai/garmin/daily-suggested-workouts": "garmin/daily-suggested-workouts.html",
     "https://fizkult.ai/garmin/pacepro": "garmin/pacepro.html",
     "https://fizkult.ai/garmin/critical-swim-speed": "garmin/critical-swim-speed.html",
     "https://fizkult.ai/garmin/cycling-ability": "garmin/cycling-ability.html",
@@ -106,6 +112,10 @@ SITEMAP_FILES = {
     "https://fizkult.ai/en/garmin/training-load": "en/garmin/training-load.html",
     "https://fizkult.ai/en/garmin/race-predictor": "en/garmin/race-predictor.html",
     "https://fizkult.ai/en/garmin/lactate-threshold": "en/garmin/lactate-threshold.html",
+    "https://fizkult.ai/en/garmin/recovery-heart-rate": "en/garmin/recovery-heart-rate.html",
+    "https://fizkult.ai/en/garmin/swolf": "en/garmin/swolf.html",
+    "https://fizkult.ai/en/garmin/intensity-minutes": "en/garmin/intensity-minutes.html",
+    "https://fizkult.ai/en/garmin/daily-suggested-workouts": "en/garmin/daily-suggested-workouts.html",
     "https://fizkult.ai/en/garmin/pacepro": "en/garmin/pacepro.html",
     "https://fizkult.ai/en/garmin/critical-swim-speed": "en/garmin/critical-swim-speed.html",
     "https://fizkult.ai/en/garmin/cycling-ability": "en/garmin/cycling-ability.html",
@@ -228,6 +238,55 @@ def on_page(price: str, text: str) -> bool:
     return any(f in text for f in forms)
 
 
+
+def check_garmin_catalog(sitemap, problems: list[str]) -> None:
+    domain = "https://fizkult.ai"
+    namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+    alternate = "{http://www.w3.org/1999/xhtml}link"
+    sitemap_links = {
+        entry.findtext(f"{namespace}loc"): {
+            link.get("hreflang"): link.get("href") for link in entry.findall(alternate)
+        }
+        for entry in sitemap.findall(f"{namespace}url")
+    }
+    llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
+
+    for lang, route in (("ru", "/garmin/"), ("en", "/en/garmin/")):
+        folder = ROOT / route.lstrip("/")
+        hub = (folder / "index.html").read_text(encoding="utf-8")
+        hub_links = [
+            domain + url
+            for url in re.findall(r'<h2><a href="(/(?:en/)?garmin/[^/"]+)">', hub)
+        ]
+        collection = next((n for n in nodes(hub) if n.get("@type") == "CollectionPage"), {})
+        hub_articles = [item.get("url") for item in collection.get("hasPart", [])]
+        expected_hub_urls = set()
+        for page in sorted(folder.glob("*.html")):
+            if page.name == "index.html":
+                continue
+            url = domain + route + page.stem
+            expected_hub_urls.add(url)
+            alternate_ru = domain + "/garmin/" + page.stem
+            alternate_en = domain + "/en/garmin/" + page.stem
+            expected = {"ru": alternate_ru, "en": alternate_en, "x-default": alternate_ru}
+            if sitemap_links.get(url) != expected or not all(link in sitemap_links for link in expected.values()):
+                problems.append(f"{url}: в sitemap нет взаимных языковых ссылок")
+            if llms.count(f"]({url})") != 1:
+                problems.append(f"{url}: в llms.txt нужна одна ссылка на статью")
+            graph = {n.get("@type"): n for n in nodes(page.read_text(encoding="utf-8"))}
+            article = graph.get("Article", {})
+            entity = article.get("mainEntityOfPage")
+            if isinstance(entity, dict):
+                entity = entity.get("@id")
+            if article.get("inLanguage") != lang or entity != url:
+                problems.append(f"{url}: в Article расходятся адрес или язык")
+            crumbs = graph.get("BreadcrumbList", {}).get("itemListElement", [])
+            if not crumbs or crumbs[-1].get("item") != url:
+                problems.append(f"{url}: в BreadcrumbList нет адреса статьи")
+        if hub_articles != hub_links or len(hub_links) != len(expected_hub_urls) or set(hub_links) != expected_hub_urls:
+            problems.append(f"{route}: карточки и разметка оглавления должны перечислять все статьи в одном порядке")
+
+
 def main() -> int:
     problems: list[str] = []
 
@@ -276,6 +335,7 @@ def main() -> int:
             problems.append(f"{rel}: нет разметки SoftwareApplication с ценами")
 
     sitemap = ET.parse(ROOT / "sitemap.xml").getroot()
+    check_garmin_catalog(sitemap, problems)
     ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
     listed = [u.findtext(f"{ns}loc") for u in sitemap.findall(f"{ns}url")]
 

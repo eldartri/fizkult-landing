@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garmin Daily Suggested Workouts — why today’s session changed</title>
+<meta name="description" content="How Garmin Daily Suggested Workouts updates your session, where to find a missing suggestion, and how to choose between DSW, Garmin Coach and your own plan.">
+<link rel="canonical" href="https://fizkult.ai/en/garmin/daily-suggested-workouts">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/daily-suggested-workouts">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/daily-suggested-workouts">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/daily-suggested-workouts">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fizkult">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Garmin Daily Suggested Workouts — why today’s session changed">
+<meta property="og:description" content="How Garmin Daily Suggested Workouts updates your session, where to find a missing suggestion, and how to choose between DSW, Garmin Coach and your own plan.">
+<meta property="og:url" content="https://fizkult.ai/en/garmin/daily-suggested-workouts">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fizkult — a personal coach in Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Garmin Daily Suggested Workouts — why today’s session changed">
+<meta name="twitter:description" content="How Garmin Daily Suggested Workouts updates your session, where to find a missing suggestion, and how to choose between DSW, Garmin Coach and your own plan.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .dl { display:inline-flex; align-items:center; gap:10px; margin:0 0 32px; padding:12px 18px;
+    background:var(--panel); border:1.5px solid var(--line); text-decoration:none; color:var(--ink);
+    font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; font-weight:500; }
+  .dl:hover { background:var(--ink); color:var(--bg); }
+  .dl span { color:var(--muted); }
+  .dl:hover span { color:var(--bg); }
+  .tcap { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    text-transform:uppercase; margin:28px 0 8px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:440px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  blockquote { margin:24px 0; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); }
+  blockquote p { margin:0 0 10px; font-size:16px; }
+  blockquote cite { font-style:normal; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .src li { margin-bottom:10px; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Garmin Daily Suggested Workouts — why today’s session changed",
+      "description": "How Garmin Daily Suggested Workouts updates your session, where to find a missing suggestion, and how to choose between DSW, Garmin Coach and your own plan.",
+      "inLanguage": "en",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "mainEntityOfPage": "https://fizkult.ai/en/garmin/daily-suggested-workouts",
+      "image": "https://fizkult.ai/assets/og/og-share-en-v2.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Fizkult",
+        "url": "https://fizkult.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Fizkult",
+        "url": "https://fizkult.ai/"
+      },
+      "about": [
+        "Daily Suggested Workouts",
+        "Garmin"
+      ],
+      "citation": [
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-542FB2A1-D6D2-4C77-8573-65E87182BFAD.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-DF6FE8CB-4039-4BC9-B040-E310A4BDA966.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-71798B16-A9A9-4D0F-BF64-50DD65AFC0D5.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-3A791586-B59F-4B37-B9C5-5A41F8C6BE0B/EN-US/GUID-1F857C7A-31A2-46AF-A639-2C3F5ECC3AF1.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-17DE938E-466A-4746-BDBF-7A6FC1B3A32C/EN-US/GUID-AFECC098-0B34-4913-9944-66E8DAF64039.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-3E971364-A756-4057-B22D-C41250B2A82B.html"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Fizkult",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Garmin metric explainers",
+          "item": "https://fizkult.ai/en/garmin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Daily Suggested Workouts",
+          "item": "https://fizkult.ai/en/garmin/daily-suggested-workouts"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why did my Garmin suggested workout change overnight?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The suggestion updates as training habits, recovery time and estimated VO2 max change. Reopen the workout before you start, even if you saw it in the weekly preview. The change alone does not tell you which input mattered most."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where are Daily Suggested Workouts on a Forerunner 970?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open a running or cycling activity and go to Training → Workout Library → Daily Suggestions. You can turn on Workout Prompt in the settings of a selected suggestion."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can my running VO2 max unlock cycling suggestions on the Forerunner 970?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The watch needs a VO2 max estimate for the activity you selected. It keeps separate running and cycling estimates. Garmin lists heart rate data and a compatible power meter for the cycling estimate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use Garmin Daily Suggested Workouts to prepare for a race?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On the Forerunner 970, add the event to Garmin Connect and sync the watch. With a VO2 max estimate, the watch can suggest training for a running or cycling event. Use the primary race glance to see which event is selected."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is Daily Suggested Workouts different from Garmin Coach?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A daily suggestion offers a session and can update with new data. Garmin Coach is an adaptive training plan you start in Garmin Connect for a goal. On the Forerunner 970, following another training plan can hide the daily suggestion."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Explainers · Garmin metrics</div>
+    <div class="ends">
+      <a class="home" href="/" aria-label="Home">FIZKULT.AI</a>
+      <a class="lang" href="/garmin/daily-suggested-workouts" hreflang="ru" lang="ru" aria-label="Переключиться на русский">RU</a>
+    </div>
+  </div>
+
+  <h1>Garmin Daily Suggested Workouts — why today’s session changed</h1>
+
+  <p class="lead">On Sunday, your watch showed intervals for Tuesday. Monday’s club run turned into a hard session, and on Tuesday Garmin offers an easy run. Which should you do? <b>Daily Suggested Workouts</b> can update as your data changes. Open today’s session and check how it fits the training you’ve already done and the sessions still ahead.</p>
+
+  <a class="dl" href="/en/garmin/daily-suggested-workouts.pdf">Download as PDF <span>· 4 pages</span></a>
+
+  <h2>Why Tuesday looks different</h2>
+  <blockquote><p>The suggested workout updates automatically to changes in training habits, recovery time, and VO2 max.</p><cite>Garmin Forerunner 970 owner’s manual. <a href="#source-1">[1]</a></cite></blockquote><p><b>Daily Suggested Workouts (DSW)</b> offers sessions on compatible Garmin devices. You can preview the steps and then start the workout. On the Forerunner 970, <b>More Suggestions</b> shows sessions for the coming week. That’s useful for figuring out where a long run might fit. Open the session again before you head out. <a href="#source-1">[1]</a></p><p>In the club run example, the harder session could have changed Garmin’s recovery estimate. You can see the new recommendation on the watch. The manual names several inputs that can change a suggestion, and the workout screen gives no breakdown of how much each input mattered. <a href="#source-1">[1]</a></p>
+
+  <h2>What Garmin needs to suggest a workout</h2>
+  <p>The Forerunner 970 needs a VO2 max estimate for the activity you open. It keeps separate estimates for running and cycling. If you already have a running estimate but only see suggestions when you run, check for a cycling estimate. Garmin’s instructions for getting a cycling estimate call for heart rate data and a compatible power meter. <a href="#source-1">[1]</a><a href="#source-6">[6]</a></p><p class="tcap">What to check on three Garmin devices</p><div class="scroll"><table><thead><tr><th>Device</th><th>What Garmin documents</th><th>What to check first</th></tr></thead><tbody><tr><td>Forerunner 55</td><td>Running suggestions once you have a VO2 max estimate. <a href="#source-4">[4]</a></td><td>Open a run activity and check whether your estimate is available.</td></tr><tr><td>Forerunner 970</td><td>Run and bike suggestions with a VO2 max estimate for the selected activity. <a href="#source-1">[1]</a><a href="#source-6">[6]</a></td><td>Check the activity profile and its own estimate.</td></tr><tr><td>Edge 540</td><td>One week of riding with heart rate and power to get suggestions. <a href="#source-5">[5]</a></td><td>Open recent rides and check both fields.</td></tr></tbody></table></div><p>Use the one-week requirement when troubleshooting an Edge 540. On the Forerunner 970, start with the estimate for your sport. <a href="#source-1">[1]</a><a href="#source-5">[5]</a></p>
+
+  <h2>A race in the calendar, Garmin Coach and your own plan</h2>
+  <p>On the Forerunner 970, add a run or bike event to Garmin Connect and sync your watch. Daily suggestions can then help you prepare for the event. If you have several races in the calendar, open the primary race glance and check which one the watch is counting down to. <a href="#source-2">[2]</a></p><p><b>Garmin Coach</b> starts separately. In Garmin Connect, you choose a plan for your goal and answer a few questions. The plan can adapt to your fitness, schedule preferences and race date. A Garmin Coach glance appears on the watch when you start a plan. According to the 970 manual, the daily suggestion can be absent on a scheduled rest day or while you’re following another training plan. <a href="#source-1">[1]</a><a href="#source-3">[3]</a></p><p>If you or your coach wrote a schedule, preserve the purpose of the key sessions. Say you have a tempo run on Wednesday and Garmin suggests intervals on Tuesday. Those sessions may each be doable on their own. Back to back, they can leave you flat for Wednesday. Keep Tuesday easy as planned. The daily suggestion earns its place where you have room to choose.</p>
+
+  <h2>How to decide what to do today</h2>
+  <ol><li><b>Open the workout and read its steps.</b> On the Forerunner 970, select a running or cycling activity, press the lower-left button and choose the suggestion. Scroll to see the steps and estimated benefit. Check the duration, work intervals and recoveries before selecting Do Workout. <a href="#source-1">[1]</a></li><li><b>Look at the hard sessions on either side of today.</b> Suppose the watch offers 40 minutes easy and you have a tempo session tomorrow. If yesterday was easy, you have 40 minutes free and you feel normal, the suggestion fits. If your usual easy warm-up feels hard, shorten the outing or take the day off. Use those checks to make the suggestion fit your week.</li><li><b>Choose a target you can use on your route.</b> The Forerunner 55 lets you choose heart rate or pace. <a href="#source-4">[4]</a> On a flat route, pace gives you a simple target when it lines up with the effort you want. On an easy run with hills, heart rate and perceived effort leave room to slow down uphill. For short reps with a pace target, pick a stretch where you can hold a steady speed from start to finish.</li></ol>
+
+  <h2>When the workout stops appearing</h2>
+  <p>On the Forerunner 970, check the calendar for a scheduled rest day or another active training plan. Then open the library from the activity profile via <b>Training → Workout Library → Daily Suggestions</b>. If the workout is listed but the prompt is missing, open it and check Workout Prompt in More → Settings. <a href="#source-1">[1]</a></p><p>If the library is empty too, check the VO2 max estimate, recent activities and sensors for that sport. For cycling, start with a recent ride and confirm it has both heart rate and power. Use your device manual for the exact menu names and first-workout requirements. <a href="#source-1">[1]</a><a href="#source-4">[4]</a><a href="#source-5">[5]</a><a href="#source-6">[6]</a></p>
+
+  <h2>How it connects to other metrics</h2>
+  <ul>
+    <li><a href="/en/garmin/training-readiness">Training Readiness</a></li>
+    <li><a href="/en/garmin/training-status">Training Status</a></li>
+  </ul>
+  <h2>Frequently asked questions</h2>
+  <p><b>Why did my Garmin suggested workout change overnight?</b><br>The suggestion updates as training habits, recovery time and estimated VO2 max change. Reopen the workout before you start, even if you saw it in the weekly preview. The change alone does not tell you which input mattered most.</p>
+  <p><b>Where are Daily Suggested Workouts on a Forerunner 970?</b><br>Open a running or cycling activity and go to Training → Workout Library → Daily Suggestions. You can turn on Workout Prompt in the settings of a selected suggestion.</p>
+  <p><b>Can my running VO2 max unlock cycling suggestions on the Forerunner 970?</b><br>The watch needs a VO2 max estimate for the activity you selected. It keeps separate running and cycling estimates. Garmin lists heart rate data and a compatible power meter for the cycling estimate.</p>
+  <p><b>Can I use Garmin Daily Suggested Workouts to prepare for a race?</b><br>On the Forerunner 970, add the event to Garmin Connect and sync the watch. With a VO2 max estimate, the watch can suggest training for a running or cycling event. Use the primary race glance to see which event is selected.</p>
+  <p><b>How is Daily Suggested Workouts different from Garmin Coach?</b><br>A daily suggestion offers a session and can update with new data. Garmin Coach is an adaptive training plan you start in Garmin Connect for a goal. On the Forerunner 970, following another training plan can hide the daily suggestion.</p>
+
+  <h2>In brief</h2>
+  <p>Garmin refreshes daily suggestions as your recorded activity and estimates change. Open the current workout and read its steps before you start. If it disappears, check the calendar, prompt and required data for your model. If you’re already following a schedule, use the day’s training goal and how the week has felt to make the call.</p>
+
+  <h2>Sources</h2>
+  <ol class="src">
+    <li id="source-1">Garmin Forerunner 970, Following a Daily Suggested Workout. Updates, activity menu, weekly suggestions, rest days and other active plans. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-542FB2A1-D6D2-4C77-8573-65E87182BFAD.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-2">Garmin Forerunner 970, Training for a Race Event. Adding a running or cycling event, syncing and checking the primary race glance. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-DF6FE8CB-4039-4BC9-B040-E310A4BDA966.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-3">Garmin Forerunner 970, Garmin Coach Training Plans. Separately started adaptive plans, goals, preferences and the Garmin Coach glance. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-71798B16-A9A9-4D0F-BF64-50DD65AFC0D5.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-4">Garmin Forerunner 55, Following a Daily Suggested Workout. Running profile, VO2 max prerequisite and heart rate or pace target. <a href="https://www8.garmin.com/manuals/webhelp/GUID-3A791586-B59F-4B37-B9C5-5A41F8C6BE0B/EN-US/GUID-1F857C7A-31A2-46AF-A639-2C3F5ECC3AF1.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-5">Garmin Edge 540, Daily Suggested Workouts. One week with heart rate and power, calendar and workout menu. <a href="https://www8.garmin.com/manuals/webhelp/GUID-17DE938E-466A-4746-BDBF-7A6FC1B3A32C/EN-US/GUID-AFECC098-0B34-4913-9944-66E8DAF64039.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-6">Garmin Forerunner 970, About VO2 Max. Estimates. Separate estimates for running and cycling and their required inputs. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-3E971364-A756-4057-B22D-C41250B2A82B.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+  </ol>
+
+  <p class="note">Part of the Garmin metrics series, based on primary sources. Fizkult is not affiliated with Garmin. Product and technology names belong to their respective owners.</p>
+
+  <div class="cta">
+    <div class="kicker">Connect Garmin to fizkult.ai</div>
+    <h2>Review the run you actually did</h2>
+    <p>Put the workout Garmin suggested alongside the splits and heart rate from the run you completed.</p>
+    <p>Fizkult reads your Garmin records and reviews your training on Telegram. Connect your watch to get started.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_garmin_daily_suggested_workouts">Connect your watch on Telegram →</a>
+  </div>
+
+  <a class="back" href="/en/garmin/">← Garmin metrics explained</a>
+  <a class="back" href="/en/" style="margin-left:18px">Home</a>
+</div>
+</body>
+</html>

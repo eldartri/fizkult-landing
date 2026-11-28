@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Минуты интенсивности Garmin — почему 40 минут могут дать 60</title>
+<meta name="description" content="Как Garmin считает минуты интенсивности, когда удваивает их и почему короткое занятие или велопоездка могут дать ноль.">
+<link rel="canonical" href="https://fizkult.ai/garmin/intensity-minutes">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/intensity-minutes">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/intensity-minutes">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/intensity-minutes">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Физкульт">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Минуты интенсивности Garmin — почему 40 минут могут дать 60">
+<meta property="og:description" content="Как Garmin считает минуты интенсивности, когда удваивает их и почему короткое занятие или велопоездка могут дать ноль.">
+<meta property="og:url" content="https://fizkult.ai/garmin/intensity-minutes">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Физкульт — личный тренер в Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Минуты интенсивности Garmin — почему 40 минут могут дать 60">
+<meta name="twitter:description" content="Как Garmin считает минуты интенсивности, когда удваивает их и почему короткое занятие или велопоездка могут дать ноль.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .dl { display:inline-flex; align-items:center; gap:10px; margin:0 0 32px; padding:12px 18px;
+    background:var(--panel); border:1.5px solid var(--line); text-decoration:none; color:var(--ink);
+    font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; font-weight:500; }
+  .dl:hover { background:var(--ink); color:var(--bg); }
+  .dl span { color:var(--muted); }
+  .dl:hover span { color:var(--bg); }
+  .tcap { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    text-transform:uppercase; margin:28px 0 8px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:440px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  blockquote { margin:24px 0; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); }
+  blockquote p { margin:0 0 10px; font-size:16px; }
+  blockquote cite { font-style:normal; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .src li { margin-bottom:10px; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Минуты интенсивности Garmin — почему 40 минут могут дать 60",
+      "description": "Как Garmin считает минуты интенсивности, когда удваивает их и почему короткое занятие или велопоездка могут дать ноль.",
+      "inLanguage": "ru",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "mainEntityOfPage": "https://fizkult.ai/garmin/intensity-minutes",
+      "image": "https://fizkult.ai/assets/og/og-share-v2.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "about": [
+        "Минуты интенсивности",
+        "Garmin"
+      ],
+      "citation": [
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-63522E07-AD5E-4D2D-B680-3129A2300238.html",
+        "https://www8.garmin.com/manuals/webhelp/vivosmarthr/EN-US/GUID-63522E07-AD5E-4D2D-B680-3129A2300238.html",
+        "https://support.garmin.com/en-US/aviation/faq/pNU9nnDzzGAHmEavp9rpY8/",
+        "https://www8.garmin.com/manuals/webhelp/GUID-8674F17E-62B2-48DE-927A-251611664658/EN-US/GUID-CBB59878-650E-440C-B68C-C69FDA3478B0.html",
+        "https://www.who.int/publications/i/item/9789240014886",
+        "https://bjsm.bmj.com/content/54/24/1451",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/Forerunner_970_OM_RU-RU.pdf"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Физкульт",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Разборы метрик Garmin",
+          "item": "https://fizkult.ai/garmin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Минуты интенсивности",
+          "item": "https://fizkult.ai/garmin/intensity-minutes"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Почему 40 минут активности дали 60 минут в Garmin?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Если часы засчитали 20 минут как умеренные, а 20 как интенсивные, в недельную цель пойдёт 20 + 2 × 20 = 60. Таймер занятия по-прежнему покажет 40 минут."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Всегда ли нужно двигаться десять минут подряд?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Требование зависит от модели. У vívosmart HR/HR+ оно есть. У ряда других устройств Garmin короткие отрезки тоже могут засчитываться, если достигают нужной интенсивности."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли набрать интенсивные минуты без пульсометра?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Для удвоенных интенсивных минут Garmin нужны данные пульса. На некоторых моделях, включая Forerunner 970, умеренные минуты можно набрать по числу шагов в минуту при отключённом измерении пульса."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Что проверить, если Garmin не засчитал велосипед?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Проверь профиль занятия, наличие записи пульса и синхронизацию. Импорт из стороннего приложения сам по себе минут не даёт. Часы без десятиминутного порога могут засчитать минуты по пульсу, записанному в фоне. [3]"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Разборы · Метрики Garmin</div>
+    <div class="ends">
+      <a class="lang" href="/en/garmin/intensity-minutes" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+      <a class="home" href="/" aria-label="На главную">FIZKULT.AI</a>
+    </div>
+  </div>
+
+  <h1>Минуты интенсивности Garmin — почему 40 минут могут дать 60</h1>
+
+  <p class="lead">Ты двигался <b>40 минут</b>, а недельный счётчик Garmin прибавил <b>60</b>. В другой день после восьми минут быстрой ходьбы счётчик остался на месте. Оба результата могут следовать из правил часов. Сначала проверь, как твоя модель определяет интенсивность и требует ли десяти минут подряд. Тогда станет понятно, что именно сравнивать в Garmin Connect.</p>
+
+  <a class="dl" href="/garmin/intensity-minutes.pdf">Скачать разбор в PDF <span>· 4 полосы</span></a>
+
+  <h2>За что Garmin даёт две минуты</h2>
+  <blockquote><p>При этом время интенсивной активности удваивается.</p><cite>Руководство Forerunner 970, «Время интенсивной активности». <a href="#source-7">[7]</a></cite></blockquote><p>Garmin ведёт недельный счётчик. Каждая минута, которую часы отнесли к умеренной активности, прибавляет к цели одну. Каждая минута, которую они отнесли к интенсивной, прибавляет две. Например, <b>20 минут умеренной + 20 минут интенсивной = 60 минут в счёт цели</b>. По таймеру прошло 40. Здесь важна классификация часов, поэтому пример предполагает, что все 40 минут уже засчитаны. <a href="#source-1">[1]</a></p><p>Одинаковый итог может описывать разные недели. Три прогулки по 20 засчитанных умеренных минут дадут те же 60, что и 30 засчитанных интенсивных минут. Если сравниваешь объём занятий, открой их длительность. Если проверяешь, как идёт недельная цель активности, смотри на счётчик и разбивку по интенсивности. <a href="#source-1">[1]</a><a href="#source-7">[7]</a></p>
+
+  <h2>Как часы выбирают между умеренной и интенсивной активностью</h2>
+  <p>В руководстве Forerunner 970 Garmin описывает сравнение текущего пульса со средним пульсом в покое. Для такой оценки Garmin советует носить часы днём и ночью. При отключённом измерении пульса эта модель может засчитывать умеренную активность по числу шагов в минуту. Для интенсивных минут, которые идут за две, нужны данные пульса. <a href="#source-1">[1]</a></p><p>У некоторых устройств есть выбор способа подсчёта. Например, для vívosmart 5 в настройках Garmin Connect можно оставить стандартный алгоритм или задать пульсовую зону для умеренной активности и более высокую зону для интенсивной. Если результат изменился после смены режима или зон, запиши дату правки. Сравнивать недели по счётчику проще, когда часы считали по одним правилам. По инструкции к одной модели нельзя назначить универсальный порог в ударах в минуту для всех Garmin. <a href="#source-4">[4]</a></p>
+
+  <h2>Почему восемь минут на двух устройствах дают разный результат</h2>
+  <p>Условие «десять минут подряд» встречается у отдельных моделей. Например, оно прямо записано в руководстве vívosmart HR/HR+. В таблице совместимости Garmin у fēnix 8 десятиминутного порога нет. Сначала сверяй точное название модели, включая приставки в названии. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a></p><p class="tcap">Условная прогулка, на которой все 8 минут достигали порога умеренной активности. <a href="#source-2">[2]</a><a href="#source-3">[3]</a></p><div class="scroll"><table><thead><tr><th>Правило устройства</th><th>Что может попасть в итог</th><th>Почему</th></tr></thead><tbody><tr><td>Требует 10 минут подряд</td><td>0 минут</td><td>Восьмиминутный отрезок слишком короток для зачёта</td></tr><tr><td>Без требования 10 минут</td><td>8 минут</td><td>Длительность отрезка сама по себе не мешает зачёту</td></tr></tbody></table></div><p>Представь быструю ходьбу до остановки, паузу со снижением пульса и ещё один короткий отрезок. Если часы требуют непрерывной активности, сложить два отрезка в одно десятиминутное окно не получится. За день ты всё равно двигался. Порог относится к способу, которым устройство ведёт счёт. <a href="#source-2">[2]</a><a href="#source-3">[3]</a></p>
+
+  <h2>Почему велопоездка или заплыв могут дать мало минут</h2>
+  <p>Для велосипеда Garmin советует запускать запись занятия на совместимом устройстве. Так часы последовательно записывают пульс. На велосипеде режим подсчёта по шагам не отражает работу на педалях. Garmin не начисляет минуты по самой записи из стороннего приложения. Если на тебе были часы Garmin без десятиминутного порога, они могут начислить минуты по пульсу, записанному в фоне. Эти минуты могут отобразиться рядом с импортированной тренировкой. <a href="#source-1">[1]</a><a href="#source-3">[3]</a></p><p>Для плавания Garmin указывает профили бассейна и открытой воды на совместимых устройствах с оптическим пульсометром. Проверяй поддержку именно на своей модели. В справке также описаны совместимые нагрудные датчики, которые могут передавать минуты через Garmin Connect. Если записываешь с нескольких устройств, сначала дай им синхронизироваться. Garmin описывает случай, когда итог меняется после синхронизации двух устройств с разными правилами длительности. <a href="#source-3">[3]</a></p>
+
+  <h2>Что проверить, когда счётчик удивил</h2>
+  <ol><li><b>Раздели таймер и цель.</b> В Garmin Connect открой длительность занятия и отдельно разбивку на умеренные и интенсивные минуты. Пересчитай недельную прибавку как умеренные + 2 × интенсивные. <a href="#source-1">[1]</a></li><li><b>При нуле проверь модель.</b> В руководстве найди Intensity Minutes и требование десяти минут подряд. Затем посмотри, как настроен пульс и использует ли устройство выбранные зоны. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-4">[4]</a></li><li><b>На следующей привычной тренировке проверь запись.</b> Запусти соответствующий профиль с таймером. После занятия проверь график пульса и синхронизацию. Если сбой повторяется на велосипеде или в воде, сверь поддержку профиля и датчика в справке Garmin. <a href="#source-1">[1]</a><a href="#source-3">[3]</a></li></ol>
+
+  <h2>Связь с другими метриками</h2>
+  <ul>
+    <li><a href="/garmin/training-load">Тренировочная нагрузка</a></li>
+    <li><a href="/garmin/training-effect">Тренировочный эффект</a></li>
+  </ul>
+  <h2>Частые вопросы</h2>
+  <p><b>Почему 40 минут активности дали 60 минут в Garmin?</b><br>Если часы засчитали 20 минут как умеренные, а 20 как интенсивные, в недельную цель пойдёт 20 + 2 × 20 = 60. Таймер занятия по-прежнему покажет 40 минут.</p>
+  <p><b>Всегда ли нужно двигаться десять минут подряд?</b><br>Требование зависит от модели. У vívosmart HR/HR+ оно есть. У ряда других устройств Garmin короткие отрезки тоже могут засчитываться, если достигают нужной интенсивности.</p>
+  <p><b>Можно ли набрать интенсивные минуты без пульсометра?</b><br>Для удвоенных интенсивных минут Garmin нужны данные пульса. На некоторых моделях, включая Forerunner 970, умеренные минуты можно набрать по числу шагов в минуту при отключённом измерении пульса.</p>
+  <p><b>Что проверить, если Garmin не засчитал велосипед?</b><br>Проверь профиль занятия, наличие записи пульса и синхронизацию. Импорт из стороннего приложения сам по себе минут не даёт. Часы без десятиминутного порога могут засчитать минуты по пульсу, записанному в фоне. <a href="#source-3">[3]</a></p>
+
+  <h2>Коротко</h2>
+  <ul><li>Недельная цель Garmin складывает умеренные минуты и удвоенные интенсивные. Длительность занятия остаётся в его записи.</li><li>Подсчёт зависит от пульса, а на некоторых моделях умеренную активность можно засчитать по шагам. У отдельных устройств есть выбор пульсовых зон или требование десяти минут подряд.</li><li>При неожиданной цифре начни с разбивки по интенсивности, модели часов и графика пульса.</li></ul>
+
+  <h2>Где проходит граница</h2>
+  <p>Счётчик показывает движение к цели активности Garmin. Готовность к интервалам или восстановление после длинной тренировки по нему не определить. В рекомендациях ВОЗ для взрослых приведены диапазоны в неделю. Это 150–300 минут умеренной аэробной активности, 75–150 минут интенсивной или равноценное сочетание. В рекомендациях 2020 года исчезло требование, чтобы каждый такой отрезок длился не менее десяти минут. Технический порог старых часов и рекомендации по движению отвечают на разные вопросы. <a href="#source-5">[5]</a><a href="#source-6">[6]</a></p>
+
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="source-1">Garmin Forerunner 970, Intensity Minutes. Удвоение, текущий пульс и пульс в покое, запасной подсчёт по шагам, запись занятия. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-63522E07-AD5E-4D2D-B680-3129A2300238.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-2">Garmin vívosmart HR/HR+, Intensity Minutes. Пример устройства с требованием десяти минут подряд. <a href="https://www8.garmin.com/manuals/webhelp/vivosmarthr/EN-US/GUID-63522E07-AD5E-4D2D-B680-3129A2300238.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-3">Garmin Support, FAQ About Intensity Minutes. Совместимость, различия по длительности, подсчёт при плавании, синхронизация и сторонние записи. <a href="https://support.garmin.com/en-US/aviation/faq/pNU9nnDzzGAHmEavp9rpY8/" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-4">Garmin vívosmart 5, Activity Tracking Settings. Цель недели, выбор стандартного алгоритма или пульсовых зон. <a href="https://www8.garmin.com/manuals/webhelp/GUID-8674F17E-62B2-48DE-927A-251611664658/EN-US/GUID-CBB59878-650E-440C-B68C-C69FDA3478B0.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-5">ВОЗ, рекомендации по физической активности, 2020. Рекомендации для взрослых и других возрастных групп. <a href="https://www.who.int/publications/i/item/9789240014886" rel="nofollow noopener" target="_blank">www.who.int</a></li>
+    <li id="source-6">Bull et al., WHO 2020 guidelines, BJSM. Сочетание умеренной и интенсивной активности и отмена минимальной длительности отрезка. <a href="https://bjsm.bmj.com/content/54/24/1451" rel="nofollow noopener" target="_blank">bjsm.bmj.com</a></li>
+    <li id="source-7">Garmin Forerunner 970, русское руководство. Название мини-виджета и формулировка об удвоении. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/Forerunner_970_OM_RU-RU.pdf" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+  </ol>
+
+  <p class="note">Серия разборов «Метрики Garmin» по первоисточникам. Физкульт не связан с Garmin. Названия продуктов и технологий принадлежат их владельцам.</p>
+
+  <div class="cta">
+    <div class="kicker">Подключи Garmin к fizkult.ai</div>
+    <h2>Посмотри, как сложилась тренировочная неделя</h2>
+    <p>Сверь, сколько времени заняли тренировки и из каких занятий сложилась неделя.</p>
+    <p>Физкульт читает записи с Garmin и разбирает тренировки в Telegram. Подключи часы, чтобы начать.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_garmin_intensity_minutes">Подключить часы в Telegram →</a>
+  </div>
+
+  <a class="back" href="/garmin/">← Разборы метрик Garmin</a>
+  <a class="back" href="/" style="margin-left:18px">На главную</a>
+</div>
+</body>
+</html>

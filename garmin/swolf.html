@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SWOLF в Garmin: как сравнивать отрезки и что значит низкий балл</title>
+<meta name="description" content="SWOLF складывает секунды и гребки на одной длине бассейна. Как сравнить два отрезка, учесть длину дорожки и заметить ошибку часов.">
+<link rel="canonical" href="https://fizkult.ai/garmin/swolf">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/swolf">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/swolf">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/swolf">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Физкульт">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="SWOLF в Garmin: как сравнивать отрезки и что значит низкий балл">
+<meta property="og:description" content="SWOLF складывает секунды и гребки на одной длине бассейна. Как сравнить два отрезка, учесть длину дорожки и заметить ошибку часов.">
+<meta property="og:url" content="https://fizkult.ai/garmin/swolf">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Физкульт — личный тренер в Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SWOLF в Garmin: как сравнивать отрезки и что значит низкий балл">
+<meta name="twitter:description" content="SWOLF складывает секунды и гребки на одной длине бассейна. Как сравнить два отрезка, учесть длину дорожки и заметить ошибку часов.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .dl { display:inline-flex; align-items:center; gap:10px; margin:0 0 32px; padding:12px 18px;
+    background:var(--panel); border:1.5px solid var(--line); text-decoration:none; color:var(--ink);
+    font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; font-weight:500; }
+  .dl:hover { background:var(--ink); color:var(--bg); }
+  .dl span { color:var(--muted); }
+  .dl:hover span { color:var(--bg); }
+  .tcap { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    text-transform:uppercase; margin:28px 0 8px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:440px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  blockquote { margin:24px 0; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); }
+  blockquote p { margin:0 0 10px; font-size:16px; }
+  blockquote cite { font-style:normal; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .src li { margin-bottom:10px; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "SWOLF в Garmin: как сравнивать отрезки и что значит низкий балл",
+      "description": "SWOLF складывает секунды и гребки на одной длине бассейна. Как сравнить два отрезка, учесть длину дорожки и заметить ошибку часов.",
+      "inLanguage": "ru",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "mainEntityOfPage": "https://fizkult.ai/garmin/swolf",
+      "image": "https://fizkult.ai/assets/og/og-share-v2.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "about": [
+        "SWOLF",
+        "Garmin"
+      ],
+      "citation": [
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-AC68D94C-821E-4567-8705-F433CDEA5525.html",
+        "https://support.garmin.com/en-US/?faq=z7QHGpBDDH7wDJsSKjxRi9",
+        "https://support.garmin.com/en-US/?faq=DCSkZ7Mh8910cke7Bg0pt7",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-3C951E2D-47D7-4626-9285-F5238B7CBFF0.html"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Физкульт",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Разборы метрик Garmin",
+          "item": "https://fizkult.ai/garmin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "SWOLF",
+          "item": "https://fizkult.ai/garmin/swolf"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Какой SWOLF в бассейне считается хорошим?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Начни со своего обычного балла на одинаковых повторах. Сравнение имеет смысл при одной длине бассейна, одном стиле и похожем темпе. Следи за временем и гребками отдельно."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Почему я насчитал больше гребков, чем Garmin?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Garmin считает полный цикл руки с часами. Если в кроле ты считал входы обеих рук в воду, получилось другое число. [1] [2]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Почему SWOLF вырос, хотя я проплыл быстрее?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Дополнительных гребков оказалось больше, чем выигранных секунд. Если на этот раз задача была проплыть быстрее, сначала оцени результат по времени."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли сравнить SWOLF на открытой воде и в бассейне?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "У Forerunner 970 расчёт на открытой воде идёт по участкам 25 м. В бассейне в балл входит время и число гребков на длине от стенки до стенки. Веди отдельные сравнения для этих условий. [1] [4]"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Разборы · Метрики Garmin</div>
+    <div class="ends">
+      <a class="lang" href="/en/garmin/swolf" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+      <a class="home" href="/" aria-label="На главную">FIZKULT.AI</a>
+    </div>
+  </div>
+
+  <h1>SWOLF в Garmin: как сравнивать отрезки и что значит низкий балл</h1>
+
+  <p class="lead">Проплыл быстрее, а SWOLF остался прежним? Так бывает, когда число гребков выросло ровно на столько, на сколько сократилось время. Чтобы понять, что изменилось в твоём плавании, открой обе цифры, из которых часы собрали балл.</p>
+
+  <a class="dl" href="/garmin/swolf.pdf">Скачать разбор в PDF <span>· 4 полосы</span></a>
+
+  <h2>Из чего складывается SWOLF</h2>
+  <p>В бассейне Garmin складывает <b>время в секундах и число гребков за одну длину дорожки</b>. Доплыл до противоположного бортика за 22 секунды, часы насчитали 16 гребков — SWOLF равен 38. Сами часы считают полный цикл руки, на которой их носишь. В кроле 16 на экране — это 16 циклов этой руки. Если считаешь входы обеих рук в воду, у тебя получится другая цифра. <a href="#source-1">[1]</a> <a href="#source-2">[2]</a></p>
+<blockquote><p>Если число удивило, сначала проверь, где часы поставили границы длины. Балл складывается из времени и гребков именно между этими границами.</p><cite>Практический вывод по руководствам Garmin <a href="#source-1">[1]</a> <a href="#source-3">[3]</a></cite></blockquote>
+<p>Интервал в Garmin может включать несколько длин без отдыха. В полях Forerunner 970 есть средний SWOLF за текущий интервал и балл за последнюю длину. Для разбора одного повтора смотри на соответствующий интервал и его длины. Среднее за заплыв сгладит различия между разминкой, основной серией и заминкой. <a href="#source-2">[2]</a> <a href="#source-4">[4]</a></p>
+
+  <h2>Одинаковый балл, разное плавание</h2>
+  <p>Возьмём три длины по 25 м кролем. Время и гребки взяты для примера.</p>
+<div class="scroll"><table><thead><tr><th>Длина</th><th>Время</th><th>Гребки</th><th>SWOLF</th></tr></thead><tbody><tr><td>Первая</td><td>23 с</td><td>14</td><td>37</td></tr><tr><td>Вторая</td><td>20 с</td><td>17</td><td>37</td></tr><tr><td>Третья</td><td>23 с</td><td>12</td><td>35</td></tr></tbody></table></div>
+<p>Вторая длина быстрее первой на три секунды. Прибавились три гребка, поэтому балл сохранился. На третьей время вернулось к 23 секундам, а число гребков стало меньше. Если отталкивание, отдых и усилие были похожи, этот вариант стоит повторить на нескольких длинах подряд. Если ты дальше проскользил от стенки, часть разницы может объясняться этим.</p>
+<p>Garmin описывает меньший SWOLF как более удачный результат. На практике смысл зависит от задания. В серии на скорость запиши сперва время каждого повтора. В серии на технику зафиксируй привычный темп и посмотри, сколько гребков нужно, чтобы удержать его. Один балл легко уменьшается, когда пловец убирает больше гребков, чем теряет секунд. <a href="#source-1">[1]</a></p>
+
+  <h2>Когда часам нужна помощь</h2>
+  <p>В бассейне часы отмечают длины по движению руки при развороте и отталкивании. Если остановился посреди дорожки, поменял стиль или делал упражнение с доской, у часов меньше оснований правильно провести границу и посчитать гребки. Garmin советует плыть всю длину одним стилем и использовать журнал упражнений, если модель его поддерживает. <a href="#source-1">[1]</a> <a href="#source-3">[3]</a></p>
+<p>При смене бассейна начни новую серию сравнений. На 50 м часы складывают секунды и гребки за вдвое более длинный участок, чем на 25 м. Делить балл пополам для сравнения тоже мало: в коротком бассейне отталкивание приходится на каждые 25 м. На открытой воде в руководстве Forerunner 970 указаны участки по 25 м. Сравнивай такие заплывы между собой с учётом условий. <a href="#source-1">[1]</a> <a href="#source-4">[4]</a></p>
+
+  <h2>Что сделать на следующей тренировке</h2>
+  <ol><li><b>Проверь длину бассейна в часах.</b> Надень их на привычную руку и пройди разминку.</li><li><b>Возьми одинаковые повторы.</b> Например, проплыви 4 × 50 м кролем с одинаковым отдыхом. Начинай от стенки и держи задачу серии.</li><li><b>Разбери время и гребки отдельно.</b> Если часы записали лишнюю длину или потеряли разворот, исключи этот повтор из сравнения.</li><li><b>Проверь, повторяется ли сдвиг.</b> Удалось сохранить время и сделать меньше гребков в нескольких повторах? Сравни со следующей такой серией и отметь, какое усилие понадобилось.</li></ol>
+
+  <h2>Связь с другими метриками</h2>
+  <ul>
+    <li><a href="/garmin/critical-swim-speed">Критическая скорость плавания</a></li>
+    <li><a href="/garmin/chest-strap">Нагрудные датчики</a></li>
+  </ul>
+  <h2>Частые вопросы</h2>
+  <p><b>Какой SWOLF в бассейне считается хорошим?</b><br>Начни со своего обычного балла на одинаковых повторах. Сравнение имеет смысл при одной длине бассейна, одном стиле и похожем темпе. Следи за временем и гребками отдельно.</p>
+  <p><b>Почему я насчитал больше гребков, чем Garmin?</b><br>Garmin считает полный цикл руки с часами. Если в кроле ты считал входы обеих рук в воду, получилось другое число. <a href="#source-1">[1]</a> <a href="#source-2">[2]</a></p>
+  <p><b>Почему SWOLF вырос, хотя я проплыл быстрее?</b><br>Дополнительных гребков оказалось больше, чем выигранных секунд. Если на этот раз задача была проплыть быстрее, сначала оцени результат по времени.</p>
+  <p><b>Можно ли сравнить SWOLF на открытой воде и в бассейне?</b><br>У Forerunner 970 расчёт на открытой воде идёт по участкам 25 м. В бассейне в балл входит время и число гребков на длине от стенки до стенки. Веди отдельные сравнения для этих условий. <a href="#source-1">[1]</a> <a href="#source-4">[4]</a></p>
+
+  <h2>Коротко</h2>
+  <p>Сравнивай SWOLF в одном бассейне, одним стилем и на повторах с одной задачей. Сначала смотри на секунды и гребки, затем на сумму. Если цель — выяснить, какой темп сможешь держать дольше, для этого есть критическая скорость плавания.</p>
+
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="source-1">Руководство Forerunner 970, «Плавание». Термины, выбор длины бассейна и журнал упражнений. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-AC68D94C-821E-4567-8705-F433CDEA5525.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-2">Справка Garmin, Swim Terminology. Как Garmin считает гребки, длины и интервалы. <a href="https://support.garmin.com/en-US/?faq=z7QHGpBDDH7wDJsSKjxRi9" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-3">Справка Garmin, Pool Swim. Как часы распознают длины и когда нужен журнал упражнений. <a href="https://support.garmin.com/en-US/?faq=DCSkZ7Mh8910cke7Bg0pt7" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-4">Руководство Forerunner 970, «Поля данных». Варианты поля SWOLF и точная длина участка на открытой воде. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-3C951E2D-47D7-4626-9285-F5238B7CBFF0.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+  </ol>
+
+  <p class="note">Серия разборов «Метрики Garmin» по первоисточникам. Физкульт не связан с Garmin. Названия продуктов и технологий принадлежат их владельцам.</p>
+
+  <div class="cta">
+    <div class="kicker">Подключи Garmin к fizkult.ai</div>
+    <h2>Посмотри, как прошла серия</h2>
+    <p>Отдельная длина многое говорит о технике. Чтобы видеть прогресс, полезно помнить и задачу всей тренировки.</p>
+    <p>Физкульт читает записи с Garmin и разбирает тренировки в Telegram. Подключи часы, чтобы начать.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_garmin_swolf">Подключить часы в Telegram →</a>
+  </div>
+
+  <a class="back" href="/garmin/">← Разборы метрик Garmin</a>
+  <a class="back" href="/" style="margin-left:18px">На главную</a>
+</div>
+</body>
+</html>

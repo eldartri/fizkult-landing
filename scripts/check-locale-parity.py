@@ -126,6 +126,30 @@ ARTICLE_PAIRS = [
         "/garmin/lactate-threshold",
     ),
     (
+        "garmin/recovery-heart-rate.html",
+        "en/garmin/recovery-heart-rate.html",
+        "/en/garmin/recovery-heart-rate",
+        "/garmin/recovery-heart-rate",
+    ),
+    (
+        "garmin/swolf.html",
+        "en/garmin/swolf.html",
+        "/en/garmin/swolf",
+        "/garmin/swolf",
+    ),
+    (
+        "garmin/intensity-minutes.html",
+        "en/garmin/intensity-minutes.html",
+        "/en/garmin/intensity-minutes",
+        "/garmin/intensity-minutes",
+    ),
+    (
+        "garmin/daily-suggested-workouts.html",
+        "en/garmin/daily-suggested-workouts.html",
+        "/en/garmin/daily-suggested-workouts",
+        "/garmin/daily-suggested-workouts",
+    ),
+    (
         "garmin/pacepro.html",
         "en/garmin/pacepro.html",
         "/en/garmin/pacepro",
