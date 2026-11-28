@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Garmin ClimbPro: how Edge detects and categorizes climbs</title>
-<meta name="description" content="How Garmin calculates the ClimbPro score, why climbs go missing, and what the remaining gradient tells you once you are on the hill.">
+<title>Garmin ClimbPro: why exactly 8,000 points can give two answers</title>
+<meta name="description" content="At 8,000 points, the Edge 1050 falls short of category 4, while one Edge 840 manual includes the climb in its largest filter.">
 <link rel="canonical" href="https://fizkult.ai/en/garmin/climbpro">
 <link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/climbpro">
 <link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/climbpro">
@@ -13,16 +13,16 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Fizkult">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Garmin ClimbPro: how Edge detects and categorizes climbs">
-<meta property="og:description" content="How Garmin calculates the ClimbPro score, why climbs go missing, and what the remaining gradient tells you once you are on the hill.">
+<meta property="og:title" content="Garmin ClimbPro: why exactly 8,000 points can give two answers">
+<meta property="og:description" content="At 8,000 points, the Edge 1050 falls short of category 4, while one Edge 840 manual includes the climb in its largest filter.">
 <meta property="og:url" content="https://fizkult.ai/en/garmin/climbpro">
 <meta property="og:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Fizkult — a personal coach in Telegram">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Garmin ClimbPro: how Edge detects and categorizes climbs">
-<meta name="twitter:description" content="How Garmin calculates the ClimbPro score, why climbs go missing, and what the remaining gradient tells you once you are on the hill.">
+<meta name="twitter:title" content="Garmin ClimbPro: why exactly 8,000 points can give two answers">
+<meta name="twitter:description" content="At 8,000 points, the Edge 1050 falls short of category 4, while one Edge 840 manual includes the climb in its largest filter.">
 <meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -85,8 +85,8 @@
   "@graph": [
     {
       "@type": "Article",
-      "headline": "Garmin ClimbPro: how Edge detects and categorizes climbs",
-      "description": "How Garmin calculates the ClimbPro score, why climbs go missing, and what the remaining gradient tells you once you are on the hill.",
+      "headline": "Garmin ClimbPro: why exactly 8,000 points can give two answers",
+      "description": "At 8,000 points, the Edge 1050 falls short of category 4, while one Edge 840 manual includes the climb in its largest filter.",
       "inLanguage": "en",
       "datePublished": "2026-11-28",
       "dateModified": "2026-11-28",
@@ -109,7 +109,11 @@
       "citation": [
         "https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-US/GUID-EBAEC138-B55A-4730-8C10-DF21A40302A9.html",
         "https://support.garmin.com/en-US/?faq=KKRLD2Fo6MAlCXOzUZb1e9",
-        "https://www.garmin.com/en-XD/garmin-technology/cycling-science/physiological-measurements/climbpro/"
+        "https://www.garmin.com/en-XD/garmin-technology/cycling-science/physiological-measurements/climbpro/",
+        "https://support.garmin.com/en-CA/?faq=zdggRttcfT4PGwTbfifMY5",
+        "https://www8.garmin.com/manuals-apac/webhelp/edge840/EN-SG/GUID-4241B33F-B107-4080-953B-51FC8F228D2F-2951.html",
+        "https://www8.garmin.com/manuals/webhelp/edge530/EN-US/GUID-EBAEC138-B55A-4730-8C10-DF21A40302A9.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-16B12CFE-F96E-4DE9-9F5F-8C4A5936D3B9/EN-US/GUID-EBAEC138-B55A-4730-8C10-DF21A40302A9.html"
       ]
     },
     {
@@ -140,26 +144,42 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Does Garmin ClimbPro need a course?",
+          "name": "Does exactly 8,000 give category 4?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It depends on the Edge model. The Edge 1050 manual lists an Always mode for all rides and a When Navigating mode for navigation. Garmin uses supplementary climb maps for course-free detection."
+            "text": "On the Edge 1050 table, category 4 begins strictly above 8,000. The Only Large Climbs filter is a separate setting. The regional Edge 840 manual says 8,000 or greater. Garmin Technology says more than 8,000."
           }
         },
         {
           "@type": "Question",
-          "name": "Why did ClimbPro miss a steep climb?",
+          "name": "Why did ClimbPro miss a 10% hill?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Check the length, average grade and climb-size filter. Garmin specifies a minimum length of 500 m and a minimum average grade of 3%. A loaded course also needs elevation data."
+            "text": "Check the length first. A 400 m hill at 10% scores 4,000 but is below the 500 m minimum. For a longer hill, check average gradient, course elevation data and the filter."
           }
         },
         {
           "@type": "Question",
-          "name": "How can I estimate a ClimbPro category?",
+          "name": "Do I need to load a course?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Multiply the climb length in metres by the average gradient written as a percentage number. For 3,000 m at 6%, the score is 18,000. That is Category 3 on the Edge 1050 chart."
+            "text": "The Edge 530 manual describes following a saved course. The Edge 840 and Edge 1050 manuals also describe Always. For supported free-ride operation, Garmin specifies matching ClimbPro and TopoActive map versions for the same region."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the climb profile include a descent?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Garmin can include flats and descents as long as the identified climb still averages at least 3%. That is an average across the whole climb. The profile shows the changes along the way."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I see that the steep part is still ahead?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Compare the current grade with the average remaining grade. If you are on 5% and the rest averages 8%, the remaining section is steeper overall. The coloured profile shows where the grade changes."
           }
         }
       ]
@@ -191,47 +211,68 @@
     </div>
   </div>
 
-  <h1>Garmin ClimbPro: how Edge detects and categorizes climbs</h1>
+  <h1>Garmin ClimbPro: why exactly 8,000 points can give two answers</h1>
 
-  <p class="lead">Take two climbs: 2 km averaging 5% and 4 km averaging 4%. Both land in Category 4 on the Edge 1050 chart. The second still has more ascent and takes twice as long at the same speed. Here is where Garmin gets the category and what to look at on the way up.</p>
+  <p class="lead">A 2 km climb at an average gradient of 4% scores exactly 8,000. On the Edge 1050 category table, that falls short of category 4. In another Garmin manual, the same 8,000 qualifies for the large-climbs filter. <b>The category and the filter answer different questions.</b> Garmin’s descriptions of the filter also disagree at the cutoff. The technology page says “more than”, while the regional Edge 840 manual says “or greater”. Here is how to read the three thresholds, check the two navigation modes and test your own route.</p>
 
-  <a class="dl" href="/en/garmin/climbpro.pdf">Download as PDF <span>· 3 pages</span></a>
+  <a class="dl" href="/en/garmin/climbpro.pdf">Download as PDF <span>· 6 pages</span></a>
 
-  <h2>What ClimbPro shows</h2>
-  <p>Before you ride a course, Edge shows where the climbs are, their average gradients, and total ascent. During a climb, the Edge 1050 screen shows the distance, ascent and average gradient remaining, plus your current gradient. After you save the ride, you can review climb splits in the ride history. <a href="#source-1">[1]</a></p><p>The overall average is useful before you start. Partway up, look at the two grades separately. If the road is currently at 5% and the rest of the climb averages 8%, the road ahead is steeper on average. Check the color profile to see where the steeper pitches start.</p>
+  <h2>What Garmin publishes</h2>
+  <p>Garmin calculates the score from two inputs: length in metres and average gradient as a percentage number. The Edge 1050 manual gives the formula in words. Garmin Technology provides the units. <a href="#source-1">[1]</a><a href="#source-3">[3]</a></p><blockquote><p>the grade multiplied by the length of the climb</p><cite>Garmin Edge 1050 manual, Climb Categories, v9, November 2026. <a href="#source-1">[1]</a></cite></blockquote><p>For 2,000 m at 4%, the score is <b>2,000 × 4 = 8,000</b>. Use the number four: multiplying by 0.04 gives a number on a different scale. This score helps determine the category and which filters show the climb. Before either decision, Garmin has to identify a climb. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a></p>
 
-  <h2>How Edge calculates the ClimbPro score</h2>
-  <p>Multiply the length in metres by the average gradient written as a percentage number. A 2,000 m climb at 5% scores 2,000 × 5 = 10,000. A 4,000 m climb at 4% scores 16,000. Garmin lists three detection requirements: at least 500 m long, at least 3% average grade, and a score of at least 1,500. These are the strict category cutoffs published in the Edge 1050 manual. <a href="#source-1">[1]</a><a href="#source-2">[2]</a></p><div class="scroll"><table><thead><tr><th scope="col">Category</th><th scope="col">Score above</th></tr></thead><tbody><tr><th scope="row">HC (hors catégorie)</th><td>80,000</td></tr><tr><th scope="row">1</th><td>64,000</td></tr><tr><th scope="row">2</th><td>32,000</td></tr><tr><th scope="row">3</th><td>16,000</td></tr><tr><th scope="row">4</th><td>8,000</td></tr><tr><th scope="row">Uncategorized</th><td>1,500</td></tr></tbody></table></div><p>Garmin uses two phrasings at the bottom of the scale. Support gives 1,500 as the minimum detection score. The Edge 1050 chart says the uncategorized range starts above 1,500. Treat a climb right on that cutoff as a borderline case. <a href="#source-1">[1]</a><a href="#source-2">[2]</a></p>
+  <h2>The first threshold: getting into the climb list</h2>
+  <p>Garmin Support gives three conditions together: <b>at least 500 m, at least 3% average gradient and at least 1,500 points</b>. A 400 m hill at 10% scores 4,000 but is too short. A 3,000 m rise at 2.5% scores 7,500 but is too shallow on average. A high score does not supersede either condition. <a href="#source-2">[2]</a><a href="#source-3">[3]</a></p><p>One detail is easy to miss while reading the elevation chart. Garmin can include flats and descents in a climb if the complete section still averages 3% or more. Its start and finish can therefore differ from where the road first felt uphill to you. <a href="#source-2">[2]</a></p><p class="note">Our reading: those conditions apply to the section the device has already picked out. They let you check its length and average gradient after the fact. The three cutoffs cannot tell you exactly where the software draws both ends.</p>
 
-  <h2>Why a steep hill can go missing</h2>
-  <p>A 400 m ramp at 10% scores 4,000 and still falls short on length. A 700 m hill at 4% scores 2,800 and can disappear when your activity profile is set to show large climbs only. Garmin puts that filter above 8,000 points. <a href="#source-2">[2]</a><a href="#source-3">[3]</a></p><p>For a course, first check whether it contains elevation data, then check Climb Detection in your activity profile. For a free ride, check whether your model supports course-free detection and has the relevant climb maps installed. On the Edge 1050, <em>Always</em> enables ClimbPro for all rides, whereas <em>When Navigating</em> enables it during navigation. The Climb Explore widget shows nearby climbs. <a href="#source-1">[1]</a><a href="#source-3">[3]</a></p>
+  <h2>The second threshold: which filter you use</h2>
+  <p>The regional Edge 840 manual gives inclusive minimums of 1,500, 3,500 and 8,000 for Climb Detection. Garmin Technology uses the strictly greater wording on the two higher filters. The US Edge 840 web manual tells you to choose which categories to include without listing the three numbers in that step. You can repeat the comparison using the Using ClimbPro links below. <a href="#source-3">[3]</a><a href="#source-5">[5]</a><a href="#source-7">[7]</a></p><blockquote><p>climbs with a climb score of 8000 or greater</p><cite>Garmin Edge 840, Using ClimbPro, EN-SG, Only Large Climbs. <a href="#source-5">[5]</a></cite></blockquote><p class="tcap">Two descriptions of Climb Detection, checked 28 November 2026. <a href="#source-3">[3]</a><a href="#source-5">[5]</a></p><div class="scroll"><table><thead><tr><th scope="col">Filter</th><th scope="col">Edge 840 manual, EN-SG</th><th scope="col">Garmin Technology</th></tr></thead><tbody><tr><th scope="row">All climbs</th><td>1,500 or greater</td><td>at least 1,500</td></tr><tr><th scope="row">Medium to large</th><td>3,500 or greater</td><td>more than 3,500</td></tr><tr><th scope="row">Only large climbs</th><td>8,000 or greater</td><td>more than 8,000</td></tr></tbody></table></div><p>Take 700 m at 4%. It scores 2,800 and clears the three basic conditions. Both accounts put it between the All Climbs and Medium to Large filters. Its distance from the cutoffs makes it a good test for changing the filter. A score of exactly 8,000 has no such margin. The two documents give different answers on paper. The climb list on your unit answers for your maps and firmware. <a href="#source-2">[2]</a><a href="#source-3">[3]</a><a href="#source-5">[5]</a></p>
 
-  <h2>Use the profile to pace the next hill</h2>
-  <p>Before you set off, scan the course for a long climb late in the ride. If you are on 5% now and the rest averages 8%, leave yourself something for the steeper section. Use the colour profile to see where it starts and get into an easier gear before you reach it. If you want the shorter hills in the preview, choose the setting that shows all qualifying climbs. <a href="#source-1">[1]</a><a href="#source-3">[3]</a></p><p>For help making sense of your own rides, open <a href="https://t.me/fizkult_ai_bot">Fizkult in Telegram</a>.</p>
+  <h2>The third threshold: categorizing a climb Garmin identified</h2>
+  <p>The Edge 1050 category table is a separate scale. Each cutoff in it is strictly greater. Exactly 8,000 falls short of category 4. Exactly 16,000 stays in category 4. That is why the category and the Only Large Climbs filter can give different answers. <a href="#source-1">[1]</a><a href="#source-5">[5]</a></p><p class="tcap">Category cutoffs, Edge 1050 manual v9. <a href="#source-1">[1]</a></p><div class="scroll"><table><thead><tr><th scope="col">Category</th><th scope="col">Score strictly above</th></tr></thead><tbody><tr><th scope="row">Hors catégorie (HC)</th><td>80,000</td></tr><tr><th scope="row">1</th><td>64,000</td></tr><tr><th scope="row">2</th><td>32,000</td></tr><tr><th scope="row">3</th><td>16,000</td></tr><tr><th scope="row">4</th><td>8,000</td></tr><tr><th scope="row">Uncategorized</th><td>1,500</td></tr></tbody></table></div><p>Now compare two longer hills. At 2 km and 5%, the score is 10,000. At 4 km and 4%, it is 16,000. Both are green in the category table, yet at 12 km/h the first takes 10 minutes and the second takes 20. The category helps you find the climb. Use its distance, ascent and profile to plan the effort. <a href="#source-1">[1]</a></p><p class="note">Green here describes a category row. Colours in the live profile can mark the gradients of separate sections. Check which display you are reading. <a href="#source-1">[1]</a><a href="#source-3">[3]</a></p>
+
+  <h2>One hill, two navigation modes</h2>
+  <p>The Edge 530 manual tells you to start following a saved course. The Edge 840 and Edge 1050 manuals describe a choice: <b>When Navigating</b> during navigation and <b>Always</b> for all rides. The same hill can show up on a course and disappear on a free ride because the mode or the maps differ. <a href="#source-1">[1]</a><a href="#source-4">[4]</a><a href="#source-6">[6]</a><a href="#source-7">[7]</a></p><p class="tcap">Where to start on each Edge. <a href="#source-1">[1]</a><a href="#source-4">[4]</a><a href="#source-6">[6]</a><a href="#source-7">[7]</a></p><div class="scroll"><table><thead><tr><th scope="col">Unit</th><th scope="col">Manual describes</th><th scope="col">First checks</th></tr></thead><tbody><tr><th scope="row">Edge 530</th><td>Following a saved course</td><td>Activity profile, active course and elevation data</td></tr><tr><th scope="row">Edge 840 / 1050</th><td>When Navigating and Always</td><td>Mode, filter, terrain type and free-ride maps</td></tr></tbody></table></div><p>Garmin gives a specific free-ride map check on supported devices: the ClimbPro and TopoActive map versions should match for the same region. If ClimbPro works on a course but stays quiet on a free ride, check the mode and map versions before recalculating the gradient. <a href="#source-4">[4]</a></p>
+
+  <h2>Four numbers on the display and one decision to make early</h2>
+  <p>The Edge 1050 manual labels four fields: current gradient, average remaining gradient, remaining distance and remaining ascent. Before the ride you look at the entire climb. On the climb you look at what is still between you and the top. Those are two different views of the same hill. <a href="#source-1">[1]</a></p><p>Say the road is at 5% now, the remaining distance is 1.2 km and the rest averages 8%. Look at the coloured profile to see where the steep section starts. Pick your gear before you reach the ramp, when you have room to shift. On a steady slope the average tells you more about the near term. On a stepped climb, find each ramp on the profile. That is a practical use of the display: 8% does not prescribe any particular power. <a href="#source-1">[1]</a><a href="#source-3">[3]</a></p><p>Once you save the ride, Edge shows the climb splits in the history. For a familiar hill, start with elapsed time and check that you are comparing the same section as last time. Changed endpoints mean the two times cover different parts of the road. <a href="#source-1">[1]</a></p>
+
+  <h2>What to check before your next ride</h2>
+  <ol><li><b>Open one saved course and your activity profile.</b> Note the expected hill’s length and average gradient. Check that the course has elevation data. <a href="#source-1">[1]</a><a href="#source-2">[2]</a></li><li><b>Change only Climb Detection.</b> If those presets are available on your unit, compare All Climbs with Medium to Large. A hill comfortably between 1,500 and 3,500 is a good test. Compare the list on the same course. <a href="#source-3">[3]</a><a href="#source-5">[5]</a></li><li><b>For a free ride, check the mode and maps.</b> On Edge 840/1050, check Always and compare the regional ClimbPro and TopoActive map versions. On an Edge 530, start with a saved course. <a href="#source-1">[1]</a><a href="#source-4">[4]</a><a href="#source-6">[6]</a><a href="#source-7">[7]</a></li><li><b>Check where the steep part begins.</b> On a familiar hill, compare the current grade with the average remaining grade. After the ride, open its saved split. <a href="#source-1">[1]</a></li></ol>
+
+  <h2>How it connects to other metrics</h2>
+  <p>ClimbPro describes the road in one section. <a href='/en/garmin/endurance-hill-score'>Hill Score</a> describes your history on climbs. <a href='/en/garmin/ftp'>FTP</a> gives you a power reference for a sustained effort. A climb’s score can stay the same even when your power and finishing time change.</p>
 
   <h2>Frequently asked questions</h2>
-  <p><b>Does Garmin ClimbPro need a course?</b><br>It depends on the Edge model. The Edge 1050 manual lists an Always mode for all rides and a When Navigating mode for navigation. Garmin uses supplementary climb maps for course-free detection.</p>
-  <p><b>Why did ClimbPro miss a steep climb?</b><br>Check the length, average grade and climb-size filter. Garmin specifies a minimum length of 500 m and a minimum average grade of 3%. A loaded course also needs elevation data.</p>
-  <p><b>How can I estimate a ClimbPro category?</b><br>Multiply the climb length in metres by the average gradient written as a percentage number. For 3,000 m at 6%, the score is 18,000. That is Category 3 on the Edge 1050 chart.</p>
+  <p><b>Does exactly 8,000 give category 4?</b><br>On the Edge 1050 table, category 4 begins strictly above 8,000. The Only Large Climbs filter is a separate setting. The regional Edge 840 manual says 8,000 or greater. Garmin Technology says more than 8,000.</p>
+  <p><b>Why did ClimbPro miss a 10% hill?</b><br>Check the length first. A 400 m hill at 10% scores 4,000 but is below the 500 m minimum. For a longer hill, check average gradient, course elevation data and the filter.</p>
+  <p><b>Do I need to load a course?</b><br>The Edge 530 manual describes following a saved course. The Edge 840 and Edge 1050 manuals also describe Always. For supported free-ride operation, Garmin specifies matching ClimbPro and TopoActive map versions for the same region.</p>
+  <p><b>Why does the climb profile include a descent?</b><br>Garmin can include flats and descents as long as the identified climb still averages at least 3%. That is an average across the whole climb. The profile shows the changes along the way.</p>
+  <p><b>How can I see that the steep part is still ahead?</b><br>Compare the current grade with the average remaining grade. If you are on 5% and the rest averages 8%, the remaining section is steeper overall. The coloured profile shows where the grade changes.</p>
 
-  <h2>Related explainers</h2>
-  <ul>
-    <li><a href="/en/garmin/endurance-hill-score">Endurance Score and Hill Score</a></li>
-    <li><a href="/en/garmin/cycling-dynamics">Cycling Dynamics</a></li>
-  </ul>
+  <h2>In brief</h2>
+  <ul><li>Score = metres × gradient as a percentage number. Garmin also specifies minimum length and average gradient for identifying a climb.</li><li>The filter decides whether an identified hill is visible. The Edge 840 regional manual and Garmin Technology differ at exactly 3,500 and 8,000.</li><li>On the Edge 1050 category table exactly 8,000 falls short of category 4. A colour can group climbs with different lengths and riding times.</li><li>Free-ride operation on supported units depends on mode and maps. On the road, compare current grade with the average grade to the top.</li></ul>
+
+  <h2>Where the evidence stops</h2>
+  <ul><li>We compared Garmin’s web manuals for Edge 530, Edge 840 and Edge 1050, two support articles and one technology page. The published threshold wording cannot establish what every firmware version does at exactly 8,000.</li><li>The distances, grades and minutes in our examples are worked calculations. They are not device measurements. Compare one change on one route to test your own setup.</li><li>The gearing suggestion is our reading of the display. The climb score cannot give your target watts, your riding time without a speed, or how much effort you have left.</li></ul>
+
   <h2>Sources</h2>
   <ol class="src">
-    <li id="source-1">Garmin Edge 1050 owner’s manual — Using ClimbPro. <a href="https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-US/GUID-EBAEC138-B55A-4730-8C10-DF21A40302A9.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
-    <li id="source-2">Garmin Support — How Edge detects climbs. <a href="https://support.garmin.com/en-US/?faq=KKRLD2Fo6MAlCXOzUZb1e9" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
-    <li id="source-3">Garmin Technology — ClimbPro. <a href="https://www.garmin.com/en-XD/garmin-technology/cycling-science/physiological-measurements/climbpro/" rel="nofollow noopener" target="_blank">www.garmin.com</a></li>
+    <li id="source-1">Garmin Edge 1050, Using ClimbPro and Climb Categories, v9, November 2026. Strict category cutoffs, the two modes, display fields and saved splits. <a href="https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-US/GUID-EBAEC138-B55A-4730-8C10-DF21A40302A9.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-2">Garmin Support, What is the ClimbPro Feature on an Edge Device?. The three identification criteria, elevation data and how flats or descents can be included. <a href="https://support.garmin.com/en-US/?faq=KKRLD2Fo6MAlCXOzUZb1e9" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-3">Garmin Technology, ClimbPro. The score units, filter cutoffs, average remaining gradient and profile colours. <a href="https://www.garmin.com/en-XD/garmin-technology/cycling-science/physiological-measurements/climbpro/" rel="nofollow noopener" target="_blank">www.garmin.com</a></li>
+    <li id="source-4">Garmin Support, ClimbPro: Tethered Versus Free Climbing. Free-ride operation and the matching TopoActive and ClimbPro map versions. <a href="https://support.garmin.com/en-CA/?faq=zdggRttcfT4PGwTbfifMY5" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-5">Garmin Edge 840, Using ClimbPro, EN-SG. Inclusive Climb Detection cutoffs at 1,500, 3,500 and 8,000. <a href="https://www8.garmin.com/manuals-apac/webhelp/edge840/EN-SG/GUID-4241B33F-B107-4080-953B-51FC8F228D2F-2951.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-6">Garmin Edge 530, Using ClimbPro. Following a saved course, opening the climb list and reviewing the ride history. <a href="https://www8.garmin.com/manuals/webhelp/edge530/EN-US/GUID-EBAEC138-B55A-4730-8C10-DF21A40302A9.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-7">Garmin Edge 840, Using ClimbPro, EN-US. The two modes and the Climb Detection step that lists categories without numerical cutoffs. <a href="https://www8.garmin.com/manuals/webhelp/GUID-16B12CFE-F96E-4DE9-9F5F-8C4A5936D3B9/EN-US/GUID-EBAEC138-B55A-4730-8C10-DF21A40302A9.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
   </ol>
 
   <p class="note">Part of the Garmin metrics series, based on primary sources. Fizkult is not affiliated with Garmin. Product and technology names belong to their respective owners.</p>
 
   <div class="cta">
-    <h2>Fizkult on Telegram</h2>
-    <p>Open the bot to meet Fizkult, your personal training coach.</p>
-    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_garmin_climbpro">Open Fizkult on Telegram →</a>
+    <div class="kicker">Connect Garmin to fizkult.ai</div>
+    <h2>The same climb can make for two very different rides</h2>
+    <p>The route score can stay the same even when you ride the climb differently. Use your ride history to compare where you held the effort and what you had left for the last hill.</p>
+    <p>Fizkult reads your Garmin records and reviews your training on Telegram. Connect your watch to get started.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_garmin_climbpro">Connect your watch on Telegram →</a>
   </div>
 
   <a class="back" href="/en/garmin/">← Garmin metrics explained</a>

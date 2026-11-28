@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Garmin Cycling Dynamics: power phase, left/right balance and pedal offset</title>
-<meta name="description" content="Read power phase, PCO and left/right balance on Garmin Edge. Learn how pedal smoothness differs from torque effectiveness and check your pedal connection.">
+<title>Garmin Cycling Dynamics: Rally 200 needs ANT+, while Rally 210 needs secure Bluetooth for force</title>
+<meta name="description" content="Compare Garmin Rally 200, 110 and 210: when you need ANT+ or secure Bluetooth, and what force, power phase, balance and PCO tell you.">
 <link rel="canonical" href="https://fizkult.ai/en/garmin/cycling-dynamics">
 <link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/cycling-dynamics">
 <link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/cycling-dynamics">
@@ -13,16 +13,16 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Fizkult">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Garmin Cycling Dynamics: power phase, left/right balance and pedal offset">
-<meta property="og:description" content="Read power phase, PCO and left/right balance on Garmin Edge. Learn how pedal smoothness differs from torque effectiveness and check your pedal connection.">
+<meta property="og:title" content="Garmin Cycling Dynamics: Rally 200 needs ANT+, while Rally 210 needs secure Bluetooth for force">
+<meta property="og:description" content="Compare Garmin Rally 200, 110 and 210: when you need ANT+ or secure Bluetooth, and what force, power phase, balance and PCO tell you.">
 <meta property="og:url" content="https://fizkult.ai/en/garmin/cycling-dynamics">
 <meta property="og:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Fizkult — a personal coach in Telegram">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Garmin Cycling Dynamics: power phase, left/right balance and pedal offset">
-<meta name="twitter:description" content="Read power phase, PCO and left/right balance on Garmin Edge. Learn how pedal smoothness differs from torque effectiveness and check your pedal connection.">
+<meta name="twitter:title" content="Garmin Cycling Dynamics: Rally 200 needs ANT+, while Rally 210 needs secure Bluetooth for force">
+<meta name="twitter:description" content="Compare Garmin Rally 200, 110 and 210: when you need ANT+ or secure Bluetooth, and what force, power phase, balance and PCO tell you.">
 <meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -85,8 +85,8 @@
   "@graph": [
     {
       "@type": "Article",
-      "headline": "Garmin Cycling Dynamics: power phase, left/right balance and pedal offset",
-      "description": "Read power phase, PCO and left/right balance on Garmin Edge. Learn how pedal smoothness differs from torque effectiveness and check your pedal connection.",
+      "headline": "Garmin Cycling Dynamics: Rally 200 needs ANT+, while Rally 210 needs secure Bluetooth for force",
+      "description": "Compare Garmin Rally 200, 110 and 210: when you need ANT+ or secure Bluetooth, and what force, power phase, balance and PCO tell you.",
       "inLanguage": "en",
       "datePublished": "2026-11-28",
       "dateModified": "2026-11-28",
@@ -112,7 +112,11 @@
         "https://support.garmin.com/zh-HK/?faq=Af3kQomAVu5cXaeaQLQZPA",
         "https://www8.garmin.com/manuals/webhelp/GUID-E17670DF-416F-455E-8444-29845F375EBD/EN-US/GUID-D6EFE7BB-330F-4A7A-B0FE-15F327CDF347.html",
         "https://support.garmin.com/id-ID/?faq=G41ZZf19cK4OhEM7XVkrc8",
-        "https://support.garmin.com/en-US/?faq=y2aLFo6Clu1PNvHK6eTm98"
+        "https://support.garmin.com/en-US/?faq=y2aLFo6Clu1PNvHK6eTm98",
+        "https://www8.garmin.com/manuals/webhelp/GUID-E17670DF-416F-455E-8444-29845F375EBD/EN-US/GUID-D098F74A-A796-47C6-9475-629F77FD3363.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-E17670DF-416F-455E-8444-29845F375EBD/EN-US/GUID-FD466AD9-A482-4DE5-909F-D6CF919CE009.html",
+        "https://support.garmin.com/en-HK/?faq=SsrDdISRAf7AWa86cmNBs7",
+        "https://www8.garmin.com/manuals/webhelp/GUID-E17670DF-416F-455E-8444-29845F375EBD/EN-US/GUID-6DE57C05-E597-4B2C-81A8-42935522B9C0.html"
       ]
     },
     {
@@ -194,50 +198,88 @@
     </div>
   </div>
 
-  <h1>Garmin Cycling Dynamics: power phase, left/right balance and pedal offset</h1>
+  <h1>Garmin Cycling Dynamics: Rally 200 needs ANT+, while Rally 210 needs secure Bluetooth for force</h1>
 
-  <p class="lead">Two stretches at 220 watts can look identical on the power chart. On one, your legs contribute about equally. On the other, your left leg takes a greater share when you stand. Cycling Dynamics gives you a way to test whether that shift repeats when you change position again.</p>
+  <p class="lead">If you can see watts but no Cycling Dynamics from Rally 200, Garmin tells you to switch from Bluetooth to ANT+. The same support page gives Rally 210 two ways to connect. <b>But switching to ANT+ will not bring back the force field in newtons: Garmin specifies secure Bluetooth for that field.</b> Force is available even on the single-sided Rally 110, which cannot give you left/right balance. Here is what the pedal model determines, what the connection determines, and how to tell the two apart on one ride.</p>
 
-  <a class="dl" href="/en/garmin/cycling-dynamics.pdf">Download as PDF <span>· 3 pages</span></a>
+  <a class="dl" href="/en/garmin/cycling-dynamics.pdf">Download as PDF <span>· 5 pages</span></a>
 
-  <h2>Which pedals and connection you need</h2>
-  <p>Cycling Dynamics requires a compatible receiver and a dual-sensing power meter. The Rally™ 210 measures both sides, for example. The Rally 110 reports power but lacks the left/right balance, pedal smoothness and torque effectiveness fields. The Edge 840 manual specifies ANT+ for Cycling Dynamics. Garmin also lists secure Bluetooth as an option for Rally 210 pedals paired with a compatible receiver. If you see watts but none of the extra fields, check both the pedal model and how it was paired. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a><a href="#source-4">[4]</a></p>
+  <h2>What the manual actually says</h2>
+  <p>The Rally 110/210 manual describes balance, power phase and platform center offset separately. Balance is each side’s share of total power. Platform center offset (PCO) tells you where you load the pedal across its width. The Rally manual gives the unit that the short Edge definition leaves out:</p>
+<blockquote><p>“measured in millimeters from the center line of the pedal platform.”</p><p>Garmin Rally 110/210 owner’s manual. <a href="#source-1">[1]</a><a href="#source-2">[2]</a></p></blockquote>
+<p>A power trace shows that your Edge received watts. A left/right percentage depends on separate readings from both sides. Garmin lists field support separately for the Rally 110 and 210. <a href="#source-1">[1]</a><a href="#source-4">[4]</a></p>
 
-  <h2>Where in the stroke, where on the pedal, and which leg</h2>
-  <p><strong>Power phase</strong> marks the crank angles over which a leg produces positive power. Peak phase highlights the strongest portion of that stroke. You can compare these angles across two riding positions at a similar effort. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-4">[4]</a></p><p><strong>Platform center offset (PCO)</strong> describes where you load the pedal. The Rally 210 manual gives the offset in millimetres from the platform’s center line. Suppose one side shifts after you change shoes. See whether the change repeats before adjusting a cleat. The number gives you something to check. A single offset cannot tell you where to set the cleat. <a href="#source-1">[1]</a></p><p><strong>Left/right balance</strong> gives each side’s share of total power. For an Edge 1050, the Rally manual lists 3-, 10- and 30-second fields and a lap average. Use lap averages to compare steady efforts without chasing numbers as they change. <a href="#source-1">[1]</a><a href="#source-4">[4]</a></p>
+  <h2>One pairing instruction changed between Rally 200 and Rally 210</h2>
+  <p>The Edge 840 manual gives ANT+ as the connection for Cycling Dynamics. Garmin’s Rally troubleshooting page draws a more specific line, all on the same page. It tells a Rally 200 rider to switch from Bluetooth to ANT+, allows secure Bluetooth for Rally 210, then gives force its own rule. Garmin’s general list puts force alongside phase and balance even though it has different connection requirements. <a href="#source-2">[2]</a><a href="#source-3">[3]</a><a href="#source-7">[7]</a><a href="#source-9">[9]</a></p>
+<blockquote><p>“Force data is only available when paired using Secured Bluetooth.”</p><cite>Garmin Support, troubleshooting missing Rally Cycling Dynamics. <a href="#source-3">[3]</a></cite></blockquote>
+<p class="tcap">Which fields to look for after pairing, according to Garmin’s manuals and support pages. A compatible receiver is required. <a href="#source-1">[1]</a><a href="#source-3">[3]</a><a href="#source-4">[4]</a><a href="#source-7">[7]</a></p>
+<div class="scroll"><table><thead><tr><th scope="col">System</th><th scope="col">Balance and power phase</th><th scope="col">Force, N</th></tr></thead><tbody>
+<tr><th scope="row">Rally 200</th><td>Cycling Dynamics over ANT+</td><td>The force fields discussed here are from the 110/210 manual</td></tr>
+<tr><th scope="row">Rally 110</th><td>Balance and phase fields are unavailable</td><td>Secure Bluetooth</td></tr>
+<tr><th scope="row">Rally 210</th><td>ANT+ or secure Bluetooth</td><td>Secure Bluetooth</td></tr>
+</tbody></table></div>
+<p>There is one more place to look if a Rally 210 is paired to an Edge 1050 over ANT+. The sensor settings have separate toggles for Torque Effectiveness and Pedal Smoothness. Power phase and balance can already be visible while those two fields are switched off. <a href="#source-4">[4]</a></p>
 
-  <h2>Pedal smoothness and torque effectiveness answer different questions</h2>
-  <p>Garmin describes <strong>pedal smoothness</strong> on its dual-sensing pedals as average power divided by peak power over one crank revolution. <strong>Torque effectiveness</strong> describes how much of the positive contribution remains after the negative contribution is included. Garmin adds the positive and negative contributions, divides by the positive amount, and expresses the result as a percent. With illustrative contributions of +100 and −20, the result is 80%. That percentage describes what happened at the crank. <a href="#source-5">[5]</a><a href="#source-6">[6]</a></p>
+  <h2>Three readings answer three questions</h2>
+  <p><b>Power phase</b> shows the crank angles between which a leg produces positive power. Peak power phase highlights the strongest part of that stroke. If the angles move when you stand, you have an observation about where in the stroke you apply power. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-4">[4]</a></p>
+<p><b>Platform center offset (PCO)</b> shows where the load falls relative to the pedal’s center line. Suppose it shifts on the left after you change shoes. See if the shift repeats at the same effort and in the same position. A change on the chart gives you something to investigate. It cannot tell you where to set your cleat. <a href="#source-1">[1]</a></p>
+<p><b>Left/right balance</b> shows each side’s share of the watts. A 52/48 split at 220 W works out to about 114 W on the left and 106 W on the right. If the split stays the same on the next stretch but total power changes, the watts on each side change too. The Edge 1050 offers the current split, 3-, 10- and 30-second averages, and a lap average. Start with the lap average when comparing positions. <a href="#source-1">[1]</a><a href="#source-4">[4]</a></p>
 
-  <h2>Test a change in one ride</h2>
-  <p>Pick two steady stretches with a similar gradient. Hold comparable power and cadence and record each stretch as a lap. Change one thing, such as hand position, and note whether you stayed seated. Repeat the comparison and look for a shift in power phase or PCO that shows up both times. If you change position and cadence together, it is harder to tell which change drove the result.</p><p>For a closer look at your own rides, open <a href="https://t.me/fizkult_ai_bot">Fizkult in Telegram</a>.</p>
+  <h2>300 watts at 60 and 100 rpm: what the pedals can pick up</h2>
+  <p>Garmin’s Force Data section compares 300 W at 60 rpm with 300 W at 100 rpm. Power is the same in both cases. Work per revolution differs. At 60 rpm, each revolution takes one second, so 300 W works out to 300 J per revolution. At 100 rpm, each takes 0.6 seconds, and the same 300 W gives you 180 J. That is our arithmetic on Garmin’s example. <a href="#source-7">[7]</a></p>
+<p>You cannot read a force in newtons from those two figures. The manual treats pedal force as a separate measurement. Even when both laps average 300 W, compare average power, cadence and the force field itself. Holding power steady and changing cadence gives you a useful comparison if both cadences and the effort already fit your workout. <a href="#source-7">[7]</a></p>
+<p>A setting can move another chart even when your position stays the same. The Rally 110/210 system settings let you change the percentage used to calculate peak power phase. Check that setting before comparing the width of the peak across rides. <a href="#source-10">[10]</a></p>
 
+  <h2>What the two pedaling formulas divide</h2>
+  <p><b>Pedal smoothness</b> is the average power divided by peak power over a crank revolution. In a worked example of 100 watts on average and a 400-watt peak, the ratio is 25%. A higher peak with the same average lowers the ratio. <a href="#source-5">[5]</a></p>
+<p><b>Torque effectiveness</b> answers a different question. Garmin adds the positive and negative contributions over a revolution, divides by the positive contribution, and expresses the result as a percentage. With illustrative contributions of +100 and −20, the result is 80%. The percentage describes work at the crank. It cannot tell you how much energy your body used. <a href="#source-6">[6]</a></p>
+
+  <h2>What to check on your next ride</h2>
+  <ol>
+<li><b>Pick one missing field.</b> For balance or phase on Rally 200, check ANT+. Those fields on Rally 210 can also use secure Bluetooth. If you are looking for force in newtons, pair over secure Bluetooth with a compatible receiver. If a field went missing after pairing again, check the connection type in the sensor menu. <a href="#source-3">[3]</a><a href="#source-8">[8]</a><a href="#source-9">[9]</a></li>
+<li><b>Save a short test ride.</b> Put one of the fields you expect next to power on the data screen. If watts are there but the field is blank, check the table and the Torque Effectiveness and Pedal Smoothness toggles. Then look for the field in the saved activity in Garmin Connect. <a href="#source-1">[1]</a><a href="#source-4">[4]</a><a href="#source-9">[9]</a></li>
+<li><b>Check cadence separately from position.</b> Find a safe, steady stretch and ride two laps at similar power in the same position, one at your usual cadence and the other a little faster. Compare average watts and cadence, then look at pedal force. <a href="#source-7">[7]</a></li>
+<li><b>When comparing positions, hold cadence steady too.</b> Ride A → B → A, changing only your hand position. Compare phase and PCO across the three laps. If a change appears at B and disappears when you go back to A, repeat the check on your next ride. If the lap values drift regardless of position, leave the setup alone for now.</li>
+</ol>
+
+  <h2>How it connects to other metrics</h2>
+  <ul>
+    <li><a href="/en/garmin/ftp">FTP</a></li>
+    <li><a href="/en/garmin/climbpro">ClimbPro</a></li>
+  </ul>
   <h2>Frequently asked questions</h2>
   <p><b>Why does Garmin show power without Cycling Dynamics?</b><br>Check that the pedals measure both sides, your receiver supports the fields you want, and the connection matches the manual. Edge 840 documents ANT+, and Garmin also lists secure Bluetooth for Rally 210 with a compatible receiver.</p>
   <p><b>What units does Garmin Rally 210 use for PCO?</b><br>Millimetres from the pedal platform’s center line, according to the Rally 110/210 manual.</p>
   <p><b>Should I aim for 50/50 left/right balance?</b><br>A 50/50 split means each side contributed equally to measured power. Look for repeatable changes at comparable power, cadence and riding position before using the number to guide a fit change.</p>
 
-  <h2>Related explainers</h2>
-  <ul>
-    <li><a href="/en/garmin/ftp">FTP</a></li>
-    <li><a href="/en/garmin/climbpro">ClimbPro</a></li>
-  </ul>
+  <h2>In short</h2>
+  <ul><li>Watts and Cycling Dynamics use different data. Rally 110 reports power, but balance, pedal smoothness and torque effectiveness are absent from its supported fields.</li><li>Power phase describes part of the stroke. PCO gives millimetres from the pedal center line. Balance is each side’s share of total power.</li><li>Pedal smoothness compares the average with the peak. Torque effectiveness accounts for the contribution that acts in the opposite direction.</li><li>When testing a position, compare laps on the same stretch at similar power and cadence, changing one thing at a time.</li><li>Garmin lists force alongside balance, but the Rally 110/210 documentation gives the force field its own secure Bluetooth requirement.</li></ul>
+
+  <h2>Where we draw the line</h2>
+  <ul><li>The pairing details come from the Edge 840 and Rally 110/210 documentation. Check both manuals if your head unit or pedals are different.</li><li>The 52/48 split at 220 W, 25% smoothness and 80% torque effectiveness are worked examples. They set no target for your riding.</li><li>The lap comparison is a way to check what happens to your readings after one change. Look for a repeatable change before using the number to guide a fit decision.</li><li>The 300 and 180 J per revolution examples are our calculations. We did not measure them with Rally pedals or derive a force reading from power and cadence.</li></ul>
+
   <h2>Sources</h2>
   <ol class="src">
-    <li id="source-1">Garmin Rally 110/210 owner’s manual — Cycling Dynamics. <a href="https://www8.garmin.com/manuals/webhelp/GUID-E17670DF-416F-455E-8444-29845F375EBD/EN-US/GUID-9519F9B3-0FAC-4B18-B122-48F61CF5831B.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
-    <li id="source-2">Garmin Edge 840 owner’s manual — Cycling Dynamics. <a href="https://www8.garmin.com/manuals/webhelp/GUID-16B12CFE-F96E-4DE9-9F5F-8C4A5936D3B9/EN-US/GUID-4FA5F58D-59EE-46E3-8B53-BAB28F8AB27D.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
-    <li id="source-3">Garmin Support — Cycling Dynamics data missing from Rally. <a href="https://support.garmin.com/zh-HK/?faq=Af3kQomAVu5cXaeaQLQZPA" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
-    <li id="source-4">Garmin Rally 110/210 owner’s manual — Edge 1050 data fields. <a href="https://www8.garmin.com/manuals/webhelp/GUID-E17670DF-416F-455E-8444-29845F375EBD/EN-US/GUID-D6EFE7BB-330F-4A7A-B0FE-15F327CDF347.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
-    <li id="source-5">Garmin Support — Pedal Smoothness. <a href="https://support.garmin.com/id-ID/?faq=G41ZZf19cK4OhEM7XVkrc8" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
-    <li id="source-6">Garmin Support — Torque Effectiveness. <a href="https://support.garmin.com/en-US/?faq=y2aLFo6Clu1PNvHK6eTm98" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-1">Garmin Rally 110/210 owner’s manual — Cycling Dynamics. Defines the left/right percentage, power phase and PCO in millimeters. <a href="https://www8.garmin.com/manuals/webhelp/GUID-E17670DF-416F-455E-8444-29845F375EBD/EN-US/GUID-9519F9B3-0FAC-4B18-B122-48F61CF5831B.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-2">Garmin Edge 840 owner’s manual — Cycling Dynamics. Specifies ANT+ for Edge 840 and names its live Cycling Dynamics fields. <a href="https://www8.garmin.com/manuals/webhelp/GUID-16B12CFE-F96E-4DE9-9F5F-8C4A5936D3B9/EN-US/GUID-4FA5F58D-59EE-46E3-8B53-BAB28F8AB27D.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-3">Garmin Support — Cycling Dynamics data missing from Rally. Distinguishes Rally 200 over ANT+, Rally 210 over ANT+ or secure Bluetooth, and Force over secure Bluetooth. <a href="https://support.garmin.com/zh-HK/?faq=Af3kQomAVu5cXaeaQLQZPA" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-4">Garmin Rally 110/210 owner’s manual — Edge 1050 data fields. Edge 1050 data fields, 3-, 10- and 30-second averages, Rally 110 omissions and ANT+ toggles. <a href="https://www8.garmin.com/manuals/webhelp/GUID-E17670DF-416F-455E-8444-29845F375EBD/EN-US/GUID-D6EFE7BB-330F-4A7A-B0FE-15F327CDF347.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-5">Garmin Support — Pedal Smoothness. Defines smoothness as average divided by peak power over a revolution. <a href="https://support.garmin.com/id-ID/?faq=G41ZZf19cK4OhEM7XVkrc8" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-6">Garmin Support — Torque Effectiveness. Gives the calculation from positive and negative contributions. <a href="https://support.garmin.com/en-US/?faq=y2aLFo6Clu1PNvHK6eTm98" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-7">Rally 110/210 — Force Data. Gives newtons and the 300 W example at 60 and 100 rpm for Rally 110/210. <a href="https://www8.garmin.com/manuals/webhelp/GUID-E17670DF-416F-455E-8444-29845F375EBD/EN-US/GUID-D098F74A-A796-47C6-9475-629F77FD3363.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-8">Rally 110/210 — Pairing with a Watch or Cycling Computer. Documents pairing with a compatible watch or head unit. <a href="https://www8.garmin.com/manuals/webhelp/GUID-E17670DF-416F-455E-8444-29845F375EBD/EN-US/GUID-FD466AD9-A482-4DE5-909F-D6CF919CE009.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-9">Garmin Support — What Are Cycling Dynamics?. Lists fields and shows where to see connection type, with the Rally 210 exception. <a href="https://support.garmin.com/en-HK/?faq=SsrDdISRAf7AWa86cmNBs7" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-10">Rally 110/210 — System Settings. Shows that the peak phase percentage is configurable. <a href="https://www8.garmin.com/manuals/webhelp/GUID-E17670DF-416F-455E-8444-29845F375EBD/EN-US/GUID-6DE57C05-E597-4B2C-81A8-42935522B9C0.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
   </ol>
 
   <p class="note">Part of the Garmin metrics series, based on primary sources. Fizkult is not affiliated with Garmin. Product and technology names belong to their respective owners.</p>
 
   <div class="cta">
-    <h2>Fizkult on Telegram</h2>
-    <p>Open the bot to meet Fizkult, your personal training coach.</p>
-    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_garmin_cycling_dynamics">Open Fizkult on Telegram →</a>
+    <div class="kicker">Connect Garmin to fizkult.ai</div>
+    <h2>What changed on the familiar loop?</h2>
+    <p>Open your ride in Fizkult to see what changed in the session and what it means for the next workout.</p>
+    <p>Fizkult reads your Garmin records and reviews your training on Telegram. Connect your watch to get started.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_garmin_cycling_dynamics">Connect your watch on Telegram →</a>
   </div>
 
   <a class="back" href="/en/garmin/">← Garmin metrics explained</a>

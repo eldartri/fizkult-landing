@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Garmin Running Dynamics: Six Metrics and the Colour Zones</title>
-<meta name="description" content="Learn how to read cadence, stride length, vertical oscillation and ground contact time, and why 184 steps per minute can appear in different Garmin colour zones.">
+<title>Garmin Running Dynamics: why 184 steps per minute can change colour</title>
+<meta name="description" content="Six Garmin running dynamics metrics, the Forerunner 970 percentile table, and a way to compare two runs under similar conditions.">
 <link rel="canonical" href="https://fizkult.ai/en/garmin/running-dynamics">
 <link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/running-dynamics">
 <link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/running-dynamics">
@@ -13,16 +13,16 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Fizkult">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Garmin Running Dynamics: Six Metrics and the Colour Zones">
-<meta property="og:description" content="Learn how to read cadence, stride length, vertical oscillation and ground contact time, and why 184 steps per minute can appear in different Garmin colour zones.">
+<meta property="og:title" content="Garmin Running Dynamics: why 184 steps per minute can change colour">
+<meta property="og:description" content="Six Garmin running dynamics metrics, the Forerunner 970 percentile table, and a way to compare two runs under similar conditions.">
 <meta property="og:url" content="https://fizkult.ai/en/garmin/running-dynamics">
 <meta property="og:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Fizkult — a personal coach in Telegram">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Garmin Running Dynamics: Six Metrics and the Colour Zones">
-<meta name="twitter:description" content="Learn how to read cadence, stride length, vertical oscillation and ground contact time, and why 184 steps per minute can appear in different Garmin colour zones.">
+<meta name="twitter:title" content="Garmin Running Dynamics: why 184 steps per minute can change colour">
+<meta name="twitter:description" content="Six Garmin running dynamics metrics, the Forerunner 970 percentile table, and a way to compare two runs under similar conditions.">
 <meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -85,8 +85,8 @@
   "@graph": [
     {
       "@type": "Article",
-      "headline": "Garmin Running Dynamics: Six Metrics and the Colour Zones",
-      "description": "Learn how to read cadence, stride length, vertical oscillation and ground contact time, and why 184 steps per minute can appear in different Garmin colour zones.",
+      "headline": "Garmin Running Dynamics: why 184 steps per minute can change colour",
+      "description": "Six Garmin running dynamics metrics, the Forerunner 970 percentile table, and a way to compare two runs under similar conditions.",
       "inLanguage": "en",
       "datePublished": "2026-11-28",
       "dateModified": "2026-11-28",
@@ -109,7 +109,12 @@
       "citation": [
         "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-EE9E7F6F-49BE-4452-82E6-B40371D0AEC1.html",
         "https://www8.garmin.com/manuals/webhelp/forerunner630/EN-US/GUID-2C73735B-C792-412D-AA92-706A8647DD77.html",
-        "https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html"
+        "https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-EE9E7F6F-49BE-4452-82E6-B40371D0AEC1.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-3A4F9C4A-8735-46C0-8DA9-65F11400B150/EN-US/GUID-EE9E7F6F-49BE-4452-82E6-B40371D0AEC1.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-GB/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html",
+        "https://support.garmin.com/en-US/?faq=2dHRQGwu9G7u5yfFkNDIV7",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-6E986507-83A1-4051-9F28-EB79400940A5.html"
       ]
     },
     {
@@ -161,6 +166,30 @@
             "@type": "Answer",
             "text": "For cadence and ground contact time, red marks an end of the Garmin reference chart. Ground contact time balance has its own scale. Before changing your stride, check pace, terrain and the data source, then repeat the observation under similar conditions."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Does green balance mean both legs applied the same force?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This colour uses contact times, not force. On the Forerunner 970, green includes readings up to 50.7% either way. Compare flat stretches first because a climb or descent can change the balance within the same run."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did vertical ratio fall when oscillation stayed the same?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Stride length is the denominator. Eight centimetres at a stride of one metre gives 8%; at 1.25 metres it gives 6.4%. Check pace and both input charts before interpreting a change in technique."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why can I see cadence but not step speed loss?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On the Forerunner 970, cadence can come from the watch. Both step speed loss fields require HRM 600 and Garmin specifies secure Bluetooth. The manual also excludes the walking activity case."
+          }
         }
       ]
     }
@@ -191,47 +220,75 @@
     </div>
   </div>
 
-  <h1>Garmin Running Dynamics: Six Metrics and the Colour Zones</h1>
+  <h1>Garmin Running Dynamics: why 184 steps per minute can change colour</h1>
 
-  <p class="lead">A cadence of 184 steps per minute falls in the purple zone in the Forerunner 630 manual and the blue zone in the Forerunner 970 manual. Same cadence, different cutoffs. Here is what the metrics describe and how to compare two of your own runs.</p>
+  <p class="lead">A cadence of <b>184 steps per minute</b> is purple in the Forerunner 630 manual and blue in the Forerunner 970 manual. On the 970’s own page, <b>8.5 cm</b> changes colour depending on whether the sensor sits at your chest or your waist. We compare four manuals, read the familiar six fields alongside two newer ones, and work through two strides at the same pace. The result gives you a way to read the number underneath the colour.</p>
 
-  <a class="dl" href="/en/garmin/running-dynamics.pdf">Download as PDF <span>· 3 pages</span></a>
+  <a class="dl" href="/en/garmin/running-dynamics.pdf">Download as PDF <span>· 7 pages</span></a>
+
+  <h2>What Garmin says</h2>
+  <blockquote><p>The color zones are based on percentiles.</p><cite>Garmin Forerunner 970 owner’s manual, Color Gauges and Running Dynamics Data</cite></blockquote><p>Two lines in the table make that concrete. Purple starts above 185 steps per minute for cadence and below 218 ms for ground contact time. The colour identifies an end of the published scale. The numbers run in opposite directions, so first check which field the gauge is showing.</p>
 
   <h2>What the six metrics tell you</h2>
-  <p class="tcap">Six core metrics in the Garmin fēnix 8 manual. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html">[3]</a></p><div class="scroll"><table><thead><tr><th>Metric</th><th>What you can read from it</th></tr></thead><tbody><tr><td>Cadence</td><td>Steps per minute, counting both feet. Compare it across two stretches run at the same pace.</td></tr><tr><td>Stride length</td><td>Metres from one footfall to the next. Read it alongside cadence to see how your pace changed.</td></tr><tr><td>Vertical oscillation</td><td>Up-and-down movement of your torso in centimetres. Compare at the same pace and with the sensor in the same place.</td></tr><tr><td>Vertical ratio</td><td>Vertical oscillation divided by stride length. The same amount of bounce gives a smaller percentage when your stride is longer.</td></tr><tr><td>Ground contact time</td><td>Milliseconds your foot spends on the ground on each step. Compare segments run at a similar pace.</td></tr><tr><td>Ground contact time balance</td><td>The share of contact time on each side. On the fēnix 8, the balance field requires a compatible accessory.</td></tr></tbody></table></div><p>Try the vertical ratio calculation yourself. If your torso moves up and down by 8 cm and your stride length is 1 m, the ratio is 8%. Lengthen the stride to 1.25 m while the oscillation stays at 8 cm and the ratio becomes 6.4%. These are worked examples. When the ratio drops on a fast stretch, check the two inputs to see which one moved.</p><p>The Forerunner 970 manual also lists colour zones for step speed loss, a separate metric that describes how much speed you lose at foot strike. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-EE9E7F6F-49BE-4452-82E6-B40371D0AEC1.html">[1]</a></p>
+  <p class="tcap">Six core metrics in the Garmin fēnix 8 manual. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html">[3]</a></p><div class="scroll"><table><thead><tr><th>Metric</th><th>What you can read from it</th></tr></thead><tbody><tr><td>Cadence</td><td>Steps per minute, counting both feet. Compare it across two stretches run at the same pace.</td></tr><tr><td>Stride length</td><td>Metres from one footfall to the next. Read it alongside cadence to see how your pace changed.</td></tr><tr><td>Vertical oscillation</td><td>Up-and-down movement of your torso in centimetres. Compare at the same pace and with the sensor in the same place.</td></tr><tr><td>Vertical ratio</td><td>Vertical oscillation divided by stride length. The same amount of bounce gives a smaller percentage when your stride is longer.</td></tr><tr><td>Ground contact time</td><td>Milliseconds your foot spends on the ground on each step. Compare segments run at a similar pace.</td></tr><tr><td>Ground contact time balance</td><td>The share of contact time on each side. On the fēnix 8, the balance field requires a compatible accessory.</td></tr></tbody></table></div><p>Try the vertical ratio calculation yourself. If your torso moves up and down by 8 cm and your stride length is 1 m, the ratio is 8%. Lengthen the stride to 1.25 m while the oscillation stays at 8 cm and the ratio becomes 6.4%. These are worked examples. When the ratio drops on a fast stretch, check the two inputs to see which one moved.</p><p>The Forerunner 970 manual also lists colour zones for step speed loss, a separate metric that describes how much speed you lose at foot strike. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-EE9E7F6F-49BE-4452-82E6-B40371D0AEC1.html">[1]</a></p><p><b>Read the fields in pairs.</b> Cadence and stride length help explain how your pace changed. Vertical oscillation and vertical ratio tell you how much upward movement there was for the length of the step. Ground contact time and its balance are separate readings as well. You can spend about as long on the ground per step while the left and right shares change.</p>
 
   <h2>What the colours compare</h2>
   <p>On a Forerunner 970, the colour shows where a value falls in Garmin’s reference distribution. The highest-ranked zone represents the top end of that distribution as Garmin orders it. Purple means higher numbers for cadence and lower numbers for ground contact time. Check which field the dial represents before reading the colour. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-EE9E7F6F-49BE-4452-82E6-B40371D0AEC1.html">[1]</a></p><p class="tcap">Garmin’s published Forerunner 970 ranges. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-EE9E7F6F-49BE-4452-82E6-B40371D0AEC1.html">[1]</a></p><div class="scroll"><table><thead><tr><th>Zone</th><th>Percentile</th><th>Cadence, spm</th><th>Contact, ms</th></tr></thead><tbody><tr><td>Purple</td><td>&gt;95</td><td>&gt;185</td><td>&lt;218</td></tr><tr><td>Blue</td><td>70–95</td><td>174–185</td><td>218–248</td></tr><tr><td>Green</td><td>30–69</td><td>163–173</td><td>249–277</td></tr><tr><td>Orange</td><td>5–29</td><td>151–162</td><td>278–308</td></tr><tr><td>Red</td><td>&lt;5</td><td>&lt;151</td><td>&gt;308</td></tr></tbody></table></div><p>The Forerunner 630 manual puts the purple cadence zone above 183 spm. The Forerunner 970 manual puts it above 185 spm. Pace and terrain matter as well. Comparing a fast rep with an easy jog primarily tells you how your stride changes when the running task changes. <a href="https://www8.garmin.com/manuals/webhelp/forerunner630/EN-US/GUID-2C73735B-C792-412D-AA92-706A8647DD77.html">[2]</a> <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-EE9E7F6F-49BE-4452-82E6-B40371D0AEC1.html">[1]</a></p>
 
-  <h2>Where you wear the sensor matters</h2>
-  <p>The Forerunner 970 manual publishes separate ranges for chest- and waist-mounted sensors. For example, 8.5 cm of vertical oscillation falls in the green band for the chest and the blue band for the waist. Vertical ratio has separate ranges too. Keep the data source consistent when you compare runs. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-EE9E7F6F-49BE-4452-82E6-B40371D0AEC1.html">[1]</a></p><p>A fēnix 8 falls back to wrist-based running dynamics when a compatible accessory is disconnected. The watch can still supply most fields, but contact-time balance requires an accessory. Check the connection first if that field disappears. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html">[3]</a></p>
+  <h2>Which cutoffs changed and which stayed put</h2>
+  <p>On both Forerunners, the top ground contact band begins at the same line: below 218 ms. The cadence ranges differ in all five bands. A cadence of 184 steps per minute therefore gets different colours under the two tables.</p><p><b>How to reproduce the comparison.</b> Open ‘Color Gauges and Running Dynamics Data’ in each manual. Find Cadence Range, then read the top and middle rows. In the English versions checked here, the Forerunner 970, fēnix 8 and quatix 8 use the same ranges. The Forerunner 630 uses a different one. The manuals show the numerical difference. They do not describe why Garmin shifted those bands or how the tables were rolled out in firmware. [1–2, 4–5]</p><p class="tcap">Cadence in steps per minute across four Garmin manuals</p><div class="scroll"><table><thead><tr><th>Zone</th><th>Forerunner 630</th><th>Forerunner 970, fēnix 8 and quatix 8</th></tr></thead><tbody><tr><td>Purple</td><td>&gt;183</td><td>&gt;185</td></tr><tr><td>Blue</td><td>174–183</td><td>174–185</td></tr><tr><td>Green</td><td>164–173</td><td>163–173</td></tr><tr><td>Orange</td><td>153–163</td><td>151–162</td></tr><tr><td>Red</td><td>&lt;153</td><td>&lt;151</td></tr></tbody></table></div><p><b>What this changes for you.</b> Check the watch model and field before comparing your gauge to a review or a friend’s screen. The Forerunner 630 table puts 163 spm in orange and the 970 table puts it in green. Reading the gauge as a target would turn the same cadence into two different instructions. [1–2]</p>
 
-  <h2>Make one comparison you can repeat</h2>
-  <p>Choose the same flat stretch and start your comparison after warming up. Run at a similar pace, wearing the same sensor in the same place. Check one metric first. If vertical ratio fell, open stride length and oscillation alongside it and see which input changed.</p><p>Use colour to find the relevant stretch on the chart. If a value shifted, repeat the comparison on another similar run. That gives you an observation about your own stride that you can test.</p>
+  <h2>Where you wear the sensor matters</h2>
+  <p>The Forerunner 970 manual publishes separate ranges for chest- and waist-mounted sensors. For example, 8.5 cm of vertical oscillation falls in the green band for the chest and the blue band for the waist. Vertical ratio has separate ranges too. Keep the data source consistent when you compare runs. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-EE9E7F6F-49BE-4452-82E6-B40371D0AEC1.html">[1]</a></p><p>A fēnix 8 falls back to wrist-based running dynamics when a compatible accessory is disconnected. The watch can still supply most fields, but contact-time balance requires an accessory. Check the connection first if that field disappears. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html">[3]</a></p><p>There are two checks here. First find out which sensor sent the reading. Then look up the matching column. The 8.5 cm example shows what the two scales do with the same number. It does not say what each sensor would record on your next run.</p>
+
+  <h2>Chest and waist still have different bands after you divide by stride length</h2>
+  <p>Garmin separates the chest and waist scales for oscillation in centimetres and for vertical ratio in percent. Dividing by stride length still leaves two tables. Here are both sets of reference ranges from the Forerunner 970 manual. <a href="#source-1">[1]</a></p><p class="tcap">Forerunner 970 vertical oscillation and vertical ratio: chest and waist references</p><div class="scroll"><table><thead><tr><th>Zone</th><th>Chest, cm</th><th>Waist, cm</th><th>Chest, %</th><th>Waist, %</th></tr></thead><tbody><tr><td>Purple</td><td>&lt;6.4</td><td>&lt;6.8</td><td>&lt;6.1</td><td>&lt;6.5</td></tr><tr><td>Blue</td><td>6.4–8.1</td><td>6.8–8.9</td><td>6.1–7.4</td><td>6.5–8.3</td></tr><tr><td>Green</td><td>8.2–9.7</td><td>9.0–10.9</td><td>7.5–8.6</td><td>8.4–10.0</td></tr><tr><td>Orange</td><td>9.8–11.5</td><td>11.0–13.0</td><td>8.7–10.1</td><td>10.1–11.9</td></tr><tr><td>Red</td><td>&gt;11.5</td><td>&gt;13.0</td><td>&gt;10.1</td><td>&gt;11.9</td></tr></tbody></table></div><p>Illustrative readings of <b>8.5 cm and 8%</b> both land in green under the chest columns and blue under the waist columns. That shows what happens when the same number is looked up in a different table. It does not tell us what the two sensors will record on your next run. The columns name chest and waist; those columns do not give wrist reference ranges. <a href="#source-1">[1]</a></p><p>Now test the ratio at the same pace. Suppose one stretch averages 170 spm with 1.00 m between footfalls and another averages 160 spm with 1.0625 m between footfalls. Both cover 170 m per minute, or about 5:53/km. With 8 cm of oscillation on both stretches, the ratio falls from 8% to about 7.53%. Pace and oscillation were held steady in the example. Read the ratio alongside both inputs to see what changed on your own run. [1, 3]</p>
+
+  <h2>Five readings from the wrist and three fields that require an accessory</h2>
+  <p>The Forerunner 970 table lists the watch or a compatible accessory for cadence, stride length, vertical oscillation, vertical ratio and ground contact time. Contact time balance needs a compatible accessory. Both step speed loss fields need the HRM 600. Garmin Support specifies secure Bluetooth for these two fields, so a filled-in wrist cadence chart does not establish that the newer fields should be available. [6–7]</p><p>Step speed loss represents how much you slow at foot strike. The manual reports it in centimetres per second and separately as a share of running speed. An illustrative 12 cm/s at 3 m/s is 4%; at 4 m/s it is 3%. The absolute loss stayed the same. The percentage gives its share of speed. This is a worked example of units, not a description of how Garmin averages a file. <a href="#source-6">[6]</a></p><p>There is a separate requirement for Running Economy. The Forerunner 970 manual calls for several outdoor or track sessions with an accessory that measures step speed loss. Cadence alone cannot meet that requirement. If Running Economy is missing, check the accessory and activity type before trying to change the colours on the dynamics gauge. <a href="#source-8">[8]</a></p>
+
+  <h2>Read balance on climbs separately</h2>
+  <p>The balance scale has red at both ends. On the Forerunner 970, green runs up to 50.7% on either side, orange covers 50.8–52.2% and red starts above 52.2% left or right. A left reading of 51.5% means that side accounts for 51.5% of the measured contact time. It gives no direct reading of force. <a href="#source-1">[1]</a></p><p>Garmin also says that many runners move further from 50/50 on uphill or downhill sections. In the same passage it describes an association between greater imbalances and injuries in some runners. Keep both statements in view. A single coloured point on a hill cannot identify a cause. Compare flat stretches at the same pace. If orange appears only on hills, start by recording that as an observation about where it appeared. <a href="#source-1">[1]</a></p>
+
+  <h2>What to check after your next run</h2>
+  <ol><li><b>Pick one question.</b> Did your cadence move at your usual pace? Or did your vertical ratio shift?</li><li><b>Choose similar stretches.</b> Use the same flat section after warming up, a similar pace, and the same sensor in the same position. A climb today and a downhill yesterday answer a different question.</li><li><b>Open the numerical chart.</b> If vertical ratio fell, check stride length and oscillation separately. If contact-time balance disappeared, first check whether the accessory connected.</li><li><b>Repeat the comparison.</b> Look at the same stretch on another run. If the shift repeats, you have something specific about your stride to investigate.</li></ol>
+
+  <h2>How the other metrics fit in</h2>
+  <p><b><a href="/en/garmin/running-power">Running power.</a></b> The fēnix 8 lists running dynamics among its inputs. Take a wrist or accessory change into account when you read that graph as well. <a href="#source-3">[3]</a></p><p><b>Running Economy.</b> On the Forerunner 970 this is a separate estimate with its own activity and sensor requirements. Vertical ratio divides one length by another and cannot stand in for an economy reading. [6, 8]</p>
 
   <h2>Frequently asked questions</h2>
   <p><b>Should I aim for a cadence of 180 steps per minute?</b><br>Garmin publishes percentile bands. Your own comparison is more informative if you use the cadence you normally run at for a given pace and compare similar sections.</p>
   <p><b>Why did ground contact time balance disappear?</b><br>The fēnix 8 requires a compatible accessory for that field. If it disconnects, the watch falls back to wrist-based running dynamics, where the balance field is unavailable.</p>
   <p><b>What does a red running dynamics zone mean?</b><br>For cadence and ground contact time, red marks an end of the Garmin reference chart. Ground contact time balance has its own scale. Before changing your stride, check pace, terrain and the data source, then repeat the observation under similar conditions.</p>
+  <p><b>Does green balance mean both legs applied the same force?</b><br>This colour uses contact times, not force. On the Forerunner 970, green includes readings up to 50.7% either way. Compare flat stretches first because a climb or descent can change the balance within the same run.</p>
+  <p><b>Why did vertical ratio fall when oscillation stayed the same?</b><br>Stride length is the denominator. Eight centimetres at a stride of one metre gives 8%; at 1.25 metres it gives 6.4%. Check pace and both input charts before interpreting a change in technique.</p>
+  <p><b>Why can I see cadence but not step speed loss?</b><br>On the Forerunner 970, cadence can come from the watch. Both step speed loss fields require HRM 600 and Garmin specifies secure Bluetooth. The manual also excludes the walking activity case.</p>
 
-  <h2>Related explainers</h2>
-  <ul>
-    <li><a href="/en/garmin/running-power">Running power</a></li>
-    <li><a href="/en/garmin/chest-strap">Chest heart rate monitors</a></li>
-  </ul>
+  <h2>In brief</h2>
+  <ul><li>At 184 steps per minute, the Forerunner 630 table says purple and the Forerunner 970 table says blue.</li><li>Stride length is the denominator in vertical ratio. The percentage can fall while oscillation stays the same.</li><li>To compare your own runs, match the pace, section and sensor setup before comparing the numbers.</li></ul>
+
+  <h2>Where the evidence stops</h2>
+  <ul><li>The cutoffs belong to the named model manuals. The Forerunner 970 manual gives the chest and waist comparison. The wrist fallback described here is documented for the fēnix 8.</li><li>Percentiles describe the distribution in Garmin’s sample. The manual does not state its size or composition. A colour alone cannot set your cadence target or explain an imbalance.</li><li>The values of 8 cm, 1 m and 1.25 m are worked examples of the ratio. Use comparable recordings to learn about your own stride.</li></ul>
+
   <h2>Sources</h2>
   <ol class="src">
-    <li id="source-1">Garmin Forerunner 970: Colour Gauges and Running Dynamics Data. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-EE9E7F6F-49BE-4452-82E6-B40371D0AEC1.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
-    <li id="source-2">Garmin Forerunner 630: Colour Gauges and Running Dynamics Data. <a href="https://www8.garmin.com/manuals/webhelp/forerunner630/EN-US/GUID-2C73735B-C792-412D-AA92-706A8647DD77.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
-    <li id="source-3">Garmin fēnix 8: Running Dynamics and data sources. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-1">Garmin Forerunner 970: Colour Gauges and Running Dynamics Data. Cadence, ground contact and percentile bands, plus separate tables for balance and sensor position. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-EE9E7F6F-49BE-4452-82E6-B40371D0AEC1.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-2">Garmin Forerunner 630: Colour Gauges and Running Dynamics Data. Older cadence bands: orange at 153–163 and purple above 183. The ground contact time cutoffs match the modern table shown here. <a href="https://www8.garmin.com/manuals/webhelp/forerunner630/EN-US/GUID-2C73735B-C792-412D-AA92-706A8647DD77.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-3">Garmin fēnix 8: Running Dynamics and data sources. Five metrics from the watch or compatible accessory, balance from an accessory, and wrist fallback. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-4">Garmin fēnix 8: Colour Gauges and Running Dynamics Data. Cadence: purple above 185, green 163–173 and orange 151–162 spm. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-EE9E7F6F-49BE-4452-82E6-B40371D0AEC1.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-5">Garmin quatix 8: Colour Gauges and Running Dynamics Data. The English cadence table checked here matches the Forerunner 970 and fēnix 8. <a href="https://www8.garmin.com/manuals/webhelp/GUID-3A4F9C4A-8735-46C0-8DA9-65F11400B150/EN-US/GUID-EE9E7F6F-49BE-4452-82E6-B40371D0AEC1.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-6">Garmin Forerunner 970: Running Dynamics. Step speed loss and its percentage of running speed, HRM 600 requirement and running rather than walking data fields. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-GB/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-7">Garmin Support: Running Dynamics on Garmin Watches. Device and sensor compatibility, and secure BLE for both HRM 600 step speed loss fields. <a href="https://support.garmin.com/en-US/?faq=2dHRQGwu9G7u5yfFkNDIV7" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-8">Garmin Forerunner 970: Running Economy. Several outdoor or track sessions using an accessory that measures step speed loss. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-6E986507-83A1-4051-9F28-EB79400940A5.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
   </ol>
 
   <p class="note">Part of the Garmin metrics series, based on primary sources. Fizkult is not affiliated with Garmin. Product and technology names belong to their respective owners.</p>
 
   <div class="cta">
-    <h2>Fizkult on Telegram</h2>
-    <p>Open the bot to meet Fizkult, your personal training coach.</p>
-    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_garmin_running_dynamics">Open Fizkult on Telegram →</a>
+    <div class="kicker">Connect Garmin to fizkult.ai</div>
+    <h2>Review what changed from run to run</h2>
+    <p>Fizkult reads your Garmin records and reviews your training on Telegram. Connect your watch to get started.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_garmin_running_dynamics">Connect your watch on Telegram →</a>
   </div>
 
   <a class="back" href="/en/garmin/">← Garmin metrics explained</a>

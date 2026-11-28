@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Garmin Running Power: Where the Watts Come From</title>
-<meta name="description" content="See how Garmin estimates running power, where wind data comes from, and what to check before comparing watts across runs.">
+<title>Garmin Running Power: what the watts pick up on a hill and where the wind comes from</title>
+<meta name="description" content="How the fēnix 8 estimates running power, why the wind setting and sensor matter, and how to find a useful range for easy runs.">
 <link rel="canonical" href="https://fizkult.ai/en/garmin/running-power">
 <link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/running-power">
 <link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/running-power">
@@ -13,16 +13,16 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Fizkult">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Garmin Running Power: Where the Watts Come From">
-<meta property="og:description" content="See how Garmin estimates running power, where wind data comes from, and what to check before comparing watts across runs.">
+<meta property="og:title" content="Garmin Running Power: what the watts pick up on a hill and where the wind comes from">
+<meta property="og:description" content="How the fēnix 8 estimates running power, why the wind setting and sensor matter, and how to find a useful range for easy runs.">
 <meta property="og:url" content="https://fizkult.ai/en/garmin/running-power">
 <meta property="og:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Fizkult — a personal coach in Telegram">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Garmin Running Power: Where the Watts Come From">
-<meta name="twitter:description" content="See how Garmin estimates running power, where wind data comes from, and what to check before comparing watts across runs.">
+<meta name="twitter:title" content="Garmin Running Power: what the watts pick up on a hill and where the wind comes from">
+<meta name="twitter:description" content="How the fēnix 8 estimates running power, why the wind setting and sensor matter, and how to find a useful range for easy runs.">
 <meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -85,8 +85,8 @@
   "@graph": [
     {
       "@type": "Article",
-      "headline": "Garmin Running Power: Where the Watts Come From",
-      "description": "See how Garmin estimates running power, where wind data comes from, and what to check before comparing watts across runs.",
+      "headline": "Garmin Running Power: what the watts pick up on a hill and where the wind comes from",
+      "description": "How the fēnix 8 estimates running power, why the wind setting and sensor matter, and how to find a useful range for easy runs.",
       "inLanguage": "en",
       "datePublished": "2026-11-28",
       "dateModified": "2026-11-28",
@@ -109,7 +109,12 @@
       "citation": [
         "https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html",
         "https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html",
-        "https://www.garmin.com/en-US/garmin-technology/running-science/running-dynamics/running-power/"
+        "https://www.garmin.com/en-US/garmin-technology/running-science/running-dynamics/running-power/",
+        "https://support.garmin.com/en-IE/navionics/faq/bEu4VJxddU2ZcgFgDyifp7",
+        "https://support.garmin.com/en-IE/navionics/faq/QRiQOEq5d09foNiH1DzUt5/",
+        "https://pubmed.ncbi.nlm.nih.gov/32212955/",
+        "https://pubmed.ncbi.nlm.nih.gov/34420488/",
+        "https://support.garmin.com/en-ZA/?faq=lLvhWrmlMv0vGmyGpWjOX6"
       ]
     },
     {
@@ -161,6 +166,30 @@
             "@type": "Answer",
             "text": "The defaults use broad reference values. Check how power compares with pace, heart rate and perceived effort on a familiar stretch before using it to set a target."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I have to take my phone on a run for Garmin to include wind?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For recent weather data, Garmin recommends a connection to your paired phone for at least 10 minutes within the preceding hour. That guidance covers refreshing the weather input. Check the saved activity statistics for whether wind data was enabled."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I keep the same watts when I change watches or sensors?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "First record several familiar, comparable easy stretches with the new setup. Research on earlier devices tested repeatability and the relationship to oxygen uptake or force-based power. It does not give a conversion from one source’s watts to another."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why can my Forerunner 935 record power but not use Power Zones in a custom run?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Garmin lists the 935 for recording with an accessory and Connect IQ. The custom run workout Power Zones target requires native support. Check recording and workout targets separately."
+          }
         }
       ]
     }
@@ -191,47 +220,78 @@
     </div>
   </div>
 
-  <h1>Garmin Running Power: Where the Watts Come From</h1>
+  <h1>Garmin Running Power: what the watts pick up on a hill and where the wind comes from</h1>
 
-  <p class="lead">Your pace can fall on a hill while your watts rise. Garmin estimates running power from your motion, body mass, conditions and sensor data. Here is how to use those watts to gauge effort and what to check before comparing runs.</p>
+  <p class="lead">Two stretches at <b>5:00/km</b>. The watch reads 220 W on one and 240 W on the other. A hill or headwind could help explain the difference. There are two other checks: the fēnix 8 can switch from an accessory to the wrist in Smart Mode, and some of its wind input comes from your phone. We trace <b>what Garmin says goes into the watts</b>, how recording differs on newer and older watches, and what to check before using the same target on your next run.</p>
 
-  <a class="dl" href="/en/garmin/running-power.pdf">Download as PDF <span>· 2 pages</span></a>
+  <a class="dl" href="/en/garmin/running-power.pdf">Download as PDF <span>· 6 pages</span></a>
+
+  <h2>What Garmin says</h2>
+  <blockquote><p>Running power can be more responsive than heart rate for indicating the level of effort.</p><cite>Garmin fēnix 8 owner’s manual, Running Power</cite></blockquote><p>Garmin describes an estimate of the power you apply to the road. At a sudden uphill turn, pace, heart rate and power may change at different times. Read the three traces together to see what happened on the section and how your body responded.</p>
 
   <h2>What the watch estimates</h2>
-  <p>The fēnix 8 displays estimated running power in watts. Garmin uses running dynamics, the body mass in your profile, environmental data and other sensor readings. Elevation readings from the barometer help account for hills. Speed and changes in speed help describe forward motion and acceleration. Garmin describes several components in its documentation, while the full equation that produces the number is unpublished in these sources. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html">[1]</a> <a href="https://www.garmin.com/en-US/garmin-technology/running-science/running-dynamics/running-power/">[3]</a></p><p>Holding the same pace uphill can take more effort. Watts give you another way to follow that change. Heart rate shows how your body responds. After a sharp turn into a climb, put the two charts alongside the elevation profile to see when each reading changed.</p>
+  <p>The fēnix 8 displays estimated running power in watts. Garmin uses running dynamics, the body mass in your profile, environmental data and other sensor readings. Elevation readings from the barometer help account for hills. Speed and changes in speed help describe forward motion and acceleration. Garmin describes several components in its documentation, while the full equation that produces the number is unpublished in these sources. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html">[1]</a> <a href="https://www.garmin.com/en-US/garmin-technology/running-science/running-dynamics/running-power/">[3]</a></p><p><b>Two inputs you can check before you leave.</b> Look at the weight in your profile and the power source selected for the run activity. If the chart shifts unexpectedly, revisit those settings and the elevation profile before drawing a conclusion about your fitness.</p>
+
+  <h2>The five terms Garmin describes</h2>
+  <p>The fēnix 8 manual names groups of inputs. A separate support article supplies a component table. It shows why the estimate can use torso movement, barometer readings and information from a phone. The sensor examples in the support table describe the setup covered by that article. For native power on a fēnix 8, use the watch’s own manual. [1, 5]</p><p class="tcap">Running power components described in Garmin Support</p><div class="scroll"><table><thead><tr><th>Component</th><th>What it represents</th><th>Data source</th></tr></thead><tbody><tr><td>Change in speed</td><td>Work involved in speeding up or slowing down</td><td>Speed from the watch or sensor</td></tr><tr><td>Uphill and downhill</td><td>Work associated with changing elevation</td><td>Watch barometer</td></tr><tr><td>Vertical movement</td><td>Up-and-down movement on each step</td><td>Running dynamics</td></tr><tr><td>Forward and backward movement</td><td>Braking on landing and accelerating on push-off</td><td>Running speed and dynamics</td></tr><tr><td>Air resistance</td><td>Work against the air, including headwind or tailwind</td><td>Speed, heading, reported weather and barometer</td></tr></tbody></table></div><p>Garmin also names body mass and constants such as gravity and air density. These documents do not give the full equation turning each signal into a number you can reproduce to the watt. The elevation profile shows why a climb can matter. It cannot show how many watts Garmin assigned to that specific climb. <a href="#source-5">[5]</a></p>
 
   <h2>How wind gets into the power estimate</h2>
-  <p>You can enable wind data in the fēnix 8 running power settings. With it on, the watch combines speed, heading and barometer readings with available wind data from your phone. A weather service supplies part of the input. A sheltered street and an exposed waterfront can feel quite different under the same forecast. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html">[2]</a> <a href="https://www.garmin.com/en-US/garmin-technology/running-science/running-dynamics/running-power/">[3]</a></p><p>On an out-and-back, compare two flat stretches at the same pace in opposite directions. Check how the wind felt and confirm whether the wind setting was on. Those two passes help you relate the numbers to the conditions. Keep the setting consistent across runs you plan to compare.</p>
+  <p>You can enable wind data in the fēnix 8 running power settings. With it on, the watch combines speed, heading and barometer readings with available wind data from your phone. A weather service supplies part of the input. A sheltered street and an exposed waterfront can feel quite different under the same forecast. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html">[2]</a> <a href="https://www.garmin.com/en-US/garmin-technology/running-science/running-dynamics/running-power/">[3]</a></p><p><b>Check which way you were running.</b> The average for a whole loop hides where two readings parted company. An out-and-back lets you open two flat stretches separately. If pace was similar and you noted the conditions, the headwind and tailwind sections give you a comparison you can repeat.</p>
+
+  <h2>Refresh the weather before setting off</h2>
+  <p>Garmin Support gives a specific recommendation: to have recent weather data, keep the watch connected to your paired phone for at least <b>10 minutes within the hour</b> before the run. Check the connection before you leave. Garmin describes this as a way to update the weather input. It does not promise local measurements for every gust or sheltered corner. <a href="#source-4">[4]</a></p><p>There is an after-run check too. Garmin says the Garmin Connect activity statistics show average power and whether wind data was enabled. That gives you a setting to confirm before you interpret a difference between yesterday’s chart and today’s. Matching settings does not tell you the wind speed between particular buildings. <a href="#source-4">[4]</a></p><p><b>A worked reading.</b> Two stretches at 5:00/km average 220 and 240 watts. The second is about 9% higher. On an out-and-back, check direction, grade, the wind setting and the power source. Even if a headwind fits the change, the chart cannot assign all 20 W to wind. These are illustrative numbers, not measured Garmin corrections.</p>
 
   <h2>Which sensor supplies the motion data</h2>
   <p>The fēnix 8 supports power from its own sensors or a compatible accessory. In Smart Mode, the watch uses the accessory when connected and switches to wrist-based power when the accessory is unavailable. If the power chart looks different after an otherwise familiar run, check the source. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html">[1]</a> <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html">[2]</a></p><p>When you switch sensors or platforms, record a few familiar runs with the new setup. Check the readings on familiar stretches before carrying over a power target from the old setup.</p>
 
+  <h2>The Forerunner 935 and fēnix 8 get the field differently</h2>
+  <p>To check what your watch records, open Garmin’s ‘Running Power on Garmin Watches’ and find your model in its lists. The fēnix 8 AMOLED and Solar are in the native list. For the Forerunner 935, Garmin lists a Connect IQ™ app or field and a compatible accessory. Both routes can produce a power chart. Native support also adds time in power zones to Garmin Connect. <a href="#source-4">[4]</a></p><p>The difference matters before you leave as well. Garmin’s workout compatibility page says a Power Zones target for a custom run workout requires native running power. A power chart after a run and the ability to follow a workout built around power zones are separate checks. Start with model compatibility on the older device. On a fēnix 8, check the activity profile and source setting. [1, 4, 8]</p>
+
+  <h2>What researchers tested on a treadmill and track</h2>
+  <p>Cerezuela-Espejo and colleagues ran two sessions with 12 trained male endurance athletes. The submaximal protocols changed speed, body weight and slope on a treadmill and a track. Five technologies, including Garmin Running Power, recorded at the same time, with oxygen uptake measured separately. The study asked two questions: whether a reading repeated and whether it tracked oxygen uptake. Garmin maintained a relationship with oxygen uptake while its repeatability concerned the authors. The best-performing device’s figures belong to that device. <a href="#source-6">[6]</a></p><p>Taboga and colleagues studied 11 participants, comparing Garmin HRM-Run, Stryd and Technogym with mechanical power calculated from force and centre-of-mass velocity. On a level treadmill, the device estimates tracked force-based power across speeds. The authors report different absolute readings across devices. This tests association under one setup. Some co-authors were affiliated with Technogym, one of the manufacturers in the comparison. It does not establish identical readings between brands or describe current fēnix 8 wrist performance on a windy trail. <a href="#source-7">[7]</a></p><p><b>What to do with that.</b> When you switch devices, set aside a few familiar stretches for comparison. It is more useful to learn whether your easy laps fall in a different range than to carry a threshold over after one matching reading. Within the same setup, consistent recording matters more to your comparison than a place in someone else’s table.</p>
+
   <h2>Find a useful reference for your own running</h2>
-  <p>Garmin gives the fēnix 8 default running power zones based on gender, weight and typical ability. You can adjust the boundaries on the watch or in Garmin Connect™. The zone colour becomes more useful once you know what entering it feels like for you. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html">[1]</a></p><p>Start on a familiar flat loop. Add average lap power and check it after several normal easy runs. Record pace, heart rate and perceived effort alongside it. On a rolling route, see whether that reference helps you ease off on climbs and keep the run easy.</p>
+  <p>Garmin gives the fēnix 8 default running power zones based on gender, weight and typical ability. You can adjust the boundaries on the watch or in Garmin Connect™. The zone colour becomes more useful once you know what entering it feels like for you. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html">[1]</a></p>
+
+  <h2>What to check on your next run</h2>
+  <ol><li><b>Note your starting setup.</b> Check the power source, whether wind data is on, and the weight in your profile.</li><li><b>Use a familiar flat loop.</b> Add average lap power. On a few easy runs, record pace, heart rate and how the effort felt alongside it.</li><li><b>Try that reference on a rolling route.</b> Let pace slow on a climb. See whether your usual power range helps you keep the run easy.</li><li><b>Learn the new sensor before moving a target.</b> After a switch, record a few familiar stretches with the new source, then check what its watts mean for your next workout.</li></ol>
+
+  <h2>How the other metrics fit in</h2>
+  <p><b><a href="/en/garmin/running-dynamics">Running dynamics.</a></b> Garmin lists it as a running power input. Check your sensor setup when you read either graph. <a href="#source-1">[1]</a></p><p><b><a href="/en/garmin/ftp">Cycling FTP.</a></b> The units match, but the measurements differ. Cycling watts can set a fraction of sustained cycling power. Garmin calculates running power from its running model and gives it separate zones. Carry a cycling threshold into the cycling workout only. <a href="#source-1">[1]</a></p>
 
   <h2>Frequently asked questions</h2>
   <p><b>Do I need a chest strap for Garmin running power?</b><br>A fēnix 8 can use its built-in sensors or a compatible accessory. Check the manual for your model if you use a different watch.</p>
   <p><b>How does Garmin know the wind?</b><br>With wind data enabled, the fēnix 8 combines available wind information from your phone with speed, heading and barometer readings.</p>
   <p><b>Why does my power zone feel too easy or too hard?</b><br>The defaults use broad reference values. Check how power compares with pace, heart rate and perceived effort on a familiar stretch before using it to set a target.</p>
+  <p><b>Do I have to take my phone on a run for Garmin to include wind?</b><br>For recent weather data, Garmin recommends a connection to your paired phone for at least 10 minutes within the preceding hour. That guidance covers refreshing the weather input. Check the saved activity statistics for whether wind data was enabled.</p>
+  <p><b>Can I keep the same watts when I change watches or sensors?</b><br>First record several familiar, comparable easy stretches with the new setup. Research on earlier devices tested repeatability and the relationship to oxygen uptake or force-based power. It does not give a conversion from one source’s watts to another.</p>
+  <p><b>Why can my Forerunner 935 record power but not use Power Zones in a custom run?</b><br>Garmin lists the 935 for recording with an accessory and Connect IQ. The custom run workout Power Zones target requires native support. Check recording and workout targets separately.</p>
 
-  <h2>Related explainers</h2>
-  <ul>
-    <li><a href="/en/garmin/running-dynamics">Running dynamics</a></li>
-    <li><a href="/en/garmin/chest-strap">Chest heart rate monitors</a></li>
-  </ul>
+  <h2>In brief</h2>
+  <ul><li>The fēnix 8 estimates running power from inputs including running dynamics, body mass and conditions.</li><li>With wind enabled, the phone supplies part of the input. In Smart Mode the motion source can be a connected accessory or the wrist.</li><li>Find an easy-run range on a route you know and read it with heart rate and perceived effort.</li></ul>
+
+  <h2>Where the evidence stops</h2>
+  <ul><li>The settings and sensor fallback here are documented for the fēnix 8. Check the manual for your own model if it differs.</li><li>Garmin describes components and data sources. These documents do not establish a complete formula or show how watts compare between devices.</li><li>The two-stretch check helps put your graph in context. The number alone cannot determine how much of a change came from wind or gradient.</li></ul>
+
   <h2>Sources</h2>
   <ol class="src">
-    <li id="source-1">Garmin fēnix 8 owner&#x27;s manual: Running Power. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
-    <li id="source-2">Garmin fēnix 8 owner&#x27;s manual: Running Power Settings. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
-    <li id="source-3">Garmin Technology — Running Power. <a href="https://www.garmin.com/en-US/garmin-technology/running-science/running-dynamics/running-power/" rel="nofollow noopener" target="_blank">www.garmin.com</a></li>
+    <li id="source-1">Garmin fēnix 8 owner&#x27;s manual: Running Power. The fēnix 8 lists running dynamics, body mass and environmental data; it covers wrist/accessory sources and default zone inputs. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-2">Garmin fēnix 8 owner&#x27;s manual: Running Power Settings. The combined manual covers Log Power, Source, Smart Mode and wind in Running Power Settings. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-3">Garmin Technology — Running Power. Garmin Technology’s description of what goes into running power. <a href="https://www.garmin.com/en-US/garmin-technology/running-science/running-dynamics/running-power/" rel="nofollow noopener" target="_blank">www.garmin.com</a></li>
+    <li id="source-4">Garmin Support: Running Power on Garmin Watches. Native and Connect IQ compatibility lists, activity charts, and the pre-run weather refresh recommendation. <a href="https://support.garmin.com/en-IE/navionics/faq/bEu4VJxddU2ZcgFgDyifp7" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-5">Garmin Support: How Is Garmin Running Power Data Calculated?. Five components and their inputs, including reported wind conditions. <a href="https://support.garmin.com/en-IE/navionics/faq/QRiQOEq5d09foNiH1DzUt5/" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-6">Cerezuela-Espejo et al., European Journal of Sport Science (2021). Test–retest study in 12 trained men using five technologies, a treadmill and a track, and oxygen uptake for comparison. <a href="https://pubmed.ncbi.nlm.nih.gov/32212955/" rel="nofollow noopener" target="_blank">pubmed.ncbi.nlm.nih.gov</a></li>
+    <li id="source-7">Taboga et al., European Journal of Sport Science (2022). Garmin HRM-Run, Stryd and Technogym estimates compared with force-based power on a level treadmill. <a href="https://pubmed.ncbi.nlm.nih.gov/34420488/" rel="nofollow noopener" target="_blank">pubmed.ncbi.nlm.nih.gov</a></li>
+    <li id="source-8">Garmin Support: compatible Garmin Connect workouts. Garmin requires native running power for the Power Zones target on a custom run workout. <a href="https://support.garmin.com/en-ZA/?faq=lLvhWrmlMv0vGmyGpWjOX6" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
   </ol>
 
   <p class="note">Part of the Garmin metrics series, based on primary sources. Fizkult is not affiliated with Garmin. Product and technology names belong to their respective owners.</p>
 
   <div class="cta">
-    <h2>Fizkult on Telegram</h2>
-    <p>Open the bot to meet Fizkult, your personal training coach.</p>
-    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_garmin_running_power">Open Fizkult on Telegram →</a>
+    <div class="kicker">Connect Garmin to fizkult.ai</div>
+    <h2>Review your hilly run</h2>
+    <p>Fizkult reads your Garmin records and reviews your training on Telegram. Connect your watch to get started.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_garmin_running_power">Connect your watch on Telegram →</a>
   </div>
 
   <a class="back" href="/en/garmin/">← Garmin metrics explained</a>

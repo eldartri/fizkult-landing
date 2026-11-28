@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Garmin FTP explained: where the watts come from and when to update your zones</title>
-<meta name="description" content="How Garmin estimates cycling FTP, where the 20-minute and 95% rules come from, what W/kg means, and what to check before changing your power zones.">
+<title>Garmin FTP: what the 20-minute and 95% rules actually tell you</title>
+<meta name="description" content="Compare Garmin’s documented routes to FTP, see why beating the 95% check can leave FTP unchanged, and work out what a new value does to your power zones.">
 <link rel="canonical" href="https://fizkult.ai/en/garmin/ftp">
 <link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/ftp">
 <link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/ftp">
@@ -13,16 +13,16 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Fizkult">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Garmin FTP explained: where the watts come from and when to update your zones">
-<meta property="og:description" content="How Garmin estimates cycling FTP, where the 20-minute and 95% rules come from, what W/kg means, and what to check before changing your power zones.">
+<meta property="og:title" content="Garmin FTP: what the 20-minute and 95% rules actually tell you">
+<meta property="og:description" content="Compare Garmin’s documented routes to FTP, see why beating the 95% check can leave FTP unchanged, and work out what a new value does to your power zones.">
 <meta property="og:url" content="https://fizkult.ai/en/garmin/ftp">
 <meta property="og:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Fizkult — a personal coach in Telegram">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Garmin FTP explained: where the watts come from and when to update your zones">
-<meta name="twitter:description" content="How Garmin estimates cycling FTP, where the 20-minute and 95% rules come from, what W/kg means, and what to check before changing your power zones.">
+<meta name="twitter:title" content="Garmin FTP: what the 20-minute and 95% rules actually tell you">
+<meta name="twitter:description" content="Compare Garmin’s documented routes to FTP, see why beating the 95% check can leave FTP unchanged, and work out what a new value does to your power zones.">
 <meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -85,8 +85,8 @@
   "@graph": [
     {
       "@type": "Article",
-      "headline": "Garmin FTP explained: where the watts come from and when to update your zones",
-      "description": "How Garmin estimates cycling FTP, where the 20-minute and 95% rules come from, what W/kg means, and what to check before changing your power zones.",
+      "headline": "Garmin FTP: what the 20-minute and 95% rules actually tell you",
+      "description": "Compare Garmin’s documented routes to FTP, see why beating the 95% check can leave FTP unchanged, and work out what a new value does to your power zones.",
       "inLanguage": "en",
       "datePublished": "2026-11-28",
       "dateModified": "2026-11-28",
@@ -111,7 +111,10 @@
         "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-B40A5128-C382-4F10-AD38-39649C42EF35.html",
         "https://support.garmin.com/en-IE/?faq=i96M1HykRy4LgvA6bORZC9",
         "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-1F58FA8E-09FF-4E51-B9B4-C4B83ED1D6CE.html",
-        "https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-US/GUID-A0889B67-8402-4D03-A50C-35866AC2B47C.html"
+        "https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-US/GUID-A0889B67-8402-4D03-A50C-35866AC2B47C.html",
+        "https://www.garmin.com/en-SG/garmin-technology/cycling-science/physiological-measurements/ftp/",
+        "https://www8.garmin.com/manuals/webhelp/forerunner735/EN-US/GUID-816BFFFA-C9BE-4E9B-A927-BF29CA88BB27.html",
+        "https://www.garmin.com/en-US/blog/fitness/cycling/do-i-need-a-power-meter-the-case-for-functional-threshold-power/"
       ]
     },
     {
@@ -171,6 +174,14 @@
             "@type": "Answer",
             "text": "W/kg is power divided by body mass. A change in your profile weight changes this ratio even when your FTP in watts stays the same."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did FTP stay the same even though 95% of my 20-minute average was higher?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Garmin Support also requires the average of that interval to beat your previous 20-minute power record. Auto calculation must be enabled and the activity must include heart rate."
+          }
         }
       ]
     }
@@ -201,53 +212,66 @@
     </div>
   </div>
 
-  <h1>Garmin FTP explained: where the watts come from and when to update your zones</h1>
+  <h1>Garmin FTP: what the 20-minute and 95% rules actually tell you</h1>
 
-  <p class="lead">Garmin suggests a new FTP after your ride. Before you accept it, find out where it came from. An Edge 1050 can start with an estimate based on your profile and later produce one from a recorded ride. That difference matters when you are about to use the number to set tomorrow’s intervals.</p>
+  <p class="lead">Garmin Support gives the familiar <b>95% of your average power over 20 minutes</b>. The very next line adds a second check: the 20-minute effort itself has to beat your previous record. A 285-watt effort can clear the first check and fail the second. The Edge 1050 manual gives its own twenty-minute procedure, while the Forerunner 970 describes auto detection without naming a duration. Here is how the routes differ and what accepting a new threshold changes in tomorrow’s workout.</p>
 
-  <a class="dl" href="/en/garmin/ftp.pdf">Download as PDF <span>· 3 pages</span></a>
+  <a class="dl" href="/en/garmin/ftp.pdf">Download as PDF <span>· 6 pages</span></a>
 
-  <h2>What FTP tells you</h2>
-  <p>Functional threshold power, or FTP, is a benchmark for sustained hard cycling. Garmin describes it in terms of the effort you can hold for about an hour. The watts describe sustained power. Your highest sprint and your average across an entire ride answer different questions. <a href="#source-3">[3]</a></p><p>FTP gives you a reference for power targets. If your bike computer bases its zones on FTP, a higher setting could move the same 220 watts closer to the bottom of your working range. The pedals will feel the same at 220 watts, but the target your computer sets for the next interval may change. <a href="#source-5">[5]</a></p>
+  <h2>What Garmin actually says</h2>
+  <p>Functional threshold power, or FTP, describes sustained hard cycling. Garmin Technology defines it with an approximate time:</p><blockquote><p>It is popularly defined as the level of intensity you can sustain for about an hour.</p><cite>Garmin Technology, Functional Threshold Power. <a href="#source-6">[6]</a></cite></blockquote><p>A threshold in watts lets you set workout targets as a percentage of it. The hour describes the kind of effort FTP represents. Garmin’s instructions for getting an estimate give a separate duration for the ride. That is why the Edge manual and the definition can use different numbers. [1, 5, 6]</p>
 
-  <h2>Where the first estimate comes from</h2>
-  <p>The Edge 1050 can estimate FTP using the information you entered during setup. The Forerunner 970 manual describes a different starting point. The watch requires a paired power meter and a cycling VO₂ max estimate, then uses your profile and VO₂ max to estimate FTP. Two compatible devices can therefore show their first FTP estimate on different days. [1, 2]</p><p>On the Edge 1050, look under <strong>My Stats → Power → FTP</strong>. On the Forerunner 970, open the performance glance and scroll to FTP. Keep track of how the current number got there, whether it came from your profile, auto detection, or a known result you entered yourself. That gives you a starting point when the device offers a new value. [1, 2, 5]</p>
+  <h2>Four documents give four sets of conditions</h2>
+  <p>A profile-based number and an estimate from a ride can come from different procedures. To repeat the check, open <i>Getting Your FTP Estimate</i> for each device and look at the prerequisites for getting and updating the value. Three manuals use the same heading. The instructions under it differ. [1, 2, 7]</p><p class="tcap">What the manuals and support page ask for. [1, 2, 3, 7]</p><div class="scroll"><table><thead><tr><th scope="col">Garmin document</th><th scope="col">Initial estimate</th><th scope="col">Ride-based route</th></tr></thead><tbody><tr><th scope="row">Edge 1050 v9</th><td>User profile from initial setup</td><td>Auto Detect FTP. Pair a power meter and heart rate monitor, then ride outdoors steadily at high intensity for at least 20 minutes.</td></tr><tr><th scope="row">Forerunner 970 v7</th><td>Profile and cycling VO₂ max. A paired power meter is required.</td><td>Auto detection on steady, hard rides with a power meter. Garmin recommends a heart rate monitor for best results.</td></tr><tr><th scope="row">Forerunner 735XT</th><td>The manual requires cycling VO₂ max, a power meter and a chest heart rate monitor.</td><td>Auto Detect. The manual gives Accept and Decline options for the new estimate.</td></tr><tr><th scope="row">Garmin Support: outside a guided test</th><td>Describes using the profile for an initial estimate</td><td>Auto Calculation enabled, recorded heart rate and two checks on your 20-minute power.</td></tr></tbody></table></div><p>The 735XT page lists a chest strap as a prerequisite. The 970 lists a paired power meter and an existing cycling VO₂ max estimate as prerequisites, then recommends a heart rate monitor for better auto detection. That difference in the documentation changes what you check before riding. The Edge 1050 still requires a heart rate monitor for the manual procedure shown above. [1, 2, 7]</p>
 
-  <h2>Where 20 minutes and 95% come in</h2>
-  <p>To run the Edge 1050 auto-detection procedure described in the manual, pair a power meter and heart rate monitor, enable <strong>Auto Detect FTP</strong>, ride outdoors at a steady, high intensity for at least 20 minutes, then save the ride. The Forerunner 970 manual describes automatic detection on steady, hard rides with a power meter and recommends a heart rate monitor for best results. Check the instructions for your model. [1, 2]</p><p>For one group of devices, Garmin Support lists 95% of average power over a 20-minute segment as one detection condition. That value has to exceed your current FTP setting. For example, 95% of a 280-watt average is 266 watts. With FTP already set to 270 watts, that particular condition is unmet. This checks one condition in the support article. It tells you little about how every Garmin model calculates the final estimate. <a href="#source-3">[3]</a></p>
+  <h2>The threshold and the record are two separate checks</h2>
+  <p>Garmin Support gives two power conditions for an estimate outside a guided test. First, 95% of the average power over the interval has to <b>exceed your current FTP</b>. Second, the interval average itself has to <b>exceed your previous 20-minute record</b>. The page also names the auto-calculation setting and recorded heart rate. <a href="#source-3">[3]</a></p><p class="tcap">Worked example. Current FTP: 270 W. Previous 20-minute record: 290 W. <a href="#source-3">[3]</a></p><div class="scroll"><table><thead><tr><th scope="col">20-minute average</th><th scope="col">Does 95% beat current FTP?</th><th scope="col">New record?</th></tr></thead><tbody><tr><th scope="row">280 W</th><td>266 W. No</td><td>No</td></tr><tr><th scope="row">285 W</th><td>270.75 W. Yes</td><td>No</td></tr><tr><th scope="row">290 W</th><td>275.5 W. Yes</td><td>No. It ties the record</td></tr><tr><th scope="row">295 W</th><td>280.25 W. Yes</td><td>Yes</td></tr></tbody></table></div><p>The first check requires more than 270 ÷ 0.95, or just over 284.21 watts. The record is harder to beat in this example: you need to exceed 290 watts. At 285 you clear the FTP check and still fall short of the record. Even the last row only shows that you have cleared <b>both power checks</b>. It gives you no final FTP estimate. <a href="#source-3">[3]</a></p>
 
-  <h2>Why you see watts and watts per kilogram</h2>
-  <p>Use watts to set a workout target. Watts per kilogram express power relative to body mass. A 240-watt FTP at 80 kg works out to 3.00 W/kg. At 75 kg, the same 240 watts comes to 3.20 W/kg. Relative power has gone up in the second example, while absolute threshold power holds steady.</p><p>The Forerunner 970 shows both values alongside a color rating. Garmin publishes separate W/kg ratings for men and women and credits Hunter Allen and Andrew Coggan’s <em>Training and Racing with a Power Meter</em>. The color tells you where you sit in that table. To set a zone on the bike computer, use your threshold in watts. [2, 4, 5]</p>
+  <h2>Where heart rate and breathing come in</h2>
+  <p>Garmin’s technology page describes rides with a power meter and a paired heart rate monitor. It looks for patterns around the point where you may have crossed lactate threshold, using heart rate, heart rate variability and breathing rate derived from variability. Power tells Garmin about the work you did. Those other signals tell it about your response to the work. The 95% calculation alone cannot reproduce that part. [3, 6]</p><p>In its article about Rally, Garmin describes another route on select compatible devices. Pair Rally 110 or 210 pedals and a heart rate monitor and record enough time <b>above and below FTP</b>. Read that beside the Edge instructions for a steady twenty minutes. A duration given for one procedure does not tell you that the other looks for the same interval. These sources do not describe how a device chooses between the routes. [1, 8]</p>
+
+  <h2>What a new FTP adds to a familiar workout</h2>
+  <p>On the Edge 1050, Garmin lets you enter a known FTP and use it to calculate power zones. If an interval target is a percentage of FTP, updating the threshold also updates that target. At 250 watts, 90% is 225 watts. Set FTP to 275 watts and the same 90% becomes 247.5 watts. The workout can keep the same name and interval length while asking you to do more work. <a href="#source-5">[5]</a></p><p>The colour rating answers a different question. Garmin shows watts and watts per kilogram. The Forerunner 970 applies published W/kg bands by sex and credits Hunter Allen and Andrew Coggan. At 240 watts, changing profile weight from 80 kg to 75 kg takes the relative value from 3.00 to 3.20 W/kg. A target of 90% stays at 216 watts while FTP in watts stays put. [2, 4, 5]</p><div class="scroll"><table class="tbl"><thead><tr><th>Garmin rating</th><th>Men, W/kg</th><th>Women, W/kg</th></tr></thead><tbody><tr><td>Superior</td><td>≥ 5.05</td><td>≥ 4.30</td></tr><tr><td>Excellent</td><td>3.93–5.04</td><td>3.33–4.29</td></tr><tr><td>Good</td><td>2.79–3.92</td><td>2.36–3.32</td></tr><tr><td>Fair</td><td>2.23–2.78</td><td>1.90–2.35</td></tr><tr><td>Untrained</td><td>&lt; 2.23</td><td>&lt; 1.90</td></tr></tbody></table></div>
 
   <h2>What to check before you change zones</h2>
-  <p>If a new FTP surprises you, start with the ride that produced it. Check whether the device recorded power throughout the hard segment and whether you have a similar effort to compare it with. Compare sustained stretches of work. A short peak on a hill gives you a different yardstick. If the new ride has a power dropout during the hard segment, keep your current threshold until the next comparable recording. If both recordings are complete, compare average power and perceived effort over stretches of the same duration.</p><p>If your device accepts manual entry and you know your FTP, enter it and check how your zones respond if they are set as a percentage of FTP. The Edge 1050 can calculate zones from an entered threshold, and you can edit them directly. After the change, open your next planned workout and check a familiar target in watts. <a href="#source-5">[5]</a></p>
+  <ol><li><strong>Write down the old and proposed values.</strong> Check whether the old one came from your profile, a ride or a result you entered. Open the ride that produced the new estimate. [1, 2, 5]</li><li><strong>Inspect the sustained effort.</strong> Check the whole power trace and look for heart rate data if your device requires it. Find a similar ride to compare. A short spike on a hill tells you little about what you can hold. [1, 2]</li><li><strong>See what will change tomorrow.</strong> If you enter a known FTP by hand, check how the zones are set. Open your next cycling workout and compare a familiar target in watts before and after the update. <a href="#source-5">[5]</a></li></ol>
+
+  <h2>How it connects to other metrics</h2>
+  <ul><li><a href="/en/garmin/vo2max">VO₂ max</a> feeds the initial FTP estimate on the Forerunner 970. If a new watch has no cycling FTP, check whether it already has a cycling VO₂ max estimate. <a href="#source-2">[2]</a></li><li><a href="/en/garmin/lactate-threshold">Lactate threshold</a> may be reported as a pace or heart rate for running. Here, FTP gives cyclists a reference in watts. <a href="#source-6">[6]</a></li></ul>
 
   <h2>Frequently asked questions</h2>
   <p><b>Do I need a power meter to get FTP on Garmin?</b><br>To estimate FTP from a ride, the Edge 1050 and Forerunner 970 need a compatible power meter. The Edge 1050 can also give an initial estimate based on your profile.</p>
   <p><b>Do I need a chest strap for Garmin FTP auto detection?</b><br>The Edge 1050 manual requires a paired heart rate monitor for its auto-detection procedure. The Forerunner 970 manual recommends a heart rate monitor for best results on hard rides. Check your model’s manual for compatible sensors.</p>
   <p><b>Does Garmin always take 95% of my 20-minute power?</b><br>Garmin lists 95% of 20-minute power as one auto-detection condition for some devices. That condition alone does not describe the calculation used across all models.</p>
   <p><b>Why did W/kg change when my FTP in watts stayed the same?</b><br>W/kg is power divided by body mass. A change in your profile weight changes this ratio even when your FTP in watts stays the same.</p>
+  <p><b>Why did FTP stay the same even though 95% of my 20-minute average was higher?</b><br>Garmin Support also requires the average of that interval to beat your previous 20-minute power record. Auto calculation must be enabled and the activity must include heart rate.</p>
 
-  <h2>Related explainers</h2>
-  <ul>
-    <li><a href="/en/garmin/cycling-dynamics">Cycling Dynamics</a></li>
-    <li><a href="/en/garmin/vo2max">VO₂ max</a></li>
-  </ul>
+  <h2>In short</h2>
+  <ul><li>The hour is a yardstick for the effort FTP describes. Garmin can estimate it from other kinds of rides.</li><li>Profile-based estimates, auto detection and guided tests have separate instructions. The Edge 1050, Forerunner 970 and 735XT manuals differ on their heart rate and ride requirements.</li><li>Garmin Support gives two power checks: 95% of the interval must beat current FTP, and the interval itself must beat the previous 20-minute record.</li><li>An FTP change shifts percentage-based targets. A change in W/kg or its rating can happen with the same FTP in watts.</li></ul>
+
+  <h2>Where we draw the line</h2>
+  <ul><li>The comparison establishes what the named manuals, support page and Garmin technology pages say. It does not measure accuracy or verify firmware behaviour.</li><li>The 280–295 W table illustrates two checks with made-up numbers. The Rally article describes a particular hardware route.</li><li>The documents do not give one final-estimate equation for all Garmin devices. The Edge’s documented steady effort is a model-specific instruction.</li></ul>
+
   <h2>Sources</h2>
   <ol class="src">
-    <li id="source-1">Garmin Edge 1050 — getting your FTP estimate. <a href="https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-US/GUID-52BC6E7F-5F9E-4919-9AE3-6A865614E748.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
-    <li id="source-2">Garmin Forerunner 970 — getting your FTP estimate. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-B40A5128-C382-4F10-AD38-39649C42EF35.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
-    <li id="source-3">Garmin Support — FTP and auto-detection requirements. <a href="https://support.garmin.com/en-IE/?faq=i96M1HykRy4LgvA6bORZC9" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
-    <li id="source-4">Garmin Forerunner 970 — FTP ratings. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-1F58FA8E-09FF-4E51-B9B4-C4B83ED1D6CE.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
-    <li id="source-5">Garmin Edge 1050 — setting power zones. <a href="https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-US/GUID-A0889B67-8402-4D03-A50C-35866AC2B47C.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-1">Garmin Edge 1050 — getting your FTP estimate. v9, November 2026. Profile-based initial estimate, Auto Detect FTP, both sensors and a steady outdoor effort of at least twenty minutes. <a href="https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-US/GUID-52BC6E7F-5F9E-4919-9AE3-6A865614E748.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-2">Garmin Forerunner 970 — getting your FTP estimate. v7, November 2026. Profile and cycling VO₂ max, required power meter, recommended heart rate monitor. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-B40A5128-C382-4F10-AD38-39649C42EF35.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-3">Garmin Support — FTP and auto-detection requirements. Both twenty-minute checks, heart rate and Auto Calculation setting, plus manual FTP changes and sync. <a href="https://support.garmin.com/en-IE/?faq=i96M1HykRy4LgvA6bORZC9" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-4">Garmin Forerunner 970 — FTP ratings. W/kg rating bands by sex and the credit to Allen and Coggan. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-1F58FA8E-09FF-4E51-B9B4-C4B83ED1D6CE.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-5">Garmin Edge 1050 — setting power zones. Manual FTP entry and automatic power-zone calculation on the Edge 1050. <a href="https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-US/GUID-A0889B67-8402-4D03-A50C-35866AC2B47C.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-6">Garmin Technology — Functional Threshold Power. The approximate one-hour yardstick and the use of heart rate, variability and estimated breathing rate. <a href="https://www.garmin.com/en-SG/garmin-technology/cycling-science/physiological-measurements/ftp/" rel="nofollow noopener" target="_blank">www.garmin.com</a></li>
+    <li id="source-7">Garmin Forerunner 735XT — Getting Your FTP Estimate. v4. Cycling VO₂ max and chest strap prerequisites, Auto Detect, and the Accept/Decline options. <a href="https://www8.garmin.com/manuals/webhelp/forerunner735/EN-US/GUID-816BFFFA-C9BE-4E9B-A927-BF29CA88BB27.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-8">Garmin, Do I Need a Power Meter? The Case for Functional Threshold Power. Auto FTP on select devices with a paired Rally 110/210 and heart rate monitor, using time at different intensities. <a href="https://www.garmin.com/en-US/blog/fitness/cycling/do-i-need-a-power-meter-the-case-for-functional-threshold-power/" rel="nofollow noopener" target="_blank">www.garmin.com</a></li>
   </ol>
 
   <p class="note">Part of the Garmin metrics series, based on primary sources. Fizkult is not affiliated with Garmin. Product and technology names belong to their respective owners.</p>
 
   <div class="cta">
-    <h2>Fizkult on Telegram</h2>
-    <p>Open the bot to meet Fizkult, your personal training coach.</p>
-    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_garmin_ftp">Open Fizkult on Telegram →</a>
+    <div class="kicker">Connect Garmin to fizkult.ai</div>
+    <h2>Start with the ride you actually recorded</h2>
+    <p>Before you reset your zones after a ride, take a closer look at the ride itself. Fizkult reviews recorded sessions in Telegram. Connect your device and open the review for your last ride to see how the work went.</p>
+    <p>Fizkult reads your Garmin records and reviews your training on Telegram. Connect your watch to get started.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_garmin_ftp">Connect your watch on Telegram →</a>
   </div>
 
   <a class="back" href="/en/garmin/">← Garmin metrics explained</a>

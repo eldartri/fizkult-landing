@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Why your Garmin metric is missing: what to check on your device and in your data</title>
-<meta name="description" content="Why Garmin may leave VO₂ max, HRV Status, Training Status or other metrics blank, and what to check on a Forerunner or Edge.">
+<title>Why is my Garmin metric missing? What a blank field actually means</title>
+<meta name="description" content="Why Garmin can show a workout without updating a metric: the 15- and 20-minute cycling VO₂ max instructions, three load timelines and multi-device sync.">
 <link rel="canonical" href="https://fizkult.ai/en/garmin/why-metric-missing">
 <link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/why-metric-missing">
 <link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/why-metric-missing">
@@ -13,16 +13,16 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Fizkult">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Why your Garmin metric is missing: what to check on your device and in your data">
-<meta property="og:description" content="Why Garmin may leave VO₂ max, HRV Status, Training Status or other metrics blank, and what to check on a Forerunner or Edge.">
+<meta property="og:title" content="Why is my Garmin metric missing? What a blank field actually means">
+<meta property="og:description" content="Why Garmin can show a workout without updating a metric: the 15- and 20-minute cycling VO₂ max instructions, three load timelines and multi-device sync.">
 <meta property="og:url" content="https://fizkult.ai/en/garmin/why-metric-missing">
 <meta property="og:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Fizkult — a personal coach in Telegram">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Why your Garmin metric is missing: what to check on your device and in your data">
-<meta name="twitter:description" content="Why Garmin may leave VO₂ max, HRV Status, Training Status or other metrics blank, and what to check on a Forerunner or Edge.">
+<meta name="twitter:title" content="Why is my Garmin metric missing? What a blank field actually means">
+<meta name="twitter:description" content="Why Garmin can show a workout without updating a metric: the 15- and 20-minute cycling VO₂ max instructions, three load timelines and multi-device sync.">
 <meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -85,8 +85,8 @@
   "@graph": [
     {
       "@type": "Article",
-      "headline": "Why your Garmin metric is missing: what to check on your device and in your data",
-      "description": "Why Garmin may leave VO₂ max, HRV Status, Training Status or other metrics blank, and what to check on a Forerunner or Edge.",
+      "headline": "Why is my Garmin metric missing? What a blank field actually means",
+      "description": "Why Garmin can show a workout without updating a metric: the 15- and 20-minute cycling VO₂ max instructions, three load timelines and multi-device sync.",
       "inLanguage": "en",
       "datePublished": "2026-11-28",
       "dateModified": "2026-11-28",
@@ -121,7 +121,9 @@
         "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-A805A45B-D4A6-468B-A2E4-77325B876F52.html",
         "https://support.garmin.com/en-US/?faq=EjPECQK58qA0xzJ5X74vm7",
         "https://support.garmin.com/en-MY/?faq=VxKazDQ2mkAmDoQbJriEBA",
-        "https://support.garmin.com/en-US/?faq=lWqSVlq3w76z5WoihLy5f8"
+        "https://support.garmin.com/en-US/?faq=lWqSVlq3w76z5WoihLy5f8",
+        "https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-US/GUID-E7F8B9B6-ED95-49A6-998F-B21DB8DA4734.html",
+        "https://www8.garmin.com/manuals-apac/webhelp/forerunner970/EN-SG/GUID-0B5999B3-1563-4C16-A907-097825D9A368-8334.html"
       ]
     },
     {
@@ -181,6 +183,22 @@
             "@type": "Answer",
             "text": "Your devices may need to sync after you record a workout. If you use a watch and a bike computer, check Unified Training Status compatibility and which one is set as your Primary Training Device."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the Forerunner 970 manual give both ten and fifteen minutes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ten minutes refers to time above 70% of maximum heart rate in the Training Status tips. Fifteen minutes refers to when to save a running or cycling activity for a VO₂ max estimate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did a 22-minute ride with power fail to update VO₂ max on the Edge 1050?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Edge 1050 manual calls for at least 20 minutes of steady high intensity. If the file includes an easy warm-up, the overall duration does not show that you met the effort requirement. Check heart rate, power and the activity profile too."
+          }
         }
       ]
     }
@@ -211,60 +229,79 @@
     </div>
   </div>
 
-  <h1>Why your Garmin metric is missing: what to check on your device and in your data</h1>
+  <h1>Why is my Garmin metric missing? What a blank field actually means</h1>
 
-  <p class="lead">Your workout is in Garmin Connect and the heart rate chart looks fine, but VO₂ max has not updated. Different metrics need different inputs. Start with your device model and the metric you want, then check whether you recorded the right activity and have enough history.</p>
+  <p class="lead">Your ride appears in Garmin Connect with power and heart rate, but cycling VO₂ max has not changed. Compare two Garmin manuals: <b>the Forerunner 970 tells you to save after at least 15 minutes, while the Edge 1050 calls for at least 20 minutes at a steady, high intensity</b>. That is the same metric with different instructions. Training Load Focus, its detailed targets and Load Ratio have three different timelines. And with two devices, one sync can upload the ride while Training Status is still waiting to come back. From the app, all you know is that the new number is missing.</p>
 
-  <a class="dl" href="/en/garmin/why-metric-missing.pdf">Download as PDF <span>· 3 pages</span></a>
+  <a class="dl" href="/en/garmin/why-metric-missing.pdf">Download as PDF <span>· 7 pages</span></a>
 
-  <h2>When the device needs more history</h2>
-  <p><strong>Start here.</strong> If you can see the value on your watch, check sync first. If it is missing on both the watch and the app, follow the check for that metric: count recorded nights for an overnight status, or open the activity and look for the charts the estimate needs.</p><p><strong>HRV Status.</strong> Garmin allows about three weeks to establish your normal range. Its support guidance says to wear the watch at least four nights per week during that period. You may already have a nightly reading while the status is still building its baseline. If you have had the watch for a while, check which nights it actually recorded. <a href="#source-1">[1]</a></p><p><strong>Training Load Focus and Load Ratio.</strong> The Forerunner 970 manual gives three different timelines. Training Load Focus needs at least seven days before it can assess your load. More detailed targets arrive after four weeks. Load Ratio becomes visible after two weeks of training. One of these screens can already be working while the other is blank. [2, 3]</p><p><strong>Training Status.</strong> In its Forerunner 970 tips, Garmin says to allow one or two weeks and suggests getting at least one VO₂ max measurement per week. Its general support guidance explains that many devices can use either VO₂ max or HRV Status alongside Acute Load. If the status is missing, check what your model uses and look for a qualifying activity in your history. The number of days you have owned the watch is only part of the picture. [4, 14]</p>
+  <h2>What Garmin actually says</h2>
+  <p>Garmin explains some blank fields in the manual itself. The Forerunner 970 has a one-line explanation for <i>No Status</i> under Load Ratio:</p><blockquote><p>Load ratio will be visible after 2 weeks of training.</p><cite>Garmin Forerunner 970 owner’s manual, Load Ratio. <a href="#source-3">[3]</a></cite></blockquote><p>The neighbouring Training Load Focus page says the watch needs seven days to assess load and four weeks before it can provide detailed targets. That is <b>three points at which something new appears</b> from the same history. The date you bought the watch tells you little without the activities you actually recorded. [2, 3]</p>
 
-  <h2>When a workout does not update VO₂ max</h2>
-  <p>For running VO₂ max on the Forerunner 970, Garmin describes an outdoor run with heart rate data. The manual says to reach 70% of maximum heart rate and save after at least 15 minutes. Garmin Support says to sustain that intensity for a stretch. A brief spike alone does not show that the run qualified. You can also turn off VO₂ max recording for trail and ultra runs. Garmin Support gives different requirements for different devices, so check the manual before relying on a duration you saw elsewhere. [5, 15]</p><p>For cycling VO₂ max on the Forerunner 970, pair a power meter and record heart rate from the wrist or a compatible chest strap. The manual describes a steady, hard effort at 70% of maximum heart rate or higher and saving the activity after at least 15 minutes. Running and cycling estimates are separate. Open the ride and see whether both power and heart rate were recorded. [6, 15]</p>
+  <h2>Ten, fifteen and twenty minutes describe different things</h2>
+  <p>A generic list of VO₂ max requirements can make one duration sound universal. We opened the Forerunner 970 instructions for running and cycling and the cycling procedure for Edge 1050. Both manuals name the sensors, the work and what to do with the activity file. The verb beside each number tells you what the duration applies to. [5, 6, 16]</p><p class="tcap">What the manuals actually ask you to do. [4, 5, 6, 16]</p><div class="scroll"><table><thead><tr><th scope="col">Garmin document</th><th scope="col">Duration</th><th scope="col">What it applies to</th></tr></thead><tbody><tr><th scope="row">Forerunner 970: running VO₂ max</th><td>At least 15 min</td><td>When to save an outdoor run with heart rate data. Reach 70% of your maximum.</td></tr><tr><th scope="row">Forerunner 970: cycling VO₂ max</th><td>At least 15 min</td><td>When to save the ride. Record power and heart rate, with a steady, hard effort reaching 70% of maximum heart rate.</td></tr><tr><th scope="row">Edge 1050: cycling VO₂ max</th><td>At least 20 min</td><td>The steady, high-intensity effort. Garmin requires a paired power meter and heart rate monitor.</td></tr><tr><th scope="row">Forerunner 970: Training Status tips</th><td>At least 10 min</td><td>Time above 70% of maximum heart rate in the suggested weekly session.</td></tr></tbody></table></div><p><b>The useful distinction:</b> in a single manual, ten minutes describes time at the stated heart rate, while fifteen tells you when to save the activity. Both can apply to one ride. Edge gives its own twenty-minute steady-effort instruction. A ten-minute rule passed around out of context cannot tell you whether your activity qualified. Garmin Support also points readers to the right device, activity profile and model requirements. [4, 5, 6, 15, 16]</p>
+
+  <h2>How to check those requirements in one ride</h2>
+  <p>Take an illustrative twenty-two-minute ride. The first eight minutes are an easy warm-up. The remaining fourteen are a steady effort. The activity itself is longer than both 15 and 20 minutes, but it is six minutes short of the steady effort described by the Edge 1050 manual. This example shows how to read the requirement in your log. It does not predict what an actual Edge would display. <a href="#source-16">[16]</a></p><p>Open the activity and look at the timer and the qualifying stretch separately. Check the heart rate and power traces for that stretch before changing any settings. If power is the only trace missing, making the same ride longer will not meet the sensor requirement. Check the connection first and record both signals on a session that already fits your plan. [6, 15, 16]</p>
+
+  <h2>Some fields wait for nights, others for weeks of training</h2>
+  <p>When a value fails to update after one activity, first check if the feature looks at one activity in the first place. HRV Status, Training Load Focus, Load Ratio and Training Status use history in different ways. The useful question is what kind of recording starts the clock. [1, 2, 3, 4]</p><p class="tcap">The different kinds of history, with Forerunner 970 as the training example. [1, 2, 3, 4, 17]</p><div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">When Garmin says it becomes available</th><th scope="col">What to check in your log</th></tr></thead><tbody><tr><th scope="row">HRV Status</th><td>Around three weeks to establish the starting range</td><td>During personalisation, Garmin asks you to wear your watch at least four nights per week.</td></tr><tr><th scope="row">Training Load Focus</th><td>At least seven days, with detailed targets after four weeks</td><td>The first assessment and the detailed targets are separate milestones.</td></tr><tr><th scope="row">Load Ratio</th><td>After two weeks of training</td><td>Whether there is a longer period to compare with your recent load.</td></tr><tr><th scope="row">Training Status</th><td>Tips say one or two weeks. The No Status entry describes multiple qualifying activities over two weeks</td><td>Whether you recorded qualifying VO₂ max activities and have an up-to-date HRV Status, if supported.</td></tr></tbody></table></div><p>The Forerunner 970 tips have an important qualifier. Garmin recommends a weekly VO₂ max update and says valid HRV Status can help maintain Training Status when you have fewer qualifying activities. Its general guidance also describes supported devices where Acute Load can work alongside HRV Status without a newly generated VO₂ max estimate. The watch’s tips and the cross-device support page have different scopes. Neither gives you a reason to force an extra hard run just to fill in a status. [4, 14, 17]</p>
 
   <h2>When a metric needs a sensor or a qualifying stretch</h2>
   <p><strong>Performance Condition.</strong> On compatible devices, the score appears during the workout after the first 6–20 minutes. Garmin requires an established VO₂ max estimate and heart rate data. The running score uses pace and the cycling score uses power. A short activity may end before you see a score. <a href="#source-7">[7]</a></p><p><strong>Power Curve and Cycling Ability.</strong> Garmin Connect Support lists a qualifying activity of at least one hour and an activity in the past 90 days to keep a Power Curve reading available. On the Edge 1050, Cycling Ability needs seven days of training history, a VO₂ max estimate in your profile, and power curve data from a paired meter. A new ride can appear in your feed while Cycling Ability is still waiting for one of those inputs. [8, 9]</p><p><strong>Running Economy, Lactate Threshold, and Hill Score.</strong> Forerunner 970 Running Economy needs several outdoor or track runs with a compatible sensor that measures step speed loss, such as the HRM 600. Garmin supports wrist-based heart rate for Lactate Threshold on select devices, so check your own model before buying a strap. The Forerunner 970 Hill Score detects outdoor climbs of at least 2% during runs, walks or hikes and draws on your training history and a VO₂ max estimate from the past two months. [10, 11, 12]</p>
 
-  <h2>When the value is on your watch but missing in Garmin Connect</h2>
-  <p>Sync the device, then reopen the relevant screen. If you ride with an Edge and run with a watch, check which one Garmin Connect lists as your Primary Training Device and whether both devices support Unified Training Status. Garmin describes a sequence where the primary device receives the activity, calculates supported metrics and sends the update back to Garmin Connect. Check that both devices have synced. [13, 14]</p><p>Work through the checks in order. Look up the metric in the manual for your model. Open the activity and make sure it contains the inputs the metric needs. If the inputs are there, check whether you used a qualifying activity profile and whether the device has enough history. Once you know which condition is missing, you can gather the right data on a session that already fits your plan.</p>
+  <h2>Why the ride can reach Garmin Connect before the status</h2>
+  <p>Garmin publishes an example with an Edge 1040 and a Forerunner 965 set as the primary training device. The Edge records the ride and uploads it. The watch gets the activity when it syncs and computes the unified status. Another watch sync sends that status back to Garmin Connect. The Edge then syncs to get the result. <a href="#source-13">[13]</a></p><p class="tcap">Two things you might look for in Connect. <a href="#source-13">[13]</a></p><div class="scroll"><table><thead><tr><th scope="col">What you see</th><th scope="col">Which stage may already have happened</th><th scope="col">What to check next</th></tr></thead><tbody><tr><th scope="row">Edge ride is already in the feed</th><td>The computer uploaded the activity</td><td>Did the primary watch sync after the ride arrived?</td></tr><tr><th scope="row">Connect has the updated status but Edge does not</th><td>The watch calculated the status and sent it back</td><td>Did the Edge sync again to receive the update?</td></tr></tbody></table></div><p>In Garmin’s example, it recommends the Forerunner 965 as the primary training device because the watch syncs more frequently. This setting is separate from Primary Wearable, which covers sleep and other all-day data. With a different pair of devices, check Unified Training Status support before assuming the same steps apply. [13, 14]</p>
+
+  <h2>What to check before repeating a workout</h2>
+  <ol><li><b>Name the field.</b> Overnight HRV, HRV Status and Training Status are separate values. Find the one you want in the manual for your device.</li><li><b>Check which screen is missing it.</b> Garmin Connect has the ride but no update? With two devices, find the next sync in the chain. Check whether Training Status is paused. [13, 14]</li><li><b>If it needs a particular effort, measure that stretch in your log.</b> Write down total activity time, duration of the steady work, activity profile and whether heart rate and power are present. Compare with the manual for your model. Trail and ultra may have a separate VO₂ max setting. [5, 6, 15, 16]</li><li><b>If it needs history, count recorded days or nights.</b> After a week with a Forerunner 970, Load Focus may appear while Load Ratio is still waiting. A blank ratio alone gives you no reason for another hard workout. [1, 2, 3]</li></ol>
+
+  <h2>How it connects to other metrics</h2>
+  <ul><li><a href="/en/garmin/hrv-status">HRV Status</a> puts the week’s average in the context of your own range. The first nightly reading and the first status need different amounts of data. <a href="#source-1">[1]</a></li><li><a href="/en/garmin/training-load">Training load</a> includes several separate metrics. Load Focus and Load Ratio become available on different timelines. [2, 3]</li><li><a href="/en/garmin/performance-condition">Performance Condition</a> appears during a workout. Check the time since the start and the signals the device needs. <a href="#source-7">[7]</a></li></ul>
 
   <h2>Frequently asked questions</h2>
   <p><b>Why can I see overnight HRV but no HRV Status?</b><br>The status needs a personal baseline. Garmin allows about three weeks for initial personalization and says you should wear the watch at least four nights a week during that period.</p>
   <p><b>Why did Garmin not update my VO₂ max after a ride?</b><br>Look for recorded power and heart rate, then check the activity profile, intensity and duration against your device’s requirements. Garmin calculates cycling VO₂ max separately from running VO₂ max.</p>
   <p><b>How much history does Garmin need for its load metrics?</b><br>For the Forerunner 970, Garmin lists at least seven days for Training Load Focus, two weeks for Load Ratio, and four weeks for more detailed Training Load Focus targets.</p>
   <p><b>Why does Training Status appear on one Garmin device but not another?</b><br>Your devices may need to sync after you record a workout. If you use a watch and a bike computer, check Unified Training Status compatibility and which one is set as your Primary Training Device.</p>
+  <p><b>Why does the Forerunner 970 manual give both ten and fifteen minutes?</b><br>Ten minutes refers to time above 70% of maximum heart rate in the Training Status tips. Fifteen minutes refers to when to save a running or cycling activity for a VO₂ max estimate.</p>
+  <p><b>Why did a 22-minute ride with power fail to update VO₂ max on the Edge 1050?</b><br>The Edge 1050 manual calls for at least 20 minutes of steady high intensity. If the file includes an easy warm-up, the overall duration does not show that you met the effort requirement. Check heart rate, power and the activity profile too.</p>
 
-  <h2>Related explainers</h2>
-  <ul>
-    <li><a href="/en/garmin/hrv-status">HRV Status</a></li>
-    <li><a href="/en/garmin/chest-strap">Chest heart rate monitors</a></li>
-  </ul>
+  <h2>In short</h2>
+  <ul><li>A missing metric can be waiting for a signal, a long enough effort, prior history or another sync.</li><li>The Forerunner 970 gives 15 minutes before saving a ride. The Edge 1050 describes 20 minutes of steady high intensity.</li><li>The ten-minute passage above 70% of maximum heart rate is in a different section of the Forerunner 970 manual, under Training Status tips.</li><li>Load Focus, Load Ratio and detailed Load Focus targets have different timelines. Count time from recorded training.</li><li>In Garmin’s Edge 1040 and Forerunner 965 example, uploading the ride and getting the new status are separate stages with a sync in between.</li></ul>
+
+  <h2>Where we draw the line</h2>
+  <ul><li>The comparison covers the named manuals and Garmin Support pages. The times for the Forerunner 970 and Edge 1050 belong to those procedures, not to every Garmin device.</li><li>The 22-minute ride is a worked example. It does not tell us whether a real computer would accept a specific activity.</li><li>The sync sequence comes from one official device pairing example. Other devices depend on compatibility and which is set as primary.</li><li>Garmin’s requirements describe what data can refresh a field. Choose workout duration and intensity from your training plan.</li></ul>
+
   <h2>Sources</h2>
   <ol class="src">
-    <li id="source-1">Garmin Support — HRV Status. <a href="https://support.garmin.com/en-US/?faq=HnFAR4oFRF4kHeqYme3bU6" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
-    <li id="source-2">Garmin Forerunner 970 — Training Load Focus. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-C3205D96-DAB6-4C93-A225-5B8D7B5A5621.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
-    <li id="source-3">Garmin Forerunner 970 — Load Ratio. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-200689D7-F65C-40F0-BB82-3C51236C676A.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
-    <li id="source-4">Garmin Forerunner 970 — tips for getting Training Status. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-CF3B3A75-7707-49EC-9177-ABC1B772A787.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
-    <li id="source-5">Garmin Forerunner 970 — running VO₂ max. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-015C6746-435D-48E0-8ED8-CA2C81684E38.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
-    <li id="source-6">Garmin Forerunner 970 — cycling VO₂ max. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-E17003DB-1F26-483E-A8B4-BBF04B4E3A9B.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
-    <li id="source-7">Garmin Support — Performance Condition. <a href="https://support.garmin.com/en-IE/?faq=A28UA4k16v1qjjGuvSFgo8" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
-    <li id="source-8">Garmin Support — Power Curve. <a href="https://support.garmin.com/en-CA/?faq=iK5cTU5TXn8LFtzx05CUx7" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
-    <li id="source-9">Garmin Edge 1050 — Cycling Ability. <a href="https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-US/GUID-F06E7A82-09FB-4F48-A5CD-7BBCBA897369.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
-    <li id="source-10">Garmin Forerunner 970 — Running Economy. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-6E986507-83A1-4051-9F28-EB79400940A5.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
-    <li id="source-11">Garmin Technology — Lactate Threshold. <a href="https://www.garmin.com/en-US/garmin-technology/running-science/physiological-measurements/lactate-threshold/" rel="nofollow noopener" target="_blank">www.garmin.com</a></li>
-    <li id="source-12">Garmin Forerunner 970 — Hill Score. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-A805A45B-D4A6-468B-A2E4-77325B876F52.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
-    <li id="source-13">Garmin Support — Unified Training Status. <a href="https://support.garmin.com/en-US/?faq=EjPECQK58qA0xzJ5X74vm7" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
-    <li id="source-14">Garmin Support — Training Status. <a href="https://support.garmin.com/en-MY/?faq=VxKazDQ2mkAmDoQbJriEBA" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
-    <li id="source-15">Garmin Support — VO₂ max requirements. <a href="https://support.garmin.com/en-US/?faq=lWqSVlq3w76z5WoihLy5f8" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-1">Garmin Support — HRV Status. Three weeks to establish HRV baseline, with at least four nights per week during initial personalisation. <a href="https://support.garmin.com/en-US/?faq=HnFAR4oFRF4kHeqYme3bU6" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-2">Garmin Forerunner 970 — Training Load Focus. Forerunner 970. Seven days for a first load focus assessment and four weeks for detailed targets. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-C3205D96-DAB6-4C93-A225-5B8D7B5A5621.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-3">Garmin Forerunner 970 — Load Ratio. Forerunner 970 English v6. The No Status row and the two-week wait for a visible ratio. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-200689D7-F65C-40F0-BB82-3C51236C676A.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-4">Garmin Forerunner 970 — tips for getting Training Status. Forerunner 970 v7, November 2026. Training Status tips, including 10 minutes above 70% of maximum heart rate and the role of up-to-date HRV Status. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-CF3B3A75-7707-49EC-9177-ABC1B772A787.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-5">Garmin Forerunner 970 — running VO₂ max. Forerunner 970 v7, November 2026. Outdoor run, recorded heart rate, 70% of maximum and save after at least 15 minutes. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-015C6746-435D-48E0-8ED8-CA2C81684E38.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-6">Garmin Forerunner 970 — cycling VO₂ max. Forerunner 970 v7, November 2026. Power meter, heart rate, steady effort and save after at least 15 minutes. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-E17003DB-1F26-483E-A8B4-BBF04B4E3A9B.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-7">Garmin Support — Performance Condition. Performance Condition timing and different running and cycling inputs. <a href="https://support.garmin.com/en-IE/?faq=A28UA4k16v1qjjGuvSFgo8" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-8">Garmin Support — Power Curve. One-hour activity and recent-activity requirement for the Garmin Connect Power Curve. <a href="https://support.garmin.com/en-CA/?faq=iK5cTU5TXn8LFtzx05CUx7" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-9">Garmin Edge 1050 — Cycling Ability. Edge 1050. Seven days of history, VO₂ max and Power Curve data for Cycling Ability. <a href="https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-US/GUID-F06E7A82-09FB-4F48-A5CD-7BBCBA897369.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-10">Garmin Forerunner 970 — Running Economy. Forerunner 970. Qualifying run profiles and a compatible step-speed-loss sensor. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-6E986507-83A1-4051-9F28-EB79400940A5.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-11">Garmin Technology — Lactate Threshold. Wrist heart rate or a compatible monitor on select devices. <a href="https://www.garmin.com/en-US/garmin-technology/running-science/physiological-measurements/lactate-threshold/" rel="nofollow noopener" target="_blank">www.garmin.com</a></li>
+    <li id="source-12">Garmin Forerunner 970 — Hill Score. Forerunner 970. Climbs of at least 2% in outdoor runs, walks and hikes. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-A805A45B-D4A6-468B-A2E4-77325B876F52.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-13">Garmin Support — Unified Training Status. Example of Edge 1040 and Forerunner 965 sync stages, and the primary training device’s role. <a href="https://support.garmin.com/en-US/?faq=EjPECQK58qA0xzJ5X74vm7" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-14">Garmin Support — Training Status. Which measures contribute to the status and whether it can be paused. <a href="https://support.garmin.com/en-MY/?faq=VxKazDQ2mkAmDoQbJriEBA" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-15">Garmin Support — VO₂ max requirements. Device- and sport-specific requirements, with varying duration and intensity guidance. <a href="https://support.garmin.com/en-US/?faq=lWqSVlq3w76z5WoihLy5f8" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-16">Garmin Edge 1050 — Getting Your VO2 Max. Estimate. Edge 1050 v9, November 2026. At least 20 minutes of steady high intensity plus both sensors. <a href="https://www8.garmin.com/manuals/webhelp/GUID-08ACA9FC-DEE6-4C8D-8A95-F62181C512E9/EN-US/GUID-E7F8B9B6-ED95-49A6-998F-B21DB8DA4734.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-17">Garmin Forerunner 970 — Training Status Levels. Training Status Levels’ No Status row: multiple qualifying activities over two weeks. <a href="https://www8.garmin.com/manuals-apac/webhelp/forerunner970/EN-SG/GUID-0B5999B3-1563-4C16-A907-097825D9A368-8334.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
   </ol>
 
   <p class="note">Part of the Garmin metrics series, based on primary sources. Fizkult is not affiliated with Garmin. Product and technology names belong to their respective owners.</p>
 
   <div class="cta">
-    <h2>Fizkult on Telegram</h2>
-    <p>Open the bot to meet Fizkult, your personal training coach.</p>
-    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_garmin_why_metric_missing">Open Fizkult on Telegram →</a>
+    <div class="kicker">Connect Garmin to fizkult.ai</div>
+    <h2>Start with what your device actually recorded</h2>
+    <p>When a metric is blank, start from the underlying activity. Fizkult reviews recorded workouts in Telegram. Connect your device and open the last session to see what is there and what it says about the work you did.</p>
+    <p>Fizkult reads your Garmin records and reviews your training on Telegram. Connect your watch to get started.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_garmin_why_metric_missing">Connect your watch on Telegram →</a>
   </div>
 
   <a class="back" href="/en/garmin/">← Garmin metrics explained</a>
