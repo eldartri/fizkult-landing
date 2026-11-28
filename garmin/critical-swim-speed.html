@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Критическая скорость плавания Garmin: зачем тесту и 400, и 200 метров</title>
+<meta name="description" content="Что показывают два отрезка CSS, почему быстрая двухсотка может замедлить расчётный темп и где проверить результат на Garmin.">
+<link rel="canonical" href="https://fizkult.ai/garmin/critical-swim-speed">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/critical-swim-speed">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/critical-swim-speed">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/critical-swim-speed">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Физкульт">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Критическая скорость плавания Garmin: зачем тесту и 400, и 200 метров">
+<meta property="og:description" content="Что показывают два отрезка CSS, почему быстрая двухсотка может замедлить расчётный темп и где проверить результат на Garmin.">
+<meta property="og:url" content="https://fizkult.ai/garmin/critical-swim-speed">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Физкульт — личный тренер в Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Критическая скорость плавания Garmin: зачем тесту и 400, и 200 метров">
+<meta name="twitter:description" content="Что показывают два отрезка CSS, почему быстрая двухсотка может замедлить расчётный темп и где проверить результат на Garmin.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .dl { display:inline-flex; align-items:center; gap:10px; margin:0 0 32px; padding:12px 18px;
+    background:var(--panel); border:1.5px solid var(--line); text-decoration:none; color:var(--ink);
+    font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; font-weight:500; }
+  .dl:hover { background:var(--ink); color:var(--bg); }
+  .dl span { color:var(--muted); }
+  .dl:hover span { color:var(--bg); }
+  .tcap { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    text-transform:uppercase; margin:28px 0 8px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:440px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  blockquote { margin:24px 0; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); }
+  blockquote p { margin:0 0 10px; font-size:16px; }
+  blockquote cite { font-style:normal; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .src li { margin-bottom:10px; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Критическая скорость плавания Garmin: зачем тесту и 400, и 200 метров",
+      "description": "Что показывают два отрезка CSS, почему быстрая двухсотка может замедлить расчётный темп и где проверить результат на Garmin.",
+      "inLanguage": "ru",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "mainEntityOfPage": "https://fizkult.ai/garmin/critical-swim-speed",
+      "image": "https://fizkult.ai/assets/og/og-share-v2.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "about": [
+        "Критическая скорость плавания",
+        "Garmin"
+      ],
+      "citation": [
+        "https://support.garmin.com/nl-NL/?faq=h56ydwZxU8A7oi2OSh0y66",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-GB/GUID-F9FFE0BF-ED46-40D4-A562-92F1CB4C3650.html",
+        "https://www8.garmin.com/manuals/webhelp/garminswim2/EN-GB/GUID-3D879CA7-CE8E-4BD5-9275-1D0FAB9E65F7.html",
+        "https://pubmed.ncbi.nlm.nih.gov/8425518/",
+        "https://www8.garmin.com/manuals/webhelp/GUID-0221611A-992D-495E-8DED-1DD448F7A066/EN-GB/GUID-D0389846-EE1D-426C-900E-978053A86598.html",
+        "https://support.garmin.com/en-IN/?faq=DCSkZ7Mh8910cke7Bg0pt7",
+        "https://pubmed.ncbi.nlm.nih.gov/16195984/"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Физкульт",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Разборы метрик Garmin",
+          "item": "https://fizkult.ai/garmin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Критическая скорость плавания",
+          "item": "https://fizkult.ai/garmin/critical-swim-speed"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Зачем нужны и 400, и 200 метров?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "В двухточечном методе разница времён на этих дистанциях позволяет оценить наклон отношения дистанции ко времени. Два результата нужны даже тогда, когда тебя больше интересует длинный отрезок."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как посчитать пример с 7:30 и 3:30?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Вычти 3:30 из 7:30, получишь 4:00. Это разница на 200 м. Для ручной оценки на 100 м раздели её пополам, получится 2:00 на сотню."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли задать CSS руками?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, в руководстве Forerunner 965 описан ручной ввод или правка. Проверь соответствующий раздел руководства для своей модели."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как часто Garmin предлагает повторять тест?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "В справке указан ориентир примерно раз в восемь недель. Для сравнения полезно хранить оба времени, единицы и размер бассейна."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Разборы · Метрики Garmin</div>
+    <div class="ends">
+      <a class="lang" href="/en/garmin/critical-swim-speed" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+      <a class="home" href="/" aria-label="На главную">FIZKULT.AI</a>
+    </div>
+  </div>
+
+  <h1>Критическая скорость плавания Garmin: зачем тесту и 400, и 200 метров</h1>
+
+  <p class="lead">Представь, что четырёхсотку ты проплыл за те же 7:30, а двухсотку — на десять секунд быстрее. По стандартной формуле двух отрезков расчётный темп станет на пять секунд <b>медленнее</b> на каждые 100 метров. Арифметика верна: порог считают по разнице времён, а не по лучшему отдельному отрезку. Разбираем, что Garmin подтверждает про свой тест CSS, как устроен ручной расчёт и почему нужно сохранять оба времени.</p>
+
+  <a class="dl" href="/garmin/critical-swim-speed.pdf">Скачать разбор в PDF <span>· 5 полос</span></a>
+
+  <h2>Что сказано прямо</h2>
+  <blockquote><p>Результат теста выражается в виде темпа на 100 метров.</p><cite>Garmin Forerunner 970, Recording a Critical Swim Speed Test. Перевод Физкульта. <a href="#source-2">[2]</a></cite></blockquote><p>Критическая скорость плавания, или CSS, нужна как ориентир темпа. Garmin Support указывает, что для расчёта берутся времена двух контрольных заплывов: 400 и 200 метров или ярдов. Справка описывает тест в бассейне длиной 25 метров или 25 ярдов; Forerunner 970 указывает темп на 100 метров в описании результата. Это повод проверять единицы, когда сравниваешь два теста. <a href="#source-1">[1]</a><a href="#source-2">[2]</a></p><p>Слово «скорость» в названии может сбить с толку. На экране с темпом меньшее число означает более быстрое плавание. Поэтому 1:55 на сотню быстрее, чем 2:00. Это верно, только если дистанция в обеих записях измеряется в одних единицах.</p>
+
+  <h2>Зачем в формуле два времени</h2>
+  <p>В исследовательском двухточечном методе критическая скорость — наклон прямой между точками «время, дистанция». Берём разницу дистанций, 200 м, и делим на разницу времён в секундах. Чтобы получить обратную величину — секунды на 100 м, — разницу времён делим на два. Этот принцип описан в работе Wakayoshi и соавторов с двумя максимальными отрезками 200 и 400 м. <a href="#source-4">[4]</a></p><p class="tcap">Два условных теста. Ручной расчёт по двухточечному методу. <a href="#source-4">[4]</a></p><div class="scroll"><table><thead><tr><th>Заплыв</th><th>400 м</th><th>200 м</th><th>Разница времён</th><th>Темп на 100 м</th></tr></thead><tbody><tr><td>Первый</td><td>7:30</td><td>3:30</td><td>4:00</td><td>2:00</td></tr><tr><td>Второй</td><td>7:30</td><td>3:20</td><td>4:10</td><td>2:05</td></tr></tbody></table></div><p>В первом случае 450 − 210 = 240 секунд на дополнительные 200 м, или 120 секунд на 100 м. Во втором 450 − 200 = 250, или 125 секунд. Это не означает, что форма ухудшилась. В примере выросла скорость на коротком отрезке, но результат длинного остался тем же. Для выводов о своей форме сравнивай оба времени и условия, в которых они получены.</p><p class="note">Часы и ручной расчёт разведены намеренно. Справка Garmin называет две дистанции, но в приведённых руководствах не раскрывает формулу и правила округления. Таблица показывает свойства стандартной двухточечной оценки. По ней нельзя гарантировать точное значение на экране конкретной версии часов. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-4">[4]</a></p>
+
+  <h2>Один тест, разные пути в меню</h2>
+  <p>В руководстве Forerunner 970 тест запускается из тренировки в бассейне через библиотеку тренировок. У Swim 2 вход тоже через профиль бассейна, но меню описано иначе. Если пункт не нашёлся по чужому скриншоту, сначала открой страницу для своей модели и проверь раздел Pool Swim. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a></p><p class="tcap">Пути к тесту, описанные Garmin. <a href="#source-2">[2]</a><a href="#source-3">[3]</a><a href="#source-5">[5]</a></p><div class="scroll"><table><thead><tr><th>Модель</th><th>Где искать</th><th>Что проверять</th></tr></thead><tbody><tr><td>Forerunner 970</td><td>Бассейн → нижняя левая кнопка → Тренировка → Библиотека тренировок → CSS</td><td>Выбрать выполнение теста CSS</td></tr><tr><td>Swim 2</td><td>Бассейн → Параметры → Тренировки → CSS</td><td>Выбрать выполнение теста CSS</td></tr><tr><td>Forerunner 965</td><td>Бассейн → удержать кнопку меню → Тренировка → CSS → CSS</td><td>Ручной ввод или правка результата по этому пути</td></tr></tbody></table></div><p>Garmin Support пишет, что после теста число сохраняется в профиле пользователя. Forerunner 965 также допускает ввести или исправить его вручную. Поэтому цифра в профиле сама по себе ничего не говорит о том, когда и как она получилась. Сохраняй дату и оба времени отдельно, если сравниваешь форму по CSS. <a href="#source-1">[1]</a><a href="#source-5">[5]</a></p>
+
+  <h2>Что может испортить сравнение</h2>
+  <p>Длина дорожки нужна часам, чтобы собрать дистанцию из распознанных поворотов. Garmin отмечает, что для распознавания важна фаза скольжения после поворота. Поэтому до теста проверь размер бассейна в профиле занятия, а после — дистанции и времена обоих отрезков. Лишняя или пропущенная дорожка меняет то, что ты подставляешь в расчёт. <a href="#source-6">[6]</a></p><p>Повторяй сравнение в том же бассейне или хотя бы в бассейне с такими же единицами и длиной дорожки. Вода, количество поворотов и условия старта влияют на сопоставимость. Результат в минутах на 100 ярдов сравнивай с таким же результатом. Темп на сотню без единиц рядом легко принять за темп на другую дистанцию.</p>
+
+  <h2>Что это число может сказать про длительную работу</h2>
+  <p>Garmin называет CSS теоретическим ориентиром устойчивого темпа. Работы на пловцах использовали разные способы оценки и дали разные выводы о совпадении с максимальным устойчивым лактатным состоянием. В частности, в исследовании Dekerle и соавторов на восьми тренированных пловцах критическую скорость оценивали по четырём заплывам до истощения. Она была выше скорости при устойчивой концентрации лактата, и авторы сочли взаимозаменяемость этих оценок недостаточной. Это сравнение физиологических методов, а не проверка часов Garmin. <a href="#source-1">[1]</a><a href="#source-4">[4]</a><a href="#source-7">[7]</a></p><p>Для атлета практический вывод такой: записанный CSS помогает выбрать начальный ориентир темпа. Проверяй его по тому, как держатся повторные отрезки в обычных для тебя условиях. Из CSS нельзя вычислить длительность, которую ты гарантированно выдержишь без паузы.</p>
+
+  <h2>Что проверить в следующий раз</h2>
+  <ol><li><b>Найди тест своего устройства.</b> Garmin публикует разные пути меню. Перед стартом проверь единицы и размер бассейна. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a><a href="#source-6">[6]</a></li><li><b>Сохрани времена двух отрезков.</b> После теста отдельно запиши 400 и 200, дату и размер бассейна. Проверь дистанцию по журналу. <a href="#source-1">[1]</a><a href="#source-6">[6]</a></li><li><b>Запиши значение CSS из профиля.</b> Если оно отличается от твоего ручного расчёта, сперва проверь единицы и исходные отрезки. Совпадение не нужно считать подтверждением алгоритма Garmin. <a href="#source-1">[1]</a><a href="#source-4">[4]</a><a href="#source-5">[5]</a></li><li><b>Сравни тесты в похожих условиях.</b> Garmin Support предлагает повторять тест примерно раз в восемь недель. Смотри на исходные времена вместе с итоговым темпом. <a href="#source-1">[1]</a></li></ol>
+
+  <h2>Связь с другими метриками</h2>
+  <p><a href='/garmin/lactate-threshold'>Лактатный порог Garmin</a> использует свои способы оценки. CSS в бассейне опирается на контрольные отрезки. <a href='/garmin/chest-strap'>Требования к нагрудному датчику</a> относятся к отдельной задаче — записи пульса, а в опубликованном описании расчёта CSS названы времена двух отрезков. <a href="#source-1">[1]</a></p>
+
+  <h2>Частые вопросы</h2>
+  <p><b>Зачем нужны и 400, и 200 метров?</b><br>В двухточечном методе разница времён на этих дистанциях позволяет оценить наклон отношения дистанции ко времени. Два результата нужны даже тогда, когда тебя больше интересует длинный отрезок.</p>
+  <p><b>Как посчитать пример с 7:30 и 3:30?</b><br>Вычти 3:30 из 7:30, получишь 4:00. Это разница на 200 м. Для ручной оценки на 100 м раздели её пополам, получится 2:00 на сотню.</p>
+  <p><b>Можно ли задать CSS руками?</b><br>Да, в руководстве Forerunner 965 описан ручной ввод или правка. Проверь соответствующий раздел руководства для своей модели.</p>
+  <p><b>Как часто Garmin предлагает повторять тест?</b><br>В справке указан ориентир примерно раз в восемь недель. Для сравнения полезно хранить оба времени, единицы и размер бассейна.</p>
+
+  <h2>Коротко</h2>
+  <ul><li>Garmin называет контрольные отрезки 400 и 200 м или ярдов и в руководстве Forerunner 970 описывает вывод как темп на 100 м. <a href="#source-1">[1]</a><a href="#source-2">[2]</a></li><li>В стандартном ручном примере темп на 100 м равен половине разницы времён. Храни оба результата, чтобы видеть, за счёт чего сдвинулась оценка. <a href="#source-4">[4]</a></li><li>Ищи тест в профиле бассейна по руководству своей модели. Перед сравнением проверь длину, единицы и исходные времена. <a href="#source-2">[2]</a><a href="#source-3">[3]</a><a href="#source-6">[6]</a></li></ul>
+
+  <h2>Где проходит граница</h2>
+  <ul><li>Мы сверили документацию Forerunner 970, Garmin Swim 2 и Forerunner 965. Статья не перечисляет все совместимые устройства.</li><li>Таблица с 7:30 и 3:30 — условные числа, а двухточечная формула взята из исследовательского метода. Эти примеры не получены при тестировании часов. <a href="#source-4">[4]</a></li><li>Работы по физиологии не подтверждают единый гарантированный темп для каждого пловца. Приведённое исследование с четырьмя заплывами нельзя переносить на показания Garmin напрямую. <a href="#source-7">[7]</a></li></ul>
+
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="source-1">Garmin Support, What is Critical Swim Speed?. Две дистанции 400 и 200, бассейн 25 м или 25 ярдов, место сохранения и ориентир повторного теста. <a href="https://support.garmin.com/nl-NL/?faq=h56ydwZxU8A7oi2OSh0y66" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-2">Garmin Forerunner 970, Recording a Critical Swim Speed Test. Выводит результат как темп на 100 м и показывает путь к тесту. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-GB/GUID-F9FFE0BF-ED46-40D4-A562-92F1CB4C3650.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-3">Garmin Swim 2, Recording a Critical Swim Speed Test. Другая структура меню для того же теста. <a href="https://www8.garmin.com/manuals/webhelp/garminswim2/EN-GB/GUID-3D879CA7-CE8E-4BD5-9275-1D0FAB9E65F7.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-4">Wakayoshi и соавторы, Does critical swimming velocity represent exercise intensity at maximal lactate steady state?, 1993. Две контрольные дистанции и метод оценки скорости по наклону зависимости дистанции от времени. <a href="https://pubmed.ncbi.nlm.nih.gov/8425518/" rel="nofollow noopener" target="_blank">pubmed.ncbi.nlm.nih.gov</a></li>
+    <li id="source-5">Garmin Forerunner 965, Editing Your Critical Swim Speed Result. Путь ручного ввода или правки CSS. <a href="https://www8.garmin.com/manuals/webhelp/GUID-0221611A-992D-495E-8DED-1DD448F7A066/EN-GB/GUID-D0389846-EE1D-426C-900E-978053A86598.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-6">Garmin Support, Using the Pool Swim Activity on My Garmin Watch. Длина бассейна, повороты и распознавание дорожек по смене движения. <a href="https://support.garmin.com/en-IN/?faq=DCSkZ7Mh8910cke7Bg0pt7" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-7">Dekerle и соавторы, Critical swimming speed does not represent the speed at maximal lactate steady state, 2005. Сравнение критической скорости и максимального устойчивого лактатного состояния, восемь тренированных пловцов, другой протокол. <a href="https://pubmed.ncbi.nlm.nih.gov/16195984/" rel="nofollow noopener" target="_blank">pubmed.ncbi.nlm.nih.gov</a></li>
+  </ol>
+
+  <p class="note">Серия разборов «Метрики Garmin» по первоисточникам. Физкульт не связан с Garmin. Названия продуктов и технологий принадлежат их владельцам.</p>
+
+  <div class="cta">
+    <div class="kicker">Подключи Garmin к fizkult.ai</div>
+    <h2>Смотри на отрезки, из которых получилось число</h2>
+    <p>Пороговый темп полезен как ориентир. Чтобы увидеть, как прошла сама работа, сравни время и порядок отрезков в записи заплыва.</p>
+    <p>Физкульт читает записи с Garmin и разбирает тренировки в Telegram. Подключи часы, чтобы начать.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_garmin_critical_swim_speed">Подключить часы в Telegram →</a>
+  </div>
+
+  <a class="back" href="/garmin/">← Разборы метрик Garmin</a>
+  <a class="back" href="/" style="margin-left:18px">На главную</a>
+</div>
+</body>
+</html>

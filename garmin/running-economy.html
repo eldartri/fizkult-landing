@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Экономичность бега в Garmin — почему пять пробежек могут не дать оценки</title>
+<meta name="description" content="Где расходятся 4–5 и 5–7 пробежек, зачем нужен HRM 600 и почему оценка в мл/кг/км улучшается вниз.">
+<link rel="canonical" href="https://fizkult.ai/garmin/running-economy">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/running-economy">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/running-economy">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/running-economy">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Физкульт">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Экономичность бега в Garmin — почему пять пробежек могут не дать оценки">
+<meta property="og:description" content="Где расходятся 4–5 и 5–7 пробежек, зачем нужен HRM 600 и почему оценка в мл/кг/км улучшается вниз.">
+<meta property="og:url" content="https://fizkult.ai/garmin/running-economy">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Физкульт — личный тренер в Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Экономичность бега в Garmin — почему пять пробежек могут не дать оценки">
+<meta name="twitter:description" content="Где расходятся 4–5 и 5–7 пробежек, зачем нужен HRM 600 и почему оценка в мл/кг/км улучшается вниз.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .dl { display:inline-flex; align-items:center; gap:10px; margin:0 0 32px; padding:12px 18px;
+    background:var(--panel); border:1.5px solid var(--line); text-decoration:none; color:var(--ink);
+    font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; font-weight:500; }
+  .dl:hover { background:var(--ink); color:var(--bg); }
+  .dl span { color:var(--muted); }
+  .dl:hover span { color:var(--bg); }
+  .tcap { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    text-transform:uppercase; margin:28px 0 8px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:440px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  blockquote { margin:24px 0; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); }
+  blockquote p { margin:0 0 10px; font-size:16px; }
+  blockquote cite { font-style:normal; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .src li { margin-bottom:10px; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Экономичность бега в Garmin — почему пять пробежек могут не дать оценки",
+      "description": "Где расходятся 4–5 и 5–7 пробежек, зачем нужен HRM 600 и почему оценка в мл/кг/км улучшается вниз.",
+      "inLanguage": "ru",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "mainEntityOfPage": "https://fizkult.ai/garmin/running-economy",
+      "image": "https://fizkult.ai/assets/og/og-share-v2.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "about": [
+        "Экономичность бега",
+        "Garmin"
+      ],
+      "citation": [
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-6E986507-83A1-4051-9F28-EB79400940A5.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-GB/GUID-6E986507-83A1-4051-9F28-EB79400940A5.html",
+        "https://support.garmin.com/de-CH/?faq=Xvm8J2Qqc726AZuajg26dA",
+        "https://www.garmin.com/en-PH/blog/running/garmins-new-chapter-in-running-science-a-full-introduction-to-the-running-economy-feature/",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-GB/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-GB/GUID-DA21F870-0359-4B85-BB1D-5A282DB6EA7F.html",
+        "https://forums.garmin.com/outdoor-recreation/outdoor-recreation/f/fenix-8-series/419673/fenix-8-system-software-17-28",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-8379951A-9015-42FE-824A-1D3478E6AE4E.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-6E986507-83A1-4051-9F28-EB79400940A5.html"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Физкульт",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Разборы метрик Garmin",
+          "item": "https://fizkult.ai/garmin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Экономичность бега",
+          "item": "https://fizkult.ai/garmin/running-economy"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Почему после пяти пробежек экономичность всё ещё пустая?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "В справке Garmin указан ориентир 5–7 подходящих записей. Проверь тип занятия и наличие потери скорости при шаге. Календарь включает и пробежки, которые Garmin не использует для этой метрики."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Подойдёт ли HRM-Pro Plus?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "В таблице Forerunner 970 потеря скорости при шаге помечена как поле HRM 600. Для этого разбора справка Garmin указывает именно HRM 600 и защищённое соединение с совместимыми часами."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли собрать оценку на беговой дорожке?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "В руководствах Forerunner 970 и fēnix 8 дорожка и трейловый бег исключены из расчёта и обновления экономичности. Для проверки запиши GPS-бег на улице или бег на стадионе."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Что означает снижение с 205 до 200?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Расчётная цена километра снизилась примерно на 2,4% от прежнего показания. Сравни условия записей и направление изменения на нескольких пробежках, прежде чем делать вывод о прогрессе."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Разборы · Метрики Garmin</div>
+    <div class="ends">
+      <a class="lang" href="/en/garmin/running-economy" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+      <a class="home" href="/" aria-label="На главную">FIZKULT.AI</a>
+    </div>
+  </div>
+
+  <h1>Экономичность бега в Garmin — почему пять пробежек могут не дать оценки</h1>
+
+  <p class="lead">Представь, что сделал пять пробежек, а поле «Экономичность бега» всё ещё пустое. Это укладывается в инструкции Garmin. При запуске функции производитель писал о <b>4–5 пробежках</b>, а в справке указывает <b>5–7</b> и отдельно объясняет, какие записи подходят. Разберём, где найти недостающий сигнал, за что отвечает потеря скорости при шаге и как читать результат, когда он наконец появится.</p>
+
+  <a class="dl" href="/garmin/running-economy.pdf">Скачать разбор в PDF <span>· 5 полос</span></a>
+
+  <h2>Что сказано прямо</h2>
+  <blockquote><p>Чем ниже значение, тем меньше энергии потрачено.</p><cite>Руководство Forerunner 970, «Экономичность бега». <a href="#source-9">[9]</a></cite></blockquote><p>Garmin выражает оценку в <b>миллилитрах кислорода на килограмм массы тела на километр</b>. Обозначение выглядит почти как у МПК, но смысл меняет последнее слово. МПК описывает максимальный расход кислорода <em>за минуту</em> при интенсивной работе. Экономичность описывает кислородную цену <em>километра</em> в аэробном беге. При сопоставимом темпе меньшая оценка означает, что километр обходится дешевле. <a href="#source-1">[1]</a><a href="#source-4">[4]</a></p><p>Возьмём условные 205 и 200 мл/кг/км. Второе число ниже на 5 мл/кг/км, или примерно на 2,4% от первого. Это расчёт по показаниям экрана. По нему нельзя узнать, насколько улучшится время на десяти километрах или как изменилось потребление кислорода на лабораторном тесте.</p>
+
+  <h2>Почему Garmin называет разное число пробежек</h2>
+  <p class="tcap">Документы Garmin о первой оценке. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a><a href="#source-4">[4]</a></p><div class="scroll"><table><thead><tr><th>Документ</th><th>Сколько</th><th>Что оговорено</th></tr></thead><tbody><tr><td>Блог к запуску, август 2025</td><td>Обычно 4–5</td><td>Расчёт собирается из нескольких тренировок</td></tr><tr><td>Справка Garmin</td><td>5–7</td><td>Уличный GPS-бег или бег на стадионе, защищённое соединение с HRM 600</td></tr><tr><td>Forerunner 970 v7 и fēnix 8 v10</td><td>Несколько</td><td>Улица или стадион, аксессуар с потерей скорости при шаге</td></tr></tbody></table></div><p>Считай <b>подходящие записи</b> отдельно от общего числа тренировок в календаре. Если из пяти занятий два были на дорожке и одно в профиле трейла, в этом условном примере остаются только две уличные пробежки, которые вообще стоит проверять дальше. В руководствах 970 и fēnix 8 дорожка и трейл исключены из оценки и обновлений. Справка отдельно исключает пробежки, записанные с весом рюкзака. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a></p><p>Лёгкий бег не менее 30 минут по ровной местности или стадиону Garmin называет лучшим способом получить данные. В процитированных руководствах это рекомендация для качества оценки. Они не объявляют 30 минут порогом, после которого любая запись обязательно засчитывается. <a href="#source-1">[1]</a><a href="#source-2">[2]</a></p>
+
+  <h2>Потеря скорости при шаге — отдельное число</h2>
+  <p>Часы используют рост и вес из профиля, историю пробежек, пульс, скорость и беговую динамику. Один из входов — потеря скорости при шаге, или <i>Step Speed Loss</i>. Она описывает, на сколько сантиметров в секунду снижается скорость, когда стопа касается земли. Из одного этого поля экономичность не вычислить. <a href="#source-1">[1]</a><a href="#source-5">[5]</a></p><p>В руководстве есть и доля потерянной скорости, <i>Step Speed Loss %</i>. Условный бегун на скорости 4 м/с теряет 12 см/с, а на скорости 5 м/с — 15 см/с. Абсолютная потеря выросла, но доля осталась прежней. Сначала переведи скорость в те же единицы и получишь <b>12 / 400 = 15 / 500 = 3%</b>. Перед выводом о технике сравни отрезки с близким темпом. <a href="#source-5">[5]</a></p>
+
+  <h2>Почему каденс есть, а новому показателю всё ещё не из чего взяться</h2>
+  <p>Если ремень отключается, Forerunner 970 автоматически возвращается к беговой динамике с запястья. Каденс тогда может продолжать записываться. Таблица Garmin отмечает потерю скорости и её процент как поля HRM 600, а руководство просит соединить этот ремень с часами по <b>защищённому Bluetooth</b>. Поэтому после пробежки проверь саму потерю скорости. Пульс или каденс рядом её наличие не подтверждают. <a href="#source-3">[3]</a><a href="#source-5">[5]</a></p><p>Проверь и модель часов. В актуальных на дату сверки руководствах функция описана для Forerunner 970 и fēnix 8. В официальном журнале fēnix 8 обе функции, Running Economy и Step Speed Loss, добавлены в версии 17.28. Это номер обновления часов. v10 в списке источников — редакция онлайн-руководства. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-7">[7]</a></p>
+
+  <h2>У оценки и цвета разные задачи</h2>
+  <p class="tcap">Фрагмент шкалы Forerunner 970, мл/кг/км. <a href="#source-6">[6]</a></p><div class="scroll"><table><thead><tr><th>Уровень Garmin</th><th>Мужчины</th><th>Женщины</th></tr></thead><tbody><tr><td>Elite</td><td>&lt;185</td><td>&lt;190</td></tr><tr><td>Well Trained</td><td>195–204</td><td>200–209</td></tr><tr><td>Trained</td><td>205–214</td><td>210–219</td></tr></tbody></table></div><p>Таблица Garmin содержит семь уровней. В условном примере 207 попадает в <i>Trained</i> по мужскому столбцу и в <i>Well Trained</i> по женскому. Пока число меняется внутри диапазона, цвет может стоять на месте. Для собственной истории запиши численное значение и условия, при которых собирались данные. Цвет пригодится лишь как подпись к шкале. <a href="#source-6">[6]</a></p>
+
+  <h2>Что проверить на ближайших пробежках</h2>
+  <ol><li><b>До старта.</b> Проверь, есть ли Running Economy в руководстве твоих часов. Укажи актуальные рост и вес. Убедись, что HRM 600 сопряжён защищённым способом. <a href="#source-1">[1]</a><a href="#source-3">[3]</a><a href="#source-5">[5]</a></li><li><b>Выбери подходящий профиль.</b> Записывай обычный уличный бег с GPS или бег на стадионе. Для сверки используй привычные лёгкие отрезки по ровному маршруту продолжительностью от 30 минут. Не добавляй объём только ради числа на экране. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a></li><li><b>После финиша.</b> Посмотри, записалась ли потеря скорости при шаге. Считай только подходящие записи и ищи оценку в беговых показателях часов или в Garmin Connect, в разделе статистики эффективности. <a href="#source-3">[3]</a><a href="#source-5">[5]</a><a href="#source-8">[8]</a></li><li><b>Когда появится оценка.</b> Сопоставь несколько похожих пробежек по темпу, рельефу и экипировке. По одному сдвигу не меняй технику и не приписывай его новой паре кроссовок.</li></ol>
+
+  <h2>Связь с другими метриками</h2>
+  <ul>
+    <li><a href="/garmin/running-dynamics">Беговая динамика</a></li>
+    <li><a href="/garmin/running-power">Беговая мощность</a></li>
+  </ul>
+  <h2>Частые вопросы</h2>
+  <p><b>Почему после пяти пробежек экономичность всё ещё пустая?</b><br>В справке Garmin указан ориентир 5–7 подходящих записей. Проверь тип занятия и наличие потери скорости при шаге. Календарь включает и пробежки, которые Garmin не использует для этой метрики.</p>
+  <p><b>Подойдёт ли HRM-Pro Plus?</b><br>В таблице Forerunner 970 потеря скорости при шаге помечена как поле HRM 600. Для этого разбора справка Garmin указывает именно HRM 600 и защищённое соединение с совместимыми часами.</p>
+  <p><b>Можно ли собрать оценку на беговой дорожке?</b><br>В руководствах Forerunner 970 и fēnix 8 дорожка и трейловый бег исключены из расчёта и обновления экономичности. Для проверки запиши GPS-бег на улице или бег на стадионе.</p>
+  <p><b>Что означает снижение с 205 до 200?</b><br>Расчётная цена километра снизилась примерно на 2,4% от прежнего показания. Сравни условия записей и направление изменения на нескольких пробежках, прежде чем делать вывод о прогрессе.</p>
+
+  <h2>Коротко</h2>
+  <ul><li>Чем ниже мл/кг/км, тем меньше расчётная кислородная цена километра при сопоставимом темпе.</li><li>До первой оценки сверяйся со справкой Garmin и считай подходящие пробежки. Блог к запуску приводит более короткий ориентир.</li><li>Потеря скорости при шаге входит в расчёт. Проверь это поле, профиль занятия и режим соединения HRM 600.</li></ul>
+
+  <h2>Где проходит граница</h2>
+  <ul><li>Garmin перечисляет входы, но в этих источниках не приводит веса сигналов, точное окно истории или погрешность оценки.</li><li>Один удачный отрезок не гарантирует, что число обновится. Цвет и разница между двумя оценками не дают диагноза, причинного вывода о технике или нового прогноза финиша.</li><li>Сверка касается указанных моделей, редакций руководств и справки Garmin. Все числа в тренировочных примерах условные.</li></ul>
+
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="source-1">Forerunner 970, Running Economy, v7, ноябрь 2026. Единица, входы, несколько пробежек, лучший режим и исключённые типы бега. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-6E986507-83A1-4051-9F28-EB79400940A5.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-2">fēnix 8 Series, Running Economy, v10, ноябрь 2026. Те же условия и описание экрана в приложении. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-GB/GUID-6E986507-83A1-4051-9F28-EB79400940A5.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-3">Garmin Support, Was ist Running Economy?, de-CH. Количество пробежек, защищённое соединение HRM 600, исключение пробежек с весом рюкзака и условия работы с данными беговой динамики. <a href="https://support.garmin.com/de-CH/?faq=Xvm8J2Qqc726AZuajg26dA" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-4">Garmin, A Full Introduction to the Running Economy Feature, 08.08.2025. Формулировка про 4–5 пробежек, определение при заданной скорости и пример двух оценок. <a href="https://www.garmin.com/en-PH/blog/running/garmins-new-chapter-in-running-science-a-full-introduction-to-the-running-economy-feature/" rel="nofollow noopener" target="_blank">www.garmin.com</a></li>
+    <li id="source-5">Forerunner 970, Running Dynamics и Tips for Missing Running Dynamics Data. Step Speed Loss, единицы, процент и защищённое Bluetooth-соединение. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-GB/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-6">Forerunner 970, Running Economy Ratings. Семь зон и разные пороги в столбцах для мужчин и женщин. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-GB/GUID-DA21F870-0359-4B85-BB1D-5A282DB6EA7F.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-7">Garmin, fēnix 8 System Software 17.28. Официальное объявление о добавлении Running Economy и Step Speed Loss. <a href="https://forums.garmin.com/outdoor-recreation/outdoor-recreation/f/fenix-8-series/419673/fenix-8-system-software-17-28" rel="nofollow noopener" target="_blank">forums.garmin.com</a></li>
+    <li id="source-8">Forerunner 970, Viewing Your Running Economy. Порядок просмотра на часах и в Garmin Connect. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-8379951A-9015-42FE-824A-1D3478E6AE4E.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-9">Forerunner 970, Экономичность бега. Русские названия метрики и «потери скорости при шаге». <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-6E986507-83A1-4051-9F28-EB79400940A5.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+  </ol>
+
+  <p class="note">Серия разборов «Метрики Garmin» по первоисточникам. Физкульт не связан с Garmin. Названия продуктов и технологий принадлежат их владельцам.</p>
+
+  <div class="cta">
+    <div class="kicker">Подключи Garmin к fizkult.ai</div>
+    <h2>Сравнивай пробежки, у которых совпадают условия</h2>
+    <p>Физкульт помогает читать тренировочную историю по записям с часов. Подключи Garmin в Telegram.</p>
+    <p>Физкульт читает записи с Garmin и разбирает тренировки в Telegram. Подключи часы, чтобы начать.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_garmin_running_economy">Подключить часы в Telegram →</a>
+  </div>
+
+  <a class="back" href="/garmin/">← Разборы метрик Garmin</a>
+  <a class="back" href="/" style="margin-left:18px">На главную</a>
+</div>
+</body>
+</html>

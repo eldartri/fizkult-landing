@@ -126,6 +126,30 @@ ARTICLE_PAIRS = [
         "/garmin/lactate-threshold",
     ),
     (
+        "garmin/pacepro.html",
+        "en/garmin/pacepro.html",
+        "/en/garmin/pacepro",
+        "/garmin/pacepro",
+    ),
+    (
+        "garmin/critical-swim-speed.html",
+        "en/garmin/critical-swim-speed.html",
+        "/en/garmin/critical-swim-speed",
+        "/garmin/critical-swim-speed",
+    ),
+    (
+        "garmin/cycling-ability.html",
+        "en/garmin/cycling-ability.html",
+        "/en/garmin/cycling-ability",
+        "/garmin/cycling-ability",
+    ),
+    (
+        "garmin/running-economy.html",
+        "en/garmin/running-economy.html",
+        "/en/garmin/running-economy",
+        "/garmin/running-economy",
+    ),
+    (
         "garmin/sleep-coach.html",
         "en/garmin/sleep-coach.html",
         "/en/garmin/sleep-coach",

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PacePro Garmin: почему на подъёме 5:30 может быть темпом для финиша за 25 минут</title>
+<meta name="description" content="Как PacePro делит цель между отрезками, что Garmin пишет о создании плана на часах и как читать темп отрезка, общий отрыв и поправку на уклон.">
+<link rel="canonical" href="https://fizkult.ai/garmin/pacepro">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/pacepro">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/pacepro">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/pacepro">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Физкульт">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="PacePro Garmin: почему на подъёме 5:30 может быть темпом для финиша за 25 минут">
+<meta property="og:description" content="Как PacePro делит цель между отрезками, что Garmin пишет о создании плана на часах и как читать темп отрезка, общий отрыв и поправку на уклон.">
+<meta property="og:url" content="https://fizkult.ai/garmin/pacepro">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Физкульт — личный тренер в Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PacePro Garmin: почему на подъёме 5:30 может быть темпом для финиша за 25 минут">
+<meta name="twitter:description" content="Как PacePro делит цель между отрезками, что Garmin пишет о создании плана на часах и как читать темп отрезка, общий отрыв и поправку на уклон.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .dl { display:inline-flex; align-items:center; gap:10px; margin:0 0 32px; padding:12px 18px;
+    background:var(--panel); border:1.5px solid var(--line); text-decoration:none; color:var(--ink);
+    font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; font-weight:500; }
+  .dl:hover { background:var(--ink); color:var(--bg); }
+  .dl span { color:var(--muted); }
+  .dl:hover span { color:var(--bg); }
+  .tcap { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    text-transform:uppercase; margin:28px 0 8px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:440px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  blockquote { margin:24px 0; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); }
+  blockquote p { margin:0 0 10px; font-size:16px; }
+  blockquote cite { font-style:normal; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .src li { margin-bottom:10px; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "PacePro Garmin: почему на подъёме 5:30 может быть темпом для финиша за 25 минут",
+      "description": "Как PacePro делит цель между отрезками, что Garmin пишет о создании плана на часах и как читать темп отрезка, общий отрыв и поправку на уклон.",
+      "inLanguage": "ru",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "mainEntityOfPage": "https://fizkult.ai/garmin/pacepro",
+      "image": "https://fizkult.ai/assets/og/og-share-v2.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "about": [
+        "PacePro",
+        "Garmin"
+      ],
+      "citation": [
+        "https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-27B26831-3708-46EA-BF15-18039D28EC3A.html",
+        "https://www8.garmin.com/manuals-apac/webhelp/fenix8series/EN-SG/GUID-5CB762CC-76E4-46AB-80AB-D8F28AFCF33B-2950.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-GB/GUID-27B26831-3708-46EA-BF15-18039D28EC3A.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-3C951E2D-47D7-4626-9285-F5238B7CBFF0.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-4D9C1A64-B6FE-466C-87D7-5A31C3CFDED5.html",
+        "https://www.garmin.com/en-PH/blog/fitness/pacepro-pacing-strategy-pacing-watch-for-mountain-roads-just-for-you/",
+        "https://www8.garmin.com/manuals/webhelp/GUID-3A791586-B59F-4B37-B9C5-5A41F8C6BE0B/EN-US/GUID-F01E5688-11E1-47BA-9414-E1376A83D600.html"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Физкульт",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Разборы метрик Garmin",
+          "item": "https://fizkult.ai/garmin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "PacePro",
+          "item": "https://fizkult.ai/garmin/pacepro"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Можно ли сделать PacePro без сохранённой трассы?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Garmin Connect позволяет составить план по дистанции и цели. В этом случае профиль конкретной трассы в план не входит. Руководства fēnix 8 v10 и Forerunner 970 v7 для создания плана на самих часах сначала предлагают подготовить трассу."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "В среднем нужно 5:00, а часы дают 5:30 на подъём. Это отставание?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Сравни текущий отрезок с его целью. Если цель на километр 5:30 и ты уложился в 5:30, по этому отрезку идёшь по плану. Общее опережение или отставание смотри в отдельной строке."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Темп с поправкой на уклон — это новая цель PacePro?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "У Forerunner 970 средний темп с поправкой на крутизну указан отдельным полем. Цель текущего или следующего отрезка бери из полей PacePro."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Что будет, если остановить PacePro?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "В руководствах fēnix 8 v10 и Forerunner 970 v7 остановка плана описана отдельно. Таймер активности продолжает идти."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Разборы · Метрики Garmin</div>
+    <div class="ends">
+      <a class="lang" href="/en/garmin/pacepro" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+      <a class="home" href="/" aria-label="На главную">FIZKULT.AI</a>
+    </div>
+  </div>
+
+  <h1>PacePro Garmin: почему на подъёме 5:30 может быть темпом для финиша за 25 минут</h1>
+
+  <p class="lead">Ты хочешь пробежать 5 км за 25 минут. Средний темп — 5:00/км. На втором километре подъём, и PacePro вполне может дать ему более медленную цель, даже если итоговая цель та же. На экране рядом появятся темп текущего отрезка и общий разрыв с планом. Разберём, как читать оба числа, зачем плану профиль трассы и что проверить, когда часы ведут в обход.</p>
+
+  <a class="dl" href="/garmin/pacepro.pdf">Скачать разбор в PDF <span>· 5 полос</span></a>
+
+  <h2>Откуда берётся цель текущего отрезка</h2>
+  <p>Сначала выбери цель на всю дистанцию. В Garmin Connect можно задать дистанцию и время или дистанцию и темп. Если у тебя есть сохранённая трасса, Garmin предлагает строить раскладку по её профилю высот. На fēnix 8 и Forerunner 970 руководство показывает оба способа и предлагает посмотреть отрезки и профиль до пробежки. <a href="#source-1">[1]</a><a href="#source-3">[3]</a></p>
+<p>Профиль отвечает на вопрос «где по трассе предстоит подъём или спуск». Целевое время отвечает на вопрос «сколько минут есть на всю работу». PacePro распределяет этот запас между отрезками. Один может получить больше времени, другой меньше. В руководстве описан выбор цели и предпросмотр, а конкретное число для подъёма ты увидишь уже в своём плане. <a href="#source-1">[1]</a><a href="#source-3">[3]</a></p>
+<p>В разборе Garmin для Connect ещё две отдельные настройки. Первая задаёт, как распределить усилие на подъёмах. Вторая позволяет выбрать более быструю или более медленную вторую половину дистанции. Медленный первый километр из-за горы и ускорение ко второй половине — два разных решения. В разборе Garmin у плана, построенного только по стандартной дистанции, нет профиля высот и настройки усилия в гору. Источник описывает интерфейс 2020 года, поэтому название и доступность настроек сегодня стоит проверить в своём Connect. <a href="#source-6">[6]</a></p>
+
+  <h2>Одни fēnix 8, две формулировки про создание плана</h2>
+  <p>В разделе <i>Starting a PacePro Plan</i> сингапурское руководство fēnix 8 отправляет за планом в Garmin Connect. В соседнем подразделе того же руководства уже расписано создание плана на часах. Английское руководство fēnix 8 версии v10, ноябрь 2026, сводит эти пути вместе: план можно скачать из Connect или создать на часах. Ту же развилку даёт руководство Forerunner 970 v7. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a></p>
+<blockquote><p>Или можно создать план PacePro на часах.</p><cite>fēnix 8, Starting a PacePro Plan, EN-US v10. Перевод Физкульта. <a href="#source-1">[1]</a></cite></blockquote><p class="tcap">Что написано в проверенных руководствах <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a><a href="#source-7">[7]</a></p>
+<div class="scroll"><table><thead><tr><th scope="col">Руководство</th><th scope="col">Что сделать до старта</th></tr></thead><tbody>
+<tr><th scope="row">fēnix 8, EN-US v10</th><td>Скачать план из Connect или создать его на часах. Для пути с часов инструкция сначала велит создать трассу.</td></tr>
+<tr><th scope="row">fēnix 8, EN-SG</th><td>Начало раздела запуска говорит про скачивание. Соседний подраздел показывает создание на часах.</td></tr>
+<tr><th scope="row">Forerunner 970, EN-GB v7</th><td>Скачать план или создать его на часах по выбранной трассе.</td></tr>
+<tr><th scope="row">Forerunner 55, EN-US v9</th><td>Руководство описывает создание в Connect и отправку готового плана на часы.</td></tr>
+</tbody></table></div>
+<p>Проверка занимает две минуты. Найди на своих часах планы PacePro внутри уличного бега. Если видишь пункт создания, проверь, есть ли в списке нужная трасса. Если план собран в Connect, отправь его на часы и открой предпросмотр до старта. Сверка относится к тексту руководств. По ней нельзя заключить, что функции по-разному работают на часах из разных регионов. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a><a href="#source-7">[7]</a></p>
+
+  <h2>5:00 в среднем, 5:30 на подъёме</h2>
+  <p>Возьмём условную пятёрку с подъёмом в начале и более быстрыми отрезками дальше. Это наш счёт на бумаге. Он показывает, как шаги раскладки складываются в одно время, какие числа для такого маршрута выдаст Garmin, мы здесь не утверждаем.</p>
+<p class="tcap">Условная раскладка на 5 км за 25 минут</p>
+<div class="scroll"><table><thead><tr><th scope="col">Километр</th><th scope="col">Цель, мин/км</th><th scope="col">Время по плану</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td>5:20</td><td>5:20</td></tr>
+<tr><th scope="row">2, подъём</th><td>5:30</td><td>10:50</td></tr>
+<tr><th scope="row">3</th><td>4:50</td><td>15:40</td></tr>
+<tr><th scope="row">4</th><td>4:45</td><td>20:25</td></tr>
+<tr><th scope="row">5</th><td>4:35</td><td>25:00</td></tr>
+</tbody></table></div>
+<p>Представь, что первый километр ты пробежал за 5:30, на 10 секунд медленнее цели. Второй — за 5:15, на 15 секунд быстрее цели. После двух километров часы сравнивают 10:45 с плановыми 10:50. Ты опережаешь раскладку на 5 секунд, хотя оба километра дольше 5:00. Разрыв считается с планом на пройденных отрезках. Сравнивать каждый подъём со средним темпом будущего финиша здесь бесполезно.</p>
+<p>Если в предпросмотре попались отрезки разной длины, проверяй итог по времени. Умножь целевой темп на длину каждого отрезка и сложи. Например, 0,5 км по 5:40/км займут 2:50, а 1,5 км по 4:40/км — 7:00. Вместе 9:50 за 2 км, то есть 4:55/км. Простое среднее двух темпов даст 5:10/км и исказит итог.</p>
+
+  <h2>Какие числа читать на бегу</h2>
+  <p>В руководствах fēnix 8 v10 и Forerunner 970 v7 экран PacePro показывает цель текущего отрезка, темп этого отрезка, его прогресс и оставшуюся дистанцию. Отдельной строкой Garmin выводит, сколько времени ты выиграл или потерял относительно плана в целом. Приглядись к подписи общего разрыва. Она полезнее, чем попытка запомнить знак на конкретном скриншоте. <a href="#source-1">[1]</a><a href="#source-3">[3]</a></p>
+<p>На Forerunner 970 в списке полей есть <i>Next Split Target Pace</i> — цель следующего отрезка. Она пригодится перед сменой рельефа: ты заранее понимаешь, к какому темпу предлагает перейти план. Там же Garmin отдельно описывает <i>Grade Adjusted Pace</i> — средний темп с поправкой на крутизну. Он помогает читать выполненную работу на рельефе. Цель следующего отрезка бери из PacePro. <a href="#source-4">[4]</a></p>
+
+  <h2>Как читать план, если часы повели в обход</h2>
+  <p>На fēnix 8 и Forerunner 970 включение навигации описано отдельным шагом после выбора плана PacePro. В настройках маршрутизации Forerunner 970 режим <i>Follow Course</i> ведёт по сохранённой трассе без пересчёта, а <i>Use Map</i> позволяет часам пересчитать маршрут при отклонении. Для разных спортивных режимов набор настроек может отличаться. <a href="#source-1">[1]</a><a href="#source-3">[3]</a><a href="#source-5">[5]</a></p>
+<p>Стрелка на карте отвечает на вопрос, куда бежать дальше. По описанию этого поведения в документации нельзя заключить, что одновременно пересчитались целевые темпы PacePro. Если трасса изменилась или появился обход, сначала проверь, где ты относительно сохранённой трассы. Когда вернёшься на неё, оцени общий разрыв заново, прежде чем пытаться вернуть секунды. Руководства fēnix 8 и Forerunner 970 также показывают, как остановить PacePro и оставить таймер пробежки включённым. <a href="#source-1">[1]</a><a href="#source-3">[3]</a><a href="#source-5">[5]</a></p>
+
+  <h2>Проверь раскладку на знакомой горке</h2>
+  <ol><li><b>Выбери знакомый короткий маршрут.</b> В Connect создай два плана на одну дистанцию и время: один по трассе, второй по стандартной дистанции. Сохрани одинаковое распределение усилия по половинам, где настройка доступна. <a href="#source-1">[1]</a><a href="#source-3">[3]</a><a href="#source-6">[6]</a></li><li><b>Сверь цели в предпросмотре.</b> Найди подъём, выпиши цели перед ним и на нём, проверь ожидаемое накопленное время. Для проверки усилия в гору измени только эту настройку плана по трассе и посмотри те же отрезки. <a href="#source-1">[1]</a><a href="#source-3">[3]</a><a href="#source-6">[6]</a></li><li><b>Разведи два числа на пробежке.</b> На подъёме смотри цель текущего отрезка, после подъёма — общий разрыв. Проверь это на тренировке до старта, чтобы на гонке оба числа были привычными.</li></ol><p>Если отстал на несколько секунд, не отыгрывай их одним рывком. Важно, как ты перенёс подъём и с каким усилием можешь продолжить.</p>
+
+  <h2>Связь с другими метриками</h2>
+  <p><a href="/garmin/race-predictor">Прогноз времени забега</a> оценивает, за сколько ты можешь пробежать дистанцию. PacePro раскладывает время, которое ты сам выбрал. <a href="/garmin/climbpro">ClimbPro</a> помогает заранее разобрать, где по маршруту ждут подъёмы. Эти экраны пригодятся на разных этапах подготовки.</p>
+
+  <h2>Частые вопросы</h2>
+  <p><b>Можно ли сделать PacePro без сохранённой трассы?</b><br>Garmin Connect позволяет составить план по дистанции и цели. В этом случае профиль конкретной трассы в план не входит. Руководства fēnix 8 v10 и Forerunner 970 v7 для создания плана на самих часах сначала предлагают подготовить трассу.</p>
+  <p><b>В среднем нужно 5:00, а часы дают 5:30 на подъём. Это отставание?</b><br>Сравни текущий отрезок с его целью. Если цель на километр 5:30 и ты уложился в 5:30, по этому отрезку идёшь по плану. Общее опережение или отставание смотри в отдельной строке.</p>
+  <p><b>Темп с поправкой на уклон — это новая цель PacePro?</b><br>У Forerunner 970 средний темп с поправкой на крутизну указан отдельным полем. Цель текущего или следующего отрезка бери из полей PacePro.</p>
+  <p><b>Что будет, если остановить PacePro?</b><br>В руководствах fēnix 8 v10 и Forerunner 970 v7 остановка плана описана отдельно. Таймер активности продолжает идти.</p>
+
+  <h2>Коротко</h2>
+  <ul><li>При создании плана по трассе Garmin использует профиль высот и твою цель на дистанцию. План можно открыть в предпросмотре. <a href="#source-1">[1]</a><a href="#source-3">[3]</a></li><li>На экране PacePro текущий темп отрезка и общий разрыв отвечают на разные вопросы. На Forerunner 970 темп с поправкой на уклон описан отдельно. <a href="#source-1">[1]</a><a href="#source-3">[3]</a><a href="#source-4">[4]</a></li><li>Если бежишь в обход, сначала разберись с маршрутом. Справка о пересчёте маршрута сама по себе не обещает пересчёта целей PacePro. <a href="#source-3">[3]</a><a href="#source-5">[5]</a></li></ul>
+
+  <h2>Где проходит граница</h2>
+  <p>Мы сверили конкретные руководства fēnix 8, Forerunner 970 и Forerunner 55, а также опубликованный Garmin пример настройки Connect. Названия пунктов, сценарии на часах и состав полей проверяй по своей модели. Пример на 25 минут иллюстрирует арифметику. Он не воспроизводит формулу Garmin и не обещает, что выбранный финишный темп посилен на твоей трассе.</p>
+
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="source-1">Garmin fēnix 8, PacePro Training, EN-US v10. Два пути к плану, предпросмотр, пять подписей к экрану и остановка PacePro без остановки таймера. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-27B26831-3708-46EA-BF15-18039D28EC3A.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-2">Garmin fēnix 8, Running, EN-SG. В подразделе запуска сказано про загрузку плана, соседний подраздел описывает создание на часах. <a href="https://www8.garmin.com/manuals-apac/webhelp/fenix8series/EN-SG/GUID-5CB762CC-76E4-46AB-80AB-D8F28AFCF33B-2950.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-3">Garmin Forerunner 970, PacePro Training, EN-GB v7. План из Connect или с часов, навигация отдельным шагом и общий разрыв с планом. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-GB/GUID-27B26831-3708-46EA-BF15-18039D28EC3A.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-4">Garmin Forerunner 970, Data Fields. Темп с поправкой на крутизну и цели текущего и следующего отрезков описаны отдельно. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-3C951E2D-47D7-4626-9285-F5238B7CBFF0.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-5">Garmin Forerunner 970, Routing Settings. Follow Course и Use Map описывают ведение по трассе и пересчёт пути. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-4D9C1A64-B6FE-466C-87D7-5A31C3CFDED5.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-6">Garmin, PacePro Pacing Strategy, 19 февраля 2020. Опубликованный пример настройки Connect: трасса или стандартная дистанция, усилие в гору, темп двух половин. <a href="https://www.garmin.com/en-PH/blog/fitness/pacepro-pacing-strategy-pacing-watch-for-mountain-roads-just-for-you/" rel="nofollow noopener" target="_blank">www.garmin.com</a></li>
+    <li id="source-7">Garmin Forerunner 55, Creating a PacePro Plan on Garmin Connect, EN-US v9. Январское руководство 2026 года описывает создание плана в Connect и отправку на устройство. <a href="https://www8.garmin.com/manuals/webhelp/GUID-3A791586-B59F-4B37-B9C5-5A41F8C6BE0B/EN-US/GUID-F01E5688-11E1-47BA-9414-E1376A83D600.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+  </ol>
+
+  <p class="note">Серия разборов «Метрики Garmin» по первоисточникам. Физкульт не связан с Garmin. Названия продуктов и технологий принадлежат их владельцам.</p>
+
+  <div class="cta">
+    <div class="kicker">Подключи Garmin к fizkult.ai</div>
+    <h2>Сверь план с тем, как прошла пробежка</h2>
+    <p>На подъёме важны не только секунды, но и усилие, с которым ты их набрал. Сохрани пробежку в Garmin и подключи часы к Физкульту, чтобы тренер мог разобрать записанную тренировку в Telegram.</p>
+    <p>Физкульт читает записи с Garmin и разбирает тренировки в Telegram. Подключи часы, чтобы начать.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_garmin_pacepro">Подключить часы в Telegram →</a>
+  </div>
+
+  <a class="back" href="/garmin/">← Разборы метрик Garmin</a>
+  <a class="back" href="/" style="margin-left:18px">На главную</a>
+</div>
+</body>
+</html>

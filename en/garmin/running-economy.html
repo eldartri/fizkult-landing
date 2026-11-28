@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garmin Running Economy and why five runs may leave it blank</title>
+<meta name="description" content="Garmin gives two run counts. Check the activity profile and HRM 600 setup, then read the estimate in ml/kg/km and the distinct Step Speed Loss field.">
+<link rel="canonical" href="https://fizkult.ai/en/garmin/running-economy">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/running-economy">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/running-economy">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/running-economy">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fizkult">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Garmin Running Economy and why five runs may leave it blank">
+<meta property="og:description" content="Garmin gives two run counts. Check the activity profile and HRM 600 setup, then read the estimate in ml/kg/km and the distinct Step Speed Loss field.">
+<meta property="og:url" content="https://fizkult.ai/en/garmin/running-economy">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fizkult — a personal coach in Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Garmin Running Economy and why five runs may leave it blank">
+<meta name="twitter:description" content="Garmin gives two run counts. Check the activity profile and HRM 600 setup, then read the estimate in ml/kg/km and the distinct Step Speed Loss field.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .dl { display:inline-flex; align-items:center; gap:10px; margin:0 0 32px; padding:12px 18px;
+    background:var(--panel); border:1.5px solid var(--line); text-decoration:none; color:var(--ink);
+    font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; font-weight:500; }
+  .dl:hover { background:var(--ink); color:var(--bg); }
+  .dl span { color:var(--muted); }
+  .dl:hover span { color:var(--bg); }
+  .tcap { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    text-transform:uppercase; margin:28px 0 8px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:440px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  blockquote { margin:24px 0; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); }
+  blockquote p { margin:0 0 10px; font-size:16px; }
+  blockquote cite { font-style:normal; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .src li { margin-bottom:10px; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Garmin Running Economy and why five runs may leave it blank",
+      "description": "Garmin gives two run counts. Check the activity profile and HRM 600 setup, then read the estimate in ml/kg/km and the distinct Step Speed Loss field.",
+      "inLanguage": "en",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "mainEntityOfPage": "https://fizkult.ai/en/garmin/running-economy",
+      "image": "https://fizkult.ai/assets/og/og-share-en-v2.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Fizkult",
+        "url": "https://fizkult.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Fizkult",
+        "url": "https://fizkult.ai/"
+      },
+      "about": [
+        "Running Economy",
+        "Garmin"
+      ],
+      "citation": [
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-6E986507-83A1-4051-9F28-EB79400940A5.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-GB/GUID-6E986507-83A1-4051-9F28-EB79400940A5.html",
+        "https://support.garmin.com/de-CH/?faq=Xvm8J2Qqc726AZuajg26dA",
+        "https://www.garmin.com/en-PH/blog/running/garmins-new-chapter-in-running-science-a-full-introduction-to-the-running-economy-feature/",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-GB/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-GB/GUID-DA21F870-0359-4B85-BB1D-5A282DB6EA7F.html",
+        "https://forums.garmin.com/outdoor-recreation/outdoor-recreation/f/fenix-8-series/419673/fenix-8-system-software-17-28",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-8379951A-9015-42FE-824A-1D3478E6AE4E.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-6E986507-83A1-4051-9F28-EB79400940A5.html"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Fizkult",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Garmin metric explainers",
+          "item": "https://fizkult.ai/en/garmin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Running Economy",
+          "item": "https://fizkult.ai/en/garmin/running-economy"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why is Running Economy still blank after five runs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Garmin Support gives 5–7 qualifying recordings as a guide. Check the activity type and whether Step Speed Loss was recorded. Your calendar includes sessions that may not contribute to this estimate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will the HRM-Pro Plus work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Forerunner 970 table marks Step Speed Loss as HRM 600 only. For this feature Garmin Support specifies the HRM 600 on a secure connection to a compatible watch."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I build an estimate on a treadmill?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Forerunner 970 and fēnix 8 manuals exclude indoor and trail runs from estimating or updating Running Economy. Record an outdoor GPS run or a track run to check the setup."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does a drop from 205 to 200 mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The estimated cost per kilometre fell by about 2.4% relative to the earlier value. Compare the recording conditions and watch for a consistent direction across several runs before calling it an improvement."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Explainers · Garmin metrics</div>
+    <div class="ends">
+      <a class="home" href="/" aria-label="Home">FIZKULT.AI</a>
+      <a class="lang" href="/garmin/running-economy" hreflang="ru" lang="ru" aria-label="Переключиться на русский">RU</a>
+    </div>
+  </div>
+
+  <h1>Garmin Running Economy and why five runs may leave it blank</h1>
+
+  <p class="lead">Imagine logging five runs and still seeing a blank Running Economy field. That fits Garmin’s documentation. Its launch article said <b>4–5 runs</b>, while Support gives <b>5–7</b> and spells out which recordings qualify. Here is how to find a missing input, read Step Speed Loss and make sense of a number that improves as it falls.</p>
+
+  <a class="dl" href="/en/garmin/running-economy.pdf">Download as PDF <span>· 5 pages</span></a>
+
+  <h2>What Garmin states</h2>
+  <blockquote><p>Lower numbers mean that less energy was used.</p><cite>Forerunner 970 owner’s manual, Running Economy. <a href="#source-1">[1]</a></cite></blockquote><p>Garmin reports the estimate as <b>millilitres of oxygen per kilogram of body mass per kilometre</b>. The abbreviation resembles VO₂ max, but the last word changes the meaning. VO₂ max describes the greatest amount of oxygen you can use <em>per minute</em> during hard exercise. Running Economy puts an estimated oxygen cost on a <em>kilometre</em> of aerobic running. At a comparable pace, a lower estimate means a lower cost per kilometre. <a href="#source-1">[1]</a><a href="#source-4">[4]</a><a href="#source-9">[9]</a></p><p>Take two hypothetical values, 205 and 200 ml/kg/km. The second is 5 ml/kg/km lower, a drop of about 2.4% from 205. That is arithmetic on the displayed values. To measure the change in oxygen uptake or 10K performance, you would need separate tests.</p>
+
+  <h2>Why Garmin gives two run counts</h2>
+  <p class="tcap">Garmin’s descriptions of the first estimate. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a><a href="#source-4">[4]</a></p><div class="scroll"><table><thead><tr><th>Document</th><th>How many</th><th>Conditions</th></tr></thead><tbody><tr><td>Launch article, August 2025</td><td>Typically 4–5</td><td>The estimate combines several sessions</td></tr><tr><td>Garmin Support</td><td>5–7</td><td>GPS outdoor run or track run, secure HRM 600 connection</td></tr><tr><td>Forerunner 970 v7 and fēnix 8 v10</td><td>Several</td><td>Outdoor or track runs, accessory measuring Step Speed Loss</td></tr></tbody></table></div><p>Count <b>qualifying recordings</b>. Imagine five workouts including two treadmill runs and one recorded as a trail run. In that example, only the other two are candidates. The Forerunner 970 and fēnix 8 manuals exclude indoor and trail runs from both the estimate and its updates. Garmin Support also excludes runs recorded with pack weight. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a></p><p>Garmin recommends easy runs of at least 30 minutes on a track or relatively flat ground for better insight. The cited manuals present this as a recommendation about the running conditions. They do not say every activity that crosses 30 minutes necessarily contributes. <a href="#source-1">[1]</a><a href="#source-2">[2]</a></p>
+
+  <h2>Step Speed Loss is a separate number</h2>
+  <p>The watch uses information from your profile, running history, heart rate, speed and running dynamics. One input is <i>Step Speed Loss</i>, the amount you slow when your foot contacts the ground, measured in centimetres per second. The figure alone does not give you an economy estimate. <a href="#source-1">[1]</a><a href="#source-5">[5]</a></p><p>Garmin also shows <i>Step Speed Loss %</i>. Imagine a runner losing 12 cm/s at 4 m/s and 15 cm/s at 5 m/s. The absolute loss rises while the percentage stays the same. Convert running speed to the same units first and you get <b>12 / 400 = 15 / 500 = 3%</b>. Compare sections at similar speeds before drawing conclusions about your stride. <a href="#source-5">[5]</a></p>
+
+  <h2>Cadence can be present while the needed input is missing</h2>
+  <p>If the strap disconnects, the Forerunner 970 automatically switches to wrist-based running dynamics. Cadence can keep recording. The Garmin table marks Step Speed Loss and its percentage as HRM 600 fields, and the manual calls for <b>secure Bluetooth pairing</b> with that strap. Open the Step Speed Loss field itself after your run. A heart rate trace or a cadence chart does not establish that it recorded. <a href="#source-3">[3]</a><a href="#source-5">[5]</a></p><p>Check the watch too. The current manuals consulted describe the feature on the Forerunner 970 and fēnix 8. Garmin’s fēnix 8 release announcement records Running Economy and Step Speed Loss as additions in software 17.28. That is watch software. The v10 number in the source list is the edition of the online manual. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-7">[7]</a></p>
+
+  <h2>The colour band and the number serve different purposes</h2>
+  <p class="tcap">Selected bands from the Forerunner 970 table, ml/kg/km. <a href="#source-6">[6]</a></p><div class="scroll"><table><thead><tr><th>Garmin rating</th><th>Males</th><th>Females</th></tr></thead><tbody><tr><td>Elite</td><td>&lt;185</td><td>&lt;190</td></tr><tr><td>Well Trained</td><td>195–204</td><td>200–209</td></tr><tr><td>Trained</td><td>205–214</td><td>210–219</td></tr></tbody></table></div><p>Garmin publishes seven bands. A hypothetical 207 is <i>Trained</i> in the male column and <i>Well Trained</i> in the female column. If the number moves within a band, the colour can stay the same. When you track your own runs, record the number and the conditions that produced it. Use the colour as a label for a band. <a href="#source-6">[6]</a></p>
+
+  <h2>What to check on your next runs</h2>
+  <ol><li><b>Before you start.</b> Check your watch manual for Running Economy. Confirm your profile height and weight are up to date and your HRM 600 uses the secure connection. <a href="#source-1">[1]</a><a href="#source-3">[3]</a><a href="#source-5">[5]</a></li><li><b>Pick an activity that can contribute.</b> Record an outdoor run with GPS or a track run. For comparison, use your normal easy runs of at least 30 minutes on a flat route. Keep your usual training volume. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a></li><li><b>After the run.</b> Check that Step Speed Loss was recorded. Count qualifying runs and look for Running Economy in the watch’s running performance glance or in Performance Stats in Garmin Connect. <a href="#source-3">[3]</a><a href="#source-5">[5]</a><a href="#source-8">[8]</a></li><li><b>Once you have a number.</b> Compare several similar outings, keeping pace, terrain and gear in view. Leave stride changes or shoe conclusions until you have more than one movement in the estimate.</li></ol>
+
+  <h2>How it connects to other metrics</h2>
+  <ul>
+    <li><a href="/en/garmin/running-dynamics">Running Dynamics</a></li>
+    <li><a href="/en/garmin/running-power">Running Power</a></li>
+  </ul>
+  <h2>Frequently asked questions</h2>
+  <p><b>Why is Running Economy still blank after five runs?</b><br>Garmin Support gives 5–7 qualifying recordings as a guide. Check the activity type and whether Step Speed Loss was recorded. Your calendar includes sessions that may not contribute to this estimate.</p>
+  <p><b>Will the HRM-Pro Plus work?</b><br>The Forerunner 970 table marks Step Speed Loss as HRM 600 only. For this feature Garmin Support specifies the HRM 600 on a secure connection to a compatible watch.</p>
+  <p><b>Can I build an estimate on a treadmill?</b><br>The Forerunner 970 and fēnix 8 manuals exclude indoor and trail runs from estimating or updating Running Economy. Record an outdoor GPS run or a track run to check the setup.</p>
+  <p><b>What does a drop from 205 to 200 mean?</b><br>The estimated cost per kilometre fell by about 2.4% relative to the earlier value. Compare the recording conditions and watch for a consistent direction across several runs before calling it an improvement.</p>
+
+  <h2>In brief</h2>
+  <ul><li>A lower ml/kg/km value means a lower estimated oxygen cost per kilometre at a comparable pace.</li><li>Count qualifying runs and use Garmin Support for setup. The launch article gives a shorter guide to the first estimate.</li><li>Step Speed Loss is one input. Check that field, the activity profile and the HRM 600 connection.</li></ul>
+
+  <h2>Where the evidence stops</h2>
+  <ul><li>Garmin names inputs. The cited material does not say how much they count, give a precise history window or publish an error estimate for this feature.</li><li>One good section of running does not guarantee an update. The colour and the change between two values cannot diagnose anything, establish the cause of a stride change or give you a new finish-time prediction.</li><li>The comparison covers the specific models, manual editions and Garmin Support material cited below. The training examples are hypothetical.</li></ul>
+
+  <h2>Sources</h2>
+  <ol class="src">
+    <li id="source-1">Forerunner 970, Running Economy, v7, November 2026. Units, inputs, several runs, recommended conditions and excluded activity types. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-6E986507-83A1-4051-9F28-EB79400940A5.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-2">fēnix 8 Series, Running Economy, v10, November 2026. The same requirements and the location of the estimate in Garmin Connect. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-GB/GUID-6E986507-83A1-4051-9F28-EB79400940A5.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-3">Garmin Support, Was ist Running Economy?, de-CH. Run count, secure HRM 600 connection, pack-weight exclusion and requirements for running dynamics data. <a href="https://support.garmin.com/de-CH/?faq=Xvm8J2Qqc726AZuajg26dA" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-4">Garmin, A Full Introduction to the Running Economy Feature, 8 August 2025. The 4–5 run wording, the definition at a given speed and sample cost estimates. <a href="https://www.garmin.com/en-PH/blog/running/garmins-new-chapter-in-running-science-a-full-introduction-to-the-running-economy-feature/" rel="nofollow noopener" target="_blank">www.garmin.com</a></li>
+    <li id="source-5">Forerunner 970, Running Dynamics and Tips for Missing Running Dynamics Data. Step Speed Loss, units, percent and secure Bluetooth pairing. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-GB/GUID-62A09512-518A-424A-8491-FE2B80CD2091.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-6">Forerunner 970, Running Economy Ratings. Seven bands with separate thresholds for males and females. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-GB/GUID-DA21F870-0359-4B85-BB1D-5A282DB6EA7F.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-7">Garmin, fēnix 8 System Software 17.28. Garmin’s release announcement adding Running Economy and Step Speed Loss. <a href="https://forums.garmin.com/outdoor-recreation/outdoor-recreation/f/fenix-8-series/419673/fenix-8-system-software-17-28" rel="nofollow noopener" target="_blank">forums.garmin.com</a></li>
+    <li id="source-8">Forerunner 970, Viewing Your Running Economy. Where to look on the watch and in Garmin Connect. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-8379951A-9015-42FE-824A-1D3478E6AE4E.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-9">Forerunner 970, Running Economy, RU-RU. The localized names for Running Economy and Step Speed Loss. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-6E986507-83A1-4051-9F28-EB79400940A5.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+  </ol>
+
+  <p class="note">Part of the Garmin metrics series, based on primary sources. Fizkult is not affiliated with Garmin. Product and technology names belong to their respective owners.</p>
+
+  <div class="cta">
+    <div class="kicker">Connect Garmin to fizkult.ai</div>
+    <h2>Compare runs recorded under similar conditions</h2>
+    <p>Fizkult helps you read your training history from your watch records. Connect Garmin on Telegram.</p>
+    <p>Fizkult reads your Garmin records and reviews your training on Telegram. Connect your watch to get started.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_garmin_running_economy">Connect your watch on Telegram →</a>
+  </div>
+
+  <a class="back" href="/en/garmin/">← Garmin metrics explained</a>
+  <a class="back" href="/en/" style="margin-left:18px">Home</a>
+</div>
+</body>
+</html>

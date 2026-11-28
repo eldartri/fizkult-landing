@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garmin PacePro: why 5:30 on a climb can still be on pace for 25 minutes</title>
+<meta name="description" content="See how Garmin PacePro assigns split targets, what the manuals say about creating a plan on your watch, and how to read the gap versus the plan.">
+<link rel="canonical" href="https://fizkult.ai/en/garmin/pacepro">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/pacepro">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/pacepro">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/pacepro">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fizkult">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Garmin PacePro: why 5:30 on a climb can still be on pace for 25 minutes">
+<meta property="og:description" content="See how Garmin PacePro assigns split targets, what the manuals say about creating a plan on your watch, and how to read the gap versus the plan.">
+<meta property="og:url" content="https://fizkult.ai/en/garmin/pacepro">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fizkult — a personal coach in Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Garmin PacePro: why 5:30 on a climb can still be on pace for 25 minutes">
+<meta name="twitter:description" content="See how Garmin PacePro assigns split targets, what the manuals say about creating a plan on your watch, and how to read the gap versus the plan.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .dl { display:inline-flex; align-items:center; gap:10px; margin:0 0 32px; padding:12px 18px;
+    background:var(--panel); border:1.5px solid var(--line); text-decoration:none; color:var(--ink);
+    font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; font-weight:500; }
+  .dl:hover { background:var(--ink); color:var(--bg); }
+  .dl span { color:var(--muted); }
+  .dl:hover span { color:var(--bg); }
+  .tcap { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    text-transform:uppercase; margin:28px 0 8px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:440px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  blockquote { margin:24px 0; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); }
+  blockquote p { margin:0 0 10px; font-size:16px; }
+  blockquote cite { font-style:normal; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .src li { margin-bottom:10px; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Garmin PacePro: why 5:30 on a climb can still be on pace for 25 minutes",
+      "description": "See how Garmin PacePro assigns split targets, what the manuals say about creating a plan on your watch, and how to read the gap versus the plan.",
+      "inLanguage": "en",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "mainEntityOfPage": "https://fizkult.ai/en/garmin/pacepro",
+      "image": "https://fizkult.ai/assets/og/og-share-en-v2.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Fizkult",
+        "url": "https://fizkult.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Fizkult",
+        "url": "https://fizkult.ai/"
+      },
+      "about": [
+        "PacePro",
+        "Garmin"
+      ],
+      "citation": [
+        "https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-27B26831-3708-46EA-BF15-18039D28EC3A.html",
+        "https://www8.garmin.com/manuals-apac/webhelp/fenix8series/EN-SG/GUID-5CB762CC-76E4-46AB-80AB-D8F28AFCF33B-2950.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-GB/GUID-27B26831-3708-46EA-BF15-18039D28EC3A.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-3C951E2D-47D7-4626-9285-F5238B7CBFF0.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-4D9C1A64-B6FE-466C-87D7-5A31C3CFDED5.html",
+        "https://www.garmin.com/en-PH/blog/fitness/pacepro-pacing-strategy-pacing-watch-for-mountain-roads-just-for-you/",
+        "https://www8.garmin.com/manuals/webhelp/GUID-3A791586-B59F-4B37-B9C5-5A41F8C6BE0B/EN-US/GUID-F01E5688-11E1-47BA-9414-E1376A83D600.html"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Fizkult",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Garmin metric explainers",
+          "item": "https://fizkult.ai/en/garmin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "PacePro",
+          "item": "https://fizkult.ai/en/garmin/pacepro"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I create a plan without a saved course?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Garmin Connect supports plans based on distance and a goal, without the elevation profile of a specific course. The fēnix 8 v10 and Forerunner 970 v7 manuals first call for a course when creating the plan directly on the watch."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "I need 5:00 on average, but my hill target is 5:30. Am I behind?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Read the current split against its own target. If the kilometre is planned for 5:30 and you run it in 5:30, it is on plan. Check the separate overall line to see your accumulated gap."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Grade Adjusted Pace the new PacePro target?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Forerunner 970 lists average pace adjusted for steepness separately. Use the PacePro fields for current and next split targets."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens when I stop PacePro?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The fēnix 8 v10 and Forerunner 970 v7 manuals describe stopping the plan separately. The activity timer keeps running."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Explainers · Garmin metrics</div>
+    <div class="ends">
+      <a class="home" href="/" aria-label="Home">FIZKULT.AI</a>
+      <a class="lang" href="/garmin/pacepro" hreflang="ru" lang="ru" aria-label="Переключиться на русский">RU</a>
+    </div>
+  </div>
+
+  <h1>Garmin PacePro: why 5:30 on a climb can still be on pace for 25 minutes</h1>
+
+  <p class="lead">You want to run 5 km in 25 minutes, which averages 5:00 per kilometre. The second kilometre climbs, so PacePro might give you a slower target for that stretch while keeping the same finish goal. On the watch you can see both your pace for the split and your overall gap to the plan. Here’s how to read those numbers, why elevation matters, and what to check if the watch sends you on a detour.</p>
+
+  <a class="dl" href="/en/garmin/pacepro.pdf">Download as PDF <span>· 5 pages</span></a>
+
+  <h2>Where a split target comes from</h2>
+  <p>Start with the goal for the whole run. Garmin Connect lets you set a distance and time or a distance and pace. With a saved course, Garmin uses its elevation profile to build the pacing plan. The fēnix 8 and Forerunner 970 manuals describe both approaches and show how to preview the splits and elevation before you run. <a href="#source-1">[1]</a><a href="#source-3">[3]</a></p>
+<p>Elevation tells the plan where the climbing and descending happen. Your finish goal gives it a time budget. PacePro allocates that time across the course. One split can get more time and another less. The manuals show how to select a goal and preview the plan. The pace for your particular hill is in that preview. <a href="#source-1">[1]</a><a href="#source-3">[3]</a></p>
+<p>Garmin’s walkthrough for Connect also shows two separate choices. One sets how hard you want to run uphill. The other sets how you want to pace the first and second halves. Giving a hill a slower split and planning to run the second half faster are different choices. In Garmin’s example, a plan built from a standard distance alone has no course elevation profile or uphill effort setting. The walkthrough dates to 2020. Check your version of Connect for the current controls. <a href="#source-6">[6]</a></p>
+
+  <h2>Two instructions for the same fēnix 8</h2>
+  <p>The Singapore edition of the fēnix 8 manual tells you to download a plan from Garmin Connect in its <i>Starting a PacePro Plan</i> section. The adjacent subsection already describes how to create one on the watch. The US English fēnix 8 manual, version v10 from November 2026, gives both paths together: download or create on the watch. The Forerunner 970 v7 manual gives the same two paths. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a></p>
+<blockquote><p>or you can create a PacePro plan on your watch</p><cite>fēnix 8 owner’s manual, Starting a PacePro Plan, EN-US v10. <a href="#source-1">[1]</a></cite></blockquote><p class="tcap">What the checked manuals say to do before a run <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a><a href="#source-7">[7]</a></p>
+<div class="scroll"><table><thead><tr><th scope="col">Manual</th><th scope="col">Plan setup</th></tr></thead><tbody>
+<tr><th scope="row">fēnix 8, EN-US v10</th><td>Download from Connect or create on the watch. To create on the watch, the instructions first call for a course.</td></tr>
+<tr><th scope="row">fēnix 8, EN-SG</th><td>The start section says to download. The adjacent subsection shows on-watch creation.</td></tr>
+<tr><th scope="row">Forerunner 970, EN-GB v7</th><td>Download the plan or create it on the watch from a course.</td></tr>
+<tr><th scope="row">Forerunner 55, EN-US v9</th><td>The manual describes creating the plan in Connect and sending it to the watch.</td></tr>
+</tbody></table></div>
+<p>On your watch, find PacePro plans under your outdoor run activity. If you see a creation option, check that your intended course is available. If you built the plan in Connect, send it to the watch and open the preview before starting. The table compares the wording of the manuals. It does not establish that devices sold in different regions behave differently. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a><a href="#source-7">[7]</a></p>
+
+  <h2>5:00 average, 5:30 uphill</h2>
+  <p>Take an imaginary 5K with a climb early and faster sections later. This is a pencil-and-paper example of how the numbers fit together. Your Garmin plan will depend on the course and settings you choose.</p>
+<p class="tcap">Illustrative pacing for a 25-minute 5K</p>
+<div class="scroll"><table><thead><tr><th scope="col">Kilometre</th><th scope="col">Target, min/km</th><th scope="col">Planned elapsed time</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td>5:20</td><td>5:20</td></tr>
+<tr><th scope="row">2, climb</th><td>5:30</td><td>10:50</td></tr>
+<tr><th scope="row">3</th><td>4:50</td><td>15:40</td></tr>
+<tr><th scope="row">4</th><td>4:45</td><td>20:25</td></tr>
+<tr><th scope="row">5</th><td>4:35</td><td>25:00</td></tr>
+</tbody></table></div>
+<p>You run the first kilometre in 5:30, 10 seconds behind its target. Then you run the second in 5:15, 15 seconds ahead of its target. After two kilometres you’ve run 10:45 against a planned 10:50. You’re five seconds ahead of the plan even though both kilometres took longer than 5:00. Compare the work you’ve done with the planned splits for that part of the route.</p>
+<p>If your preview has splits of different lengths, check the total by converting each pace to a time. For example, 0.5 km at 5:40/km takes 2:50 and 1.5 km at 4:40/km takes 7:00. Together that’s 9:50 for 2 km, or 4:55/km. Averaging the two displayed paces without accounting for their distances gives you 5:10/km and the wrong total.</p>
+
+  <h2>Which number to read while you run</h2>
+  <p>The fēnix 8 v10 and Forerunner 970 v7 manuals label both the target and the pace for the current split, along with split progress and distance remaining. A separate line tells you the overall time gained or lost against your target. Read the label next to that gap. It’s more useful than trying to remember the sign shown in a manual screenshot. <a href="#source-1">[1]</a><a href="#source-3">[3]</a></p>
+<p>The Forerunner 970 also lists <i>Next Split Target Pace</i>. Before a change in terrain, that field tells you what the plan asks of you next. Garmin separately lists <i>Grade Adjusted Pace</i>, an average pace adjusted for the steepness of the terrain. It helps you interpret the running you’ve already done. For the upcoming split target, use the PacePro field. <a href="#source-4">[4]</a></p>
+
+  <h2>How to read the plan after a detour</h2>
+  <p>On the fēnix 8 and Forerunner 970, the manuals show course navigation as a separate step after choosing a PacePro plan. In the Forerunner 970 routing settings, <i>Follow Course</i> follows the saved line without recalculating, while <i>Use Map</i> can recalculate the route if you go off course. Settings can vary by activity. <a href="#source-1">[1]</a><a href="#source-3">[3]</a><a href="#source-5">[5]</a></p>
+<p>A new arrow on the map tells you where to go next. The routing instructions alone do not establish that your PacePro targets have been rebuilt. If you’re sent on a detour, first check where you are relative to the saved course. When you return, reassess the gap before trying to claw back time. The fēnix 8 and Forerunner 970 manuals also show how to stop PacePro and keep the activity timer running. <a href="#source-1">[1]</a><a href="#source-3">[3]</a><a href="#source-5">[5]</a></p>
+
+  <h2>Try it on a hill you know</h2>
+  <ol><li><b>Choose a short route you know.</b> In Connect, make two plans for the same distance and time, one from the saved course and one from a standard distance. Keep the first-half and second-half pacing choice the same where available. <a href="#source-1">[1]</a><a href="#source-3">[3]</a><a href="#source-6">[6]</a></li><li><b>Compare the previews.</b> Find the climb. Note the target just before it and on it, and check planned elapsed time. To test uphill effort, change just that setting in the course-based plan and check the same splits again. <a href="#source-1">[1]</a><a href="#source-3">[3]</a><a href="#source-6">[6]</a></li><li><b>Read the two numbers at different points.</b> On the climb, look at the split target. After the climb, check your overall gap. Try this on a training run before race day.</li></ol><p>If you’re a few seconds behind, resist the urge to get them all back in one surge. How the climb felt and what you can sustain next matter more than a few seconds on one split.</p>
+
+  <h2>How it connects to other metrics</h2>
+  <p>The <a href="/en/garmin/race-predictor">race predictor</a> estimates a possible finish time. PacePro divides up the time you choose. <a href="/en/garmin/climbpro">ClimbPro</a> helps you see where the climbing lies ahead. Each answers a different question about preparing for a route.</p>
+
+  <h2>Frequently asked questions</h2>
+  <p><b>Can I create a plan without a saved course?</b><br>Garmin Connect supports plans based on distance and a goal, without the elevation profile of a specific course. The fēnix 8 v10 and Forerunner 970 v7 manuals first call for a course when creating the plan directly on the watch.</p>
+  <p><b>I need 5:00 on average, but my hill target is 5:30. Am I behind?</b><br>Read the current split against its own target. If the kilometre is planned for 5:30 and you run it in 5:30, it is on plan. Check the separate overall line to see your accumulated gap.</p>
+  <p><b>Is Grade Adjusted Pace the new PacePro target?</b><br>Forerunner 970 lists average pace adjusted for steepness separately. Use the PacePro fields for current and next split targets.</p>
+  <p><b>What happens when I stop PacePro?</b><br>The fēnix 8 v10 and Forerunner 970 v7 manuals describe stopping the plan separately. The activity timer keeps running.</p>
+
+  <h2>In brief</h2>
+  <ul><li>A course-based plan uses the elevation profile and your overall target. You can inspect its splits before running. <a href="#source-1">[1]</a><a href="#source-3">[3]</a></li><li>Read split pace against the split target and check overall time separately. Forerunner 970 describes Grade Adjusted Pace as a separate field. <a href="#source-1">[1]</a><a href="#source-3">[3]</a><a href="#source-4">[4]</a></li><li>After a detour, check the route first. A navigational recalculation does not tell you, on its own, that PacePro has revised your targets. <a href="#source-3">[3]</a><a href="#source-5">[5]</a></li></ul>
+
+  <h2>Where the evidence stops</h2>
+  <p>We checked specific manuals for the fēnix 8, Forerunner 970 and Forerunner 55 and Garmin’s published walkthrough for Connect. Consult your model for menu names, setup options and fields. The 25-minute case illustrates the arithmetic. It does not reproduce Garmin’s model or establish that a particular finish time is within reach on your route.</p>
+
+  <h2>Sources</h2>
+  <ol class="src">
+    <li id="source-1">Garmin fēnix 8, PacePro Training, EN-US v10. Both ways to get a plan, the preview, five screen labels and stopping PacePro while leaving the timer running. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-27B26831-3708-46EA-BF15-18039D28EC3A.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-2">Garmin fēnix 8, Running, EN-SG. The start subsection mentions downloading. The adjacent subsection shows on-watch creation. <a href="https://www8.garmin.com/manuals-apac/webhelp/fenix8series/EN-SG/GUID-5CB762CC-76E4-46AB-80AB-D8F28AFCF33B-2950.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-3">Garmin Forerunner 970, PacePro Training, EN-GB v7. Create a plan on the watch or download from Connect. Navigation steps and the overall time gap. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-GB/GUID-27B26831-3708-46EA-BF15-18039D28EC3A.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-4">Garmin Forerunner 970, Data Fields. Separate descriptions of Grade Adjusted Pace and current and next PacePro split targets. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-3C951E2D-47D7-4626-9285-F5238B7CBFF0.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-5">Garmin Forerunner 970, Routing Settings. Follow Course and Use Map define course following and route recalculation. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-4D9C1A64-B6FE-466C-87D7-5A31C3CFDED5.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-6">Garmin, PacePro Pacing Strategy, 19 February 2020. Garmin’s Connect walkthrough covers a saved course or standard distance, uphill effort and first-half versus second-half pacing. <a href="https://www.garmin.com/en-PH/blog/fitness/pacepro-pacing-strategy-pacing-watch-for-mountain-roads-just-for-you/" rel="nofollow noopener" target="_blank">www.garmin.com</a></li>
+    <li id="source-7">Garmin Forerunner 55, Creating a PacePro Plan on Garmin Connect, EN-US v9. The January 2026 manual describes creating the plan in Connect and sending it to the device. <a href="https://www8.garmin.com/manuals/webhelp/GUID-3A791586-B59F-4B37-B9C5-5A41F8C6BE0B/EN-US/GUID-F01E5688-11E1-47BA-9414-E1376A83D600.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+  </ol>
+
+  <p class="note">Part of the Garmin metrics series, based on primary sources. Fizkult is not affiliated with Garmin. Product and technology names belong to their respective owners.</p>
+
+  <div class="cta">
+    <div class="kicker">Connect Garmin to fizkult.ai</div>
+    <h2>Compare the plan with the run you actually did</h2>
+    <p>On a climb, the effort behind a split matters as much as the seconds on your watch. Save the run to Garmin and connect your watch to Fizkult so the coach can review your recorded workout in Telegram.</p>
+    <p>Fizkult reads your Garmin records and reviews your training on Telegram. Connect your watch to get started.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_garmin_pacepro">Connect your watch on Telegram →</a>
+  </div>
+
+  <a class="back" href="/en/garmin/">← Garmin metrics explained</a>
+  <a class="back" href="/en/" style="margin-left:18px">Home</a>
+</div>
+</body>
+</html>
