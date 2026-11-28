@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garmin Pulse Ox: How to set it up and troubleshoot missing readings</title>
+<meta name="description" content="Take an SpO₂ reading on the Forerunner 970, choose a Pulse Ox mode, and find out why your overnight Garmin chart might be missing data.">
+<link rel="canonical" href="https://fizkult.ai/en/garmin/pulse-ox">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/pulse-ox">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/pulse-ox">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/pulse-ox">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fizkult">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Garmin Pulse Ox: How to set it up and troubleshoot missing readings">
+<meta property="og:description" content="Take an SpO₂ reading on the Forerunner 970, choose a Pulse Ox mode, and find out why your overnight Garmin chart might be missing data.">
+<meta property="og:url" content="https://fizkult.ai/en/garmin/pulse-ox">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fizkult — a personal coach in Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Garmin Pulse Ox: How to set it up and troubleshoot missing readings">
+<meta name="twitter:description" content="Take an SpO₂ reading on the Forerunner 970, choose a Pulse Ox mode, and find out why your overnight Garmin chart might be missing data.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .dl { display:inline-flex; align-items:center; gap:10px; margin:0 0 32px; padding:12px 18px;
+    background:var(--panel); border:1.5px solid var(--line); text-decoration:none; color:var(--ink);
+    font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; font-weight:500; }
+  .dl:hover { background:var(--ink); color:var(--bg); }
+  .dl span { color:var(--muted); }
+  .dl:hover span { color:var(--bg); }
+  .tcap { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    text-transform:uppercase; margin:28px 0 8px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:440px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  blockquote { margin:24px 0; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); }
+  blockquote p { margin:0 0 10px; font-size:16px; }
+  blockquote cite { font-style:normal; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .src li { margin-bottom:10px; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Garmin Pulse Ox: How to set it up and troubleshoot missing readings",
+      "description": "Take an SpO₂ reading on the Forerunner 970, choose a Pulse Ox mode, and find out why your overnight Garmin chart might be missing data.",
+      "inLanguage": "en",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "mainEntityOfPage": "https://fizkult.ai/en/garmin/pulse-ox",
+      "image": "https://fizkult.ai/assets/og/og-share-en-v2.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Fizkult",
+        "url": "https://fizkult.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Fizkult",
+        "url": "https://fizkult.ai/"
+      },
+      "about": [
+        "Pulse Ox",
+        "Garmin"
+      ],
+      "citation": [
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-4D425925-D4EE-4C26-B974-5375D0670860.html",
+        "https://support.garmin.com/en-US/?faq=SK2Y9a9aBp5D6n4sXmPBG7",
+        "https://www8.garmin.com/manuals/webhelp/GUID-C2B794A7-F2FB-456B-B090-69C0111C43CB/EN-GB/GUID-81D74ABE-A09D-494A-A0B2-AB502518AAF9.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-70D41BFB-2BB2-4933-BF95-47FF63140112.html",
+        "https://support.garmin.com/en-GB/?faq=o5GCOBW7RQ5JNSaLLDi6FA&tab=topics"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Fizkult",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Garmin metric explainers",
+          "item": "https://fizkult.ai/en/garmin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Pulse Ox",
+          "item": "https://fizkult.ai/en/garmin/pulse-ox"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does Garmin show a manual SpO₂ reading but no overnight data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On Demand switches off automatic sampling. If During Sleep is already on, check the sleep schedule and battery before bed, then sync the watch after waking. [1] [2]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does Lily 2 show Pulse Ox for only part of the night?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lily 2 records SpO₂ for up to four hours within your set sleep window. Set Lily 2 as your primary wearable in Garmin Connect and turn on Sleep Pulse Ox. [2] [3]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I switch off automatic Garmin Pulse Ox readings?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. On the Forerunner 970, select Watch Settings → Health & Wellness → Pulse Oximeter → On Demand. You can still take a manual reading from the glance. [1]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where are the overnight SpO₂ readings in Garmin Connect?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sync your watch, open the right night in Sleep, and select Pulse Ox below the timeline. The summary shows the average and lowest recorded values. [2]"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Explainers · Garmin metrics</div>
+    <div class="ends">
+      <a class="home" href="/" aria-label="Home">FIZKULT.AI</a>
+      <a class="lang" href="/garmin/pulse-ox" hreflang="ru" lang="ru" aria-label="Переключиться на русский">RU</a>
+    </div>
+  </div>
+
+  <h1>Garmin Pulse Ox: How to set it up and troubleshoot missing readings</h1>
+
+  <p class="lead">Garmin shows how long you slept, but the SpO₂ chart is blank. Start with the Pulse Ox mode. With On Demand selected, you can take a manual reading even when the overnight chart is empty. If overnight Pulse Ox is already on, check the schedule, battery and fit next.</p>
+
+  <a class="dl" href="/en/garmin/pulse-ox.pdf">Download as PDF <span>· 4 pages</span></a>
+
+  <h2>How the watch gets that percentage</h2>
+  <p><b>Pulse Ox</b> is Garmin’s wrist-based pulse oximeter. The sensor shines red and infrared light onto your skin. The watch uses the reflected light to estimate blood oxygen saturation and shows it as a percentage called SpO₂. The heart rate sensor measures beats per minute. Your sleep record can therefore have heart rate data across the night and gaps in SpO₂. <a href="#source-1">[1]</a> <a href="#source-2">[2]</a> <a href="#source-5">[5]</a></p>
+<blockquote><p>Unusual sleep positions can cause abnormally low sleep-time SpO2 readings.</p><cite>Garmin Forerunner 970 owner’s manual <a href="#source-1">[1]</a></cite></blockquote>
+<p>A gap marks a period without a reading. Start by checking whether the whole chart is empty or just parts of it. For an entirely blank night, check the mode and schedule. For gaps within a recording, check the fit. Movement can also make a reading harder to get. <a href="#source-1">[1]</a> <a href="#source-2">[2]</a> <a href="#source-5">[5]</a></p>
+
+  <h2>Three modes on the Forerunner 970</h2>
+  <p>From the watch face, hold the middle-left button. Open <b>Watch Settings → Health &amp; Wellness → Pulse Oximeter</b>. <a href="#source-1">[1]</a></p>
+<div class="scroll"><table><thead><tr><th>Mode</th><th>When it takes readings</th><th>When to choose it</th></tr></thead><tbody><tr><td>On Demand</td><td>Start a reading from the glance. Automatic sampling is off.</td><td>You want occasional readings or longer battery life.</td></tr><tr><td>During Sleep</td><td>The watch samples automatically during sleep hours.</td><td>You want an overnight history.</td></tr><tr><td>All Day</td><td>The watch takes readings throughout the day and night. It samples less often when you are moving.</td><td>You also want daytime readings while at rest. Expect higher battery use.</td></tr></tbody></table></div>
+<p>Garmin says both automatic modes reduce battery life. Check your model too. For example, Lily 2 records Pulse Ox for up to four hours within the set sleep window. You also have to set Lily 2 as your primary wearable in Garmin Connect before it will track Pulse Ox during sleep. So its Pulse Ox chart can cover only part of a longer sleep record. <a href="#source-2">[2]</a> <a href="#source-3">[3]</a></p>
+
+  <h2>What to check when the overnight chart is blank</h2>
+  <ol><li><b>Check the mode before bed.</b> Select During Sleep on the Forerunner 970 if you want overnight readings without automatic daytime readings. On Lily 2, press the touch button, select the settings and watch sensor icons, then switch on Sleep Pulse Ox. <a href="#source-1">[1]</a> <a href="#source-3">[3]</a></li>
+<li><b>Check your sleep hours and the battery.</b> On the Forerunner 970, open Watch Settings → Focus Modes → Sleep → Schedule and check the bed and wake times for the relevant days. Garmin says automatic sampling may fail to start when the battery is too low. <a href="#source-2">[2]</a> <a href="#source-4">[4]</a></li>
+<li><b>Try a manual reading at rest.</b> On the Forerunner 970, use the lower-left button to scroll to the pulse oximeter glance from the watch face. Press the upper-right button to start. Wear the watch snugly just above your wrist bone, hold your arm at heart level, and stay still for up to 30 seconds. <a href="#source-1">[1]</a></li>
+<li><b>Sync the watch and open the right night.</b> In Garmin Connect, go to Sleep and select Pulse Ox below the timeline. Garmin shows the average and the lowest value among the readings it recorded. Check how much of the night has readings before comparing those figures. <a href="#source-2">[2]</a></li></ol>
+<p>A successful manual reading confirms that the watch got a reading at that moment. An overnight record still depends on the mode, schedule and battery. If you only need occasional readings, use On Demand. <a href="#source-1">[1]</a> <a href="#source-2">[2]</a></p>
+
+  <h2>How to read the chart</h2>
+  <p>Compare nights when the mode, fit and sleep conditions were similar. If readings are missing for most of the night or one point stands out, check how much data the watch recorded first. The wrist-based chart is useful for tracking patterns. Garmin does not intend these readings for medical diagnosis. <a href="#source-1">[1]</a> <a href="#source-2">[2]</a> <a href="#source-5">[5]</a></p>
+<p>The Forerunner 970 has a separate Breathing Variations view. Garmin requires Pulse Ox sleep tracking for that feature. The SpO₂ percentages still have their own Pulse Ox chart, while Breathing Variations appears in the sleep view. <a href="#source-1">[1]</a> <a href="#source-4">[4]</a></p>
+
+  <h2>How it connects to other metrics</h2>
+  <ul>
+    <li><a href="/en/garmin/sleep-score">Sleep Score</a></li>
+    <li><a href="/en/garmin/heat-altitude-acclimation">Heat and Altitude Acclimation</a></li>
+  </ul>
+  <h2>Frequently asked questions</h2>
+  <p><b>Why does Garmin show a manual SpO₂ reading but no overnight data?</b><br>On Demand switches off automatic sampling. If During Sleep is already on, check the sleep schedule and battery before bed, then sync the watch after waking. <a href="#source-1">[1]</a> <a href="#source-2">[2]</a></p>
+  <p><b>Why does Lily 2 show Pulse Ox for only part of the night?</b><br>Lily 2 records SpO₂ for up to four hours within your set sleep window. Set Lily 2 as your primary wearable in Garmin Connect and turn on Sleep Pulse Ox. <a href="#source-2">[2]</a> <a href="#source-3">[3]</a></p>
+  <p><b>Can I switch off automatic Garmin Pulse Ox readings?</b><br>Yes. On the Forerunner 970, select Watch Settings → Health &amp; Wellness → Pulse Oximeter → On Demand. You can still take a manual reading from the glance. <a href="#source-1">[1]</a></p>
+  <p><b>Where are the overnight SpO₂ readings in Garmin Connect?</b><br>Sync your watch, open the right night in Sleep, and select Pulse Ox below the timeline. The summary shows the average and lowest recorded values. <a href="#source-2">[2]</a></p>
+
+  <h2>In brief</h2>
+  <p>For a manual reading, open the glance and hold your arm still. For overnight readings, select During Sleep, check the schedule and battery, and sync after waking. If parts of the chart are missing, check the fit and how much of the night your particular model records. <a href="#source-1">[1]</a> <a href="#source-2">[2]</a> <a href="#source-3">[3]</a></p>
+
+  <h2>Sources</h2>
+  <ol class="src">
+    <li id="source-1">Garmin Forerunner 970, Pulse Oximeter. Modes, manual readings, watch fit and the effect of sleep position. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-4D425925-D4EE-4C26-B974-5375D0670860.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-2">Garmin Support, Pulse Ox feature FAQs. Optical readings, sampling modes, battery and the Garmin Connect chart. <a href="https://support.garmin.com/en-US/?faq=SK2Y9a9aBp5D6n4sXmPBG7" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-3">Garmin Lily 2, Turning On Pulse Oximeter Sleep Tracking. The four-hour window and primary wearable requirement. <a href="https://www8.garmin.com/manuals/webhelp/GUID-C2B794A7-F2FB-456B-B090-69C0111C43CB/EN-GB/GUID-81D74ABE-A09D-494A-A0B2-AB502518AAF9.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-4">Garmin Forerunner 970, Sleep Tracking. Sleep schedule settings and the requirement for Breathing Variations. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-70D41BFB-2BB2-4933-BF95-47FF63140112.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-5">Garmin Support, Troubleshooting Pulse Ox Readings. Movement, watch fit and limits on how the readings can be used. <a href="https://support.garmin.com/en-GB/?faq=o5GCOBW7RQ5JNSaLLDi6FA&amp;tab=topics" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+  </ol>
+
+  <p class="note">Part of the Garmin metrics series, based on primary sources. Fizkult is not affiliated with Garmin. Product and technology names belong to their respective owners.</p>
+
+  <div class="cta">
+    <div class="kicker">Connect Garmin to fizkult.ai</div>
+    <h2>Put your sleep and training in context</h2>
+    <p>When you look back at a night, it helps to remember what you did in training the day before.</p>
+    <p>Fizkult reads your Garmin records and reviews your training on Telegram. Connect your watch to get started.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_garmin_pulse_ox">Connect your watch on Telegram →</a>
+  </div>
+
+  <a class="back" href="/en/garmin/">← Garmin metrics explained</a>
+  <a class="back" href="/en/" style="margin-left:18px">Home</a>
+</div>
+</body>
+</html>

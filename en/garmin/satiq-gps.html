@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garmin SatIQ and GPS modes: what to choose and how long they last</title>
+<meta name="description" content="Compare Garmin SatIQ, GPS Only and fixed multi-band GNSS. Choose a mode for city runs, trails and long races, with Forerunner 970 battery figures.">
+<link rel="canonical" href="https://fizkult.ai/en/garmin/satiq-gps">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/satiq-gps">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/satiq-gps">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/satiq-gps">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fizkult">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Garmin SatIQ and GPS modes: what to choose and how long they last">
+<meta property="og:description" content="Compare Garmin SatIQ, GPS Only and fixed multi-band GNSS. Choose a mode for city runs, trails and long races, with Forerunner 970 battery figures.">
+<meta property="og:url" content="https://fizkult.ai/en/garmin/satiq-gps">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fizkult — a personal coach in Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Garmin SatIQ and GPS modes: what to choose and how long they last">
+<meta name="twitter:description" content="Compare Garmin SatIQ, GPS Only and fixed multi-band GNSS. Choose a mode for city runs, trails and long races, with Forerunner 970 battery figures.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .dl { display:inline-flex; align-items:center; gap:10px; margin:0 0 32px; padding:12px 18px;
+    background:var(--panel); border:1.5px solid var(--line); text-decoration:none; color:var(--ink);
+    font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; font-weight:500; }
+  .dl:hover { background:var(--ink); color:var(--bg); }
+  .dl span { color:var(--muted); }
+  .dl:hover span { color:var(--bg); }
+  .tcap { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    text-transform:uppercase; margin:28px 0 8px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:440px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  blockquote { margin:24px 0; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); }
+  blockquote p { margin:0 0 10px; font-size:16px; }
+  blockquote cite { font-style:normal; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .src li { margin-bottom:10px; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Garmin SatIQ and GPS modes: what to choose and how long they last",
+      "description": "Compare Garmin SatIQ, GPS Only and fixed multi-band GNSS. Choose a mode for city runs, trails and long races, with Forerunner 970 battery figures.",
+      "inLanguage": "en",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "mainEntityOfPage": "https://fizkult.ai/en/garmin/satiq-gps",
+      "image": "https://fizkult.ai/assets/og/og-share-en-v2.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Fizkult",
+        "url": "https://fizkult.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Fizkult",
+        "url": "https://fizkult.ai/"
+      },
+      "about": [
+        "SatIQ and GPS Modes",
+        "Garmin"
+      ],
+      "citation": [
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-GB/GUID-9AC5D40D-5CCE-4D21-B8C2-10A04B25E152.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-GB/GUID-1933DAC3-8171-4995-A1F0-CD298E1F5A33.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-GB/GUID-475E6349-9762-452A-B5B0-43AD12F8F68A.html",
+        "https://support.garmin.com/en-US/navionics/faq/wgKpMjTlpV29AQB5PVvTL9/"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Fizkult",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Garmin metric explainers",
+          "item": "https://fizkult.ai/en/garmin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "SatIQ and GPS Modes",
+          "item": "https://fizkult.ai/en/garmin/satiq-gps"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is SatIQ on a Garmin watch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On compatible watches, Auto Select uses SatIQ to change satellite modes according to reception conditions. The watch can use multi-band reception where it helps. [1] [4]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between All Systems and All + Multi-Band?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "All Systems enables multiple satellite systems. All + Multi-Band also uses multiple frequency bands, which can reduce errors under difficult reception conditions. [1]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does SatIQ last longer than fixed multi-band?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On the Forerunner 970, Garmin rates SatIQ at up to 23 hours and fixed multi-band at up to 21 hours without music. With music, the figures are up to 13 and 12 hours. Actual runtime depends on settings. [2]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why wait for satellites before starting?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Forerunner 970 may need a clear view of the sky to locate satellites. Step into the open and wait for the signal before you start recording. [3]"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Explainers · Garmin metrics</div>
+    <div class="ends">
+      <a class="home" href="/" aria-label="Home">FIZKULT.AI</a>
+      <a class="lang" href="/garmin/satiq-gps" hreflang="ru" lang="ru" aria-label="Переключиться на русский">RU</a>
+    </div>
+  </div>
+
+  <h1>Garmin SatIQ and GPS modes: what to choose and how long they last</h1>
+
+  <p class="lead">Your track follows the path in the park, then jumps to the next street between tall buildings. On compatible Garmin watches, SatIQ can change satellite modes as you go. Look for Auto Select in the activity settings. Before a long race, check one more line in the specs: music playback can cut the published battery life by more than a change of GPS mode.</p>
+
+  <a class="dl" href="/en/garmin/satiq-gps.pdf">Download as PDF <span>· 3 pages</span></a>
+
+  <h2>What the watch switches between</h2>
+  <p>GPS is one satellite system. GNSS is the umbrella term for satellite navigation systems. On the Forerunner 970, GPS Only uses one system. All Systems uses several. All + Multi-Band also uses multiple frequency bands. That can help reduce positioning errors from reflected signals in difficult conditions. <a href="#source-1">[1]</a></p>
+<blockquote><p>Enables the watch to use SatIQ™ technology to dynamically select the best multi-band GNSS system based on your environment.</p><cite>Forerunner 970 · Satellite Settings · Auto Select <a href="#source-1">[1]</a></cite></blockquote>
+<p>Garmin gives two examples. Multi-band can help around tall buildings or in dense forest. In the open, a lower-power mode may be enough. SatIQ switches based on conditions. Fixed multi-band leaves that mode enabled for the whole route. <a href="#source-1">[1]</a> <a href="#source-4">[4]</a></p>
+
+  <h2>How long the modes can run</h2>
+  <p class="tcap">Published Garmin battery life for the Forerunner 970 <a href="#source-2">[2]</a></p>
+<div class="scroll"><table><thead><tr><th>Satellite mode</th><th>Without music</th><th>With music</th></tr></thead><tbody><tr><td>GPS Only</td><td>Up to 26 h</td><td>Up to 14 h</td></tr><tr><td>Auto Select (SatIQ)</td><td>Up to 23 h</td><td>Up to 13 h</td></tr><tr><td>All + Multi-Band</td><td>Up to 21 h</td><td>Up to 12 h</td></tr></tbody></table></div>
+<p>Without music, the two published maxima for Auto Select and fixed multi-band are two hours apart. The two Auto Select figures with and without music differ by ten hours. These are comparisons of Garmin’s rated ceilings. Actual runtime depends on the settings and sensors in use. <a href="#source-2">[2]</a></p>
+<p>If you expect to spend 13 hours on course, a rating of up to 13 hours with music leaves no margin. Test battery use in advance with the same display settings, sensors and navigation you plan to use. On a mixed route, try SatIQ first. If the test leaves little margin, check what you gain by turning off music before you give up tracking detail.</p>
+
+  <h2>Where to set it on the Forerunner 970</h2>
+  <ol><li><b>Open the settings for the activity you want.</b> From the watch face, press the upper-right button and open Activities. Choose the activity, scroll down to its settings and select Satellites. <a href="#source-1">[1]</a></li><li><b>Check what controls the mode.</b> Use Default inherits the satellite setting from the default activity focus mode. For a comparison, set the mode explicitly for that activity. <a href="#source-1">[1]</a></li><li><b>Wait for satellites in the open.</b> Give each recording a similar start. Pick a familiar route with an open section and a stretch where the trace usually drifts. <a href="#source-3">[3]</a></li><li><b>Check the trouble spot and battery use.</b> Look for jumps to the next street, cut corners or offsets from the path. Compare battery use over equal recording times with the same display and sensor settings.</li></ol>
+<p>If Satellites is missing from the profile, check the manual for your model and activity. Garmin says the setting is unavailable for some activities. UltraTrac is a separate option. It records track points and sensor data less frequently in exchange for longer battery life. If short intervals and turns matter, try the ordinary satellite modes on your route first. <a href="#source-1">[1]</a></p>
+
+  <h2>How it connects to other metrics</h2>
+  <ul>
+    <li><a href="/en/garmin/track-run">Track Run</a></li>
+    <li><a href="/en/garmin/pacepro">PacePro</a></li>
+  </ul>
+  <h2>Frequently asked questions</h2>
+  <p><b>What is SatIQ on a Garmin watch?</b><br>On compatible watches, Auto Select uses SatIQ to change satellite modes according to reception conditions. The watch can use multi-band reception where it helps. <a href="#source-1">[1]</a> <a href="#source-4">[4]</a></p>
+  <p><b>What is the difference between All Systems and All + Multi-Band?</b><br>All Systems enables multiple satellite systems. All + Multi-Band also uses multiple frequency bands, which can reduce errors under difficult reception conditions. <a href="#source-1">[1]</a></p>
+  <p><b>Does SatIQ last longer than fixed multi-band?</b><br>On the Forerunner 970, Garmin rates SatIQ at up to 23 hours and fixed multi-band at up to 21 hours without music. With music, the figures are up to 13 and 12 hours. Actual runtime depends on settings. <a href="#source-2">[2]</a></p>
+  <p><b>Why wait for satellites before starting?</b><br>The Forerunner 970 may need a clear view of the sky to locate satellites. Step into the open and wait for the signal before you start recording. <a href="#source-3">[3]</a></p>
+
+  <h2>In brief</h2>
+  <p>On a route with changing conditions, start with Auto Select if your watch supports SatIQ. If the trace repeatedly drifts in the same place, test fixed multi-band. For a long race, estimate your margin on a test recording with the features you expect to use on course.</p>
+
+  <h2>Sources</h2>
+  <ol class="src">
+    <li id="source-1">Forerunner 970, Satellite Settings. Mode names, menu path, inherited settings and UltraTrac. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-GB/GUID-9AC5D40D-5CCE-4D21-B8C2-10A04B25E152.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-2">Forerunner 970, Battery Life Information. Ratings for the three satellite modes with and without music. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-GB/GUID-1933DAC3-8171-4995-A1F0-CD298E1F5A33.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-3">Forerunner 970, Acquiring Satellite Signals. Getting a satellite signal before recording. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-GB/GUID-475E6349-9762-452A-B5B0-43AD12F8F68A.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-4">Garmin Support, What is SatIQ and How Does it Work?. How SatIQ chooses a mode near buildings, in forests and on open ground. <a href="https://support.garmin.com/en-US/navionics/faq/wgKpMjTlpV29AQB5PVvTL9/" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+  </ol>
+
+  <p class="note">Part of the Garmin metrics series, based on primary sources. Fizkult is not affiliated with Garmin. Product and technology names belong to their respective owners.</p>
+
+  <div class="cta">
+    <div class="kicker">Connect Garmin to fizkult.ai</div>
+    <h2>Find where the trace left the route</h2>
+    <p>Compare recordings on a familiar route. An individual stretch can tell you more about the recording than average pace for the whole run.</p>
+    <p>Fizkult reads your Garmin records and reviews your training on Telegram. Connect your watch to get started.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_garmin_satiq_gps">Connect your watch on Telegram →</a>
+  </div>
+
+  <a class="back" href="/en/garmin/">← Garmin metrics explained</a>
+  <a class="back" href="/en/" style="margin-left:18px">Home</a>
+</div>
+</body>
+</html>

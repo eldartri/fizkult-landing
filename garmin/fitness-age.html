@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Фитнес-возраст Garmin: почему число меняется при смене часов</title>
+<meta name="description" content="Два способа расчёта фитнес-возраста Garmin на примере Forerunner 245 и 970. Что меняется при переходе, где найти число и какие данные проверить.">
+<link rel="canonical" href="https://fizkult.ai/garmin/fitness-age">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/fitness-age">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/fitness-age">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/fitness-age">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Физкульт">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Фитнес-возраст Garmin: почему число меняется при смене часов">
+<meta property="og:description" content="Два способа расчёта фитнес-возраста Garmin на примере Forerunner 245 и 970. Что меняется при переходе, где найти число и какие данные проверить.">
+<meta property="og:url" content="https://fizkult.ai/garmin/fitness-age">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Физкульт — личный тренер в Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Фитнес-возраст Garmin: почему число меняется при смене часов">
+<meta name="twitter:description" content="Два способа расчёта фитнес-возраста Garmin на примере Forerunner 245 и 970. Что меняется при переходе, где найти число и какие данные проверить.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .dl { display:inline-flex; align-items:center; gap:10px; margin:0 0 32px; padding:12px 18px;
+    background:var(--panel); border:1.5px solid var(--line); text-decoration:none; color:var(--ink);
+    font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; font-weight:500; }
+  .dl:hover { background:var(--ink); color:var(--bg); }
+  .dl span { color:var(--muted); }
+  .dl:hover span { color:var(--bg); }
+  .tcap { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    text-transform:uppercase; margin:28px 0 8px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:440px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  blockquote { margin:24px 0; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); }
+  blockquote p { margin:0 0 10px; font-size:16px; }
+  blockquote cite { font-style:normal; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .src li { margin-bottom:10px; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Фитнес-возраст Garmin: почему число меняется при смене часов",
+      "description": "Два способа расчёта фитнес-возраста Garmin на примере Forerunner 245 и 970. Что меняется при переходе, где найти число и какие данные проверить.",
+      "inLanguage": "ru",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "mainEntityOfPage": "https://fizkult.ai/garmin/fitness-age",
+      "image": "https://fizkult.ai/assets/og/og-share-v2.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "about": [
+        "Фитнес-возраст",
+        "Garmin"
+      ],
+      "citation": [
+        "https://support.garmin.com/en-GB/?faq=CM1YJmMrrNAbEpM9PapJ07",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-A52C695F-A924-4421-B2F9-49C8BDEF65AE.html",
+        "https://www8.garmin.com/manuals/webhelp/forerunner245/EN-US/GUID-3E971364-A756-4057-B22D-C41250B2A82B.html",
+        "https://support.garmin.com/en-IN/?faq=CM1YJmMrrNAbEpM9PapJ07&identifier=713363&tab=topics",
+        "https://www8.garmin.com/manuals/webhelp/forerunner245/EN-US/GUID-015C6746-435D-48E0-8ED8-CA2C81684E38.html"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Физкульт",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Разборы метрик Garmin",
+          "item": "https://fizkult.ai/garmin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Фитнес-возраст",
+          "item": "https://fizkult.ai/garmin/fitness-age"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Что означает фитнес-возраст Garmin?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Это оценка физической формы в годах для сравнения с возрастом. Способ расчёта зависит от модели Garmin. [1] [2]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Обязательны ли весы Garmin Index для фитнес-возраста на 970?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Можно обойтись без них. Если Garmin Connect не получил долю жира с весов Garmin Index, в расширенном расчёте используется ИМТ по росту и весу. [1] [2]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Почему новый Garmin показал другой фитнес-возраст?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "При переходе на модель с расширенным расчётом Garmin меняет способ оценки. Число может измениться, а часть истории по прежнему способу может исчезнуть из отчёта Garmin Connect. [4]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Почему фитнес-возраст Garmin не обновляется?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Для стандартного расчёта проверь, появилась ли оценка VO2 max. Для расширенного сначала проверь пульс в покое, данные профиля и дату последней записи веса или доли жира. Запись старше семи дней может задержать обновление. [1]"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Разборы · Метрики Garmin</div>
+    <div class="ends">
+      <a class="lang" href="/en/garmin/fitness-age" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+      <a class="home" href="/" aria-label="На главную">FIZKULT.AI</a>
+    </div>
+  </div>
+
+  <h1>Фитнес-возраст Garmin: почему число меняется при смене часов</h1>
+
+  <p class="lead">Перешёл с Forerunner 245 на 970, а Garmin Connect показал другой фитнес-возраст? Тренировки могли остаться прежними: у этих часов разные способы расчёта. Сначала выясни, какую оценку ты видишь. Тогда станет понятно, стоит ли сравнивать её со старой и где искать причину, если новая не обновляется.</p>
+
+  <a class="dl" href="/garmin/fitness-age.pdf">Скачать разбор в PDF <span>· 3 полосы</span></a>
+
+  <h2>Два способа получить одно число</h2>
+  <p>Garmin выражает оценку физической формы в годах, чтобы её было проще сопоставить с возрастом. У серии Forerunner 245 основа этой оценки — VO2 max, или максимальное потребление кислорода. В Garmin Connect фитнес-возраст находится в подробностях VO2 max. У Forerunner 970 Garmin относит показатель к версии Improved Fitness Age. Справка указывает, что в ней также учитываются интенсивность занятий, пульс в покое, ИМТ или доля жира. <a href="#source-1">[1]</a> <a href="#source-2">[2]</a> <a href="#source-3">[3]</a></p>
+<blockquote><p>Фитнес-возраст позволяет сравнить свою физическую форму с физической формой людей одного с вами пола.</p><cite>Руководство Garmin Forerunner 970 <a href="#source-2">[2]</a></cite></blockquote>
+<div class="scroll"><table><thead><tr><th>Пример часов</th><th>Что Garmin описывает в расчёте</th><th>Где искать в приложении</th></tr></thead><tbody><tr><td>Forerunner 245 / 245 Music</td><td>Стандартная оценка на основе VO2 max</td><td>Ещё → статистика эффективности или раздел здоровья и тренировок → VO2 max → фитнес-возраст</td></tr><tr><td>Forerunner 970</td><td>Расширенная оценка с учётом активности, пульса в покое и ИМТ или доли жира</td><td>Ещё → статистика здоровья или раздел здоровья и тренировок → фитнес-возраст</td></tr></tbody></table></div>
+<p>Названия разделов в таблице передают смысл английских пунктов меню из справки Garmin. На Forerunner 970 можно посмотреть число на самих часах. С циферблата удерживай среднюю левую кнопку и выбери «Настройки часов» → «Профиль пользователя» → «Фитнес-возраст». <a href="#source-1">[1]</a> <a href="#source-2">[2]</a></p>
+
+  <h2>Почему старую цифру нельзя просто вычесть из новой</h2>
+  <p>Допустим, на 245 ты видел 33 года, а после подключения 970 видишь 37. Это пример, а не прогноз для этих моделей. Garmin предупреждает, что при переходе на расширенный расчёт значение может измениться, а часть истории, полученной старым способом, может перестать отображаться. По разнице между 33 и 37 нельзя узнать, стал ли ты медленнее на привычном подъёме. Для сравнения формы возьми записи похожих тренировок и посмотри темп, пульс и усилие. Новую оценку сравнивай со следующими значениями, полученными тем же способом. <a href="#source-1">[1]</a> <a href="#source-4">[4]</a></p>
+<p>При расчёте с дополнительными факторами часы могут показать другое число после обновления данных о весе. Garmin использует ИМТ, если в Garmin Connect нет доли жира, полученной с весов Garmin Index. Когда эта доля доступна, она заменяет ИМТ. Garmin перечисляет входные данные, но в справке не даёт вес каждого фактора. По одному скачку нельзя сказать, какая запись сдвинула результат и на сколько лет. <a href="#source-1">[1]</a> <a href="#source-2">[2]</a></p>
+
+  <h2>Как проверить число, если оно пропало или застыло</h2>
+  <ol><li><b>Проверь модель и раздел приложения.</b> На Forerunner 245 сначала открой оценку VO2 max. Для беговой оценки руководство этой модели указывает пробежку на улице не менее 10 минут с данными пульса. Если оценка уже есть, проверь, появилась ли она после синхронизации в Garmin Connect. <a href="#source-1">[1]</a> <a href="#source-3">[3]</a> <a href="#source-5">[5]</a></li>
+<li><b>Для расширенной оценки открой профиль и последние записи.</b> В справке Garmin в обязательных данных указаны пульс в покое, рост и вес или доля жира, а также значение пола в профиле. Если запись веса или доли жира старше семи дней, Garmin предупреждает, что число может не обновиться. Внеси актуальный измеренный вес в Garmin Connect или синхронизируй Garmin Index. <a href="#source-1">[1]</a></li>
+<li><b>Заметь, когда изменился сам расчёт.</b> Если скачок совпал со сменой часов, сохрани дату перехода и начни сравнивать новый ряд с неё. Если часы те же, проверь, не обновлялись ли профиль и запись веса. При ровной серии значений используй фитнес-возраст как ещё один ориентир рядом с тем, как проходят знакомые занятия. <a href="#source-1">[1]</a> <a href="#source-4">[4]</a></li></ol>
+
+  <h2>Связь с другими метриками</h2>
+  <ul>
+    <li><a href="/garmin/vo2max">Оценка МПК</a></li>
+    <li><a href="/garmin/intensity-minutes">Минуты интенсивности</a></li>
+  </ul>
+  <h2>Частые вопросы</h2>
+  <p><b>Что означает фитнес-возраст Garmin?</b><br>Это оценка физической формы в годах для сравнения с возрастом. Способ расчёта зависит от модели Garmin. <a href="#source-1">[1]</a> <a href="#source-2">[2]</a></p>
+  <p><b>Обязательны ли весы Garmin Index для фитнес-возраста на 970?</b><br>Можно обойтись без них. Если Garmin Connect не получил долю жира с весов Garmin Index, в расширенном расчёте используется ИМТ по росту и весу. <a href="#source-1">[1]</a> <a href="#source-2">[2]</a></p>
+  <p><b>Почему новый Garmin показал другой фитнес-возраст?</b><br>При переходе на модель с расширенным расчётом Garmin меняет способ оценки. Число может измениться, а часть истории по прежнему способу может исчезнуть из отчёта Garmin Connect. <a href="#source-4">[4]</a></p>
+  <p><b>Почему фитнес-возраст Garmin не обновляется?</b><br>Для стандартного расчёта проверь, появилась ли оценка VO2 max. Для расширенного сначала проверь пульс в покое, данные профиля и дату последней записи веса или доли жира. Запись старше семи дней может задержать обновление. <a href="#source-1">[1]</a></p>
+
+  <h2>Коротко</h2>
+  <p>У Forerunner 245 фитнес-возраст выводится из оценки VO2 max, у 970 Garmin учитывает дополнительные данные. Если число изменилось со сменой часов, начни новый ряд. Если расширенная оценка застряла, проверь пульс в покое, профиль и дату последнего измерения веса или доли жира.</p>
+
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="source-1">Справка Garmin, What Is Fitness Age?. Два способа расчёта, список моделей, маршруты в Garmin Connect и данные для обновления. <a href="https://support.garmin.com/en-GB/?faq=CM1YJmMrrNAbEpM9PapJ07" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-2">Forerunner 970, «Просмотр фитнес-возраста». Путь на часах, данные профиля и замена ИМТ долей жира с весов Index. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-A52C695F-A924-4421-B2F9-49C8BDEF65AE.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-3">Forerunner 245/245 Music, About VO2 Max. Estimates. Фитнес-возраст в подробностях оценки VO2 max. <a href="https://www8.garmin.com/manuals/webhelp/forerunner245/EN-US/GUID-3E971364-A756-4057-B22D-C41250B2A82B.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-4">Справка Garmin для Forerunner 745, What Does Fitness Age Mean in Garmin Connect?. Почему значение и история могут измениться после перехода на расширенный расчёт. <a href="https://support.garmin.com/en-IN/?faq=CM1YJmMrrNAbEpM9PapJ07&amp;identifier=713363&amp;tab=topics" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-5">Forerunner 245/245 Music, Getting Your VO2 Max. Estimate for Running. Условия получения беговой оценки на устройстве. <a href="https://www8.garmin.com/manuals/webhelp/forerunner245/EN-US/GUID-015C6746-435D-48E0-8ED8-CA2C81684E38.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+  </ol>
+
+  <p class="note">Серия разборов «Метрики Garmin» по первоисточникам. Физкульт не связан с Garmin. Названия продуктов и технологий принадлежат их владельцам.</p>
+
+  <div class="cta">
+    <div class="kicker">Подключи Garmin к fizkult.ai</div>
+    <h2>Сравни знакомые тренировки</h2>
+    <p>Выбери два похожих занятия и посмотри, как темп или мощность соотносятся с пульсом и усилием.</p>
+    <p>Физкульт читает записи с Garmin и разбирает тренировки в Telegram. Подключи часы, чтобы начать.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_garmin_fitness_age">Подключить часы в Telegram →</a>
+  </div>
+
+  <a class="back" href="/garmin/">← Разборы метрик Garmin</a>
+  <a class="back" href="/" style="margin-left:18px">На главную</a>
+</div>
+</body>
+</html>

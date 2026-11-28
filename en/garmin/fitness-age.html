@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garmin Fitness Age: why the number changes when you switch watches</title>
+<meta name="description" content="Compare Garmin’s two Fitness Age methods on the Forerunner 245 and 970, find the right screen, and check the data if the score stops updating.">
+<link rel="canonical" href="https://fizkult.ai/en/garmin/fitness-age">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/fitness-age">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/fitness-age">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/fitness-age">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fizkult">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Garmin Fitness Age: why the number changes when you switch watches">
+<meta property="og:description" content="Compare Garmin’s two Fitness Age methods on the Forerunner 245 and 970, find the right screen, and check the data if the score stops updating.">
+<meta property="og:url" content="https://fizkult.ai/en/garmin/fitness-age">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fizkult — a personal coach in Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Garmin Fitness Age: why the number changes when you switch watches">
+<meta name="twitter:description" content="Compare Garmin’s two Fitness Age methods on the Forerunner 245 and 970, find the right screen, and check the data if the score stops updating.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .dl { display:inline-flex; align-items:center; gap:10px; margin:0 0 32px; padding:12px 18px;
+    background:var(--panel); border:1.5px solid var(--line); text-decoration:none; color:var(--ink);
+    font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; font-weight:500; }
+  .dl:hover { background:var(--ink); color:var(--bg); }
+  .dl span { color:var(--muted); }
+  .dl:hover span { color:var(--bg); }
+  .tcap { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    text-transform:uppercase; margin:28px 0 8px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:440px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  blockquote { margin:24px 0; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); }
+  blockquote p { margin:0 0 10px; font-size:16px; }
+  blockquote cite { font-style:normal; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .src li { margin-bottom:10px; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Garmin Fitness Age: why the number changes when you switch watches",
+      "description": "Compare Garmin’s two Fitness Age methods on the Forerunner 245 and 970, find the right screen, and check the data if the score stops updating.",
+      "inLanguage": "en",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "mainEntityOfPage": "https://fizkult.ai/en/garmin/fitness-age",
+      "image": "https://fizkult.ai/assets/og/og-share-en-v2.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Fizkult",
+        "url": "https://fizkult.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Fizkult",
+        "url": "https://fizkult.ai/"
+      },
+      "about": [
+        "Fitness Age",
+        "Garmin"
+      ],
+      "citation": [
+        "https://support.garmin.com/en-GB/?faq=CM1YJmMrrNAbEpM9PapJ07",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-A52C695F-A924-4421-B2F9-49C8BDEF65AE.html",
+        "https://www8.garmin.com/manuals/webhelp/forerunner245/EN-US/GUID-3E971364-A756-4057-B22D-C41250B2A82B.html",
+        "https://support.garmin.com/en-IN/?faq=CM1YJmMrrNAbEpM9PapJ07&identifier=713363&tab=topics",
+        "https://www8.garmin.com/manuals/webhelp/forerunner245/EN-US/GUID-015C6746-435D-48E0-8ED8-CA2C81684E38.html"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Fizkult",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Garmin metric explainers",
+          "item": "https://fizkult.ai/en/garmin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Fitness Age",
+          "item": "https://fizkult.ai/en/garmin/fitness-age"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does Garmin Fitness Age mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It expresses an estimate of your fitness in years so you can compare it with your actual age. The calculation method depends on your Garmin model. [1] [2]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a Garmin Index scale for Fitness Age on a 970?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No scale purchase is needed. When Garmin Connect has no body fat percentage from a Garmin Index scale, the improved method uses BMI from height and weight. [1] [2]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did my new Garmin show a different Fitness Age?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Moving to a watch with Improved Fitness Age changes the method. The number can change and some of your history from the older method may disappear from the Garmin Connect report. [4]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why has my Garmin Fitness Age stopped updating?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For Standard Fitness Age, check for a VO2 max estimate. For Improved Fitness Age, check resting heart rate, profile data and the last weight or body fat entry. An entry older than seven days can hold up an update. [1]"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Explainers · Garmin metrics</div>
+    <div class="ends">
+      <a class="home" href="/" aria-label="Home">FIZKULT.AI</a>
+      <a class="lang" href="/garmin/fitness-age" hreflang="ru" lang="ru" aria-label="Переключиться на русский">RU</a>
+    </div>
+  </div>
+
+  <h1>Garmin Fitness Age: why the number changes when you switch watches</h1>
+
+  <p class="lead">Switched from a Forerunner 245 to a 970 and got a different Fitness Age in Garmin Connect? Your training may be just the same. The two watches use different methods. Check which score you’re looking at before comparing it with your old one or trying to work out why the new one hasn’t updated.</p>
+
+  <a class="dl" href="/en/garmin/fitness-age.pdf">Download as PDF <span>· 3 pages</span></a>
+
+  <h2>Two ways to arrive at a Fitness Age</h2>
+  <p>Garmin expresses an estimate of your fitness in years so you can compare it with your age. On the Forerunner 245 series, it starts with your VO2 max estimate. In Garmin Connect, Fitness Age appears in the VO2 max details. Garmin lists the Forerunner 970 under Improved Fitness Age. Its support page says this method also considers activity intensity, resting heart rate and either BMI or body fat percentage. <a href="#source-1">[1]</a> <a href="#source-2">[2]</a> <a href="#source-3">[3]</a></p>
+<blockquote><p>Your fitness age gives you an idea of how your fitness compares with a person of the same sex.</p><cite>Garmin Forerunner 970 owner’s manual <a href="#source-2">[2]</a></cite></blockquote>
+<div class="scroll"><table><thead><tr><th>Example watch</th><th>What Garmin describes</th><th>Where to look in the app</th></tr></thead><tbody><tr><td>Forerunner 245 / 245 Music</td><td>Standard Fitness Age based on estimated VO2 max</td><td>More → Performance Stats or Health &amp; Performance → VO2 Max → View Your Fitness Age</td></tr><tr><td>Forerunner 970</td><td>Improved Fitness Age also considers activity, resting heart rate and BMI or body fat percentage</td><td>More → Health Stats or Health &amp; Performance → Fitness Age</td></tr></tbody></table></div>
+<p>On the 970, you can also check Fitness Age on the watch. Hold the middle-left button from the watch face and select Watch Settings → User Profile → Fitness Age. <a href="#source-1">[1]</a> <a href="#source-2">[2]</a></p>
+
+  <h2>Compare like with like after switching watches</h2>
+  <p>Say you saw 33 on your 245 and now see 37 after connecting your 970. The numbers are an example, rather than a prediction for either model. Garmin says switching to Improved Fitness Age can change the score and some of your history from the older method may disappear from the report. That four-year difference alone tells you little about how you ride your usual climb. To compare performance, look at pace, heart rate and effort in similar sessions. Compare the new score with later scores calculated the same way. <a href="#source-1">[1]</a> <a href="#source-4">[4]</a></p>
+<p>An updated weight entry can also affect the inputs to Improved Fitness Age. When Garmin Connect has no body fat percentage from a Garmin Index scale, it uses BMI. An available body fat percentage takes the place of BMI. Garmin lists the inputs, but its support page does not give the weight of each one. You can’t use one change in the score to calculate how many years a particular input added. <a href="#source-1">[1]</a> <a href="#source-2">[2]</a></p>
+
+  <h2>What to check when Fitness Age is missing or stale</h2>
+  <ol><li><b>Check the watch and the app section.</b> On a Forerunner 245, start with the VO2 max estimate. The manual calls for an outdoor run of at least 10 minutes with heart rate data to get a running estimate. If the watch already has an estimate, sync and look for it in Garmin Connect. <a href="#source-1">[1]</a> <a href="#source-3">[3]</a> <a href="#source-5">[5]</a></li>
+<li><b>For Improved Fitness Age, review your profile and recent records.</b> Garmin lists resting heart rate, body fat percentage or height and weight, and a gender selection in the profile among the required data. If your weight or body fat entry is older than seven days, the score may stop updating. Enter a current measured weight in Garmin Connect or sync your Garmin Index scale. <a href="#source-1">[1]</a></li>
+<li><b>Mark the date the method changed.</b> If the jump coincided with a new watch, start a fresh comparison from that date. If the watch is the same, check for changes to your profile and weight records. Read the score alongside the work you can do in sessions you know well. <a href="#source-1">[1]</a> <a href="#source-4">[4]</a></li></ol>
+
+  <h2>How it connects to other metrics</h2>
+  <ul>
+    <li><a href="/en/garmin/vo2max">VO2 max</a></li>
+    <li><a href="/en/garmin/intensity-minutes">Intensity Minutes</a></li>
+  </ul>
+  <h2>Frequently asked questions</h2>
+  <p><b>What does Garmin Fitness Age mean?</b><br>It expresses an estimate of your fitness in years so you can compare it with your actual age. The calculation method depends on your Garmin model. <a href="#source-1">[1]</a> <a href="#source-2">[2]</a></p>
+  <p><b>Do I need a Garmin Index scale for Fitness Age on a 970?</b><br>No scale purchase is needed. When Garmin Connect has no body fat percentage from a Garmin Index scale, the improved method uses BMI from height and weight. <a href="#source-1">[1]</a> <a href="#source-2">[2]</a></p>
+  <p><b>Why did my new Garmin show a different Fitness Age?</b><br>Moving to a watch with Improved Fitness Age changes the method. The number can change and some of your history from the older method may disappear from the Garmin Connect report. <a href="#source-4">[4]</a></p>
+  <p><b>Why has my Garmin Fitness Age stopped updating?</b><br>For Standard Fitness Age, check for a VO2 max estimate. For Improved Fitness Age, check resting heart rate, profile data and the last weight or body fat entry. An entry older than seven days can hold up an update. <a href="#source-1">[1]</a></p>
+
+  <h2>In brief</h2>
+  <p>The Forerunner 245 derives Fitness Age from estimated VO2 max. The 970 uses additional data. If the score changed with your watch, start a fresh comparison. If the improved score stopped updating, check your resting heart rate, profile and the date of your last weight or body fat entry.</p>
+
+  <h2>Sources</h2>
+  <ol class="src">
+    <li id="source-1">Garmin Support, What Is Fitness Age?. The two methods, compatible models, Garmin Connect screens and data needed to update. <a href="https://support.garmin.com/en-GB/?faq=CM1YJmMrrNAbEpM9PapJ07" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-2">Forerunner 970 owner’s manual, Viewing Your Fitness Age. On-watch path, profile inputs and using Garmin Index body fat percentage in place of BMI. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-A52C695F-A924-4421-B2F9-49C8BDEF65AE.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-3">Forerunner 245/245 Music owner’s manual, About VO2 Max. Estimates. Fitness Age in the VO2 max details. <a href="https://www8.garmin.com/manuals/webhelp/forerunner245/EN-US/GUID-3E971364-A756-4057-B22D-C41250B2A82B.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-4">Garmin Support for Forerunner 745, What Does Fitness Age Mean in Garmin Connect?. How switching to Improved Fitness Age can change the number and historical report. <a href="https://support.garmin.com/en-IN/?faq=CM1YJmMrrNAbEpM9PapJ07&amp;identifier=713363&amp;tab=topics" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-5">Forerunner 245/245 Music owner’s manual, Getting Your VO2 Max. Estimate for Running. The data required for a running estimate on this watch. <a href="https://www8.garmin.com/manuals/webhelp/forerunner245/EN-US/GUID-015C6746-435D-48E0-8ED8-CA2C81684E38.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+  </ol>
+
+  <p class="note">Part of the Garmin metrics series, based on primary sources. Fizkult is not affiliated with Garmin. Product and technology names belong to their respective owners.</p>
+
+  <div class="cta">
+    <div class="kicker">Connect Garmin to fizkult.ai</div>
+    <h2>Compare sessions you know well</h2>
+    <p>Pick two similar sessions and compare pace or power with heart rate and how the effort felt.</p>
+    <p>Fizkult reads your Garmin records and reviews your training on Telegram. Connect your watch to get started.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_garmin_fitness_age">Connect your watch on Telegram →</a>
+  </div>
+
+  <a class="back" href="/en/garmin/">← Garmin metrics explained</a>
+  <a class="back" href="/en/" style="margin-left:18px">Home</a>
+</div>
+</body>
+</html>

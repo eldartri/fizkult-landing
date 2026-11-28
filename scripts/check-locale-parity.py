@@ -126,6 +126,30 @@ ARTICLE_PAIRS = [
         "/garmin/lactate-threshold",
     ),
     (
+        "garmin/fitness-age.html",
+        "en/garmin/fitness-age.html",
+        "/en/garmin/fitness-age",
+        "/garmin/fitness-age",
+    ),
+    (
+        "garmin/pulse-ox.html",
+        "en/garmin/pulse-ox.html",
+        "/en/garmin/pulse-ox",
+        "/garmin/pulse-ox",
+    ),
+    (
+        "garmin/track-run.html",
+        "en/garmin/track-run.html",
+        "/en/garmin/track-run",
+        "/garmin/track-run",
+    ),
+    (
+        "garmin/satiq-gps.html",
+        "en/garmin/satiq-gps.html",
+        "/en/garmin/satiq-gps",
+        "/garmin/satiq-gps",
+    ),
+    (
         "garmin/workout-execution-score.html",
         "en/garmin/workout-execution-score.html",
         "/en/garmin/workout-execution-score",

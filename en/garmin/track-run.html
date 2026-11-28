@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garmin Track Run: how to set your lane and get useful lap splits</title>
+<meta name="description" content="How to choose a lane, calibrate Garmin on a 400 m outdoor track and get splits that match your intervals.">
+<link rel="canonical" href="https://fizkult.ai/en/garmin/track-run">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/track-run">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/track-run">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/track-run">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fizkult">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Garmin Track Run: how to set your lane and get useful lap splits">
+<meta property="og:description" content="How to choose a lane, calibrate Garmin on a 400 m outdoor track and get splits that match your intervals.">
+<meta property="og:url" content="https://fizkult.ai/en/garmin/track-run">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fizkult — a personal coach in Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Garmin Track Run: how to set your lane and get useful lap splits">
+<meta name="twitter:description" content="How to choose a lane, calibrate Garmin on a 400 m outdoor track and get splits that match your intervals.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .dl { display:inline-flex; align-items:center; gap:10px; margin:0 0 32px; padding:12px 18px;
+    background:var(--panel); border:1.5px solid var(--line); text-decoration:none; color:var(--ink);
+    font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; font-weight:500; }
+  .dl:hover { background:var(--ink); color:var(--bg); }
+  .dl span { color:var(--muted); }
+  .dl:hover span { color:var(--bg); }
+  .tcap { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    text-transform:uppercase; margin:28px 0 8px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:440px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  blockquote { margin:24px 0; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); }
+  blockquote p { margin:0 0 10px; font-size:16px; }
+  blockquote cite { font-style:normal; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .src li { margin-bottom:10px; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Garmin Track Run: how to set your lane and get useful lap splits",
+      "description": "How to choose a lane, calibrate Garmin on a 400 m outdoor track and get splits that match your intervals.",
+      "inLanguage": "en",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "mainEntityOfPage": "https://fizkult.ai/en/garmin/track-run",
+      "image": "https://fizkult.ai/assets/og/og-share-en-v2.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Fizkult",
+        "url": "https://fizkult.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Fizkult",
+        "url": "https://fizkult.ai/"
+      },
+      "about": [
+        "Track Run",
+        "Garmin"
+      ],
+      "citation": [
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-GB/GUID-979BE240-7591-41A8-858D-04B557B9DD2E.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-3A791586-B59F-4B37-B9C5-5A41F8C6BE0B/EN-US/GUID-6F710D25-D03C-4C65-A42D-79475153F77E.html",
+        "https://support.garmin.com/en-US/?faq=eH8V1VwjN338uo8C5PgDJ7",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-3BFA3493-11F9-4CCC-8394-6440CE6A93D7.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-86541696-B60E-44BC-9A46-4349C86A1CD8.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-1AD90095-0C71-4E0C-A8F9-F24643235F14.html"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Fizkult",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Garmin metric explainers",
+          "item": "https://fizkult.ai/en/garmin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Track Run",
+          "item": "https://fizkult.ai/en/garmin/track-run"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many laps do I need to calibrate Garmin Track Run?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Garmin calls for four laps if the Forerunner 970 doesn’t recognize the track. The Forerunner 55 manual specifies three. Check the manual for your watch. [1] [2]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why didn’t Garmin record a split every lap?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On the Forerunner 970, Track Run defaults to Auto Lap every 1,600 m. Change the distance if you want 400 m splits. On an unstructured run, you can also turn Auto Lap off and use the Lap button. [1] [3] [4]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I change lanes during Track Run?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Garmin Support says the profile can account for occasional lane changes, while frequent moves can affect accuracy. Stay in your selected lane when you can, especially during calibration and repeats you plan to compare. [1] [3]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use Garmin Track Run on an indoor track or a treadmill?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Garmin documents Track Run for a standard 400 m outdoor oval. Select Indoor Track or Treadmill if your watch has the corresponding activity. [1] [5] [6]"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Explainers · Garmin metrics</div>
+    <div class="ends">
+      <a class="home" href="/" aria-label="Home">FIZKULT.AI</a>
+      <a class="lang" href="/garmin/track-run" hreflang="ru" lang="ru" aria-label="Переключиться на русский">RU</a>
+    </div>
+  </div>
+
+  <h1>Garmin Track Run: how to set your lane and get useful lap splits</h1>
+
+  <p class="lead">You cross the finish line after one lap, and your Garmin stays quiet. On the Forerunner 970, Track Run defaults to an Auto Lap distance of 1,600 m. Check how the watch splits the recording first. If the distance itself looks off, check your lane number and track calibration.</p>
+
+  <a class="dl" href="/en/garmin/track-run.pdf">Download as PDF <span>· 4 pages</span></a>
+
+  <h2>What Track Run does</h2>
+  <p>Track Run records distance in meters and lap splits on a standard 400 m outdoor oval. Wait for the watch to acquire satellites and set the lane you plan to run. A full turn from a mark back to that same mark takes you farther in an outer lane than in the inside lane, because both bends are longer. Set your lane before you start. <a href="#source-1">[1]</a> <a href="#source-3">[3]</a></p>
+<blockquote><p>Run each lap in the same lane.</p><cite>Garmin Forerunner 970 owner’s manual <a href="#source-1">[1]</a></cite></blockquote>
+<p>Garmin Support says Track Run can account for occasional lane changes. Frequent changes can affect how accurately the watch records your run. If you move out to pass, return to your chosen lane when it’s safe. Make a note of the repeats where you changed lanes if you plan to compare them later. <a href="#source-1">[1]</a> <a href="#source-3">[3]</a></p>
+
+  <h2>How many laps a new track needs</h2>
+  <p>The Forerunner 970 uses Garmin’s track database. Its manual calls for four calibration laps if the watch doesn’t recognize the track. Run them in the same lane and continue slightly past your starting point to finish the last lap. The Forerunner 55 manual gives different instructions: the watch records the track dimensions after three laps. At a new track, use your warm-up for the calibration laps specified for your model. <a href="#source-1">[1]</a> <a href="#source-2">[2]</a></p>
+
+  <h2>Track laps and watch splits</h2>
+  <p>On the Forerunner 970, Track Run’s default Auto Lap distance is 1,600 m. In lane 1, that covers four full 400 m laps. To change the split distance, select Track Run, press the lower-left button, and open the activity settings. Select Auto Lap → Auto Distance. If you jog between repeats, a split every 400 m can land in the middle of the next rep. On an unstructured run, you can turn Auto Lap off and mark the start and finish of each work interval with the Lap button. <a href="#source-1">[1]</a> <a href="#source-3">[3]</a> <a href="#source-4">[4]</a></p>
+<p>For example, a 400 m rep in 1:40 averages 4:10 per kilometer. To compare it with the previous rep, use the time between the start and finish of that 400 m. A 1,600 m split can include both fast reps and recovery. Its pace describes that whole segment.</p>
+<div class="scroll"><table>
+<thead><tr><th>Where you run</th><th>Activity to choose</th><th>How to split or measure it</th></tr></thead>
+<tbody>
+<tr><td>Standard 400 m outdoor oval</td><td>Track Run</td><td>Set your lane. Check whether Auto Lap matches the length and boundaries of your repeats. <a href="#source-1">[1]</a> <a href="#source-3">[3]</a></td></tr>
+<tr><td>Road, park or a route that leaves the oval</td><td>Run for the full route</td><td>Mark the relevant sections as you go. You can start a separate recording for your work on the oval. <a href="#source-1">[1]</a> <a href="#source-6">[6]</a></td></tr>
+<tr><td>Indoor oval or treadmill</td><td>Indoor Track or Treadmill if your model supports it</td><td>On the Forerunner 970, you can calibrate treadmill distance from the machine’s reading after running at least 2.4 km. <a href="#source-5">[5]</a> <a href="#source-6">[6]</a></td></tr>
+</tbody></table></div>
+
+  <h2>How to record your next set</h2>
+  <ol>
+<li><b>Choose the activity and wait for satellites.</b> On the Forerunner 970, stand on the track and select Activities → Running → Track Run. Wait for the watch to acquire satellite signals. <a href="#source-1">[1]</a></li>
+<li><b>Check your lane number.</b> Set your actual lane in Lane Number. If you switch lanes between sets and start a separate recording, select the new lane for it. <a href="#source-1">[1]</a> <a href="#source-3">[3]</a></li>
+<li><b>Use your warm-up to calibrate.</b> If the Forerunner 970 doesn’t recognize the track, run four laps in one lane and go just beyond the starting point. Check your manual for another model. <a href="#source-1">[1]</a> <a href="#source-2">[2]</a></li>
+<li><b>Match the splits to the session.</b> For manual markers, make sure Lap Key is enabled in the activity settings. Mark the start and finish of each work interval. Compare their time and distance in Garmin Connect. Take note if you moved lanes during a rep. <a href="#source-1">[1]</a> <a href="#source-3">[3]</a> <a href="#source-4">[4]</a></li>
+</ol>
+
+  <h2>How it connects to other metrics</h2>
+  <ul>
+    <li><a href="/en/garmin/running-dynamics">Running Dynamics</a></li>
+    <li><a href="/en/garmin/workout-execution-score">Workout Execution Score</a></li>
+  </ul>
+  <h2>Frequently asked questions</h2>
+  <p><b>How many laps do I need to calibrate Garmin Track Run?</b><br>Garmin calls for four laps if the Forerunner 970 doesn’t recognize the track. The Forerunner 55 manual specifies three. Check the manual for your watch. <a href="#source-1">[1]</a> <a href="#source-2">[2]</a></p>
+  <p><b>Why didn’t Garmin record a split every lap?</b><br>On the Forerunner 970, Track Run defaults to Auto Lap every 1,600 m. Change the distance if you want 400 m splits. On an unstructured run, you can also turn Auto Lap off and use the Lap button. <a href="#source-1">[1]</a> <a href="#source-3">[3]</a> <a href="#source-4">[4]</a></p>
+  <p><b>Can I change lanes during Track Run?</b><br>Garmin Support says the profile can account for occasional lane changes, while frequent moves can affect accuracy. Stay in your selected lane when you can, especially during calibration and repeats you plan to compare. <a href="#source-1">[1]</a> <a href="#source-3">[3]</a></p>
+  <p><b>Can I use Garmin Track Run on an indoor track or a treadmill?</b><br>Garmin documents Track Run for a standard 400 m outdoor oval. Select Indoor Track or Treadmill if your watch has the corresponding activity. <a href="#source-1">[1]</a> <a href="#source-5">[5]</a> <a href="#source-6">[6]</a></p>
+
+  <h2>In brief</h2>
+  <p>On a standard outdoor 400 m track, wait for satellites, set your lane and calibrate as your watch manual describes when needed. Set your splits to suit the session. To compare repeats, use the time between equivalent start and finish points.</p>
+
+  <h2>Sources</h2>
+  <ol class="src">
+    <li id="source-1">Garmin Forerunner 970, Going for a Track Run. Lane selection, satellites, calibration, and the 1,600 m Auto Lap default. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-GB/GUID-979BE240-7591-41A8-858D-04B557B9DD2E.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-2">Garmin Forerunner 55, Going for a Track Run. The three-lap instruction for this model. <a href="https://www8.garmin.com/manuals/webhelp/GUID-3A791586-B59F-4B37-B9C5-5A41F8C6BE0B/EN-US/GUID-6F710D25-D03C-4C65-A42D-79475153F77E.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-3">Garmin Support, Using the Track Run Profile. Lane changes, Auto Lap, and manual lap markers. <a href="https://support.garmin.com/en-US/?faq=eH8V1VwjN338uo8C5PgDJ7" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-4">Garmin Forerunner 970, Activity Settings. Lane Number and automatic laps at a specified distance. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-3BFA3493-11F9-4CCC-8394-6440CE6A93D7.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-5">Garmin Forerunner 970, Calibrating the Treadmill Distance. The 2.4 km threshold and using the treadmill reading. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-86541696-B60E-44BC-9A46-4349C86A1CD8.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-6">Garmin Forerunner 970, Activities. Separate Run, Track Run, Indoor Track, and Treadmill activities. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-1AD90095-0C71-4E0C-A8F9-F24643235F14.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+  </ol>
+
+  <p class="note">Part of the Garmin metrics series, based on primary sources. Fizkult is not affiliated with Garmin. Product and technology names belong to their respective owners.</p>
+
+  <div class="cta">
+    <div class="kicker">Connect Garmin to fizkult.ai</div>
+    <h2>Compare your reps by time</h2>
+    <p>Compare repeats in the same lane and see where your pace began to change.</p>
+    <p>Fizkult reads your Garmin records and reviews your training on Telegram. Connect your watch to get started.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_garmin_track_run">Connect your watch on Telegram →</a>
+  </div>
+
+  <a class="back" href="/en/garmin/">← Garmin metrics explained</a>
+  <a class="back" href="/en/" style="margin-left:18px">Home</a>
+</div>
+</body>
+</html>
