@@ -36,7 +36,12 @@ export async function onRequest({request, env}) {
 
   const target = new URL(origin);
   target.pathname = incoming.pathname;
-  // Browser UI query parameters and login fragments stay on the public origin.
+  if (incoming.pathname === '/athlete/api/progress' && request.method === 'GET') {
+    for (const key of ['day', 'activity_id']) {
+      const value = incoming.searchParams.get(key);
+      if (value !== null) target.searchParams.set(key, value);
+    }
+  }
   const headers = new Headers();
   for (const name of ['Accept', 'Content-Type', 'Origin']) {
     if (request.headers.has(name)) headers.set(name, request.headers.get(name));
