@@ -52,3 +52,10 @@ git push
 - Frontend Dev перепишет inline React Babel на чистый bundle (production-ready)
 - Backend подключит `/privacy` и `/terms` страницы
 - Eldar: РКН уведомление + Strava badge approval (legal track)
+
+## Личный кабинет атлета
+
+Pages Function проксирует `/athlete/*` на API Физкульта. Для окружения Pages задайте
+`ATHLETE_API_ORIGIN` как HTTPS origin публичного входа API, без пути. На API и у
+Telegram-бота задайте `ATHLETE_WEB_URL=https://fizkult.ai`. У API и worker должен
+быть настроен доступ к существующему внутреннему render-сервису.
