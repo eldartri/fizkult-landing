@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/clubs", "/clubs/*", "/en/clubs", "/en/clubs/*", "/api/public/club-league/v1"],
+  "exclude": []
+}

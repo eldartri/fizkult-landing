@@ -28,6 +28,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # её собственный адрес на другом языке, иначе переключатель уводит человека
 # с тарифов на главную и теряет его вопрос.
 PAIRS = [
+    ("clubs/index.html", "en/clubs/index.html", "/en/clubs/", "/clubs/"),
     ("index.html", "en/index.html", "/en/", "/"),
     ("tarify.html", "en/pricing.html", "/en/pricing", "/tarify"),
     ("privacy.html", "en/privacy.html", "/en/privacy", "/privacy"),
