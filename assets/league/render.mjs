@@ -13,7 +13,7 @@ export const leagueText = {
     trainerIntro: "Тренеры по активности спортсменов, которые дали согласие на связь с тренером.",
     storyIntro: "Клубы и города в цифрах за выбранный период.",
     rank: "Место", active: "Активные", eligible: "В зачёте", percent: "Доля активных", clubCount: "Клубы",
-    current: "Текущая неделя", previous: "Прошлая неделя", open: "Текущий зачёт", closed: "Итог недели",
+    current: "Текущий раунд", previous: "Прошлый раунд", open: "Текущий зачёт", closed: "Итог раунда",
     empty: "Данных для публикации за этот период пока нет.",
     emptyFiltered: "В этом городе пока нет опубликованных результатов в выбранном разделе.",
     noPeriod: "Период ещё формируется.",
@@ -22,10 +22,10 @@ export const leagueText = {
     missing: "Этот результат отсутствует за выбранный период или больше не публикуется.",
     leadership: "Показатели рассчитаны по синхронизированным тренировкам, которые вошли в зачёт Физкульта.",
     methodology: "Как считается рейтинг",
-    about: "Учитываются публичные результаты участвующих клубов и тренеров. Числа отражают только данные Физкульта. Места и результаты за текущую неделю могут меняться.",
+    about: "Учитываются публичные результаты участвующих клубов и тренеров. Числа отражают только данные Физкульта. Раунд длится четыре недели. В зачёт активности идут спортсмены, тренировавшиеся хотя бы в трёх из них. Результаты текущего раунда могут меняться.",
     create: "Создать клуб", createHere: "Создать клуб в городе", join: "Вступить в клуб",
     share: "Поделиться", copy: "Скопировать ссылку", telegram: "Отправить в Telegram", copied: "Ссылка скопирована",
-    copyPrompt: "Скопируйте ссылку", allCities: "Все города", cityStory: "Город за неделю", clubStory: "Ритм клуба",
+    copyPrompt: "Скопируйте ссылку", allCities: "Все города", cityStory: "Город за раунд", clubStory: "Ритм клуба",
     storyLabel: "История Физкульта", personalStory: "Четыре недели тренировок", weeksActive: "Недель с тренировками", weeksTotal: "Всего недель",
   },
   en: {
@@ -36,7 +36,7 @@ export const leagueText = {
     trainerIntro: "Coaches ranked by workout activity among athletes who granted them access.",
     storyIntro: "Club and city activity from the selected period.",
     rank: "Rank", active: "Active", eligible: "Eligible", percent: "Active share", clubCount: "Clubs",
-    current: "This week", previous: "Last week", open: "Standings in progress", closed: "Weekly results",
+    current: "Current round", previous: "Previous round", open: "Standings in progress", closed: "Round results",
     empty: "There are no published results for this period yet.",
     emptyFiltered: "There are no published results for this city in the selected section yet.",
     noPeriod: "This period is still being set up.",
@@ -45,10 +45,10 @@ export const leagueText = {
     missing: "This result is unavailable for the selected period or is no longer published.",
     leadership: "These figures are based on synced workouts counted in the Fizkult standings.",
     methodology: "How the rankings work",
-    about: "Rankings include public results from participating clubs and coaches. Figures cover Fizkult data only. This week's standings can change.",
+    about: "Rankings include public results from participating clubs and coaches. Figures cover Fizkult data only. A round lasts four weeks. An athlete counts as active after training in at least three of those weeks. Current standings may change.",
     create: "Create a club", createHere: "Create a club in this city", join: "Join the club",
     share: "Share", copy: "Copy link", telegram: "Send in Telegram", copied: "Link copied",
-    copyPrompt: "Copy the link", allCities: "All cities", cityStory: "City this week", clubStory: "Club activity",
+    copyPrompt: "Copy the link", allCities: "All cities", cityStory: "City this round", clubStory: "Club activity",
     storyLabel: "Fizkult story", personalStory: "Four weeks of workouts", weeksActive: "Weeks with workouts", weeksTotal: "Total weeks",
   },
 };
@@ -390,7 +390,7 @@ export function renderEntity(data, page) {
     ${story?.subject || !story ? `<span class="story-kind">${story?.kind ?? words[page.entity]}</span>` : ""}
     <h1>${escapeHTML(story?.subject || meta.title)}</h1>
     ${related ? `<p class="intro">${related}</p>` : ""}
-    ${!personal ? `<p class="period-note">${escapeHTML(roundText(data.round, page.lang))}</p>` : ""}
+    <p class="period-note">${escapeHTML(roundText(data.round, page.lang))}</p>
     <p class="intro">${words.leadership}</p>
     ${stats(item, page)}
     ${!standalone ? periodLinks(page, words) : ""}

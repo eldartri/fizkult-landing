@@ -50,6 +50,8 @@ let body = await response.text();
 assert.equal(response.status, 200);
 assert.equal(response.headers.get("Cache-Control"), "no-store");
 assert.match(body, /Ритм клуба/);
+assert.match(body, /Текущий раунд/);
+assert.doesNotMatch(body, /Текущая неделя/);
 assert.match(body, /ALGA &lt; &amp; Team/);
 assert.match(body, /<script type="application\/json" id="league-bootstrap">/);
 assert.doesNotMatch(body, new RegExp(hiddenMarker + "|athlete-share-demo|javascript:alert\\(1\\)[^\u0022]+href="));
