@@ -27,7 +27,10 @@ export async function loadPublicLeague(env, lang, period, story = "") {
   const result = normalizeLeague(await response.json());
   if (story) {
     const item = result.stories.find(({ slug, kind }) => slug === story && kind === "athlete_activity");
-    return item ? { round: result.round, cities: [], clubs: [], trainers: [], stories: [item] } : null;
+    if (!item) return null;
+    const cities = result.cities.filter(({ slug }) => slug === item.city_slug);
+    const clubs = result.clubs.filter(({ slug }) => slug === item.club_slug);
+    return { round: result.round, cities, clubs, trainers: [], stories: [item] };
   }
   result.stories = result.stories.filter(({ kind }) => kind === "club_activity" || kind === "city_activity");
   return result;
@@ -41,26 +44,27 @@ export async function handleLeagueAPI({ request, env }) {
   const lang = params.get("lang") === "en" ? "en" : "ru";
   const period = apiPeriodFrom(params.get("period"));
   const story = personalStorySlug("story", params.get("story"));
-  if (params.has("story") && !story) return notFoundJSON(request.method);
+  const headers = params.has("story") ? { ...RESPONSE_HEADERS, "X-Robots-Tag": "noindex" } : RESPONSE_HEADERS;
+  if (params.has("story") && !story) return notFoundJSON(request.method, headers);
   try {
     const result = await loadPublicLeague(env, lang, period, story);
-    if (!result) return notFoundJSON(request.method);
+    if (!result) return notFoundJSON(request.method, headers);
     if (request.method === "HEAD") {
-      return new Response(null, { headers: { ...RESPONSE_HEADERS, "Content-Type": "application/json" } });
+      return new Response(null, { headers: { ...headers, "Content-Type": "application/json" } });
     }
-    return Response.json(result, { headers: RESPONSE_HEADERS });
+    return Response.json(result, { headers });
   } catch {
     return new Response(request.method === "HEAD" ? null : '{"error":"league_unavailable"}', {
       status: 503,
-      headers: { ...RESPONSE_HEADERS, "Content-Type": "application/json", "Retry-After": "30" },
+      headers: { ...headers, "Content-Type": "application/json", "Retry-After": "30" },
     });
   }
 }
 
-function notFoundJSON(method) {
+function notFoundJSON(method, headers) {
   return new Response(method === "HEAD" ? null : '{"error":"story_not_found"}', {
     status: 404,
-    headers: { ...RESPONSE_HEADERS, "Content-Type": "application/json" },
+    headers: { ...headers, "Content-Type": "application/json" },
   });
 }
 

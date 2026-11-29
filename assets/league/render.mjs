@@ -120,9 +120,10 @@ export function createUrl(citySlug) {
   return TELEGRAM + (safeCity ? `league_create_${safeCity}` : "league_create");
 }
 
-function joinUrl(club) {
+function joinUrl(club, fromStory = false) {
   const slug = cleanSlug(club?.slug);
   if (!slug) return "";
+  if (fromStory) return TELEGRAM + `league_story_${slug}`;
   if (typeof club.join_url === "string") {
     try {
       const parsed = new URL(club.join_url);
@@ -393,7 +394,7 @@ export function renderEntity(data, page) {
     <p class="intro">${words.leadership}</p>
     ${stats(item, page)}
     ${!standalone ? periodLinks(page, words) : ""}
-    <div class="actions">${club ? action(words.join, joinUrl(club)) : action(city ? words.createHere : words.create, createUrl(city?.slug))}</div>
+    <div class="actions">${club ? action(words.join, joinUrl(club, page.entity === "story")) : action(city ? words.createHere : words.create, createUrl(city?.slug))}</div>
     ${shareControls(page, meta.title)}
     ${details}
   </article>`;
