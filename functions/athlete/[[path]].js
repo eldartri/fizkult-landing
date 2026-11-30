@@ -1,6 +1,8 @@
 const CACHE_CONTROL = 'private, no-store';
 const SESSION = '__Host-fizkult-athlete=';
 const METHODS = new Set(['GET', 'HEAD', 'POST', 'DELETE']);
+const PUBLIC_SITE = 'https://fizkult.ai';
+const PUBLIC_API = 'https://go.fizkult.ai';
 
 function reply(status, body = null) {
   return new Response(body, {status, headers: {'Cache-Control': CACHE_CONTROL}});
@@ -26,7 +28,10 @@ export async function onRequest({request, env}) {
     return response;
   }
   if (!incoming.pathname.startsWith('/athlete/')) return reply(404);
-  const origin = athleteApiOrigin(env.ATHLETE_API_ORIGIN);
+  const configuredOrigin = env.ATHLETE_API_ORIGIN;
+  const origin = configuredOrigin === undefined && incoming.origin === PUBLIC_SITE
+    ? PUBLIC_API
+    : athleteApiOrigin(configuredOrigin);
   if (!origin) return reply(503);
 
   const target = new URL(origin);

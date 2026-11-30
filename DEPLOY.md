@@ -55,7 +55,9 @@ git push
 
 ## Личный кабинет атлета
 
-Pages Function проксирует `/athlete/*` на API Физкульта. Для окружения Pages задайте
-`ATHLETE_API_ORIGIN` как HTTPS origin публичного входа API, без пути. На API и у
-Telegram-бота задайте `ATHLETE_WEB_URL=https://fizkult.ai`. У API и worker должен
-быть настроен доступ к существующему внутреннему render-сервису.
+Pages Function на `https://fizkult.ai` проксирует `/athlete/*` на
+`https://go.fizkult.ai`. Для других окружений Pages задайте `ATHLETE_API_ORIGIN`
+как HTTPS origin нужного API, без пути. Это же поле позволяет переопределить
+origin на боевом сайте. На API и у Telegram-бота задайте
+`ATHLETE_WEB_URL=https://fizkult.ai`. У API и worker должен быть настроен доступ
+к существующему внутреннему render-сервису.
