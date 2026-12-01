@@ -9,13 +9,14 @@ const sample = {
   round: { starts_at: "2026-11-23", ends_at: "2026-11-30", status: "current", ignored: hiddenMarker },
   cities: [
     { slug: "kazan", name: "Казань", active: 8, clubs: 1, rank: 1 },
-    { slug: "moscow", name: "Москва", active: 7, clubs: 1, rank: 2 },
+    { slug: "moscow", name: "Москва", active: 1, clubs: 1, rank: 2 },
   ],
   clubs: [
     { slug: "alga", name: "ALGA < & Team", city_slug: "kazan", active: 8, eligible: 12, percent: 66.7, rank: 1, join_url: null, owner_id: hiddenMarker },
-    { slug: "neva", name: "Neva", city_slug: "moscow", active: 7, eligible: 11, percent: 63.6, rank: 2, join_url: "javascript:alert(1)" },
+    { slug: "neva", name: "Neva", city_slug: "moscow", active: 1, eligible: 1, percent: 100, rank: 1, join_url: "javascript:alert(1)" },
+    { slug: "new-club", name: "New Club", city_slug: "kazan", active: 0, eligible: 0, percent: 0, rank: null, join_url: null },
   ],
-  trainers: [{ slug: "trainer-one", name: "Vera", club_slug: "alga", active: 6, eligible: 9, rank: 1 }],
+  trainers: [{ slug: "trainer-one", name: "Vera", club_slug: "neva", active: 1, eligible: 1, rank: 1 }],
   stories: [
     { slug: "alga--2026-11-23", kind: "club_activity", club_slug: "alga", city_slug: "kazan", active: 8, eligible: 12 },
     { slug: "athlete-share-demo", kind: "athlete_activity", club_slug: "alga", city_slug: "kazan", active: 3, eligible: 4, private_values: hiddenMarker },
@@ -65,6 +66,22 @@ assert.match(body, /<meta property="og:title" content="ALGA &lt; &amp; Team · C
 assert.match(body, /hreflang="ru" href="https:\/\/fizkult.ai\/clubs\/club\/alga\//);
 assert.match(body, /https:\/\/t.me\/fizkult_ai_bot\?start=league_join_alga/);
 assert.equal(calls.at(-1).searchParams.get("period"), "previous");
+
+for (const [prefix, zeroShare, methodology] of [
+  ["", /0\s+%/, /При нулевом результате место не присваивается/],
+  ["/en", /0%/, /A result of zero has no rank/],
+]) {
+  response = await handleLeaguePage(context(prefix + "/clubs/"));
+  body = await response.text();
+  assert.equal(response.status, 200);
+  assert.match(body, methodology);
+  assert.match(body, /<td class="num rank-first">1<\/td><th scope="row">[^<]*<a[^>]*>Neva<\/a>/);
+  assert.match(body, /<td class="num rank-first">1<\/td><th scope="row">[^<]*<a[^>]*>Vera<\/a>/);
+  const emptyRow = body.match(/<tr><td class="num">—<\/td><th scope="row">[^<]*<a[^>]*>New Club<\/a>.*?<\/tr>/)?.[0];
+  assert.ok(emptyRow);
+  assert.match(emptyRow, /<td class="num">0<\/td><td class="num">0<\/td>/);
+  assert.match(emptyRow, zeroShare);
+}
 
 response = await handleLeaguePage(context("/clubs/story/alga--2026-11-23/?period=previous"));
 body = await response.text();
