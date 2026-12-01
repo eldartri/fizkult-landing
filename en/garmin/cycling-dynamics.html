@@ -89,7 +89,7 @@
       "description": "Compare Garmin Rally 200, 110 and 210: when you need ANT+ or secure Bluetooth, and what force, power phase, balance and PCO tell you.",
       "inLanguage": "en",
       "datePublished": "2026-11-28",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-11-29",
       "mainEntityOfPage": "https://fizkult.ai/en/garmin/cycling-dynamics",
       "image": "https://fizkult.ai/assets/og/og-share-en-v2.png",
       "author": {
@@ -200,16 +200,18 @@
 
   <h1>Garmin Cycling Dynamics: Rally 200 needs ANT+, while Rally 210 needs secure Bluetooth for force</h1>
 
-  <p class="lead">If you can see watts but no Cycling Dynamics from Rally 200, Garmin tells you to switch from Bluetooth to ANT+. The same support page gives Rally 210 two ways to connect. <b>But switching to ANT+ will not bring back the force field in newtons: Garmin specifies secure Bluetooth for that field.</b> Force is available even on the single-sided Rally 110, which cannot give you left/right balance. Here is what the pedal model determines, what the connection determines, and how to tell the two apart on one ride.</p>
+  <p class="lead">You head out on your usual loop after pairing the pedals again. The Edge shows <b>220 W</b>, with a dash beside balance. On Rally 200 that symptom points towards ANT+ settings. Rally 210 can also send balance over secure Bluetooth, which Garmin specifies separately for force in newtons. Even the single-sided Rally 110 has a force field. Start with the name of the missing field. Power, balance and force come from the pedal, and each sends you to a different place to check.</p>
 
   <a class="dl" href="/en/garmin/cycling-dynamics.pdf">Download as PDF <span>· 5 pages</span></a>
 
-  <h2>What the manual actually says</h2>
+  <h2>What the watts tell you when another field goes missing</h2>
   <p>The Rally 110/210 manual describes balance, power phase and platform center offset separately. Balance is each side’s share of total power. Platform center offset (PCO) tells you where you load the pedal across its width. The Rally manual gives the unit that the short Edge definition leaves out:</p>
 <blockquote><p>“measured in millimeters from the center line of the pedal platform.”</p><p>Garmin Rally 110/210 owner’s manual. <a href="#source-1">[1]</a><a href="#source-2">[2]</a></p></blockquote>
 <p>A power trace shows that your Edge received watts. A left/right percentage depends on separate readings from both sides. Garmin lists field support separately for the Rally 110 and 210. <a href="#source-1">[1]</a><a href="#source-4">[4]</a></p>
 
-  <h2>One pairing instruction changed between Rally 200 and Rally 210</h2>
+  <p>Follow the reading from the pedal to the display. The pedal needs to be able to measure the field you want, and the Edge needs to be able to receive it over the connection you picked. A populated power field tells you that path worked for watts. For balance or force, start with their own rows in the compatibility table.</p>
+
+  <h2>Two Rally generations take different routes to the same field</h2>
   <p>The Edge 840 manual gives ANT+ as the connection for Cycling Dynamics. Garmin’s Rally troubleshooting page draws a more specific line, all on the same page. It tells a Rally 200 rider to switch from Bluetooth to ANT+, allows secure Bluetooth for Rally 210, then gives force its own rule. Garmin’s general list puts force alongside phase and balance even though it has different connection requirements. <a href="#source-2">[2]</a><a href="#source-3">[3]</a><a href="#source-7">[7]</a><a href="#source-9">[9]</a></p>
 <blockquote><p>“Force data is only available when paired using Secured Bluetooth.”</p><cite>Garmin Support, troubleshooting missing Rally Cycling Dynamics. <a href="#source-3">[3]</a></cite></blockquote>
 <p class="tcap">Which fields to look for after pairing, according to Garmin’s manuals and support pages. A compatible receiver is required. <a href="#source-1">[1]</a><a href="#source-3">[3]</a><a href="#source-4">[4]</a><a href="#source-7">[7]</a></p>
@@ -235,6 +237,7 @@
 <p><b>Torque effectiveness</b> answers a different question. Garmin adds the positive and negative contributions over a revolution, divides by the positive contribution, and expresses the result as a percentage. With illustrative contributions of +100 and −20, the result is 80%. The percentage describes work at the crank. It cannot tell you how much energy your body used. <a href="#source-6">[6]</a></p>
 
   <h2>What to check on your next ride</h2>
+  <p>When the field is back, ride one stretch at your usual cadence and the next in a slightly easier gear. Hold a similar average power and stay in the same position. If pedal force differs, open cadence alongside it. Change your position at the same time and the two stretches will leave you guessing which change mattered.</p>
   <ol>
 <li><b>Pick one missing field.</b> For balance or phase on Rally 200, check ANT+. Those fields on Rally 210 can also use secure Bluetooth. If you are looking for force in newtons, pair over secure Bluetooth with a compatible receiver. If a field went missing after pairing again, check the connection type in the sensor menu. <a href="#source-3">[3]</a><a href="#source-8">[8]</a><a href="#source-9">[9]</a></li>
 <li><b>Save a short test ride.</b> Put one of the fields you expect next to power on the data screen. If watts are there but the field is blank, check the table and the Torque Effectiveness and Pedal Smoothness toggles. Then look for the field in the saved activity in Garmin Connect. <a href="#source-1">[1]</a><a href="#source-4">[4]</a><a href="#source-9">[9]</a></li>
