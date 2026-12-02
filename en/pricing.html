@@ -272,7 +272,7 @@
     table.mx tbody th[scope="row"] { padding:13px 16px 6px; }
     table.mx td { display:flex; gap:12px; align-items:baseline; padding:3px 16px; }
     table.mx tr td:last-child { padding-bottom:13px; }
-    table.mx td::before, table.mx td.yes::before {
+    table.mx td::before, table.mx td.yes::before, table.mx td.no::before {
       content:attr(data-label); flex:0 0 52px; color:var(--muted); font-weight:700;
       font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.1em; }
   }
@@ -319,7 +319,7 @@
       {
         "@type": "Offer",
         "name": "Basic — 30 days",
-        "description": "A coach's words on three workouts a calendar week, three questions to the coach a day, a breakdown of every workout, marks and your personal norm.",
+        "description": "Morning AI breakdowns on request, automatic workout summaries, up to three AI breakdowns of chosen workouts per week, and up to three text questions a day.",
         "price": "499",
         "priceCurrency": "RUB",
         "url": "https://fizkult.ai/en/pricing"
@@ -334,7 +334,7 @@
       {
         "@type": "Offer",
         "name": "Pro — 30 days",
-        "description": "A coach's words in every breakdown, questions with no daily counter, a week in review on Sunday evening.",
+        "description": "Automatic workout summaries, on-demand AI workout breakdowns with no weekly plan limit, a Sunday review, and voice messages and screenshot analysis in chat.",
         "price": "999",
         "priceCurrency": "RUB",
         "url": "https://fizkult.ai/en/pricing"
@@ -395,7 +395,7 @@
   <div class="wrap inner">
     <div class="kicker"><span class="knum">EN</span> Pricing · fizkult.ai</div>
     <h1>What you pay and <span class="red">what shows up</span></h1>
-    <p class="lead">The first week is full Pro, free and without a card. After that there are three levels, and one line divides them: whether the coach speaks or only counts. <b>Light</b> — the morning numbers without the coach's words: readiness, sleep, heart rate, this week's load. <b>Basic</b> and <b>Pro</b> — the coach who explains those numbers. Between those two the difference isn't in what's included but in the caps: how many breakdowns a week arrive with words, and how many questions a day you can ask. Plus the weekly breakdown — that one is Pro only.</p>
+    <p class="lead">The first seven days are full Pro, free and without a card. <b>Light</b> sends your sleep, readiness and training load numbers. <b>Basic</b> adds workout summaries, AI breakdowns on request and coach chat. <b>Pro</b> includes a Sunday review, voice messages and screenshot analysis, and AI workout breakdowns with no weekly plan limit.</p>
     <nav class="quick" aria-label="Quick links">
       <a href="#sostav">What's included</a>
       <a href="#oplata">How to pay</a>
@@ -445,22 +445,22 @@
           <li>"Today" — reopen the morning message at any hour</li>
           <li>"My data" — everything that came off the watch</li>
           <li class="no">No coach's words at all — nobody comments on the numbers</li>
-          <li class="no">No questions to the coach and no workout breakdown</li>
+          <li class="no">No automatic workout summaries or coach chat</li>
         </ul>
         <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_pricing">Choose in the bot →</a>
       </div>
 
       <div class="plan">
         <div class="name">Basic</div>
-        <div class="who">A coach who shows up every morning</div>
+        <div class="who">Understand what the numbers mean</div>
         <div class="price">499 ₽</div>
         <div class="per">for 30 days · ≈17 ₽ a day</div>
         <div class="year">or <b>4,990 ₽ a year</b> · ≈14 ₽ a day · 998 ₽ less</div>
         <ul>
-          <li>Three breakdowns a week come with the coach's words</li>
-          <li>Three questions to the coach per day</li>
-          <li>Morning every day, and "Today" at any hour</li>
-          <li>A breakdown after every workout: past the three, numbers and calculations without the words</li>
+          <li>Request up to three AI breakdowns of workouts you choose each calendar week</li>
+          <li>Up to three text questions to the coach per day</li>
+          <li>Daily Morning, the Today screen, and a Morning AI breakdown on request</li>
+          <li>An automatic summary with numbers after each supported workout</li>
           <li>"My plan" — your plan, which the coach takes into account; memory, sport profile, "Team"</li>
           <li class="no">No weekly breakdown — that's in Pro</li>
         </ul>
@@ -470,15 +470,15 @@
       <div class="plan hot">
         <div class="badge">The coach in full</div>
         <div class="name">Pro</div>
-        <div class="who">A coach you can ask with no daily cap</div>
+        <div class="who">Review each workout and your whole week</div>
         <div class="price">999 ₽</div>
         <div class="per">for 30 days · ≈33 ₽ a day</div>
         <div class="year">or <b>9,990 ₽ a year</b> · ≈27 ₽ a day · 1,998 ₽ less</div>
         <ul>
-          <li>The coach's words in every breakdown, however many workouts there are</li>
-          <li>Questions to the coach with no daily cap</li>
-          <li>The weekly breakdown — Sunday evening</li>
-          <li>Everything in Basic, with no counters</li>
+          <li>Request AI workout breakdowns with no weekly plan limit</li>
+          <li>Text questions with no daily plan limit, plus voice messages and screenshot analysis</li>
+          <li>A review of training load and recovery on Sunday evening</li>
+          <li>Morning AI breakdowns on request and automatic workout summaries</li>
         </ul>
         <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_pricing">Choose in the bot →</a>
       </div>
@@ -499,7 +499,7 @@
   <div class="wrap">
     <div class="kicker rv"><span class="knum">02</span> What's included</div>
     <h2 class="rv">What each level<br>actually gives you</h2>
-    <p class="sub rv">This is everything each level includes — nothing hidden behind "and much more". The free week isn't in the table on purpose: <b>the first seven days are full Pro</b>, the right-hand column in its entirety.</p>
+    <p class="sub rv">Compare daily summaries, breakdowns and coach chat. <b>The trial includes Pro features</b>.</p>
 
     <div class="mxwrap rv">
       <table class="mx">
@@ -514,28 +514,40 @@
         <tbody>
           <tr class="grp"><th scope="colgroup" colspan="4">Where they differ</th></tr>
           <tr>
-            <th scope="row">The coach's words in a workout breakdown</th>
+            <th scope="row">AI workout breakdown on request</th>
             <td class="no" data-label="Light">no</td>
-            <td class="yes" data-label="Basic">three times per calendar week</td>
-            <td class="yes" data-label="Pro">in every breakdown</td>
+            <td class="yes" data-label="Basic">up to three workouts you choose per calendar week</td>
+            <td class="yes" data-label="Pro">no weekly plan limit</td>
           </tr>
           <tr>
-            <th scope="row">Questions to the coach in chat</th>
+            <th scope="row">Text questions to the coach</th>
             <td class="no" data-label="Light">no</td>
             <td class="yes" data-label="Basic">three a day</td>
             <td class="yes" data-label="Pro">no daily cap</td>
           </tr>
           <tr>
-            <th scope="row">Workout breakdown — numbers and calculations</th>
+            <th scope="row">Automatic workout summary with numbers</th>
             <td class="no" data-label="Light">no</td>
-            <td class="yes" data-label="Basic">after every one</td>
-            <td class="yes" data-label="Pro">after every one</td>
+            <td class="yes" data-label="Basic">after each supported workout</td>
+            <td class="yes" data-label="Pro">after each supported workout</td>
           </tr>
           <tr>
             <th scope="row">Weekly breakdown</th>
             <td class="no" data-label="Light">no</td>
             <td class="no" data-label="Basic">no</td>
-            <td class="yes" data-label="Pro">Sunday, evening</td>
+            <td class="yes" data-label="Pro">training load and recovery on Sunday evening</td>
+          </tr>
+          <tr>
+            <th scope="row">Morning AI breakdown on request</th>
+            <td class="no" data-label="Light">no</td>
+            <td class="yes" data-label="Basic">yes</td>
+            <td class="yes" data-label="Pro">yes</td>
+          </tr>
+          <tr>
+            <th scope="row">Voice messages and screenshot analysis</th>
+            <td class="no" data-label="Light">no</td>
+            <td class="no" data-label="Basic">no</td>
+            <td class="yes" data-label="Pro">yes</td>
           </tr>
           <tr>
             <th scope="row">Colour marks 🟢🟡🔴 and "usual" notes on sleep and heart rate</th>
@@ -575,6 +587,12 @@
             <td class="yes" data-label="Pro">yes</td>
           </tr>
           <tr>
+            <th scope="row">View your current training plan</th>
+            <td class="yes" data-label="Light">yes</td>
+            <td class="yes" data-label="Basic">yes</td>
+            <td class="yes" data-label="Pro">yes</td>
+          </tr>
+          <tr>
             <th scope="row">Sport profile and "Team"</th>
             <td class="yes" data-label="Light">yes</td>
             <td class="yes" data-label="Basic">yes</td>
@@ -603,20 +621,20 @@
       <div class="card">
         <div class="tag">Every morning</div>
         <h3>Morning</h3>
-        <p>A message the bot writes on its own, without being asked: how the night went, where recovery stands, what the training week has looked like and what follows from that for today. The comparison runs against your own norm, built from your past weeks — not against an average athlete.</p>
-        <p>On Light the message arrives at the same hour with the same numbers, only without the coach's words: what follows from them is yours to decide.</p>
+        <p>Every morning the bot sends your sleep, recovery and training load numbers. Basic and Pro also show comparisons with your own baseline and offer an AI breakdown on request.</p>
+        <p>Light gives you the numbers, including your readiness score.</p>
       </div>
       <div class="card">
         <div class="tag">Any hour</div>
         <h3>"Today"</h3>
-        <p>The same morning, reopened with a button in the afternoon or evening. Nothing is recalculated — you see exactly the message that arrived in the morning, with all its numbers — and, on Basic and Pro, the coach's words.</p>
+        <p>Reopen your morning summary at any time. Basic and Pro can also request an AI breakdown.</p>
       </div>
       <div class="card">
         <div class="tag">After a workout</div>
-        <h3>Breakdown</h3>
-        <p>Arrives on its own, as soon as the workout comes off the watch. Numbers and calculations always: pace, heart rate by zone, how the work held up from start to finish. The coach's words — what those numbers mean for you specifically — three times a week on Basic, in every breakdown on Pro.</p>
-        <p class="warn">On Light there is no breakdown at all — no words and no numbers. The workout still lands in "My data", but nothing arrives as a message after it: the next thing you read about it is the weekly volume line in tomorrow's morning. If you open your phone right after the work, that's the real argument against Light.</p>
-        <p class="warn">On Basic the words go to the first three workouts of the week, whichever they happen to be. Train five or six times and the Sunday long run arrives as bare numbers. If the long work is the one that matters most in your week, that's the argument for Pro.</p>
+        <h3>Workout summary and AI breakdown</h3>
+        <p>When a supported workout syncs, Basic and Pro automatically get a summary with pace, duration and other available metrics. Tap “AI breakdown” for the coach’s explanation.</p>
+        <p class="warn">On Light, the workout appears in My data and its volume is included in the weekly totals in Morning.</p>
+        <p class="warn">Basic lets you choose up to three workouts a week. If you train four times and care most about Sunday’s long session, save one breakdown for it. Pro has no weekly plan limit.</p>
       </div>
       <div class="card">
         <div class="tag">Your question</div>
@@ -626,7 +644,7 @@
       <div class="card">
         <div class="tag">Sunday</div>
         <h3>Weekly breakdown</h3>
-        <p>Sunday evening — what the seven days came to: how much of what was done, how it sits against previous weeks, where the load is heading. It arrives on your local time, not on Moscow's.</p>
+        <p>On Pro, the review arrives on Sunday evening in your time zone and covers weekly training volume and intensity, sleep and recovery. The bot compares it with the previous week when there is enough data. You can also open the review with <b>/weekly_review</b>.</p>
       </div>
       <div class="card">
         <div class="tag">Always open</div>
@@ -657,12 +675,12 @@
       <div class="rule" id="schet">
         <h3>How the counters work</h3>
         <p>The week is a calendar one, Monday through Sunday; the day runs midnight to midnight. Both <b>in your own time zone</b>, not Moscow's.</p>
-        <p>They are spent in order: the coach's words go to the first three workouts of the week, not the best three. When the count runs out the bot says so plainly and names when it resets. The breakdown still arrives — without the coach's words, but with the numbers and the calculations.</p>
+        <p>On Basic you choose which workouts get an AI breakdown. The automatic summary with numbers keeps arriving after you hit the limit. If you tap “AI breakdown” at that point, the bot tells you when it resets.</p>
       </div>
       <div class="rule" id="perehod">
         <h3>Switching levels</h3>
-        <p><b>Paid days never burn, in any case.</b> Same plan — the new period is added to what's left. Upgrading — it turns on at once, and the remainder is converted into days of the new level by the ratio of the monthly prices: 20 days of Basic cost the same as 10 days of Pro, so a month of Pro becomes forty days — 10 converted plus 30 new.</p>
-        <p>Downgrading — the old level lives out everything paid for, the new one starts after. Nothing to pay on top.</p>
+        <p>When you renew the same plan, the new period is added to what’s left. When you upgrade, you pay for the full new period. The upgrade starts right away, and the remaining days are converted at the ratio of the 30-day prices and added to it. For example, with 20 days of Basic left, buying 30 days of Pro gives you 40 days on Pro.</p>
+        <p>If you buy a lower-priced plan, it starts when your current paid period ends.</p>
       </div>
       <div class="rule" id="vozvrat">
         <h3>Refunds</h3>
@@ -686,9 +704,9 @@
       <details>
         <summary>Which one should I take if I don't know?<span></span></summary>
         <div class="a">
-          <p>Don't choose now — the week is free and complete. One question first, then two numbers, and you'll know all of it within seven days.</p>
-          <p><b>The question:</b> over that week, did you write to the bot even once, and did you wait for the breakdown after a workout? That one you remember exactly, unlike "did I read or scroll past". Not once and never waited — <b>Light</b> is enough: the same numbers arrive every morning, just silently. Wrote or waited — then the two numbers.</p>
-          <p><b>Three or four workouts a week</b> — the Basic cap covers them, every one gets its words. <b>Five or more</b> — two or three workouts won't get them, and that's the real argument for Pro, not the unlimited chat. Questions are simpler: three a day doesn't catch the people who write a lot, it catches the people who take one day apart in pieces — sleep in the morning, pace after the workout, tomorrow in the evening. If that's you, Pro too.</p>
+          <p>During your free week, try the morning summary, request an AI workout breakdown and ask the coach a question.</p>
+          <p><b>Light</b> suits you if you mainly want morning numbers on sleep, heart rate and training load.</p>
+          <p><b>Basic</b> suits you if you want automatic summaries and three AI breakdowns a week are enough. Choose <b>Pro</b> if you want more breakdowns, the Sunday review, voice messages or screenshot analysis.</p>
         </div>
       </details>
       <details>
@@ -701,15 +719,15 @@
       <details>
         <summary>If I take Light and then want the words, does the money burn?<span></span></summary>
         <div class="a">
-          <p>No. You can move up any day, and the days you paid for on Light don't vanish: the remainder is converted into days of the new level by the ratio of the monthly prices. Twenty days of Light left means twelve days of Basic, and they go ahead of the new period.</p>
-          <p>So Light isn't a dead end or a blind bet. It's a way to test one thing for 299 ₽: whether the numbers are enough for you without the words. If they aren't, you pay the difference when that becomes clear — not in advance.</p>
+          <p>When you upgrade to Basic, you pay for the full new period. We convert the remaining Light days at the ratio of the 30-day prices and add them to your new period.</p>
+          <p>For example, 20 remaining days of Light add 12 days to your Basic period.</p>
         </div>
       </details>
       <details>
         <summary>What exactly do I lose on Basic compared with Pro?<span></span></summary>
         <div class="a">
-          <p>Two things. The first is the weekly breakdown: Basic doesn't have it at all. The second isn't a feature but a frequency: the coach's words arrive three times a week rather than in every breakdown, and chat questions are three a day.</p>
-          <p>The breakdowns themselves arrive after every workout on both of those levels, with numbers and calculations. On Basic, past the count, they simply have no living text in them.</p>
+          <p>Basic gives you up to three AI breakdowns for workouts you choose each week and up to three text questions to the coach per day. Both plans send automatic workout summaries with numbers.</p>
+          <p>Pro removes those plan limits and adds a Sunday weekly review, voice messages and screenshot analysis.</p>
         </div>
       </details>
       <details>
@@ -769,7 +787,7 @@
     <p>Full Pro, no card. Two minutes to connect — and the first message arrives in the morning. Not for you — just don't renew.</p>
     <a class="btn inv" href="https://t.me/fizkult_ai_bot?start=site_en_pricing">Start the free week →</a>
     <div class="btn-note">No card · Full Pro · No auto-charges</div>
-    <p class="again">Already done the week and choosing? Short answer: <b>three or four workouts a week — Basic, five or more — Pro</b>. <b>Light</b> — if over that week you never wrote to the bot and only waited for the morning numbers. The <b>/access</b> command opens the plan screen in the bot.</p>
+    <p class="again"><b>Light</b> for morning numbers. <b>Basic</b> for workout summaries and three AI breakdowns of your choice each week. <b>Pro</b> for breakdowns with no weekly plan limit and a weekly review. Choose in the bot with <b>/access</b>.</p>
   </div>
 </section>
 
