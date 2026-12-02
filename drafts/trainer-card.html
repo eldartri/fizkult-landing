@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Карточка тренера — макет</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#EFE6D6; --bg-alt:#E5D9C3; --panel:#FFFFFF; --ink:#1A1A1A;
+    --muted:#5B5347; --muted-d:#C9C2B5; --accent:#C8261A; --accent-ink:#EFE6D6; --line:#1A1A1A;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Geist",system-ui,sans-serif; line-height:1.55; font-variant-numeric:tabular-nums; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 20px; }
+  .mono { font-family:"Geist Mono",monospace; }
+  a { color:inherit; }
+  h1,h2,h3 { letter-spacing:-.03em; text-transform:uppercase; font-weight:900; margin:0; }
+  h2 { font-size:clamp(26px,4.2vw,40px); line-height:.98; margin-bottom:10px; }
+  h2 .red { color:var(--accent); }
+  .sub { color:var(--muted); font-size:16px; max-width:660px; margin:0; }
+  section { padding:60px 0; border-bottom:1.5px solid var(--line); }
+
+  .kicker { display:flex; align-items:center; gap:10px; font-family:"Geist Mono",monospace;
+    font-size:11px; letter-spacing:.16em; text-transform:uppercase; margin-bottom:14px; }
+  .kicker .knum { background:var(--accent); color:var(--accent-ink); padding:2px 8px; font-weight:700; }
+
+  header { border-bottom:1.5px solid var(--line); background:var(--bg); position:sticky; top:0; z-index:10; }
+  .nav { display:flex; align-items:center; justify-content:space-between; padding:14px 20px; gap:16px;
+    max-width:1120px; margin:0 auto; }
+  .logo { font-weight:900; font-size:18px; text-transform:uppercase; letter-spacing:-.02em; }
+  .flag { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.16em; font-weight:700;
+    background:var(--accent); color:var(--accent-ink); padding:5px 10px; }
+
+  .lede { padding:46px 0 40px; border-bottom:1.5px solid var(--line); }
+  .lede h1 { font-size:clamp(34px,5.4vw,58px); line-height:.95; letter-spacing:-.04em; }
+  .lede h1 .red { color:var(--accent); }
+  .lede p { font-size:17px; color:var(--muted); max-width:640px; margin:20px 0 0; }
+  .stamps { display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; }
+  .stamp { font-family:"Geist Mono",monospace; font-size:10px; font-weight:600; letter-spacing:.14em;
+    text-transform:uppercase; border:1.5px solid var(--line); padding:5px 10px; background:var(--bg); }
+  .stamp.on { background:var(--ink); color:var(--bg); }
+
+  /* демо-метка: стоит на КАЖДОЙ карточке, а не один раз в шапке */
+  .demo { position:absolute; top:0; right:0; font-family:"Geist Mono",monospace; font-size:9px;
+    font-weight:700; letter-spacing:.12em; text-transform:uppercase; background:var(--ink);
+    color:var(--bg); padding:4px 8px; }
+  /* метка нерешённого: механика, про которую нельзя утверждать, что она такая */
+  .unres { display:inline-block; font-family:"Geist Mono",monospace; font-size:9px; font-weight:700;
+    letter-spacing:.1em; text-transform:uppercase; border:1.5px dashed var(--accent);
+    color:var(--accent); padding:3px 7px; }
+
+  /* ── фильтр витрины ─────────────────────────────────────── */
+  .filters { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:30px;
+    border:1.5px solid var(--line); background:var(--panel); padding:14px 16px; box-shadow:4px 4px 0 var(--line); }
+  .filters .flbl { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--muted); margin-right:4px; }
+  .filters .sep { width:1.5px; align-self:stretch; background:var(--muted-d); margin:0 6px; }
+
+  /* ── витрина: компактные карточки ───────────────────────── */
+  .shelf { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:16px; }
+  .tc { background:var(--panel); border:1.5px solid var(--line); padding:20px;
+    box-shadow:4px 4px 0 var(--line); position:relative; display:flex; flex-direction:column; gap:11px;
+    text-decoration:none; color:inherit; }
+  .tc::before { content:""; position:absolute; top:0; left:0; width:34px; height:5px; background:var(--accent); }
+  .tc .nm { font-size:18px; font-weight:900; text-transform:uppercase; letter-spacing:-.02em;
+    line-height:1.05; margin-top:10px; }
+  .tc .disc { display:flex; flex-wrap:wrap; gap:6px; }
+  .pill { font-family:"Geist Mono",monospace; font-size:10px; font-weight:600; letter-spacing:.1em;
+    text-transform:uppercase; border:1.5px solid var(--line); padding:4px 8px; background:var(--bg-alt); }
+  .pill.hot { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+  .pill.open { background:#1F6B2E; color:#EFE6D6; border-color:#1F6B2E; }
+  .pill.shut { background:var(--bg); color:var(--muted); border-style:dashed; }
+  .tc .takes { font-size:13px; color:var(--muted); margin:0; line-height:1.5; }
+  .tc .money { font-size:14px; font-weight:800; letter-spacing:-.01em; }
+  .tc .money span { font-weight:400; font-size:12px; color:var(--muted); }
+  .tc .meta { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--muted); }
+  .tc .foot { display:flex; align-items:center; justify-content:space-between; gap:10px;
+    border-top:1.5px solid var(--line); padding-top:11px; margin-top:auto; }
+  .mini { font-family:"Geist Mono",monospace; font-size:11px; font-weight:700; letter-spacing:.06em;
+    text-transform:uppercase; text-decoration:none; background:var(--ink); color:var(--bg);
+    padding:8px 12px; box-shadow:3px 3px 0 var(--accent); white-space:nowrap; }
+
+  /* ── развёрнутая карточка ───────────────────────────────── */
+  .full { display:grid; grid-template-columns:1fr 320px; gap:0; border:1.5px solid var(--line);
+    box-shadow:6px 6px 0 var(--line); background:var(--panel); margin-top:32px; position:relative; }
+  .full .main { padding:30px; border-right:1.5px solid var(--line); }
+  .full .side { padding:30px; background:var(--bg-alt); display:flex; flex-direction:column; gap:20px; }
+  .full h3.nm2 { font-size:30px; line-height:.98; margin-top:8px; }
+  .full .line2 { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--muted); margin-top:8px; }
+  .full .about { font-size:15px; color:var(--ink); margin:20px 0 0; max-width:52ch; }
+  .blk { margin-top:26px; }
+  .blk .lbl { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--muted); border-bottom:1.5px solid var(--line);
+    padding-bottom:6px; margin-bottom:12px; }
+  .progs { display:flex; flex-direction:column; gap:0; border:1.5px solid var(--line); }
+  .prog { display:flex; gap:14px; padding:13px 15px; border-bottom:1.5px solid var(--line); align-items:baseline; }
+  .prog:last-child { border-bottom:0; }
+  .prog .pn { font-weight:800; font-size:14px; text-transform:uppercase; letter-spacing:-.01em;
+    min-width:160px; }
+  .prog .pd { font-size:13px; color:var(--muted); margin:0; }
+  .prog .pp { font-family:"Geist Mono",monospace; font-size:12px; font-weight:700; white-space:nowrap;
+    margin-left:auto; }
+  .side .snum { font-family:"Geist Mono",monospace; font-size:40px; font-weight:700; line-height:1;
+    letter-spacing:-.03em; }
+  .side .slbl { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--muted); margin-top:6px; }
+  .btn { display:inline-block; background:var(--accent); color:var(--accent-ink);
+    border:1.5px solid var(--line); padding:15px 24px; font-weight:800; font-size:14px;
+    text-decoration:none; text-transform:uppercase; letter-spacing:.02em; text-align:center;
+    box-shadow:4px 4px 0 var(--line); }
+  .howpair { border-top:1.5px solid var(--line); padding-top:16px; }
+  .howpair p { margin:0; font-size:13px; color:var(--muted); line-height:1.5; }
+  .btn-note { margin-top:10px; font-family:"Geist Mono",monospace; font-size:10px;
+    letter-spacing:.12em; text-transform:uppercase; color:var(--muted); line-height:1.6; }
+
+  /* ── таблица полей ──────────────────────────────────────── */
+  table { width:100%; border-collapse:collapse; margin-top:30px; background:var(--panel);
+    border:1.5px solid var(--line); font-size:13.5px; }
+  th { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase;
+    text-align:left; padding:12px 14px; border-bottom:1.5px solid var(--line); background:var(--bg-alt); }
+  td { padding:12px 14px; border-bottom:1px solid var(--muted-d); vertical-align:top; }
+  tr:last-child td { border-bottom:0; }
+  td.src { font-family:"Geist Mono",monospace; font-size:11px; color:var(--muted);
+    overflow-wrap:anywhere; }
+  .yes { font-weight:800; color:#1F6B2E; }
+  .no  { font-weight:800; color:var(--accent); }
+  .half{ font-weight:800; color:#8A6A12; }
+
+  .note { border:1.5px solid var(--line); background:var(--panel); padding:22px 24px; margin-top:28px;
+    box-shadow:4px 4px 0 var(--line); }
+  .note.warn { border-left:6px solid var(--accent); }
+  .note h3 { font-size:15px; margin-bottom:10px; }
+  .note ul { margin:0; padding-left:20px; }
+  .note li { margin:7px 0; font-size:14px; }
+  .note li b { font-weight:800; }
+  .note > p { font-size:14px; color:var(--muted); margin:0 0 10px; }
+  code { font-family:"Geist Mono",monospace; font-size:12px; background:var(--bg-alt); padding:1px 5px; }
+
+  footer { padding:34px 0 50px; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+
+  @media (max-width:900px) {
+    .shelf { grid-template-columns:1fr; }
+    .full { grid-template-columns:1fr; }
+    .full .main { border-right:0; border-bottom:1.5px solid var(--line); }
+    .prog { flex-direction:column; gap:4px; align-items:flex-start; }
+    .prog .pn { min-width:0; }
+    .prog .pp { margin-left:0; }
+    table { font-size:12.5px; }
+    th, td { padding:10px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">Физкульт</div>
+    <div class="flag">Макет · не опубликовано</div>
+  </div>
+</header>
+
+<div class="lede">
+  <div class="wrap">
+    <h1>Карточка<br><span class="red">тренера</span></h1>
+    <p>Первый макет к заказу от 2 декабря: карточка объясняет, кого и по каким программам тренирует специалист. Сетка, шрифты и цвета — действующие с fizkult.ai, отдельного стиля под карточку не заводится.</p>
+    <div class="stamps">
+      <span class="stamp on">Все тренеры на этой странице вымышлены</span>
+      <span class="stamp">Оплаты в продукте нет</span>
+      <span class="stamp">Рассылки карточки нет</span>
+      <span class="stamp">Таблица §03 сверена с кодом 02.12.2026</span>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="kicker"><span class="knum">01</span> Витрина</div>
+    <h2>Что решается <span class="red">за четыре секунды</span></h2>
+    <p class="sub">Читатель витрины решает одно: «этот про меня или нет». Отсюда состав компактной карточки — кто, по каким видам, кого берёт, берёт ли <b>сейчас</b>, от скольки и сколько с нами. Подробности, регалии и программы сюда не лезут: они нужны тому, кто уже открыл карточку.</p>
+
+    <div class="filters">
+      <span class="flbl">Вид</span>
+      <span class="pill hot">Бег</span>
+      <span class="pill">Вело</span>
+      <span class="pill">Плавание</span>
+      <span class="pill">Триатлон</span>
+      <span class="sep"></span>
+      <span class="flbl">Набор</span>
+      <span class="pill open">Берёт сейчас</span>
+      <span class="sep"></span>
+      <span class="flbl">Формат</span>
+      <span class="pill">Онлайн</span>
+      <span class="pill">Очно</span>
+    </div>
+
+    <div class="shelf">
+
+      <article class="tc">
+        <span class="demo">Демо · вымышлен</span>
+        <div class="nm">Антон&nbsp;К.</div>
+        <div class="disc">
+          <span class="pill hot">Бег</span>
+          <span class="pill">Триатлон</span>
+          <span class="pill open">Берёт</span>
+        </div>
+        <p class="takes">Ставит первый марафон и тянет от «добежать» к результату. Берёт тех, кто уже бегает 3 раза в неделю.</p>
+        <div class="money">от 9 000 ₽ <span>/ мес · онлайн</span></div>
+        <div class="foot">
+          <span class="meta">С нами 8 · «Заря»</span>
+          <a class="mini" href="#full">Карточка</a>
+        </div>
+      </article>
+
+      <article class="tc">
+        <span class="demo">Демо · вымышлен</span>
+        <div class="nm">Ольга&nbsp;Т.</div>
+        <div class="disc">
+          <span class="pill hot">Бег</span>
+          <span class="pill shut">Сейчас не берёт</span>
+        </div>
+        <p class="takes">Трейл и горы: от первой тридцатки до стокилометровых. Берёт тех, кто уже закрыл марафон по асфальту.</p>
+        <div class="money">от 14 000 ₽ <span>/ мес · онлайн</span></div>
+        <div class="foot">
+          <span class="meta">С нами 5</span>
+          <a class="mini" href="#full">Карточка</a>
+        </div>
+      </article>
+
+      <article class="tc">
+        <span class="demo">Демо · вымышлен</span>
+        <div class="nm">Сергей&nbsp;Д.</div>
+        <div class="disc">
+          <span class="pill hot">Вело</span>
+          <span class="pill">Станок</span>
+          <span class="pill open">Берёт</span>
+        </div>
+        <p class="takes">Зимняя база на станке и подготовка к гонкам на шоссе. Берёт тех, у кого есть измеритель мощности.</p>
+        <div class="money">от 11 000 ₽ <span>/ мес · Москва и онлайн</span></div>
+        <div class="foot">
+          <span class="meta">С нами 12 · «Вектор»</span>
+          <a class="mini" href="#full">Карточка</a>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="note">
+      <h3>Две вещи в этой витрине сделаны нарочно</h3>
+      <ul>
+        <li><b>Две карточки из трёх — бег, и одна из них закрыта.</b> Три разных вида спорта рядом — лёгкий случай: там карточку различает значок. Настоящая витрина — это три бегуна подряд, и тогда весь вес ложится на одну строку «кого берёт» и на вилку цены. Если карточка не работает на этом наборе, она не работает вообще.</li>
+        <li><b>Кнопка ведёт в карточку, а не в переписку.</b> Витрина не должна отправлять человека писать тому, чьих программ он не видел: тренер получит заявку вслепую, а читатель — разговор вместо ответа. Единственная кнопка витрины — «Карточка»; «Связаться» живёт на развороте, после программ и цены.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="full">
+  <div class="wrap">
+    <div class="kicker"><span class="knum">02</span> Карточка целиком</div>
+    <h2>Кого берёт и <span class="red">по каким программам</span></h2>
+    <p class="sub">Левая половина отвечает на «подойдёт ли он мне», правая — «что будет, если нажму». Программа названа не словами «индивидуальный подход», а тем, что человек получит, как часто и почём. Каждая строка на этом развороте — либо поле, которое уже есть в продукте, либо поле, которого нет; разбор, какая именно, — в §03.</p>
+
+    <div class="full">
+      <div class="main">
+        <span class="unres" style="float:right">Тренер вымышлен</span>
+        <h3 class="nm2">Антон&nbsp;К.</h3>
+        <div class="line2">Бег, триатлон · онлайн · команда «Заря»</div>
+        <p class="about">Бегаю сам пятнадцать лет, тренирую шесть. Веду тех, кто готовится к первой длинной дистанции, и тех, кто уже бегает, но третий год с одним и тем же результатом.</p>
+
+        <div class="blk">
+          <div class="lbl">Кого беру</div>
+          <div class="disc">
+            <span class="pill">Первый марафон</span>
+            <span class="pill">Полумарафон быстрее</span>
+            <span class="pill">Возвращение после паузы</span>
+            <span class="pill">Триатлон, спринт и олимпийка</span>
+          </div>
+        </div>
+
+        <div class="blk">
+          <div class="lbl">Программы</div>
+          <div class="progs">
+            <div class="prog">
+              <div class="pn">Первый марафон</div>
+              <p class="pd">16 недель до старта. План на неделю вперёд, разбор каждой ключевой тренировки, созвон раз в две недели.</p>
+              <div class="pp">36 000 ₽</div>
+            </div>
+            <div class="prog">
+              <div class="pn">Сопровождение</div>
+              <p class="pd">Помесячно, без привязки к старту. План на неделю вперёд, разбор ключевых тренировок, созвон раз в месяц, переписка в будни.</p>
+              <div class="pp">9 000 ₽ / мес</div>
+            </div>
+            <div class="prog">
+              <div class="pn">Разбор и план</div>
+              <p class="pd">Разово, без ведения дальше. Смотрю, что уже записано в часах, и отдаю план на 4 недели с объяснением, почему он такой.</p>
+              <div class="pp">5 000 ₽</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="side">
+        <div>
+          <span class="pill open">Берёт новых</span>
+        </div>
+        <div>
+          <div class="snum">8</div>
+          <div class="slbl">Спортсменов с ним в Физкульте</div>
+        </div>
+        <div class="howpair">
+          <div class="slbl" style="margin:0 0 8px">Как идёт работа</div>
+          <p>Спортсмены, которые подключили тренера, открывают ему сон, пульс и тренировки из часов. Утром, до одиннадцати по его времени, тренер получает письмо по всем, кто открыл доступ.</p>
+        </div>
+        <div style="margin-top:auto">
+          <a class="btn" href="#" style="display:block">Связаться с тренером</a>
+          <div class="btn-note">Откроется бот. Коротко: цель, срок, комментарий — и ты решаешь, уходят ли тренеру твои контакты.</div>
+          <div style="margin-top:10px"><span class="unres">Механика заявки не решена · #6332</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker"><span class="knum">03</span> Откуда берётся каждая строка</div>
+    <h2>Что уже есть <span class="red">в продукте</span></h2>
+    <p class="sub">Сверено по <code>trainer/profiles.py</code>, <code>trainer/roster.py</code>, <code>trainer/digest_job.py</code> и <code>trainer/links.py</code> на <code>origin/main d3ac19f5f</code>, 02.12.2026. Красное — поля, которых в продукте нет вовсе: карточка без них не собирается, и это главный вывод макета.</p>
+
+    <table>
+      <thead>
+        <tr><th>Строка карточки</th><th>Где лежит</th><th>Что с ней в продукте</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Имя</b></td>
+          <td class="src">trainer_profiles.display_name</td>
+          <td><span class="yes">Спрашиваем</span> — «Как тебя зовут?», обязательное, ≤&nbsp;64</td>
+        </tr>
+        <tr>
+          <td><b>Команда</b></td>
+          <td class="src">trainer_profiles.team_name</td>
+          <td><span class="yes">Спрашиваем</span> — «Как называется твоя команда?», необязательное</td>
+        </tr>
+        <tr>
+          <td><b>О себе</b></td>
+          <td class="src">trainer_profiles.description, ≤&nbsp;280</td>
+          <td><span class="half">Колонка есть, двери нет.</span> На 02.12.2026 в коде нет ни экрана, который её спрашивает, ни экрана, который её показывает; оба вызова сохранения переносят прежнее значение нетронутым. Чем она заполнена у живых тренеров — вопрос к базе, не к коду</td>
+        </tr>
+        <tr>
+          <td><b>Спортсменов с ним в Физкульте</b></td>
+          <td class="src">trainer_links → roster.py</td>
+          <td><span class="yes">Считаем</span> — но <b>только тех, кто дал согласие</b>. Это не «сколько у него учеников»: подпись обязана говорить про Физкульт, иначе число занижено по построению</td>
+        </tr>
+        <tr>
+          <td><b>Согласие показываться</b></td>
+          <td class="src">trainer_profiles.club_showcase_at</td>
+          <td><span class="yes">Спрашиваем</span> — отдельное «да», снимается в любой момент, молчание согласием не считается</td>
+        </tr>
+        <tr>
+          <td><b>«Утром тренер получает письмо»</b></td>
+          <td class="src">trainer/digest_job.py</td>
+          <td><span class="yes">Есть</span> — ежечасный тик, окно 05:30–11:00 по времени тренера, одно письмо в сутки. По умолчанию одно на всех; тренер может переключить на письмо по каждому. Состав ограничен тарифом атлета</td>
+        </tr>
+        <tr>
+          <td><b>Виды спорта</b></td>
+          <td class="src">—</td>
+          <td><span class="no">Нет поля</span> — ни в профиле, ни в анкете</td>
+        </tr>
+        <tr>
+          <td><b>Кого берёт</b></td>
+          <td class="src">—</td>
+          <td><span class="no">Нет поля</span></td>
+        </tr>
+        <tr>
+          <td><b>Берёт ли сейчас</b></td>
+          <td class="src">—</td>
+          <td><span class="no">Нет поля</span> — а без него витрина рекламирует занятых</td>
+        </tr>
+        <tr>
+          <td><b>Программы</b></td>
+          <td class="src">—</td>
+          <td><span class="no">Нет поля</span></td>
+        </tr>
+        <tr>
+          <td><b>Вилка цены</b></td>
+          <td class="src">—</td>
+          <td><span class="no">Нет поля</span> — и это <b>не то же самое</b>, что оплата. Показать «от 9 000 ₽» можно без единой строки платёжного кода</td>
+        </tr>
+        <tr>
+          <td><b>Формат и город</b></td>
+          <td class="src">—</td>
+          <td><span class="no">Нет поля</span> — онлайн, очно, часовой пояс</td>
+        </tr>
+        <tr>
+          <td><b>Стаж</b></td>
+          <td class="src">—</td>
+          <td><span class="no">Нет поля</span> — на развороте «тренирую шесть лет» стоит словами самого тренера внутри «О себе», а не отдельным числом: число рядом с посчитанным «8» читалось бы как проверенное нами</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <h3>Что из этого следует</h3>
+      <ul>
+        <li><b>Карточка упирается не в дизайн, а в семь вопросов, которых тренеру никто не задаёт.</b> Имя и команда у нас есть — ими карточка не наполняется: по имени и названию команды тренера не выбирают. Из семи недостающих полей дешевле всех «о себе» — колонка, ограничение длины и очистка ввода уже написаны, не хватает вопроса и кнопки правки. Но дёшево ≠ решающе: выбор делают виды, «кого берёт», «берёт ли сейчас», программы, цена и формат, и по цене они стоят одинаково.</li>
+        <li><b>Согласие уже спроектировано, и его не надо выдумывать заново.</b> <code>club_showcase_at</code> — явное «да», снимаемое в любой момент, с записью в журнал. <b>Вопрос держателю зоны:</b> считается ли разрешение показываться в клубной группе разрешением показываться на сайте, или это отдельное «да». Моё предложение — отдельное: группа и открытый интернет для человека не одно и то же.</li>
+        <li><b>Число спортсменов честное только потому, что считается по согласившимся — и подпись обязана это говорить.</b> «Ведёт 8» было бы неправдой: учеников у него может быть двенадцать, в Физкульте с ним — восемь. Источник числа должен остаться один, <code>roster.py</code>, иначе сайт и клубная доска разойдутся не числами, а доверием.</li>
+        <li><b>Число на витрине публично ранжирует тренеров по загрузке — и это работает против набора.</b> Тренер с двумя подключёнными рядом с тренером с двенадцатью выглядит ненужным, и у него появляется прямой повод не включать <code>club_showcase_at</code>. Витрина выталкивает ровно ту часть предложения, которой должна наполняться. <b>Предлагаю</b> на витрине число не печатать вовсе, а оставить его на развороте, где рядом стоят программы и «берёт новых».</li>
+        <li><b>Отзывов нет не потому, что мы их спрятали.</b> На 02.12.2026 в продукте нет ни одного места, где спортсмен оценивал бы тренера, — собирать звёзды не из чего.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker"><span class="knum">04</span> Что спросить у тренера</div>
+    <h2>Семь вопросов, <span class="red">а не форма</span></h2>
+    <p class="sub">Форму на десять полей тренер не заполнит — он пришёл вести учеников, а не писать анкету. Поэтому вопросы идут поштучно, каждый вставляется в карточку сразу, и тяжёлый из них ровно один.</p>
+
+    <div class="note" style="margin-top:30px">
+      <h3>Порядок и формулировки</h3>
+      <ul>
+        <li><b>1. Виды спорта</b> — кнопками, множественный выбор: бег · вело · плавание · триатлон · станок. Первым, потому что без него карточка не ищется и не фильтруется.</li>
+        <li><b>2. Берёшь ли сейчас</b> — одна кнопка-переключатель, меняется в два касания. Самый дешёвый вопрос и второй по важности: он экономит заявки обеим сторонам.</li>
+        <li><b>3. Кого берёшь</b> — до четырёх меток, свободный ввод с подсказками. По этой строке читатель узнаёт себя: «первый марафон», «возвращение после паузы».</li>
+        <li><b>4. Формат</b> — онлайн / очно / и то и другое, плюс город, если очно.</li>
+        <li><b>5. Вилка цены</b> — одно число, «от». Не оплата и не договор: ориентир, без которого кнопка «связаться» превращается в вопрос «сколько?».</li>
+        <li><b>6. Программы</b> — до трёх, у каждой название, одна строка «что входит и как часто» и цена. <b>Это единственный тяжёлый вопрос</b>: до шести полей свободного текста. Предлагаю спрашивать его последним и разрешать отложить — карточка без программ уже живая, карточка без видов спорта — нет.</li>
+        <li><b>7. О себе</b> — уже существующее поле, ≤&nbsp;280 знаков, одним сообщением.</li>
+      </ul>
+    </div>
+
+    <div class="note">
+      <h3>Чего в макете нет и почему</h3>
+      <ul>
+        <li><b>Оплаты.</b> По заказу разработку платежей не планируем: карточка не принимает деньги и не ведёт к оплате. Вилка цены при этом в макете есть — это подпись, а не платёж, и снимать её заодно с платежами значило бы убрать главный фильтр выбора.</li>
+        <li><b>Рассылки карточки.</b> По заказу — не планируем. Карточка живёт на сайте, её не отправляют спортсменам сообщением.</li>
+        <li><b>Фотографии.</b> Отдельное решение: хранение, модерация, удаление по требованию. Макет работает без фото и не разваливается, если его потом добавят.</li>
+        <li><b>Отзывов и оценок.</b> Их не из чего собрать (§03). Нарисовать звёзды было бы обещанием того, чего нет.</li>
+        <li><b>Фамилий.</b> «Антон К.» — осторожность по умолчанию, а не решение.</li>
+      </ul>
+    </div>
+
+    <div class="note warn">
+      <h3>Риски, которые я называю сам</h3>
+      <ul>
+        <li><b>Три сигнала доверия выключены одновременно:</b> нет фамилии, нет фото, нет отзывов. Каждое исключение по отдельности обосновано — сумма даёт анонима, про которого известно только то, что он сам о себе написал. Человек выбирает, кому отдать деньги и своё тело. <b>Предлагаю</b> вернуть хотя бы одно: фамилию целиком по желанию тренера — это ноль инфраструктуры против фото и отзывов.</li>
+        <li><b>Строку «кого беру» в проде пишет тренер, а не копирайтер.</b> В макете она написана нами и поэтому хороша. Без примеров и без запрета на «индивидуальный подход» витрина заполнится одинаковыми строками, и различать карточки будет нечем. <b>Предлагаю</b> давать в вопросе три готовых примера и подсказку «напиши, кого НЕ берёшь тоже».</li>
+        <li><b>На телефоне «три в ряд» становятся стопкой</b>, и сравнение превращается в прокрутку. Фильтр сверху — не украшение, а единственное, что чинит это на телефоне.</li>
+        <li><b>На двадцати карточках страница рассыпается</b> без поиска и без сортировки. Макет нарисован на трёх; масштаб — отдельный вопрос, и ответ на него не «добавим прокрутку».</li>
+        <li><b>Тренеру на странице пока не обещано ничего.</b> Сколько людей увидит карточку, откуда придут заявки, можно ли закрыть набор — ответа нет ни на один. «Берёшь ли сейчас» закрывает третий. Первые два — решение, которого у меня нет, и выдумывать его в макете я не стал.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker"><span class="knum">05</span> Решения, которых у меня нет</div>
+    <h2>Три вопроса <span class="red">наружу</span></h2>
+    <p class="sub">Это не оговорки к макету, а места, где дизайн упирается в чужое решение. Каждый адресован и у каждого есть моё предложение — чтобы ответом было «да/нет», а не «подумаем».</p>
+
+    <div class="note">
+      <ul>
+        <li><b>1. Слово «тренер» на сайте занято дважды.</b> Позиционирование продукта — «личный тренер, который следит за тобой каждый день». Витрина живых специалистов ставит рядом второго тренера, и читатель перестаёт понимать, кого ему продают. <b>Предлагаю</b> развести слова прямо в вёрстке: на карточке — «тренер», про продукт на этой странице — «Физкульт», без слова «тренер» вовсе. <i>Решение Eldar, до него карточка не публикуется.</i></li>
+        <li><b>2. Согласие на клубную доску ≠ согласие на сайт?</b> Моё предложение — отдельное «да» (§03). <i>Держатель зоны.</i></li>
+        <li><b>3. Вилка цены на карточке — да или нет.</b> Моё предложение — да, строкой «от», без оплаты. <i>Решение Eldar.</i></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Макет маркетинга · заказ от 02.12.2026 · разбор — fizkult-v2#6332 · страница закрыта от индексации
+  </div>
+</footer>
+
+</body>
+</html>
