@@ -83,6 +83,8 @@ for (const [prefix, lang, zeroShare, noResult] of [
   response = await handleLeaguePage(context(base));
   body = await response.text();
   assert.equal(response.status, 200);
+  assert.match(body, lang === "ru" ? /числу активных спортсменов.*?числом зачётных тренировок/ :
+    /number of active athletes.*?more qualifying workouts/);
   assert.deepEqual(resultCells(body, base + "city/moscow/"), ["—", "—", "1"]);
   assert.deepEqual(resultCells(body, base + "club/neva/"), ["—", "—", "—", "—"]);
   assert.deepEqual(resultCells(body, base + "club/new-club/"), ["—", "—", "—", "—"]);
