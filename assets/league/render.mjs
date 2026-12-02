@@ -15,6 +15,7 @@ export const leagueText = {
     rank: "Место", active: "Активные", eligible: "В зачёте", percent: "Доля активных", clubCount: "Клубы",
     current: "Текущий раунд", previous: "Прошлый раунд", open: "Текущий зачёт", closed: "Итог раунда",
     empty: "Данных для публикации за этот период пока нет.",
+    noPublishedResult: "В этом раунде пока нет опубликованного результата.",
     emptyFiltered: "В этом городе пока нет опубликованных результатов в выбранном разделе.",
     noPeriod: "Период ещё формируется.",
     loading: "Загружаем результаты…", unavailable: "Результаты сейчас недоступны. Попробуйте обновить страницу.",
@@ -38,6 +39,7 @@ export const leagueText = {
     rank: "Rank", active: "Active", eligible: "Eligible", percent: "Active share", clubCount: "Clubs",
     current: "Current round", previous: "Previous round", open: "Standings in progress", closed: "Round results",
     empty: "There are no published results for this period yet.",
+    noPublishedResult: "There is no published result for this round yet.",
     emptyFiltered: "There are no published results for this city in the selected section yet.",
     noPeriod: "This period is still being set up.",
     loading: "Loading results…", unavailable: "Results are unavailable right now. Try refreshing the page.",
@@ -325,7 +327,9 @@ export function entityMetadata(data, page) {
   return {
     found: true,
     title: item.name ?? label,
-    description: `${label} · ${words.active} · ${number(item.active, page.lang)}. ${words.leadership}`,
+    description: integer(item.active)
+      ? `${label} · ${words.active} · ${number(item.active, page.lang)}. ${words.leadership}`
+      : words.noPublishedResult,
   };
 }
 
@@ -335,7 +339,9 @@ function stats(item, page) {
   const fields = [["rank", words.rank], ["active", personal ? words.weeksActive : words.active],
     ["eligible", personal ? words.weeksTotal : words.eligible],
     ["percent", words.percent], ["clubs", words.clubCount]];
-  return `<dl class="stats">${fields.filter(([field]) => typeof item[field] === "number")
+  const visible = fields.filter(([field]) => typeof item[field] === "number");
+  if (!visible.length) return "";
+  return `<dl class="stats">${visible
     .map(([field, label]) => `<div><dt>${label}</dt><dd>${field === "percent" ?
       percent(item[field], page.lang) : number(item[field], page.lang)}</dd></div>`).join("")}</dl>`;
 }
@@ -391,7 +397,7 @@ export function renderEntity(data, page) {
     <h1>${escapeHTML(story?.subject || meta.title)}</h1>
     ${related ? `<p class="intro">${related}</p>` : ""}
     <p class="period-note">${escapeHTML(roundText(data.round, page.lang))}</p>
-    <p class="intro">${words.leadership}</p>
+    <p class="intro">${integer(item.active) ? words.leadership : words.noPublishedResult}</p>
     ${stats(item, page)}
     ${!standalone ? periodLinks(page, words) : ""}
     <div class="actions">${club ? action(words.join, joinUrl(club, page.entity === "story")) : action(city ? words.createHere : words.create, createUrl(city?.slug))}</div>

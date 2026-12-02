@@ -9,14 +9,15 @@ const sample = {
   round: { starts_at: "2026-11-23", ends_at: "2026-11-30", status: "current", ignored: hiddenMarker },
   cities: [
     { slug: "kazan", name: "Казань", active: 8, clubs: 1, rank: 1 },
-    { slug: "moscow", name: "Москва", active: 1, clubs: 1, rank: 2 },
+    { slug: "moscow", name: "Москва", active: null, clubs: 1, rank: null },
   ],
   clubs: [
     { slug: "alga", name: "ALGA < & Team", city_slug: "kazan", active: 8, eligible: 12, percent: 66.7, rank: 1, join_url: null, owner_id: hiddenMarker },
-    { slug: "neva", name: "Neva", city_slug: "moscow", active: 1, eligible: 1, percent: 100, rank: 1, join_url: "javascript:alert(1)" },
-    { slug: "new-club", name: "New Club", city_slug: "kazan", active: 0, eligible: 0, percent: 0, rank: null, join_url: null },
+    { slug: "neva", name: "Neva", city_slug: "moscow", active: null, eligible: null, percent: null, rank: null, join_url: "javascript:alert(1)" },
+    { slug: "new-club", name: "New Club", city_slug: "kazan", active: null, eligible: null, percent: null, rank: null, join_url: null },
+    { slug: "quiet-club", name: "Quiet Club", city_slug: "kazan", active: 0, eligible: 3, percent: 0, rank: null, join_url: null },
   ],
-  trainers: [{ slug: "trainer-one", name: "Vera", club_slug: "neva", active: 1, eligible: 1, rank: 1 }],
+  trainers: [{ slug: "trainer-one", name: "Vera", club_slug: "neva", active: null, eligible: null, rank: null }],
   stories: [
     { slug: "alga--2026-11-23", kind: "club_activity", club_slug: "alga", city_slug: "kazan", active: 8, eligible: 12 },
     { slug: "athlete-share-demo", kind: "athlete_activity", club_slug: "alga", city_slug: "kazan", active: 3, eligible: 4, private_values: hiddenMarker },
@@ -67,20 +68,46 @@ assert.match(body, /hreflang="ru" href="https:\/\/fizkult.ai\/clubs\/club\/alga\
 assert.match(body, /https:\/\/t.me\/fizkult_ai_bot\?start=league_join_alga/);
 assert.equal(calls.at(-1).searchParams.get("period"), "previous");
 
-for (const [prefix, zeroShare, methodology] of [
-  ["", /0\s+%/, /При нулевом результате место не присваивается/],
-  ["/en", /0%/, /A result of zero has no rank/],
+function resultCells(html, path) {
+  const row = [...html.matchAll(/<tr>(.*?)<\/tr>/gs)].find((match) => match[1].includes(path));
+  assert.ok(row, path);
+  assert.doesNotMatch(row[1], /rank-first/);
+  return [...row[1].matchAll(/<td[^>]*>(.*?)<\/td>/gs)].map((match) => match[1]);
+}
+
+for (const [prefix, lang, zeroShare, noResult] of [
+  ["", "ru", /^0\s+%$/, "В этом раунде пока нет опубликованного результата."],
+  ["/en", "en", /^0%$/, "There is no published result for this round yet."],
 ]) {
-  response = await handleLeaguePage(context(prefix + "/clubs/"));
+  const base = prefix + "/clubs/";
+  response = await handleLeaguePage(context(base));
   body = await response.text();
   assert.equal(response.status, 200);
-  assert.match(body, methodology);
-  assert.match(body, /<td class="num rank-first">1<\/td><th scope="row">[^<]*<a[^>]*>Neva<\/a>/);
-  assert.match(body, /<td class="num rank-first">1<\/td><th scope="row">[^<]*<a[^>]*>Vera<\/a>/);
-  const emptyRow = body.match(/<tr><td class="num">—<\/td><th scope="row">[^<]*<a[^>]*>New Club<\/a>.*?<\/tr>/)?.[0];
-  assert.ok(emptyRow);
-  assert.match(emptyRow, /<td class="num">0<\/td><td class="num">0<\/td>/);
-  assert.match(emptyRow, zeroShare);
+  assert.deepEqual(resultCells(body, base + "city/moscow/"), ["—", "—", "1"]);
+  assert.deepEqual(resultCells(body, base + "club/neva/"), ["—", "—", "—", "—"]);
+  assert.deepEqual(resultCells(body, base + "club/new-club/"), ["—", "—", "—", "—"]);
+  assert.deepEqual(resultCells(body, base + "trainer/trainer-one/"), ["—", "—", "—"]);
+  const quiet = resultCells(body, base + "club/quiet-club/");
+  assert.deepEqual(quiet.slice(0, 3), ["—", "0", "3"]);
+  assert.match(quiet[3], zeroShare);
+
+  const feed = await handleLeagueAPI(context("/api/public/club-league/v1?lang=" + lang));
+  const results = await feed.json();
+  const neva = results.clubs.find(({ slug }) => slug === "neva");
+  assert.deepEqual([neva.active, neva.eligible, neva.percent, neva.rank], [null, null, null, null]);
+
+  for (const path of ["club/neva/", "trainer/trainer-one/", "city/moscow/"]) {
+    response = await handleLeaguePage(context(base + path));
+    body = await response.text();
+    assert.equal(response.status, 200);
+    assert.ok(body.includes(`<meta property="og:description" content="${noResult}">`));
+    assert.ok(body.includes(`<p class="intro">${noResult}</p>`));
+    assert.doesNotMatch(body, /<dl class="stats"><\/dl>|<dt>(Активные|Active|Доля активных|Active share|Место|Rank)<\/dt>/);
+  }
+  response = await handleLeaguePage(context(base + "club/quiet-club/"));
+  body = await response.text();
+  assert.match(body, /og:description"[^>]+(?:Активные|Active) · 0\./);
+  assert.match(body, /<dl class="stats">/);
 }
 
 response = await handleLeaguePage(context("/clubs/story/alga--2026-11-23/?period=previous"));
