@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Garmin Running Tolerance: where Sunday’s load goes when the week resets</title>
-<meta name="description" content="How Garmin estimates impact miles, why acute impact load fades and what happens when the training week starts over.">
+<title>Garmin's running tolerance miles are force, not distance</title>
+<meta name="description" content="What running tolerance actually counts: a neural network estimates ground reaction force and reports it as mileage. Checked against eight manuals, the technology page and two lab studies.">
 <link rel="canonical" href="https://fizkult.ai/en/garmin/running-tolerance">
 <link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/running-tolerance">
 <link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/running-tolerance">
@@ -13,17 +13,17 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Fizkult">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Garmin Running Tolerance: where Sunday’s load goes when the week resets">
-<meta property="og:description" content="How Garmin estimates impact miles, why acute impact load fades and what happens when the training week starts over.">
+<meta property="og:title" content="Garmin's running tolerance miles are force, not distance">
+<meta property="og:description" content="What running tolerance actually counts: a neural network estimates ground reaction force and reports it as mileage. Checked against eight manuals, the technology page and two lab studies.">
 <meta property="og:url" content="https://fizkult.ai/en/garmin/running-tolerance">
-<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Fizkult — a personal coach in Telegram">
+<meta property="og:image:alt" content="Fizkult — a personal coach on Telegram">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Garmin Running Tolerance: where Sunday’s load goes when the week resets">
-<meta name="twitter:description" content="How Garmin estimates impact miles, why acute impact load fades and what happens when the training week starts over.">
-<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
+<meta name="twitter:title" content="Garmin's running tolerance miles are force, not distance">
+<meta name="twitter:description" content="What running tolerance actually counts: a neural network estimates ground reaction force and reports it as mileage. Checked against eight manuals, the technology page and two lab studies.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -85,13 +85,13 @@
   "@graph": [
     {
       "@type": "Article",
-      "headline": "Garmin Running Tolerance: where Sunday’s load goes when the week resets",
-      "description": "How Garmin estimates impact miles, why acute impact load fades and what happens when the training week starts over.",
+      "headline": "Garmin's running tolerance miles are force, not distance",
+      "description": "What running tolerance actually counts: a neural network estimates ground reaction force and reports it as mileage. Checked against eight manuals, the technology page and two lab studies.",
       "inLanguage": "en",
       "datePublished": "2026-11-28",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-02",
       "mainEntityOfPage": "https://fizkult.ai/en/garmin/running-tolerance",
-      "image": "https://fizkult.ai/assets/og/og-share-en-v2.png",
+      "image": "https://fizkult.ai/assets/og/og-share-v2.png",
       "author": {
         "@type": "Organization",
         "name": "Fizkult",
@@ -103,17 +103,18 @@
         "url": "https://fizkult.ai/"
       },
       "about": [
-        "Running Tolerance",
+        "Running tolerance",
         "Garmin"
       ],
       "citation": [
         "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-C83A37F8-1ECE-4FDD-A852-03764F1ECCFF.html",
-        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-C83A37F8-1ECE-4FDD-A852-03764F1ECCFF.html",
         "https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-C83A37F8-1ECE-4FDD-A852-03764F1ECCFF.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-C144B465-A0C8-4FE9-AFE6-41A3FE3F1D9A/EN-US/GUID-C83A37F8-1ECE-4FDD-A852-03764F1ECCFF.html",
         "https://www.garmin.com/en-GB/garmin-technology/running-science/physiological-measurements/running-tolerance/",
-        "https://support.garmin.com/id-ID/?faq=3mwCGGAK8hAoAfYtirhr67",
         "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-AEDB0872-C5A1-4378-86D5-2239734B59E8.html",
-        "https://www.garmin.com/en-IE/garmin-technology/running-science/physiological-measurements/training-status/"
+        "https://doi.org/10.1371/journal.pone.0210000",
+        "https://doi.org/10.1016/j.jbiomech.2004.04.023",
+        "https://www8.garmin.com/manuals/webhelp/GUID-91BDFC0A-876D-451A-AF8E-8DD63A4D6B85/EN-US/GUID-C83A37F8-1ECE-4FDD-A852-03764F1ECCFF.html"
       ]
     },
     {
@@ -128,13 +129,13 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Garmin metric explainers",
+          "name": "Garmin metrics explained",
           "item": "https://fizkult.ai/en/garmin/"
         },
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Running Tolerance",
+          "name": "Running tolerance",
           "item": "https://fizkult.ai/en/garmin/running-tolerance"
         }
       ]
@@ -144,34 +145,42 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Why do five miles register as eight impact miles?",
+          "name": "Why did five miles turn into eight?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Five miles is the distance you covered. Eight impact miles means Garmin estimated the mechanical load to be equivalent to eight miles of easy, level running. Garmin uses that example for a hard, hilly run. Your result can differ."
+            "text": "Five is distance. Eight is an estimate of mechanical load expressed as the equivalent of eight easy miles on even ground. The 5 to 8 figure is the manual's own example for hard hilly running; your own run will produce its own number."
           }
         },
         {
           "@type": "Question",
-          "name": "Does acute impact load reset when the new training week starts?",
+          "name": "Why is my tolerance lower after a break?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The weekly sum starts a new period. Garmin says each run’s contribution to acute impact load gradually fades with time, so a recent run can still count in the acute view after the week changes."
+            "text": "Garmin's technology page says decreases in running volume will eventually result in lower tolerance. The word “eventually” is doing real work there: Garmin makes no claim about a single easy week inside a plan. Tolerance is adjusted at the beginning of each training week from recent and long-term running history, and how fast it falls after a long layoff is not published."
           }
         },
         {
           "@type": "Question",
-          "name": "Does a walking break count during a run?",
+          "name": "Why does my weekly total not match my acute load?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Garmin describes detected walk intervals within a run as contributing half the impact of baseline endurance running. Check the impact chart in the saved run. The statement does not establish how an activity recorded separately as a walk is handled."
+            "text": "They are two different sums. The manual calls weekly impact load an unweighted sum; acute impact load is a weighted one. Garmin warns directly that weekly cumulative loads may vary slightly from your current acute load."
           }
         },
         {
           "@type": "Question",
-          "name": "Can I subtract my weekly sum from tolerance to plan tomorrow’s distance?",
+          "name": "Is acute load the same as acute impact load?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Check which number you are reading. The weekly sum follows your calendar, while Garmin describes tolerance in relation to acute impact load. The difference is not a personalized distance prescription."
+            "text": "No, although both are described as a weighted sum. Acute load under training status sums excess post-exercise oxygen consumption over the last several days. Acute impact load sums estimated mechanical impact from recent runs. A bike ride lands in the first and never in the second."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where do I find the cautionary state on the watch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That name appears in none of the manuals we read. It exists only on Garmin's technology page, where it describes acute impact load exceeding tolerance. Whether and how the watch marks that situation is described by none of the sources, so comparing the two numbers is left to your eyes."
           }
         }
       ]
@@ -203,70 +212,204 @@
     </div>
   </div>
 
-  <h1>Garmin Running Tolerance: where Sunday’s load goes when the week resets</h1>
+  <h1>Garmin's running tolerance miles are force, not distance</h1>
 
-  <p class="lead">Imagine two runs. On Sunday your watch showed eight impact miles. After an easy Monday run, the weekly field read just 2.5. The acute figure could still include part of Sunday’s run. <b>The three numbers in Running Tolerance follow different rules.</b> Here is how Garmin re-expresses a run’s distance, why the weekly total starts over and where to look for the load that carries forward.</p>
+  <p class="lead">Run five hilly miles and the watch may log eight. That is not a rounding error or a reward for effort: the number in the running tolerance glance is not distance covered, it is an estimate of the force the ground returns through every stride, converted back into miles. <b>A neural network produces that estimate, and the largest figure Garmin names out loud belongs to fast downhill running. That is exactly where a lab measurement says force under the foot stops working as a proxy for bone load — and it stops working in both directions.</b> Meanwhile the ceiling it gets compared against only moves once a week, and a sustained drop in running volume pushes it down. <a href="#source-1">[1]</a> <a href="#source-4">[4]</a></p>
 
-  <a class="dl" href="/en/garmin/running-tolerance.pdf">Download as PDF <span>· 5 pages</span></a>
+  <a class="dl" href="/en/garmin/running-tolerance.pdf">Download the explainer as PDF <span>· 14 pages</span></a>
 
-  <h2>What Garmin publishes</h2>
-  <p>The watch glance is called <b>Running Tolerance</b>. The Russian Forerunner 970 manual calls it “<span lang="ru">Беговая толерантность</span>” and translates Impact Load as “<span lang="ru">динамическая нагрузка</span>”. The English Forerunner 970 v7 and fēnix 8 v10 manuals give the same definitions and examples. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a></p><blockquote><p>Impact load (mile or kilometer)</p><cite>Garmin Forerunner 970 owner’s manual, EN-US, v7, November 2026. <a href="#source-1">[1]</a></cite></blockquote><p>Garmin uses easy running on level ground as its reference. The watch expresses the estimated mechanical load of your run as the distance that would produce the same load at that reference. In Garmin’s examples, five hard, hilly miles could give eight impact miles, and three slow, easy miles might give 2.5. Your own figures depend on the details of the run. <a href="#source-1">[1]</a><a href="#source-3">[3]</a></p>
+  <h2>Three things on the glance, four quantities in play</h2>
+  <p>Open the glance and count what is actually on it. There is more than one number, and they are not computed the same way. The manual lists the contents in a single sentence, and that list is closed — it describes the glance, not the metric as a whole.</p>
+  <blockquote><p>The running tolerance glance on your watch displays your acute impact load for today, a mileage estimate for the current training week, and a chart of your running tolerance and impact load trends over several weeks.</p><cite>Forerunner 970 Owner's Manual, EN-US, bundle v7, November 2026, topic revision 1. <a href="#source-1">[1]</a></cite></blockquote>
+  <p>Count them off that sentence: the glance carries <b>three things</b> — today's acute impact load, a mileage estimate for the current training week, and a chart on which two lines run, tolerance and impact load. The fourth quantity, the load of one particular run, is not on the glance at all: the manual describes it separately, and you read it in the activity record. Four distinct quantities, then, across two screens, each with its own clock and its own arithmetic. Read them as one number seen from four angles and the display starts contradicting itself.</p>
+  <p class="tcap">The four running tolerance quantities and how each one moves. From the Forerunner 970 and fēnix 8 manuals. <a href="#source-1">[1]</a> <a href="#source-2">[2]</a></p>
+  <div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">How it adds up</th><th scope="col">When it changes</th></tr></thead><tbody>
+  <tr><th scope="row">Impact load of a run</th><td>Estimated mechanical load of the strides in one recording</td><td>Belongs to one run; lives in that activity's record</td></tr>
+  <tr><th scope="row">Acute impact load</th><td>A weighted sum of recent runs</td><td>A new run enters in full; older runs fade gradually</td></tr>
+  <tr><th scope="row">Weekly impact load</th><td>An unweighted sum of the runs in the chosen week</td><td>Fills all week; the week is set in Garmin Connect</td></tr>
+  <tr><th scope="row">Tolerance</th><td>Maximum acute load based on running history</td><td>Adjusted at the beginning of each training week</td></tr>
+  </tbody></table></div>
 
-  <h2>Why a downhill stretch and a walking break contribute differently</h2>
-  <p>As you put your foot down, the ground pushes back. Garmin trained a model to estimate that ground reaction force. The watch uses speed, intensity, weight, gradient and running dynamics such as cadence and ground contact time. It accumulates estimated mechanical load step by step and expresses the result as equivalent easy mileage. That is how a fast downhill stretch can leave a pronounced mark on the impact chart even if the average pace and heart rate look familiar. <a href="#source-4">[4]</a><a href="#source-5">[5]</a></p><p>Garmin says detected walking segments <b>within a run recording</b> contribute half the impact of baseline endurance running. If you hike part of a steep trail run, that stretch can still contribute to the run’s total. The published comparison applies to a walking segment detected inside the run. It does not establish the treatment of a separately recorded walk. <a href="#source-1">[1]</a><a href="#source-4">[4]</a></p><p class="note">The saved activity plots actual distance alongside estimated impact load. Find a place where the lines separate and line that stretch up with the elevation or pace chart. The chart gives you a place to investigate. It does not tell you the load on any particular tendon. <a href="#source-1">[1]</a><a href="#source-4">[4]</a></p>
+  <h2>The miles are force, not distance</h2>
+  <p>The single most important fact about this metric is not in the manual at all. The manual explains what to do with the number. Garmin's technology page explains where it comes from.</p>
+  <blockquote><p>Factors are interpreted in real time by using a neural network specifically trained to estimate ground reaction forces, which is the force exerted by the ground on your body in response to your foot striking the ground. That impact load is then shared as equivalent mileage.</p><cite>Garmin Technology, Running Tolerance, Impact load and how it is calculated. <a href="#source-4">[4]</a></cite></blockquote>
+  <p>Read that chain slowly. The watch does not measure force — there is no plate under your foot and no instrumented insole. It estimates force with a neural network from indirect signals: speed, weight, slope, stride parameters. It sums that estimate over the run and <b>converts it back into miles</b>, because miles are the unit runners think in.</p>
+  <p>Every oddity on the screen follows from this. The figure is in miles but does not track distance. A week of easy flat mileage adds little; one fast descent adds a lot. And comparing your number with someone else's is doubly meaningless, since the equivalent mile is anchored to your own baseline easy running.</p>
 
-  <h2>Three figures follow two clocks</h2>
-  <p class="tcap">Running Tolerance fields in the Forerunner 970 and fēnix 8 manuals. <a href="#source-1">[1]</a><a href="#source-3">[3]</a><a href="#source-4">[4]</a></p><div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">How it changes</th><th scope="col">Where to look</th></tr></thead><tbody><tr><th scope="row">Run impact load</th><td>The watch accumulates the mechanical contribution of steps in one recording</td><td>Saved run, alongside actual distance</td></tr><tr><th scope="row">Acute impact load</th><td>New runs count in full. The contribution of earlier recorded runs gradually fades</td><td>Today’s glance</td></tr><tr><th scope="row">Weekly impact load</th><td>An unweighted sum of runs that fall in the selected week</td><td>Current week and weekly history</td></tr><tr><th scope="row">Tolerance</th><td>Garmin adjusts a reference based on running history at the start of each training week</td><td>Alongside weekly history and acute load</td></tr></tbody></table></div><p>Time off has a different effect on those fields. Two days without running leave the weekly sum as it was while that week is still open. The runs in the acute view gradually count for less. At the start of the next week, the weekly field covers a fresh period and the tolerance reference can change. The manuals describe decay over time for acute load. They do not give a rule for resetting it at the calendar boundary. <a href="#source-1">[1]</a><a href="#source-3">[3]</a><a href="#source-4">[4]</a></p>
+  <h2>Five miles count as eight</h2>
+  <p>The manual gives two worked numbers, and they are more useful than any description because they fix the scale of the conversion.</p>
+  <blockquote><p>Your impact mile (equivalent) is the amount of mechanical load on the body generated by running 1 mile on even ground, at an easy pace (baseline). <…> For example, if you run 5 hard miles with hills, your impact load could be 8, meaning that the actual strain was equivalent to running 8 baseline miles. Similarly, if you run 3 slow and easy miles, it could have an impact load of 2.5.</p><cite>Forerunner 970 Owner's Manual, EN-US, bundle v7. The same text appears in the fēnix 8, fēnix 9, fēnix E, tactix 8, quatix 8 and Venu X1 manuals. <a href="#source-1">[1]</a> <a href="#source-2">[2]</a> <a href="#source-3">[3]</a></cite></blockquote>
+  <p>Five hard hilly miles count as eight. Three easy ones count as two and a half. Between those two examples the multiplier runs from 0.83 to 1.6 — close to double. Garmin presents them as examples rather than coefficients: every recording gets its own.</p>
+  <p>One detail near the end of the same manual section matters more than it looks. Walking segments recognised <b>inside a running recording</b> produce half the impact of normal running. That sentence is about walking within a run. It says nothing about a walk you record as its own activity. <a href="#source-1">[1]</a></p>
 
-  <h2>Sunday and Monday on one chart</h2>
-  <p>Take the two runs from Garmin’s examples and put them on the calendar. You run five hard miles in the hills on Sunday, worth eight impact miles. On Monday you run three easy miles for 2.5 impact miles. The table below shows our arithmetic from the published rules, using hypothetical entries. <a href="#source-1">[1]</a><a href="#source-3">[3]</a></p><p class="tcap">Identical runs with two different training-week boundaries. Our example. <a href="#source-1">[1]</a><a href="#source-3">[3]</a></p><div class="scroll"><table><thead><tr><th scope="col">Start of week</th><th scope="col">Actual mileage in the current week after Monday</th><th scope="col">Current weekly impact load</th></tr></thead><tbody><tr><th scope="row">Monday</th><td>3 miles</td><td>2.5 impact miles</td></tr><tr><th scope="row">Sunday</th><td>8 miles</td><td>10.5 impact miles</td></tr></tbody></table></div><p>You covered eight actual miles in both cases. When the week starts on Monday, Sunday falls in the previous week. Monday’s acute load includes the new 2.5 and whatever contribution remains from Sunday’s eight. The references do not give the hourly or daily weights, so we cannot calculate that residual from the two run totals. <a href="#source-1">[1]</a><a href="#source-4">[4]</a></p><p>The same distinction helps with planned days off. If both runs fit in one week and their individual impact values stay the same, moving the second from Monday to Wednesday leaves the final weekly sum at 10.5. Just before the second run, the longer gap gives the first more time to fade in the acute view. The spacing of the runs explains something that the weekly sum alone cannot show. <a href="#source-1">[1]</a><a href="#source-3">[3]</a><a href="#source-4">[4]</a></p>
+  <h2>What the model takes in</h2>
+  <p>The list of inputs exists only on the technology page. The manual compresses it to "running intensity, whether you're running uphill or downhill, and running dynamics data". The full wording is more specific.</p>
+  <blockquote><p>Key inputs such as weight, speed and intensity combine with running dynamics that include cadence, ground contact time and more to reveal the relationship between how you are running and how it affects you. Uphill and downhill efforts receive special consideration according to the steepness of the climb or descent.</p><cite>Garmin Technology, Running Tolerance. <a href="#source-4">[4]</a></cite></blockquote>
+  <p>Two things follow. First, <b>running dynamics are named among the inputs</b> — cadence and ground contact time. Those are not universal fields: whether each one is recorded depends on the watch model and on whether an accessory is paired. What the model substitutes when a field is missing is not documented, which is one more reason your number and someone else's are not comparable until you both know those fields are being written.</p>
+  <p>Second, "and more" honestly leaves the list open. We know four inputs for certain — weight, speed, intensity, stride data — and we know slope is handled separately by steepness. The complete list is not published, and you cannot reconstruct it from the screen.</p>
 
-  <h2>Acute training load answers a separate question</h2>
-  <p>The Forerunner 970 also shows <a href="/en/garmin/training-load">Acute Load</a> in its training load features. Garmin ties that score to EPOC, an estimate of excess oxygen consumption after exercise. Compatible watches derive exercise load from recorded activities with heart rate. Running Tolerance instead accumulates estimates of mechanical impact from recent runs. Use the training load view to look at the contribution of a bike session, and open the run’s impact chart to see what its downhills may have added. <a href="#source-1">[1]</a><a href="#source-4">[4]</a><a href="#source-6">[6]</a><a href="#source-7">[7]</a></p><p>The two measures can feed into the same decision. Garmin says accumulated impact can extend its <a href="/en/garmin/recovery-time">recovery time</a> recommendation after, for example, an unusually long run or more downhill running than usual. The references do not give a formula for turning impact miles into hours of recovery. <a href="#source-4">[4]</a></p>
+  <h2>Garmin's biggest stated figure belongs to fast downhill</h2>
+  <p>One sentence on the technology page carries a hard number, and it is the strongest figure in the whole document.</p>
+  <blockquote><p>Hard, fast running produces higher ground reaction forces and puts more wear and tear on your body than easy jogging. Walking segments detected during a run produce only half the impact of basic endurance running, while the impact of a speedy downhill effort might be as much as three times harder than an easy run on level ground.</p><cite>Garmin Technology, Running Tolerance. <a href="#source-4">[4]</a></cite></blockquote>
+  <p>Read that sentence precisely, because it is easy to assemble a number out of it that is not there. Walking inside a run counts half — <b>of basic endurance running</b>. A fast descent "might be as much as three times harder" — <b>than an easy run on level ground</b>. Those are two different baselines, and neither figure is a coefficient: "as much as" marks the top of an example. Dividing one by the other and announcing a sixfold spread is arithmetic across two bases using an upper bound.</p>
+  <p>What does follow without strain: segments within a single run count very differently, so average pace and average heart rate tell you little about that run. The work happened in the parts that averages dissolve.</p>
+  <p>And here is where it gets interesting. Garmin's largest stated figure sits on downhill because downhill running produces higher ground reaction force. That part is true and measured. The open question is a different one: <b>does higher ground reaction force mean higher load on the bone</b>. That has been tested in a lab, and the answer is not the one you would expect.</p>
 
-  <h2>How to check the figures on your own watch</h2>
-  <ol><li><b>Pick runs you already recorded.</b> Find an easy flat run and a hillier one of roughly the same distance. In each activity, write down both actual distance and impact load. That gives you a comparison between two real sessions. Terrain, pace and running form may all have contributed to the difference. <a href="#source-1">[1]</a><a href="#source-4">[4]</a></li><li><b>Check your training-week boundary in Garmin Connect.</b> Find older activities on either side of it and see which entries count toward the current week. You do not need to run again to make that check. <a href="#source-1">[1]</a><a href="#source-3">[3]</a></li><li><b>Use a rest day you already planned.</b> Note the weekly and acute numbers before and after the break. With no new run or week boundary, the weekly sum should be unchanged. The acute figure may show the fade, depending on what the display rounds to. <a href="#source-1">[1]</a><a href="#source-4">[4]</a></li><li><b>Look at how the load built up.</b> If several hard sessions came close together, look at the gaps between them and how your legs feel before you plan the next outing. Consider where an ordinary easy run or a day without running fits. <a href="#source-4">[4]</a></li></ol>
+  <h2>What was measured independently</h2>
+  <p>In 2019 a Vanderbilt University group published a study of exactly this assumption. Ten healthy participants, 30 running conditions each, speeds from 2.6 to 4.0 m/s, slopes from −9° to +9°. Running took place on a force-instrumented Bertec treadmill with Vicon motion capture, 20 seconds recorded per condition. Tibial compression force was computed from the kinematics. One detail of the protocol matters later: the broad sweep of slopes was run <b>only at the slower speeds, 2.6–3.0 m/s</b>; the fastest conditions, 3.4–4.0 m/s, were performed on level ground alone so that every participant could complete them. The "speedy downhill effort" Garmin describes was therefore never measured here.</p>
+  <blockquote><p>On average, increases in GRF metrics were not strongly correlated with increases in tibial load metrics. For instance, correlating GRF impact peak and loading rate with peak tibial load resulted in r = -0.29±0.37 and r = -0.20±0.35 (inter-subject mean and standard deviation), respectively.</p><cite>Matijevich et al., PLOS ONE 2019;14(1):e0210000, Abstract. <a href="#source-6">[6]</a></cite></blockquote>
+  <p>That figure has to be read with its second term attached. The inter-subject mean is negative, but the spread across participants — ±0.37 — is larger than the mean itself. So the relationship is not reliably inverse: for some runners it was weakly positive, for others weakly negative, and for almost none of them strong. The authors' own phrasing beats any paraphrase: not strongly correlated. And this is the general result rather than an outlier. Of the 80 subject-specific coefficients computed, 76 indicated that higher ground reaction force metrics were <b>not</b> strongly correlated with higher tibial forces. Their conclusion sits in the title and is repeated in the text: increases in ground reaction force metrics should not be assumed to indicate increases in tibial bone load or overuse injury risk while running.</p>
 
-  <h2>How it connects to other metrics</h2>
+  <h2>The correlation flips exactly on slopes</h2>
+  <p>A negative average is not yet a verdict — averages across mixed conditions can hide cases where the relationship works fine. The authors found such a case and described it separately.</p>
+  <blockquote><p>When ground slope was held constant at zero degrees (level), then as speed increased all subjects showed a strong positive correlation between Fvgrf,active and Ftibia,max (r = 0.97, inter-subject mean computed in post-hoc analysis). Further, Ftibia,max was also moderately to strongly correlated to Fvgrf,impact (r = 0.90) and VALR (r = 0.90) in all subjects during running on the zero-degree slope.</p><cite>Same paper, Results. <a href="#source-6">[6]</a></cite></blockquote>
+  <p><b>On level ground</b>, with only speed changing, the relationship is excellent: 0.97 for the active peak, 0.90 for the impact peak. A device that measures force under the foot and infers something about the bone works on a flat treadmill. The trouble starts precisely where Garmin's largest stated figure sits — on a slope.</p>
+  <blockquote><p>Fvgrf,impact and VALR were often positively correlated as speed increased on level ground, but typically switched to having a negative correlation across a range of slopes when speed was held constant. Fvgrf,impact and VALR metrics both decreased with increasing ground slope, however Ftibia,max increased due to higher muscle forces.</p><cite>Same paper, Discussion. <a href="#source-6">[6]</a></cite></blockquote>
+  <p>The relationship does not merely weaken; it inverts — and the inversion was measured across the whole sweep from −9° to +9°, not inferred by mirroring one end. As slope increases, the impact peak and the loading rate fall while tibial force rises, because muscles take on the work. Downhill, correspondingly, the impact peak is high and tibial force does not follow it up. The quantity the estimate is built on and the quantity you would want to protect move in opposite directions once the ground tilts.</p>
+
+  <h2>How much a slope actually adds</h2>
+  <p>The size of the slope effect was measured back in 2005. Five men and five women ran at 3 m/s on a force treadmill mounted level and on 3°, 6° and 9° wedges.</p>
+  <p class="tcap">What happens to the components of ground reaction force at 9°, speed held at 3 m/s. <a href="#source-7">[7]</a></p>
+  <div class="scroll"><table><thead><tr><th scope="col">Force component</th><th scope="col">Downhill −9°</th><th scope="col">Uphill +9°</th></tr></thead><tbody>
+  <tr><th scope="row">Normal impact peak</th><td class="num">+54 %</td><td>absent</td></tr>
+  <tr><th scope="row">Normal active peak</th><td>unchanged</td><td>unchanged</td></tr>
+  <tr><th scope="row">Braking peak</th><td class="num">+73 %</td><td>—</td></tr>
+  <tr><th scope="row">Propulsive peak</th><td>—</td><td class="num">+75 %</td></tr>
+  </tbody></table></div>
+  <blockquote><p>At -9 degrees, the normal impact force peaks increased by 54%, and the parallel braking force peaks increased by 73%. <…> At +9 degrees, normal impact force peaks were absent, and parallel propulsive peaks increased by 75%. Neither downhill nor uphill running affected normal active force peaks.</p><cite>Gottschall and Kram, Journal of Biomechanics 2005;38(3):445–452, Abstract. <a href="#source-7">[7]</a></cite></blockquote>
+  <p>That last sentence is the key to the whole explainer. <b>The active peak — the very component that showed r = 0.97 with tibial load in the 2019 study — does not change with slope at all.</b> What changes is the impact peak: half again as large downhill, simply gone uphill. The one component whose relationship with bone load inverts on slopes.</p>
+
+  <h2>The finding has a second half, and it is uphill</h2>
+  <p>Everyone draws the downhill conclusion, and it is a reassuring one: the number on screen is large while the bone, by this measurement, is not under more strain. The mirror half of the same result is far more useful, and it usually goes unsaid.</p>
+  <p>If the model follows the impact component of ground reaction force — and "ground reaction forces" is exactly how Garmin describes its input — then <b>uphill is the regime where the screen number is at its smallest precisely when tibial force is at its highest</b>. At +9° Gottschall and Kram found the normal impact peak not merely reduced but absent. At that same end of the range Matijevich found tibial force at its maximum: it rises with slope because the muscles take the work.</p>
+  <p>That is our reading of two measurements, not a claim about Garmin's model. Garmin publishes no uphill coefficient: the technology page says only that climbs and descents "receive special consideration according to the steepness", and names an actual figure for descent alone. Uphill may well carry its own correction — we cannot know, and we cannot check. But until we do, a long block of sustained climbing deserves a caveat: a modest number in the glance after a week of hills is not proof of a light week. <a href="#source-4">[4]</a> <a href="#source-6">[6]</a> <a href="#source-7">[7]</a></p>
+
+  <h2>Two papers, two conclusions</h2>
+  <p>It would be convenient to end on "Garmin overrates downhill". But the 2005 paper closes with the opposite idea: the authors write that their impact force data, combined with previous biomechanics studies, suggest downhill running substantially increases the probability of overuse running injury.</p>
+  <p>So two published studies of the same quantity reach different implications. Gottschall and Kram: impact force rises steeply downhill, and that looks like rising risk. Matijevich and colleagues: on a slope that force stops reflecting bone load, so it cannot be used to judge risk. Both measured carefully, both on small groups, and neither tested Garmin's model.</p>
+  <p>What that means for you in practice. <b>The large downhill figure is not arbitrary — there is a real measured effect behind it.</b> From there, precision about who claims what matters, because it is as easy to put words in Garmin's mouth as to take away the ones it actually said.</p>
+  <p>On <b>bone load</b> Garmin says nothing at all: the concept appears in neither the manuals nor the technology page. The chain from impact miles to your tibia is one we build, and it is that chain the lab does not support.</p>
+  <p>On <b>injury risk</b> Garmin speaks plainly, and pretending otherwise would be the opposite error. Consistently pushing past your tolerance is, in its words, a potentially hazardous training pattern associated with increased risk of injury or burnout — the full quotation appears below, in the section on the cautionary state. The difference is one of scale: that claim is about a <b>pattern over weeks</b>, not about one downhill run and not about a specific bone.</p>
+  <p>So the number answers "was this run harder than usual" well, and "have I been living above my line for months" well too. It answers "what is going on in my shin right now" badly.</p>
+
+  <h2>The ceiling moves once a week</h2>
+  <p>Now the other half of the screen. Load is added after every recording; the line it is compared against runs on a completely different clock.</p>
+  <blockquote><p>Tolerance reflects the maximum acute load your body can manage based on your running history. It is personalized, and it is adjusted at the beginning of each training week according to a science-based interpretation of your recent and long-term running history.</p><cite>Forerunner 970 Owner's Manual, EN-US, bundle v7. <a href="#source-1">[1]</a></cite></blockquote>
+  <p>Two consequences follow that the screen never states. First, <b>the ceiling does not move inside a week</b>. However well Tuesday through Friday go, Garmin's description has the line waiting for the next period to begin. Second, you choose when it moves: the start of the training week is a setting in Garmin Connect. Change that setting and you change the day tolerance is recomputed.</p>
+  <p>The practical reading is simple. Tolerance is worth looking at on the first day of your week, where you can see where it was moved to and how much headroom you start the block with. Mid-week it is a constant, and there is no point waiting for it to budge.</p>
+
+  <h2>A sustained drop in volume lowers the ceiling</h2>
+  <p>The most counterintuitive line in the whole subject sits on the technology page and is repeated in no manual.</p>
+  <blockquote><p>Consistently challenging training will gradually increase your running tolerance over time. Decreases in running volume will eventually result in lower tolerance for running.</p><cite>Garmin Technology, Running Tolerance, Acute load and tolerance. <a href="#source-4">[4]</a></cite></blockquote>
+  <p>The ceiling grows on regular work and sinks in its absence. Note the word <b>eventually</b>. Garmin is talking about decreases in running volume in general, not about a single easy week inside a plan: nothing in that sentence says seven light days will drop your line. What does follow is that after a long interruption — a holiday, an illness, an injury — you come back not merely fresher but <b>to a lower line</b> than the one you left. Feeling fresh and having headroom on screen diverge most sharply at exactly that moment.</p>
+  <p>What Garmin does not say here, and what we will not invent for them: "eventually" is tied to no interval. How many quiet weeks it takes for the line to drop, and by how much, is not published. No coefficient appears in any of the manuals we read. Which leaves one way to know it — watching your own number, comparing the ceiling before a break with the one on the first day of your training week after.</p>
+
+  <h2>Weighted against unweighted</h2>
+  <p>Two numbers on the same screen are summed differently, and the manual says so outright. Weekly impact load is an unweighted sum; acute impact load is a weighted one.</p>
+  <blockquote><p>This value represents the unweighted sum impact of your runs for each training week.</p><cite>Forerunner 970 Owner's Manual, EN-US, Weekly impact load. <a href="#source-1">[1]</a></cite></blockquote>
+  <p>Unweighted means Sunday's run and today's count the same while both sit inside the period. Weighted means the older one's contribution fades. Two different sums over the same recordings are bound to diverge, and Garmin warns about it without being asked.</p>
+  <blockquote><p>Keep in mind that weekly cumulative loads shown for your current training week chart may vary slightly from your current acute load. This is because acute impact load relies on a weighted calculation to reflect the current level of strain your body is experiencing today.</p><cite>Garmin Technology, Running Tolerance. <a href="#source-4">[4]</a></cite></blockquote>
+  <p>Which exposes the main misreading of this screen: <b>subtracting the weekly total from tolerance</b> to work out "what I have left". Tolerance is defined as the limit for acute load, not for the weekly sum. The difference between two fields from two different arithmetics does not convert into miles for tomorrow.</p>
+
+  <h2>"A weighted sum" names two different things</h2>
+  <p>The same watch carries a neighbouring metric with a nearly identical name and an identical description. Under training status there is acute load.</p>
+  <blockquote><p>Acute load is a weighted sum of your excess post-exercise oxygen consumption (EPOC) for the last several days.</p><cite>Forerunner 970 Owner's Manual, EN-US, Acute Load. <a href="#source-5">[5]</a></cite></blockquote>
+  <p>Now compare with running tolerance, where acute impact load is also described as a weighted sum — on the technology page, in those exact words. Two quantities, the same phrase, and entirely different inputs: one starts from heart rate and oxygen debt, the other from force under the foot.</p>
+  <p class="tcap">Two "acute" numbers on one watch. From the Forerunner 970 manual and the technology page. <a href="#source-1">[1]</a> <a href="#source-4">[4]</a> <a href="#source-5">[5]</a></p>
+  <div class="scroll"><table><thead><tr><th scope="col"></th><th scope="col">Acute load</th><th scope="col">Acute impact load</th></tr></thead><tbody>
+  <tr><th scope="row">What it sums</th><td>EPOC, oxygen debt</td><td>Estimated mechanical impact</td></tr>
+  <tr><th scope="row">Where the data comes from</th><td>Session heart rate</td><td>Speed, weight, slope, stride data</td></tr>
+  <tr><th scope="row">Which activities count</th><td>Any recorded activity</td><td>Running</td></tr>
+  <tr><th scope="row">Where it lives</th><td>Training status</td><td>Running tolerance</td></tr>
+  </tbody></table></div>
+  <p>Which gives a clean reading habit. After a ride or a swim, look at acute load — impact never reaches it. After a descent-heavy run, look at running tolerance, because that is where the downhill got its multiplier. When the two numbers "disagree", they are simply about different things.</p>
+
+  <h2>Eight manuals, one text, and a page that says more</h2>
+  <p>We swept the running tolerance topic across twenty-seven Garmin manuals in two languages. That is our sample, not Garmin's whole catalogue: new lines ship constantly, and a manual we did not open may well carry the topic. In what we read it exists in eight: Forerunner 970, fēnix 8, fēnix 9, fēnix E, tactix 8, quatix 8, Venu X1 and Approach S72. In English, six of the eight texts are identical to the byte; the Venu X1 and Approach S72 pages differ only in the breadcrumb trail and the model name. So within this set, checking another model's manual adds almost nothing for an English reader.</p>
+  <p class="tcap">Where the topic was found and in which edition. Rechecked 2 December 2026. <a href="#source-1">[1]</a> <a href="#source-2">[2]</a> <a href="#source-3">[3]</a> <a href="#source-8">[8]</a></p>
+  <div class="scroll"><table><thead><tr><th scope="col">Manual</th><th scope="col">Bundle</th><th scope="col">Release date</th><th scope="col">Topic revision</th></tr></thead><tbody>
+  <tr><th scope="row">Forerunner 970</th><td>v7</td><td>November 2026</td><td class="num">1</td></tr>
+  <tr><th scope="row">fēnix 8 Series</th><td>v10</td><td>November 2026</td><td class="num">2</td></tr>
+  <tr><th scope="row">fēnix E</th><td>v10</td><td>November 2026</td><td class="num">2</td></tr>
+  <tr><th scope="row">fēnix 9 Series</th><td>v2</td><td>November 2026</td><td class="num">2</td></tr>
+  <tr><th scope="row">tactix 8 Series</th><td>v8</td><td>November 2026</td><td class="num">2</td></tr>
+  <tr><th scope="row">quatix 8 Series</th><td>v8</td><td>November 2026</td><td class="num">2</td></tr>
+  <tr><th scope="row">Venu X1</th><td>v6</td><td>November 2026</td><td class="num">1</td></tr>
+  <tr><th scope="row">Approach S72</th><td>v1</td><td>October 2026</td><td class="num">1</td></tr>
+  </tbody></table></div>
+  <p>Note that the bundle number and the topic revision are different counters, and the bundle counter restarts with each manual: a v10 fēnix 8 is not "newer" than a v2 fēnix 9. Revision 1 and revision 2 of this topic carry the same English text.</p>
+  <p>Now compare that set with the technology page. Three things that live there appear in none of the manuals we read: the neural network and ground reaction force estimation, the "three times harder" figure for fast descents, and the cautionary state.</p>
+  <blockquote><p>If your acute impact load exceeds your tolerance, you have entered a cautionary state. It doesn't necessarily mean you need to stop running immediately. It is an encouragement to evaluate your situation and proceed with special care; however, consistently pushing beyond this limit should be interpreted as a potentially hazardous training pattern associated with increased risk of injury or burnout.</p><cite>Garmin Technology, Running Tolerance. <a href="#source-4">[4]</a></cite></blockquote>
+  <p>So the metric has a named threshold state with a described meaning, and anyone reading only their own manual will never learn of it. The same page carries one more link the manuals omit: accumulated impact load may extend your <a href="/en/garmin/recovery-time">recovery time</a> recommendation, with an unusually long run or more downhill than usual given as examples. By how much is not stated.</p>
+
+  <h2>What to do tonight</h2>
+  <ol>
+    <li><b>Open one of your hilly runs and put two numbers side by side.</b> Actual distance and impact load. Write them down. That ratio is your own multiplier, and it tells you more than the manual's 5 → 8 example because it was computed on your running. <a href="#source-1">[1]</a></li>
+    <li><b>Do the same with an easy flat run of similar length.</b> Compare the two ratios. The gap between them is what the watch thinks about your terrain and your pace. <a href="#source-1">[1]</a> <a href="#source-4">[4]</a></li>
+    <li><b>Then take a run with a long climb in it and notice how modest it looks.</b> This is the second half of the finding: uphill leaves almost no impact component, while muscles and bone are working hardest. If the screen stays calm after a week in the hills, decide the next block on your legs, not on the number. <a href="#source-6">[6]</a> <a href="#source-7">[7]</a></li>
+    <li><b>Check which day your training week starts in Garmin Connect.</b> That is the day tolerance gets recomputed. If it does not match the day you actually begin a block, move the setting. <a href="#source-1">[1]</a></li>
+    <li><b>Write today's tolerance value into a note.</b> Add a new one once a week, on its first day. In a month you will have your own ceiling curve — the only way to see how far it drops after a break, since Garmin publishes no coefficients. <a href="#source-4">[4]</a></li>
+    <li><b>If you are just back from a break, look at the ceiling before planning volume.</b> It may be lower than you remember, precisely because you rested. <a href="#source-4">[4]</a></li>
+  </ol>
+
+  <h2>Related metrics</h2>
   <ul>
-    <li><a href="/en/garmin/training-load">Training load</a></li>
-    <li><a href="/en/garmin/running-dynamics">Running dynamics</a></li>
+    <li><a href="/en/garmin/training-load">Training load</a> — the neighbouring "acute" number, built from heart rate rather than impact</li>
+    <li><a href="/en/garmin/running-dynamics">Running dynamics</a> — cadence and ground contact time, which feed this model</li>
+    <li><a href="/en/garmin/recovery-time">Recovery time</a> — the recommendation accumulated impact load may extend</li>
+    <li><a href="/en/garmin/endurance-hill-score">Endurance score and hill score</a> — another metric that treats terrain separately</li>
   </ul>
+
   <h2>Frequently asked questions</h2>
-  <p><b>Why do five miles register as eight impact miles?</b><br>Five miles is the distance you covered. Eight impact miles means Garmin estimated the mechanical load to be equivalent to eight miles of easy, level running. Garmin uses that example for a hard, hilly run. Your result can differ.</p>
-  <p><b>Does acute impact load reset when the new training week starts?</b><br>The weekly sum starts a new period. Garmin says each run’s contribution to acute impact load gradually fades with time, so a recent run can still count in the acute view after the week changes.</p>
-  <p><b>Does a walking break count during a run?</b><br>Garmin describes detected walk intervals within a run as contributing half the impact of baseline endurance running. Check the impact chart in the saved run. The statement does not establish how an activity recorded separately as a walk is handled.</p>
-  <p><b>Can I subtract my weekly sum from tolerance to plan tomorrow’s distance?</b><br>Check which number you are reading. The weekly sum follows your calendar, while Garmin describes tolerance in relation to acute impact load. The difference is not a personalized distance prescription.</p>
+  <p><b>Why did five miles turn into eight?</b><br>Five is distance. Eight is an estimate of mechanical load expressed as the equivalent of eight easy miles on even ground. The 5 to 8 figure is the manual's own example for hard hilly running; your own run will produce its own number.</p>
+  <p><b>Why is my tolerance lower after a break?</b><br>Garmin's technology page says decreases in running volume will eventually result in lower tolerance. The word “eventually” is doing real work there: Garmin makes no claim about a single easy week inside a plan. Tolerance is adjusted at the beginning of each training week from recent and long-term running history, and how fast it falls after a long layoff is not published.</p>
+  <p><b>Why does my weekly total not match my acute load?</b><br>They are two different sums. The manual calls weekly impact load an unweighted sum; acute impact load is a weighted one. Garmin warns directly that weekly cumulative loads may vary slightly from your current acute load.</p>
+  <p><b>Is acute load the same as acute impact load?</b><br>No, although both are described as a weighted sum. Acute load under training status sums excess post-exercise oxygen consumption over the last several days. Acute impact load sums estimated mechanical impact from recent runs. A bike ride lands in the first and never in the second.</p>
+  <p><b>Where do I find the cautionary state on the watch?</b><br>That name appears in none of the manuals we read. It exists only on Garmin's technology page, where it describes acute impact load exceeding tolerance. Whether and how the watch marks that situation is described by none of the sources, so comparing the two numbers is left to your eyes.</p>
 
-  <h2>In brief</h2>
-  <ul><li>Impact miles express estimated mechanical load as an equivalent distance of easy level running. The activity still records the distance you covered.</li><li>The weekly field adds the runs in a chosen week. The acute view retains the gradually fading contribution of recent runs.</li><li>Tolerance is a reference drawn from your running history. Read it alongside the acute figure and the spacing of your runs.</li></ul>
+  <h2>In short</h2>
+  <ul>
+    <li>The miles in running tolerance are an estimate of ground reaction force converted into the equivalent of easy running on level ground, produced by a neural network from weight, speed, intensity and stride data.</li>
+    <li>Garmin states two figures out loud: walking inside a run counts half of normal running, and a fast descent "might be as much as three times harder" than an easy run on level ground. Those are two different baselines and the top of an example, not coefficients — you cannot multiply one by the other.</li>
+    <li>Ground reaction force tracks tibial load well on the level (r = 0.97 for the active peak, at constant slope and in a secondary analysis) and stops tracking it on slopes — exactly where Garmin's largest stated figure sits.</li>
+    <li>The finding has two halves. Downhill: the number is large while the measurement says the bone is not working harder. Uphill: almost no impact component, yet peak bone force — so a modest number after a week of hills proves nothing.</li>
+    <li>Load is added after every run; the ceiling moves once a week. Inside a week it does not move.</li>
+    <li>A sustained drop in running volume eventually lowers the ceiling. Garmin publishes no timescale and no coefficient — only your own week-by-week curve shows it.</li>
+    <li>The weekly sum is unweighted and the acute one is weighted. Subtracting one from the other produces nothing.</li>
+  </ul>
 
-  <h2>Where the evidence stops</h2>
-  <p>We checked the fields and examples against specific editions of the Forerunner 970 and fēnix 8 manuals. Check your model’s own manual for support. The Sunday-to-Monday example uses the documented addition rules. It gives no estimate of the decay weights, the exact acute total or the figure a particular watch will display. <a href="#source-1">[1]</a><a href="#source-2">[2]</a><a href="#source-3">[3]</a><a href="#source-4">[4]</a><a href="#source-5">[5]</a></p><p>Impact load estimates mechanical strain and tolerance gives you a reference based on past runs. Neither gives you an individual injury probability or clearance to run through pain. If pain changes your stride, stop the run and assess how you feel. Seek medical advice if it persists or returns with exercise. <a href="#source-4">[4]</a></p>
+  <h2>Where the line is</h2>
+  <p>The four quantities, the 5 → 8 and 3 → 2.5 examples, the half-impact walking rule and the weekly recomputation were checked across fifteen pages from eight manuals in two languages, with bundle and topic revision recorded for each. The neural network, the "three times harder" figure for descents, the cautionary state and the recovery time link come from Garmin's technology page and appear in none of the manuals we read. Twenty-seven manuals are our sample, not the whole catalogue: a line we did not open may well carry the topic. For other watches, start with your own model's manual: topic revisions differ by line. <a href="#source-1">[1]</a> <a href="#source-2">[2]</a> <a href="#source-3">[3]</a> <a href="#source-4">[4]</a> <a href="#source-8">[8]</a></p>
+  <p>What we do <b>not</b> know and did not derive. The decay weights for acute impact load are unpublished, so today's figure cannot be computed from past runs. The timescale and size of the tolerance drop after a break are unpublished. The full input list is closed off by "and more". How a separately recorded walk is handled is not stated — the half-impact rule is about a segment inside a run. No coefficient is given for uphill: Garmin says only that slope is handled by steepness.</p>
+  <p>The main unknown is <b>which component of force the model actually counts</b>. Garmin writes "ground reaction forces" without qualifying it. Matijevich measured vertical components, while the largest downhill increase in Gottschall and Kram was the braking peak (+73 %) — that one is horizontal and was not part of Matijevich's analysis. If Garmin's model includes the braking component, our reading of the reversal describes only part of the picture. There is no way to check this from public sources.</p>
+  <p>On the lab studies specifically. Both were run on small groups of healthy participants on a treadmill: ten people in each. In Matijevich the sweep of slopes was run only at 2.6–3.0 m/s, and the fastest conditions were level only — so the "speedy downhill effort" of Garmin's description was measured in neither study. Tibial force in the 2019 study was computed from a model rather than measured directly, and the authors themselves note that in real life a descent is usually paired with a climb. Neither study tested Garmin's model, and neither can confirm or refute the specific number on your screen. They speak only to how well force under the foot works as a proxy for internal load.</p>
+  <p>And on health. Impact load is an estimate of mechanical contribution; tolerance is a reference line drawn from running history. Neither can estimate one person's injury probability, and neither grants permission to run through pain. If pain changes your gait, stop the run. If it lasts longer than two weeks, returns with every effort, or is sharply localised to one point on a bone, see a doctor: this is a coaching explainer, not a medical one.</p>
 
   <h2>Sources</h2>
   <ol class="src">
-    <li id="source-1">Garmin Forerunner 970, Running Tolerance, v7, November 2026. The four fields, the 5 → 8 and 3 → 2.5 examples, the training-week setting and the activity chart. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-C83A37F8-1ECE-4FDD-A852-03764F1ECCFF.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
-    <li id="source-2">Garmin Forerunner 970, Russian Running Tolerance manual, v6, September 2026. Localized names for the glance, impact load and acute impact load. The rules for acute and weekly totals agree with the English manual. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-C83A37F8-1ECE-4FDD-A852-03764F1ECCFF.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
-    <li id="source-3">Garmin fēnix 8 Series, Running Tolerance, v10, November 2026. A second device manual with the same definitions and worked examples. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-C83A37F8-1ECE-4FDD-A852-03764F1ECCFF.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
-    <li id="source-4">Garmin Technology, Running Tolerance. Inputs to the ground-reaction-force model, impact accumulation, detected walk intervals and the link with recovery time. <a href="https://www.garmin.com/en-GB/garmin-technology/running-science/physiological-measurements/running-tolerance/" rel="nofollow noopener" target="_blank">www.garmin.com</a></li>
-    <li id="source-5">Garmin Support, What Is Running Tolerance?. Explains the three fields in the glance and points readers to their device manual for compatibility. <a href="https://support.garmin.com/id-ID/?faq=3mwCGGAK8hAoAfYtirhr67" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
-    <li id="source-6">Garmin Forerunner 970, Acute Load. Defines the neighbouring training metric as a weighted sum based on EPOC. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-AEDB0872-C5A1-4378-86D5-2239734B59E8.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
-    <li id="source-7">Garmin Technology, Training Status. Heart-rate-based exercise load feeds into acute training load. <a href="https://www.garmin.com/en-IE/garmin-technology/running-science/physiological-measurements/training-status/" rel="nofollow noopener" target="_blank">www.garmin.com</a></li>
+    <li id="source-1">Garmin Forerunner 970 Owner's Manual, Running Tolerance, EN-US. Bundle GUID-025D75CF v7, November 2026, topic revision 1. Verified: the four field definitions, "if you run 5 hard miles with hills, your impact load could be 8" and "3 slow and easy miles … 2.5", "unweighted sum impact of your runs", "adjusted at the beginning of each training week", "Walking segments during a run produce only half the impact of normal running". Rechecked 2 December 2026. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-C83A37F8-1ECE-4FDD-A852-03764F1ECCFF.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-2">Garmin fēnix 8 Series Owner's Manual, Running Tolerance, EN-US. Bundle GUID-EECCAC99 v10, November 2026, topic revision 2. Verified: the text is identical to [1] byte for byte, including both examples and both descriptions of the sums. Rechecked 2 December 2026. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/EN-US/GUID-C83A37F8-1ECE-4FDD-A852-03764F1ECCFF.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-3">Garmin Venu X1 Watch Owner's Manual, Running Tolerance, EN-US. Bundle GUID-C144B465 v6, November 2026, topic revision 1. Verified: the body text matches [1]; the only difference from the other six English pages is the breadcrumb trail. Rechecked 2 December 2026. <a href="https://www8.garmin.com/manuals/webhelp/GUID-C144B465-A0C8-4FE9-AFE6-41A3FE3F1D9A/EN-US/GUID-C83A37F8-1ECE-4FDD-A852-03764F1ECCFF.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-4">Garmin Technology, Running Tolerance, en-GB. Verified: "a neural network specifically trained to estimate ground reaction forces", "That impact load is then shared as equivalent mileage", "weight, speed and intensity combine with running dynamics that include cadence, ground contact time and more", "as much as three times harder than an easy run on level ground", "Acute impact load is a weighted sum", "If your acute impact load exceeds your tolerance, you have entered a cautionary state", "Decreases in running volume will eventually result in lower tolerance for running", "weekly cumulative loads … may vary slightly from your current acute load", and the recovery time link. Rechecked 2 December 2026. <a href="https://www.garmin.com/en-GB/garmin-technology/running-science/physiological-measurements/running-tolerance/" rel="nofollow noopener" target="_blank">www.garmin.com</a></li>
+    <li id="source-5">Garmin Forerunner 970 Owner's Manual, Acute Load, EN-US. Bundle GUID-025D75CF v7, November 2026. Verified: "Acute load is a weighted sum of your excess post-exercise oxygen consumption (EPOC) for the last several days"; the topic sits under Training Status. Rechecked 2 December 2026. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-AEDB0872-C5A1-4378-86D5-2239734B59E8.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-6">Matijevich ES, Branscombe LM, Scott LR, Zelik KE. Ground reaction force metrics are not strongly correlated with tibial bone load when running across speeds and slopes: Implications for science, sport and wearable tech. PLOS ONE. 2019;14(1):e0210000. Verified: ten participants, 30 running trials each, 2.6–4.0 m/s, slopes −9° to +9°, Bertec force treadmill, 20 seconds recorded per condition; "On average, increases in GRF metrics were not strongly correlated with increases in tibial load metrics"; r = −0.29±0.37 and −0.20±0.35; "Seventy-six of the 80 subject-specific correlation coefficients"; r = 0.97 for the active peak on the level; "Fvgrf,impact and VALR metrics both decreased with increasing ground slope, however Ftibia,max increased due to higher muscle forces". Rechecked 2 December 2026. <a href="https://doi.org/10.1371/journal.pone.0210000" rel="nofollow noopener" target="_blank">doi.org/10.1371/journal.pone.0210000</a></li>
+    <li id="source-7">Gottschall JS, Kram R. Ground reaction forces during downhill and uphill running. Journal of Biomechanics. 2005;38(3):445–452. Verified: five men and five women, 3 m/s, 3°, 6° and 9° wedges; "At -9 degrees, the normal impact force peaks increased by 54%, and the parallel braking force peaks increased by 73%"; "At +9 degrees, normal impact force peaks were absent, and parallel propulsive peaks increased by 75%"; "Neither downhill nor uphill running affected normal active force peaks"; the closing suggestion that downhill running substantially increases the probability of overuse injury. Rechecked 2 December 2026. <a href="https://doi.org/10.1016/j.jbiomech.2004.04.023" rel="nofollow noopener" target="_blank">doi.org/10.1016/j.jbiomech.2004.04.023</a></li>
+    <li id="source-8">Garmin Approach S72 Owner's Manual, Running Tolerance, EN-US. Bundle GUID-91BDFC0A v1, October 2026, topic revision 1. Verified: the body text matches [1] except for the model name; the "Parent Topic: Glances" breadcrumb is absent; no Russian edition is served at the same address (404). Rechecked 2 December 2026. <a href="https://www8.garmin.com/manuals/webhelp/GUID-91BDFC0A-876D-451A-AF8E-8DD63A4D6B85/EN-US/GUID-C83A37F8-1ECE-4FDD-A852-03764F1ECCFF.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
   </ol>
 
-  <p class="note">Part of the Garmin metrics series, based on primary sources. Fizkult is not affiliated with Garmin. Product and technology names belong to their respective owners.</p>
+  <p class="note">Part of the Garmin metric explainer series, written from primary sources. Fizkult is not affiliated with Garmin. Product and technology names belong to their owners.</p>
 
   <div class="cta">
     <div class="kicker">Connect Garmin to fizkult.ai</div>
-    <h2>Read your run history alongside recovery</h2>
-    <p>Fizkult helps you make sense of your training history from the watch recordings. Connect your Garmin in Telegram.</p>
-    <p>Fizkult reads your Garmin records and reviews your training on Telegram. Connect your watch to get started.</p>
-    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_garmin_running_tolerance">Connect your watch on Telegram →</a>
+    <h2>The screen says eight. The question is what to do about it</h2>
+    <p>Running tolerance tells you how hard the run landed and how much is left before the line. The coaching starts after that: how it fits the week around it and what belongs on tomorrow.</p>
+    <p>Fizkult pulls the activity records themselves from Garmin and talks them through on Telegram: what that run actually was, and how it sits against your own normal for that sport — a normal that builds up from your fourth session on. And if you have added volume too sharply over a week, it says so on its own, without waiting to be asked.</p>
+    <p>Connect your watch to get started.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_garmin_running_tolerance">Connect your watch on Telegram →</a>
   </div>
 
   <a class="back" href="/en/garmin/">← Garmin metrics explained</a>
-  <a class="back" href="/en/" style="margin-left:18px">Home</a>
+  <a class="back" href="/" style="margin-left:18px">Home</a>
 </div>
 </body>
 </html>

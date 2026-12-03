@@ -89,28 +89,31 @@
       "description": "Compare Garmin SatIQ, GPS Only and fixed multi-band GNSS. Choose a mode for city runs, trails and long races, with Forerunner 970 battery figures.",
       "inLanguage": "en",
       "datePublished": "2026-11-29",
-      "dateModified": "2026-11-29",
+      "dateModified": "2026-12-01",
       "mainEntityOfPage": "https://fizkult.ai/en/garmin/satiq-gps",
       "image": "https://fizkult.ai/assets/og/og-share-en-v2.png",
       "author": {
         "@type": "Organization",
         "name": "Fizkult",
-        "url": "https://fizkult.ai/"
+        "url": "https://fizkult.ai/en/"
       },
       "publisher": {
         "@type": "Organization",
         "name": "Fizkult",
-        "url": "https://fizkult.ai/"
+        "url": "https://fizkult.ai/en/"
       },
       "about": [
-        "SatIQ and GPS Modes",
+        "SatIQ and GPS modes",
         "Garmin"
       ],
       "citation": [
-        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-GB/GUID-9AC5D40D-5CCE-4D21-B8C2-10A04B25E152.html",
-        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-GB/GUID-1933DAC3-8171-4995-A1F0-CD298E1F5A33.html",
-        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-GB/GUID-475E6349-9762-452A-B5B0-43AD12F8F68A.html",
-        "https://support.garmin.com/en-US/navionics/faq/wgKpMjTlpV29AQB5PVvTL9/"
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-9AC5D40D-5CCE-4D21-B8C2-10A04B25E152.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-9AC5D40D-5CCE-4D21-B8C2-10A04B25E152.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-1933DAC3-8171-4995-A1F0-CD298E1F5A33.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-475E6349-9762-452A-B5B0-43AD12F8F68A.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-8F933BDD-AE3F-447F-9A06-64C4A3257DA5.html",
+        "https://doi.org/10.5194/isprs-archives-XLVIII-4-W17-2025-21-2026",
+        "https://gssc.esa.int/navipedia/index.php/Ionospheric_Delay"
       ]
     },
     {
@@ -120,18 +123,18 @@
           "@type": "ListItem",
           "position": 1,
           "name": "Fizkult",
-          "item": "https://fizkult.ai/"
+          "item": "https://fizkult.ai/en/"
         },
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Garmin metric explainers",
+          "name": "Garmin metrics explained",
           "item": "https://fizkult.ai/en/garmin/"
         },
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "SatIQ and GPS Modes",
+          "name": "SatIQ and GPS modes",
           "item": "https://fizkult.ai/en/garmin/satiq-gps"
         }
       ]
@@ -144,7 +147,7 @@
           "name": "What is SatIQ on a Garmin watch?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "On compatible watches, Auto Select uses SatIQ to change satellite modes according to reception conditions. The watch can use multi-band reception where it helps. [1] [4]"
+            "text": "SatIQ is not a satellite system of its own. It is the automation behind the Auto Select option in the Satellites menu, and Garmin describes it as choosing the best multi-band GNSS system based on your environment. The watch makes that choice, and it does not write the choice into the activity file: you cannot open a recording and see which mode was active at which kilometre. [1]"
           }
         },
         {
@@ -152,7 +155,7 @@
           "name": "What is the difference between All Systems and All + Multi-Band?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "All Systems enables multiple satellite systems. All + Multi-Band also uses multiple frequency bands, which can reduce errors under difficult reception conditions. [1]"
+            "text": "They move two different dials. All Systems adds satellite systems: other constellations join GPS, so more satellites are visible. All + Multi-Band adds a second frequency on which the same satellite is heard. More satellites helps geometry; a second frequency helps against the atmosphere and against reflections. [1]"
           }
         },
         {
@@ -160,15 +163,31 @@
           "name": "Does SatIQ last longer than fixed multi-band?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "On the Forerunner 970, Garmin rates SatIQ at up to 23 hours and fixed multi-band at up to 21 hours without music. With music, the figures are up to 13 and 12 hours. Actual runtime depends on settings. [2]"
+            "text": "On the Forerunner 970 it does, but not by much: up to 23 hours against up to 21 without music, and up to 13 against up to 12 with music. Switching satellite mode is worth two hours; switching music on or off inside one mode is worth ten or twelve. If you are counting battery for a long race, the headphones decide more than the satellites do. [3]"
           }
         },
         {
           "@type": "Question",
-          "name": "Why wait for satellites before starting?",
+          "name": "Is multi-band always more accurate?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The Forerunner 970 may need a clear view of the sky to locate satellites. Step into the open and wait for the signal before you start recording. [3]"
+            "text": "No. In an independent test on a Garmin fenix 7X Sapphire Solar, using several GNSS systems helped while standing still — horizontal error fell from 2.8 m to 2.3 m — and did not help in motion: 2.9 m against 3.1 m while walking normally, 3.0 m against 4.4 m while walking briskly. The test ran under open sky, which is exactly where Garmin promises nothing: its wording says challenging environments. [6]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is there no battery figure for All Systems?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Garmin publishes runtimes for three of the five recording modes: GPS Only, Auto Select and All + Multi-Band. There is no figure for All Systems without multi-band, and none for UltraTrac. The settings text gives only a direction: multiple GNSS systems can reduce battery life more quickly than GPS only. Your own number has to be measured. [1] [3]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why wait for satellites before a start?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The manual allows 30 to 60 seconds to locate satellite signals and asks for a clear view of the sky. What speeds this up is not the waiting but the syncing: once connected to your Garmin account, the watch downloads several days of satellite data and then knows where to look. A watch that has not seen a phone for a week takes noticeably longer. [4] [5]"
           }
         }
       ]
@@ -195,61 +214,146 @@
   <div class="topbar">
     <div class="kicker">Explainers · Garmin metrics</div>
     <div class="ends">
-      <a class="home" href="/" aria-label="Home">FIZKULT.AI</a>
-      <a class="lang" href="/garmin/satiq-gps" hreflang="ru" lang="ru" aria-label="Переключиться на русский">RU</a>
+      <a class="lang" href="/garmin/satiq-gps" hreflang="ru" lang="ru" aria-label="Переключить на русский">RU</a>
+      <a class="home" href="/en/" aria-label="Home">FIZKULT.AI</a>
     </div>
   </div>
 
   <h1>Garmin SatIQ and GPS modes: what to choose and how long they last</h1>
 
-  <p class="lead">Your track follows the path in the park, then jumps to the next street between tall buildings. On compatible Garmin watches, SatIQ can change satellite modes as you go. Look for Auto Select in the activity settings. Before a long race, check one more line in the specs: music playback can cut the published battery life by more than a change of GPS mode.</p>
+  <p class="lead">In the park the line on the map sits on the path you actually ran. A block later, between tower blocks, it suddenly turns down the next street. The Satellites menu offers five ways to record that line, and the choice between them is usually described with one word: accuracy. In fact the menu holds two different settings stacked into one list, and what you pay is not accuracy but runtime. Here is what SatIQ actually switches, where the gain is real, and where an independent test failed to find it.</p>
 
-  <a class="dl" href="/en/garmin/satiq-gps.pdf">Download as PDF <span>· 3 pages</span></a>
+  <a class="dl" href="/en/garmin/satiq-gps.pdf">Download as PDF <span>· 10 pages</span></a>
 
-  <h2>What the watch switches between</h2>
-  <p>GPS is one satellite system. GNSS is the umbrella term for satellite navigation systems. On the Forerunner 970, GPS Only uses one system. All Systems uses several. All + Multi-Band also uses multiple frequency bands. That can help reduce positioning errors from reflected signals in difficult conditions. <a href="#source-1">[1]</a></p>
-<blockquote><p>Enables the watch to use SatIQ™ technology to dynamically select the best multi-band GNSS system based on your environment.</p><cite>Forerunner 970 · Satellite Settings · Auto Select <a href="#source-1">[1]</a></cite></blockquote>
-<p>Garmin gives two examples. Multi-band can help around tall buildings or in dense forest. In the open, a lower-power mode may be enough. SatIQ switches based on conditions. Fixed multi-band leaves that mode enabled for the whole route. <a href="#source-1">[1]</a> <a href="#source-4">[4]</a></p>
+  <h2>What the manual says in plain words</h2>
+  <p>The Satellites menu on the Forerunner 970 holds seven entries, and only five of them are ways to record. <b>Off</b> disables satellites for the activity altogether — the right choice for a treadmill or the gym, where GPS only costs battery. <b>Use Default</b> is not a mode at all but a pointer to another setting; we come back to it below, because it is the single most common reason a comparison between two runs falls apart. That leaves <b>GPS Only</b>, <b>All Systems</b>, <b>All + Multi-Band</b>, <b>Auto Select</b> and <b>UltraTrac</b>. <a href="#source-1">[1]</a></p>
+  <p>The most useful description in the whole menu belongs to multi-band. Garmin does not offer a slogan there — it lists four specific consequences.</p>
+<blockquote><p>Enables multiple GNSS satellite systems on multiple frequency bands. Multi-band GNSS systems use multiple frequency bands and allow for more consistent track logs, improved positioning, improved multi-path errors, and fewer atmospheric errors when using the watch in challenging environments.</p><cite>Forerunner 970 · Satellite Settings · All + Multi-Band <a href="#source-1">[1]</a></cite></blockquote>
+  <p>Note the last three words: <b>in challenging environments</b>. That is not small print, it is the edge of the promise. Garmin nowhere claims multi-band is more accurate on an open track or on a road through open fields. It claims the mode helps where reception is obstructed. As we will see, an independent measurement backs that up — from an unexpected direction.</p>
 
-  <h2>How long the modes can run</h2>
-  <p class="tcap">Published Garmin battery life for the Forerunner 970 <a href="#source-2">[2]</a></p>
-<div class="scroll"><table><thead><tr><th>Satellite mode</th><th>Without music</th><th>With music</th></tr></thead><tbody><tr><td>GPS Only</td><td>Up to 26 h</td><td>Up to 14 h</td></tr><tr><td>Auto Select (SatIQ)</td><td>Up to 23 h</td><td>Up to 13 h</td></tr><tr><td>All + Multi-Band</td><td>Up to 21 h</td><td>Up to 12 h</td></tr></tbody></table></div>
-<p>Without music, the two published maxima for Auto Select and fixed multi-band are two hours apart. The two Auto Select figures with and without music differ by ten hours. These are comparisons of Garmin’s rated ceilings. Actual runtime depends on the settings and sensors in use. <a href="#source-2">[2]</a></p>
-<p>If you expect to spend 13 hours on course, a rating of up to 13 hours with music leaves no margin. Test battery use in advance with the same display settings, sensors and navigation you plan to use. On a mixed route, try SatIQ first. If the test leaves little margin, check what you gain by turning off music before you give up tracking detail.</p>
+  <h2>Systems and bands are two settings in one list</h2>
+  <p>The most common misreading of this menu is that the entries climb in accuracy, like video quality presets. They do not. Two neighbouring entries change two independent things.</p>
+  <p><b>How many systems.</b> GPS is one constellation, the American one. There are others: Europe's Galileo, Russia's GLONASS, China's BeiDou. GNSS is the umbrella name for all of them. <b>All Systems</b> switches on several constellations, and the number of satellites overhead rises sharply. That helps through geometry rather than signal strength: when the visible satellites are spread widely across the sky, the computed position is steadier than when they are all bunched in one corner. In a narrow courtyard half the sky is blocked, and extra constellations are your chance that the remaining half still holds enough satellites.</p>
+  <p><b>How many frequencies.</b> One satellite broadcasts on more than one frequency. <b>All + Multi-Band</b> makes the watch listen on two instead of one. That gives no new satellites — it gives a second view of the same ones. Why a second view is worth having is the subject of the next two sections.</p>
+  <p>So All Systems and All + Multi-Band are not two volume levels but different tools. The first fights the problem that there are too few satellites. The second fights the problem that the signal arrived distorted. A city usually serves you both; a forest mostly the first; open water or open country often neither.</p>
 
-  <h2>Where to set it on the Forerunner 970</h2>
-  <ol><li><b>Open the settings for the activity you want.</b> From the watch face, press the upper-right button and open Activities. Choose the activity, scroll down to its settings and select Satellites. <a href="#source-1">[1]</a></li><li><b>Check what controls the mode.</b> Use Default inherits the satellite setting from the default activity focus mode. For a comparison, set the mode explicitly for that activity. <a href="#source-1">[1]</a></li><li><b>Wait for satellites in the open.</b> Give each recording a similar start. Pick a familiar route with an open section and a stretch where the trace usually drifts. <a href="#source-3">[3]</a></li><li><b>Check the trouble spot and battery use.</b> Look for jumps to the next street, cut corners or offsets from the path. Compare battery use over equal recording times with the same display and sensor settings.</li></ol>
-<p>If Satellites is missing from the profile, check the manual for your model and activity. Garmin says the setting is unavailable for some activities. UltraTrac is a separate option. It records track points and sensor data less frequently in exchange for longer battery life. If short intervals and turns matter, try the ordinary satellite modes on your route first. <a href="#source-1">[1]</a></p>
+  <h2>Why a second frequency matters: you can measure the atmosphere or guess it</h2>
+  <p>The signal travels from the satellite to your wrist through the ionosphere, a layer of charged particles. It is slowed there, and it is slowed unevenly: more at low frequencies, less at high ones. The receiver measures nothing but the travel time of that signal, and it will faithfully convert the extra microseconds into extra metres.</p>
+  <p>That unevenness is not a nuisance, it is a gift. Listen to one satellite on two frequencies and the difference in arrival time tells you how much the ionosphere delayed the signal today. The European Space Agency puts it this way:</p>
+<blockquote><p>As the ionosphere is a dispersive media, the GNSS signals refraction depends on its frequencies (as the squared inverse). This dependence on the signal frequency allows us to remove its effect up to more than 99.9% using two frequency measurements… But, single frequency receivers have to apply an ionospheric prediction model to remove (as much as possible) this effect, that can reach up to several teens of meters.</p><cite>ESA Navipedia · Ionospheric Delay <a href="#source-7">[7]</a></cite></blockquote>
+  <p>That is the difference in substance. A single-frequency receiver cannot measure the delay, so it applies a model — an averaged notion of what the ionosphere tends to be at this hour in this part of the world. On a quiet day the model is close to the truth. During a geomagnetic storm it is not. A dual-frequency receiver does not predict; it computes from the measurement.</p>
+  <p>An honest caveat: the 99.9 % figure belongs to surveying, where a receiver runs full dual-frequency processing. A watch does not tell you whether it applies the same mathematics, and Garmin does not claim it does — its wording is more modest: "fewer atmospheric errors". The physics underneath the promise is exactly this. The size of the gain on your wrist is not. <a href="#source-1">[1]</a> <a href="#source-7">[7]</a></p>
+
+  <h2>Reflected signal: why a city track jumps to the next street</h2>
+  <p>The second reason the line wanders has nothing to do with the atmosphere. The manual calls it multi-path error; in plain terms, reflection. <a href="#source-1">[1]</a></p>
+  <p>The mechanism is simple. The direct path from satellite to watch may be blocked by a building. But the signal bounces off the glass façade opposite and arrives anyway — having travelled further. The watch measures travel time and concludes the satellite is further away than it is. A few such false ranges and the computed point moves to the next street.</p>
+  <p>This is why an urban error looks characteristic and nothing like ordinary noise. The track does not jitter around the correct line — it confidently draws a route you did not run: cuts a courtyard, moves to the parallel street, returns a hundred metres later. When you see that, the culprit is almost never a weak signal but a strong one that arrived by the wrong road.</p>
+  <p>A second frequency helps here too, though differently from the atmospheric case: a reflection alters the two bands unequally, which makes it easier for the receiver to suspect a fake. It does not remove the problem — a narrow courtyard stays a narrow courtyard in every mode.</p>
+
+  <h2>What SatIQ promises, in Garmin's own words</h2>
+  <p>SatIQ is neither another satellite system nor another band. It is the automation that sits in the same list under the name Auto Select.</p>
+<blockquote><p>Enables the watch to use SatIQ™ technology to dynamically select the best multi-band GNSS system based on your environment. The Auto Select setting offers the best positioning accuracy while still prioritizing battery life.</p><cite>Forerunner 970 · Satellite Settings · Auto Select <a href="#source-1">[1]</a></cite></blockquote>
+  <p>The load-bearing phrase is the second one: <b>while still prioritizing battery life</b>. Garmin does not promise that the automation beats permanently enabled multi-band. It promises the best accuracy <b>on condition</b> that battery is still being saved. That is a trade-off, and the manual names it as one.</p>
+  <p>One practical consequence worth knowing in advance: the watch makes the decision, and it does not record it. Open the activity file afterwards and you will not find which kilometre ran on a second band. So "SatIQ versus permanent multi-band" can only be judged by result — the shape of the track on a familiar stretch, and the battery drain — never by reading the file.</p>
+
+  <h2>What independent measurements found</h2>
+  <p>Satellite modes are easy to argue about and hard to test: you need to know where you really were, more precisely than the watch does. In January 2026 researchers at Istanbul Technical University published exactly that measurement. <a href="#source-6">[6]</a></p>
+  <p>The method is direct. A Garmin fenix 7X Sapphire Solar and a CHC i80 survey-grade GNSS receiver were mounted <b>on the same pole</b>, so both recorded under identical conditions. The survey receiver ran Network RTK and delivered centimetre-level coordinates — the ground truth the watch was compared against. Three tests: a static run of about three hours on a known point on the roof of the civil engineering faculty, then normal walking and brisk walking on a track, 15 to 30 minutes each, sampled once per second. Each test was performed twice — once with GPS only, once with multiple GNSS systems.</p>
+  <p class="tcap">Watch deviation from survey-grade truth, RMSE <a href="#source-6">[6]</a></p>
+<div class="scroll"><table><thead><tr><th>Test</th><th>Horizontal, GPS only</th><th>Horizontal, multi-GNSS</th><th>Height, GPS only</th><th>Height, multi-GNSS</th></tr></thead><tbody><tr><td>Static, ~3 h</td><td class="num">2.8 m</td><td class="num">2.3 m</td><td class="num">12.7 m</td><td class="num">5.9 m</td></tr><tr><td>Normal walking</td><td class="num">2.9 m</td><td class="num">3.1 m</td><td class="num">10.1 m</td><td class="num">14.2 m</td></tr><tr><td>Brisk walking</td><td class="num">3.0 m</td><td class="num">4.4 m</td><td class="num">14.2 m</td><td class="num">14.2 m</td></tr></tbody></table></div>
+  <p>This does not read the way you expect. <b>Standing still, extra systems helped</b>: 2.3 m against 2.8 m horizontally, and roughly twice as good in height. <b>In motion they did not help at all</b>: normal walking came out level, brisk walking came out worse — 4.4 m against 3.0 m. The authors note that reception and atmospheric conditions during the tests were very good.</p>
+  <p>And that agrees with Garmin's wording rather than contradicting it. Multi-band and multi-system reception are promised "in challenging environments". An open roof and a clear running track are not challenging. There is nothing to win there, and the battery is spent anyway. Which is precisely why the automation exists: the point of SatIQ is not to give you the maximum always, but to stop you paying for the maximum where it buys nothing.</p>
+  <p>Two limits of the test, without which the numbers read wrong. First, these are different watches — a fenix 7X, not a Forerunner 970; receiver and firmware differ. Second, the authors compared GPS only against multiple GNSS systems, not against multi-band: those are different dials, and the second frequency was never under test. You cannot carry the numbers over to your model. You can carry over the <b>shape</b> of the finding — that the gain depends on conditions and is not present everywhere.</p>
+
+  <h2>What each mode costs in hours</h2>
+  <p>Now the other half of the decision: price. The Forerunner 970 manual publishes runtimes for three recording modes, plus smartwatch mode.</p>
+  <p class="tcap">Forerunner 970 battery life, per Garmin <a href="#source-3">[3]</a></p>
+<div class="scroll"><table><thead><tr><th>Mode</th><th>Battery life</th></tr></thead><tbody><tr><td>GPS Only GNSS mode</td><td class="num">Up to 26 hr.</td></tr><tr><td>Auto Select GNSS mode</td><td class="num">Up to 23 hr.</td></tr><tr><td>All + Multi-Band GNSS mode</td><td class="num">Up to 21 hr.</td></tr><tr><td>GPS Only GNSS mode, with music playback</td><td class="num">Up to 14 hr.</td></tr><tr><td>Auto Select GNSS mode, with music playback</td><td class="num">Up to 13 hr.</td></tr><tr><td>All + Multi-Band GNSS mode, with music playback</td><td class="num">Up to 12 hr.</td></tr><tr><td>Smartwatch mode with activity tracking, phone notifications, and wrist-based heart rate</td><td class="num">Up to 15 d.</td></tr></tbody></table></div>
+  <p>What matters in this table is not the rows but the distances between them. Moving from the cheapest satellite mode to the most expensive costs <b>five hours</b>: 26 against 21. Moving from "without music" to "with music" inside any mode costs <b>twelve</b>: 26 against 14, 23 against 13, 21 against 12. On this watch, music is more than twice as expensive as satellites.</p>
+  <p>Hence a practical rule for a long day out: if your battery budget is tight, count the headphones first and the reception mode second. Downgrading the quality of your recording to save two hours while still playing a playlist that costs twelve is not a trade in your favour.</p>
+  <p>Now the hole in the table. There are five recording modes and three rows of figures. For All Systems without multi-band there is no published runtime at all. All you get is a direction, stated in the settings text: "using multiple GNSS systems can reduce battery life more quickly than using GPS only". How much more quickly, Garmin does not print. There is no figure for UltraTrac either, even though UltraTrac is advertised as the way to stretch battery life. Choose one of those two for a long distance and you will have to measure your own number. <a href="#source-1">[1]</a> <a href="#source-3">[3]</a></p>
+  <p>And the general caveat the manual places directly above the table: "The actual battery life depends on the features enabled on your watch, such as activity tracking, wrist-based heart rate, phone notifications, GPS, and connected sensors." These are ceilings, not a forecast for your wrist. <a href="#source-3">[3]</a></p>
+
+  <h2>Use Default is a setting that lives somewhere else</h2>
+  <p>This is the entry that most often wrecks an attempt to compare two recordings. It looks like an ordinary option in the list; it actually means "take the value from another screen".</p>
+  <p>The manual: "Enables the watch to use the default activity focus mode setting for GNSS satellites." In other words, the satellite mode for this run is not set in the activity profile but in the default focus mode setting, elsewhere in the menus. While Use Default is selected, the profile does not show you what is switched on, and you will not notice if it changes. <a href="#source-1">[1]</a></p>
+  <p>The practice is simple: while you are comparing, set the mode <b>explicitly</b> in the activity profile itself. Otherwise both recordings may run on the same setting, and the difference you go looking for will turn out to be the difference in weather.</p>
+  <p>One more thing that breaks expectations: the Satellites entry may not be where you look for it. The manual notes: "This feature is not available for all activities." A treadmill or an indoor profile may legitimately lack it. <a href="#source-1">[1]</a></p>
+
+  <h2>UltraTrac sits in the same list but solves another problem</h2>
+  <p>UltraTrac is easy to mistake for the most frugal satellite mode — it is last in the list and it genuinely saves battery. But what it changes is not reception, it is how often the watch writes.</p>
+<blockquote><p>Records track points and sensor data less frequently. Enabling the UltraTrac feature increases battery life but decreases the quality of recorded activities. You should use the UltraTrac feature for activities that demand longer battery life and for which frequent sensor data updates are less important.</p><cite>Forerunner 970 · Satellite Settings · UltraTrac <a href="#source-1">[1]</a></cite></blockquote>
+  <p>The difference shows up in consequences. A satellite mode affects how correct each point is. UltraTrac affects how many points exist at all. On a straight stretch, writing less often barely hurts — a ruler would reconstruct the line between two points. On a switchback, in twisting forest, on short repeats around a track, sparse recording cuts the corners, and your distance comes out shorter than what you covered.</p>
+  <p>So test in this order: if the shape of the track through turns matters to you, try the ordinary satellite modes first, and only turn to UltraTrac if the battery still falls short — knowing by then exactly what you are trading away.</p>
+
+  <h2>Acquiring satellites: what actually speeds up the start</h2>
+  <p>The manual allows 30 to 60 seconds for a cold start and asks you to step into the open with the face of the watch towards the sky. But the trick is not to stand there longer. <a href="#source-4">[4]</a></p>
+  <p>The trick is syncing. To find a satellite, the watch needs to know where to look: which frequency it is on and which part of the sky it occupies. That can be pulled out of the air — slowly. Or it can be downloaded in advance:</p>
+<blockquote><p>When you sync your watch with your Garmin account, the device downloads several days of satellite data, allowing it to quickly locate satellite signals.</p><cite>Forerunner 970 · Tips for Improving GNSS Satellite Reception <a href="#source-5">[5]</a></cite></blockquote>
+  <p>Which explains a familiar situation: a watch that has not seen a phone for a week takes noticeably longer to find satellites, and that is not a fault — its downloaded forecast has simply run out. The most effective thing you can do before an important start is not arriving twenty minutes early but <b>syncing the night before</b>. Any of the three routes will do: cable and Garmin Express, phone over Bluetooth, home Wi-Fi. <a href="#source-5">[5]</a></p>
+
+  <h2>One tip the Russian manual does not carry</h2>
+  <p>We read these pages in both languages, and the gap turned out not to be stylistic. The Russian edition of the Forerunner 970 manual is marked <b>v6, September 2026</b>; the English one is <b>v7, November 2026</b>. Two months and one revision apart. <a href="#source-1">[1]</a> <a href="#source-2">[2]</a></p>
+  <p>On the reception page this costs the Russian reader a specific piece of advice. The English version lists five tips, the Russian four. The missing one is the last: use watch bands without metal parts close to the watch housing, such as silicone bands. Metal next to the housing interferes with the antenna — for anyone who put a steel or titanium bracelet on their watch, that is not a detail. The Russian text simply does not warn them. <a href="#source-5">[5]</a></p>
+  <p>The same page shows a second slip of the same family: the English heading reads "Tips for Improving GNSS Satellite Reception", the Russian one <span lang="ru">«Улучшение приема GPS-сигналов»</span> — a page about every satellite system, named after one of them. It is the same GPS-versus-GNSS confusion we started with, this time inside the manual.</p>
+  <p>The practical takeaway cuts both ways: if a page in your own language reads oddly or seems to be missing something, switch languages with the link in the manual's header. One of the editions is usually fresher.</p>
+
+  <h2>What to do tonight</h2>
+  <ol>
+    <li><b>Sync the watch.</b> Open the phone app and let the sync finish. That also refreshes several days of satellite data. <a href="#source-5">[5]</a></li>
+    <li><b>Look at what the profile is set to.</b> From the watch face press the top right button, select Activities, pick your activity, scroll down to the activity settings and open Satellites. If it says Use Default, you do not know which mode you are on. <a href="#source-1">[1]</a></li>
+    <li><b>Set the mode explicitly.</b> For the first of two comparison recordings choose Auto Select, if your model supports SatIQ.</li>
+    <li><b>Pick a stretch, not a route.</b> Not "I'll compare two runs" but "I'll look at that turn between the buildings where the track always wanders". Comparing run averages is useless — the difference drowns.</li>
+    <li><b>Check the band.</b> If your watch wears a metal bracelet and city reception is poor, a silicone band is the cheapest test available. <a href="#source-5">[5]</a></li>
+  </ol>
+  <p>A couple of days later, record the same stretch again on permanent All + Multi-Band, in similar weather and at a similar hour. Then open both on the map and zoom in on <b>the same turn</b>. If you cannot see a difference, stay on the automation and keep the extra hours of runtime. If the second mode holds the turn noticeably better, you have found your own "challenging environment" — and that one is worth paying battery for.</p>
+
+  <h2>Where the line runs</h2>
+  <p>What this explainer does not claim.</p>
+  <ul>
+    <li><b>That multi-band is more accurate.</b> Garmin promises a gain in challenging environments, and only there. A measurement under open sky found no gain in motion. <a href="#source-1">[1]</a> <a href="#source-6">[6]</a></li>
+    <li><b>That the test figures apply to your watch.</b> The device was a fenix 7X Sapphire Solar, not a Forerunner 970, and the comparison was between numbers of systems, not numbers of bands. <a href="#source-6">[6]</a></li>
+    <li><b>That we know how SatIQ decides.</b> Garmin described the outcome ("based on your environment"), not the rule. No thresholds have been published, and none reach the activity file. <a href="#source-1">[1]</a></li>
+    <li><b>That the watch processes two frequencies the way a survey receiver does.</b> The physics behind the atmospheric claim is known; what the watch actually computes is not. <a href="#source-7">[7]</a></li>
+    <li><b>That you will see the rated runtimes.</b> Those are ceilings with an unstated set of features enabled. Only your own recording gives your own number. <a href="#source-3">[3]</a></li>
+  </ul>
 
   <h2>How it connects to other metrics</h2>
   <ul>
-    <li><a href="/en/garmin/track-run">Track Run</a></li>
-    <li><a href="/en/garmin/pacepro">PacePro</a></li>
+    <li><a href="/en/garmin/track-run">Track Run</a> — the mode in which the watch stops trusting satellites and counts by lane geometry instead.</li>
+    <li><a href="/en/garmin/pacepro">PacePro</a> — a pace plan built on gradient, computed from the very course the receiver records.</li>
+    <li><a href="/en/garmin/why-metric-missing">Why a metric never appeared</a> — what to do when the entry you need is absent from your model's menu.</li>
   </ul>
-  <h2>Frequently asked questions</h2>
-  <p><b>What is SatIQ on a Garmin watch?</b><br>On compatible watches, Auto Select uses SatIQ to change satellite modes according to reception conditions. The watch can use multi-band reception where it helps. <a href="#source-1">[1]</a> <a href="#source-4">[4]</a></p>
-  <p><b>What is the difference between All Systems and All + Multi-Band?</b><br>All Systems enables multiple satellite systems. All + Multi-Band also uses multiple frequency bands, which can reduce errors under difficult reception conditions. <a href="#source-1">[1]</a></p>
-  <p><b>Does SatIQ last longer than fixed multi-band?</b><br>On the Forerunner 970, Garmin rates SatIQ at up to 23 hours and fixed multi-band at up to 21 hours without music. With music, the figures are up to 13 and 12 hours. Actual runtime depends on settings. <a href="#source-2">[2]</a></p>
-  <p><b>Why wait for satellites before starting?</b><br>The Forerunner 970 may need a clear view of the sky to locate satellites. Step into the open and wait for the signal before you start recording. <a href="#source-3">[3]</a></p>
 
-  <h2>In brief</h2>
-  <p>On a route with changing conditions, start with Auto Select if your watch supports SatIQ. If the trace repeatedly drifts in the same place, test fixed multi-band. For a long race, estimate your margin on a test recording with the features you expect to use on course.</p>
+  <h2>Frequently asked questions</h2>
+  <p><b>What is SatIQ on a Garmin watch?</b><br>SatIQ is not a satellite system of its own. It is the automation behind the Auto Select option in the Satellites menu, and Garmin describes it as choosing the best multi-band GNSS system based on your environment. The watch makes that choice, and it does not write the choice into the activity file: you cannot open a recording and see which mode was active at which kilometre. <a href="#source-1">[1]</a></p>
+  <p><b>What is the difference between All Systems and All + Multi-Band?</b><br>They move two different dials. All Systems adds satellite systems: other constellations join GPS, so more satellites are visible. All + Multi-Band adds a second frequency on which the same satellite is heard. More satellites helps geometry; a second frequency helps against the atmosphere and against reflections. <a href="#source-1">[1]</a></p>
+  <p><b>Does SatIQ last longer than fixed multi-band?</b><br>On the Forerunner 970 it does, but not by much: up to 23 hours against up to 21 without music, and up to 13 against up to 12 with music. Switching satellite mode is worth two hours; switching music on or off inside one mode is worth ten or twelve. If you are counting battery for a long race, the headphones decide more than the satellites do. <a href="#source-3">[3]</a></p>
+  <p><b>Is multi-band always more accurate?</b><br>No. In an independent test on a Garmin fenix 7X Sapphire Solar, using several GNSS systems helped while standing still — horizontal error fell from 2.8 m to 2.3 m — and did not help in motion: 2.9 m against 3.1 m while walking normally, 3.0 m against 4.4 m while walking briskly. The test ran under open sky, which is exactly where Garmin promises nothing: its wording says challenging environments. <a href="#source-6">[6]</a></p>
+  <p><b>Why is there no battery figure for All Systems?</b><br>Garmin publishes runtimes for three of the five recording modes: GPS Only, Auto Select and All + Multi-Band. There is no figure for All Systems without multi-band, and none for UltraTrac. The settings text gives only a direction: multiple GNSS systems can reduce battery life more quickly than GPS only. Your own number has to be measured. <a href="#source-1">[1]</a> <a href="#source-3">[3]</a></p>
+  <p><b>Why wait for satellites before a start?</b><br>The manual allows 30 to 60 seconds to locate satellite signals and asks for a clear view of the sky. What speeds this up is not the waiting but the syncing: once connected to your Garmin account, the watch downloads several days of satellite data and then knows where to look. A watch that has not seen a phone for a week takes noticeably longer. <a href="#source-4">[4]</a> <a href="#source-5">[5]</a></p>
+
+  <h2>In short</h2>
+  <p>The Satellites menu mixes two settings: how many satellite systems to listen to, and on how many frequencies. The first fights a shortage of satellites; the second fights signals that arrived reflected or delayed by the atmosphere. Garmin promises a gain from the second only "in challenging environments" — and an independent measurement in the open indeed found no gain in motion.</p>
+  <p>So the sensible default on a mixed route is Auto Select: it was designed precisely as a way not to pay for the maximum where the maximum buys nothing. Switch to permanent All + Multi-Band for a specific stretch where the track repeatedly wanders, not as a general precaution. And if you are budgeting battery for a long distance, start with the headphones: music is rated at twelve hours of the total, the satellite mode at five.</p>
 
   <h2>Sources</h2>
   <ol class="src">
-    <li id="source-1">Forerunner 970, Satellite Settings. Mode names, menu path, inherited settings and UltraTrac. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-GB/GUID-9AC5D40D-5CCE-4D21-B8C2-10A04B25E152.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
-    <li id="source-2">Forerunner 970, Battery Life Information. Ratings for the three satellite modes with and without music. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-GB/GUID-1933DAC3-8171-4995-A1F0-CD298E1F5A33.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
-    <li id="source-3">Forerunner 970, Acquiring Satellite Signals. Getting a satellite signal before recording. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-GB/GUID-475E6349-9762-452A-B5B0-43AD12F8F68A.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
-    <li id="source-4">Garmin Support, What is SatIQ and How Does it Work?. How SatIQ chooses a mode near buildings, in forests and on open ground. <a href="https://support.garmin.com/en-US/navionics/faq/wgKpMjTlpV29AQB5PVvTL9/" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li id="source-1">Forerunner 970, Satellite Settings, English edition <b>v7, November 2026</b>. All seven menu entries and their descriptions, the path to the setting, the note "This feature is not available for all activities", and the text for Use Default and UltraTrac. The quotes for All + Multi-Band, Auto Select and UltraTrac come from this page. Verified 2026-12-01, recheck by 2027-03-01. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-9AC5D40D-5CCE-4D21-B8C2-10A04B25E152.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-2">Forerunner 970, Satellite Settings, Russian edition <b>v6, September 2026</b>. The same page one revision behind; it is where the edition dates for both languages come from. Its Auto Select text carries a typo in the word for multi-band that the English text does not. Verified 2026-12-01, recheck by 2027-03-01. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-9AC5D40D-5CCE-4D21-B8C2-10A04B25E152.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-3">Forerunner 970, Battery Life Information, English edition v7, November 2026. All seven table rows and the caveat above them: "The actual battery life depends on the features enabled on your watch, such as activity tracking, wrist-based heart rate, phone notifications, GPS, and connected sensors." The Russian v6 edition prints the same figures. Verified 2026-12-01, recheck by 2027-03-01. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-1933DAC3-8171-4995-A1F0-CD298E1F5A33.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-4">Forerunner 970, Acquiring Satellite Signals, English edition v7, November 2026. Source of the 30-to-60-second figure and the instruction to go outdoors to an open area. Verified 2026-12-01, recheck by 2027-03-01. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-475E6349-9762-452A-B5B0-43AD12F8F68A.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-5">Forerunner 970, reception page, in both languages. English v7 — "Tips for Improving GNSS Satellite Reception", five tips. Russian v6 — a heading naming GPS rather than GNSS, four tips; the fifth, about watch bands without metal parts, is absent there. The quote about downloading several days of satellite data comes from this page. Verified 2026-12-01, recheck by 2027-03-01. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-8F933BDD-AE3F-447F-9A06-64C4A3257DA5.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-6">Alkan R.M., Erol S., Mutlu B., Cihan B. GNSS Positioning Performance Analysis of Smartwatches. The International Archives of the Photogrammetry, Remote Sensing and Spatial Information Sciences, vol. XLVIII-4/W17-2025, pp. 21–27, published 15 January 2026, peer-reviewed, CC BY 4.0. A Garmin fenix 7X Sapphire Solar and a CHC i80 survey receiver on one pole; truth by Network RTK at centimetre level; a static test of about three hours on the roof of the Istanbul Technical University civil engineering faculty on 20 December 2024, plus two kinematic tests of 15 to 30 minutes; 1-second sampling; each test run with GPS only and with multiple GNSS systems. All six RMSE pairs in the table come from here. Verified 2026-12-01. <a href="https://doi.org/10.5194/isprs-archives-XLVIII-4-W17-2025-21-2026" rel="nofollow noopener" target="_blank">doi.org</a></li>
+    <li id="source-7">ESA Navipedia, Ionospheric Delay. Source of the quoted passage on dispersive refraction, dual-frequency removal of the ionospheric effect, and the prediction model single-frequency receivers fall back on. Verified 2026-12-01. <a href="https://gssc.esa.int/navipedia/index.php/Ionospheric_Delay" rel="nofollow noopener" target="_blank">gssc.esa.int</a></li>
   </ol>
 
   <p class="note">Part of the Garmin metrics series, based on primary sources. Fizkult is not affiliated with Garmin. Product and technology names belong to their respective owners.</p>
 
   <div class="cta">
     <div class="kicker">Connect Garmin to fizkult.ai</div>
-    <h2>Find where the trace left the route</h2>
-    <p>Compare recordings on a familiar route. An individual stretch can tell you more about the recording than average pace for the whole run.</p>
-    <p>Fizkult reads your Garmin records and reviews your training on Telegram. Connect your watch to get started.</p>
+    <h2>See where your track left the route</h2>
+    <p>Compare two recordings on a stretch you know. One turn between buildings says more about recording quality than an average pace for the whole run.</p>
     <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_garmin_satiq_gps">Connect your watch on Telegram →</a>
   </div>
 

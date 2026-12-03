@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кабинет тренера — макет</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;700&family=Geist:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --bg-alt:#E5D9C3; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347;
+    --muted-d:#C9C2B5; --accent:#C8261A; --accent-ink:#EFE6D6; --line:#1A1A1A; --green:#1F6B2E; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Geist",-apple-system,sans-serif; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 20px; }
+
+  .topnote { margin:22px 0 0; border:1.5px solid var(--line); background:var(--bg-alt);
+    padding:12px 16px; font-family:"Geist Mono",monospace; font-size:12px; line-height:1.5;
+    letter-spacing:.03em; text-transform:uppercase; color:var(--muted); }
+
+  .head { padding:46px 0 10px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.18em;
+    text-transform:uppercase; color:var(--accent); }
+  h1 { margin:14px 0 0; font-size:clamp(34px,6vw,58px); line-height:.95; font-weight:900;
+    letter-spacing:-.03em; text-transform:uppercase; }
+  .head p { margin:16px 0 0; max-width:640px; font-size:17px; line-height:1.55; color:var(--muted); }
+
+  .stage { display:grid; grid-template-columns:430px 1fr; gap:48px; align-items:start;
+    padding:40px 0 70px; }
+
+  /* ——— колонка мини-аппа ——— */
+  .app { border:1.5px solid var(--line); background:var(--panel);
+    box-shadow:5px 5px 0 var(--line); }
+  .bar { background:var(--line); color:var(--accent-ink); padding:11px 16px;
+    display:flex; align-items:center; justify-content:space-between;
+    font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; }
+  .bar .x { opacity:.55; }
+  .demoband { background:var(--accent); color:var(--accent-ink); text-align:center;
+    font-family:"Geist Mono",monospace; font-size:13px; letter-spacing:.14em;
+    text-transform:uppercase; padding:8px 10px; font-weight:700; }
+
+  .payoff { padding:18px 20px; border-bottom:1.5px solid var(--line); }
+  .payoff .t { font-size:16px; font-weight:900; text-transform:uppercase; letter-spacing:-.01em; }
+  .payoff p { margin:8px 0 0; font-size:13.5px; line-height:1.5; color:var(--muted); }
+  .payoff b { color:var(--ink); }
+
+  .prog { padding:18px 20px; border-bottom:1.5px solid var(--line); background:var(--bg-alt); }
+  .prog .t { font-size:15px; font-weight:700; }
+  .prog .s { margin-top:6px; font-size:13px; line-height:1.45; color:var(--muted); }
+  .bars { display:flex; gap:4px; margin-top:12px; }
+  .bars i { height:7px; flex:1; border:1.5px solid var(--line); background:var(--panel); }
+  .bars i.on { background:var(--green); border-color:var(--green); }
+
+  .sec { padding:20px; border-bottom:1.5px solid var(--muted-d); }
+  .sec:last-child { border-bottom:0; }
+  .lab { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--muted); display:flex; justify-content:space-between; gap:10px; }
+  .lab .req { color:var(--accent); }
+  .lab .ok { color:var(--green); }
+
+  .val { margin-top:10px; font-size:17px; line-height:1.45; }
+  .val.dim { color:var(--muted); }
+  .field { margin-top:10px; border:1.5px solid var(--line); background:var(--panel);
+    padding:12px 14px; font-size:16px; line-height:1.4; display:flex; align-items:center;
+    justify-content:space-between; gap:12px; }
+  .field.empty { border-style:dashed; color:var(--muted); }
+  .field .edit { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--accent); white-space:nowrap; }
+  .hint { margin-top:8px; font-size:13px; line-height:1.45; color:var(--muted); }
+
+  .photo { margin-top:10px; display:flex; gap:14px; align-items:stretch; }
+  .ph { width:104px; height:104px; border:1.5px dashed var(--line); background:var(--bg-alt);
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--muted); flex:none; }
+  .photo .col { display:flex; flex-direction:column; justify-content:center; gap:8px; }
+  .btn-s { display:inline-block; border:1.5px solid var(--line); background:var(--panel);
+    padding:9px 14px; font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.12em;
+    text-transform:uppercase; text-align:center; }
+  .btn-s.fill { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+
+  .chips { display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; }
+  .chip { border:1.5px solid var(--line); padding:7px 11px; font-family:"Geist Mono",monospace;
+    font-size:11px; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
+  .chip.on { background:var(--line); color:var(--accent-ink); }
+  .chip.add { border-style:dashed; color:var(--accent); border-color:var(--accent); }
+
+  .rows { margin-top:10px; border:1.5px solid var(--line); }
+  .row { display:flex; justify-content:space-between; gap:12px; padding:11px 13px;
+    border-bottom:1.5px solid var(--muted-d); font-size:15px; }
+  .row:last-child { border-bottom:0; }
+  .row b { font-weight:700; }
+  .row .p { font-family:"Geist Mono",monospace; font-size:14px; white-space:nowrap; }
+
+  .switch { margin-top:10px; display:flex; align-items:center; gap:12px;
+    border:1.5px solid var(--line); padding:12px 14px; }
+  .sw { width:46px; height:26px; background:var(--green); border:1.5px solid var(--line);
+    position:relative; flex:none; }
+  .sw::after { content:""; position:absolute; top:2px; right:2px; width:18px; height:18px;
+    background:var(--panel); border:1.5px solid var(--line); }
+  .sw.off { background:var(--muted-d); }
+  .sw.off::after { right:auto; left:2px; }
+  .switch .tx { font-size:15px; line-height:1.4; }
+  .switch .tx i { display:block; font-style:normal; font-size:13px; color:var(--muted); margin-top:3px; }
+
+  .club { margin-top:10px; border:1.5px solid var(--line); padding:13px 14px; background:var(--bg-alt); }
+  .club .n { font-size:17px; font-weight:900; text-transform:uppercase; letter-spacing:-.01em; }
+  .club .m { margin-top:6px; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  .club .w { margin-top:9px; font-size:13px; line-height:1.45; color:var(--muted);
+    border-top:1.5px solid var(--muted-d); padding-top:9px; }
+
+  .cta { padding:20px; background:var(--bg-alt); border-top:1.5px solid var(--line); }
+  .btn { display:block; text-align:center; background:var(--accent); color:var(--accent-ink);
+    border:1.5px solid var(--line); box-shadow:3px 3px 0 var(--line); padding:15px;
+    font-family:"Geist Mono",monospace; font-size:13px; letter-spacing:.12em; text-transform:uppercase; }
+  .btn.off { background:var(--muted-d); color:var(--muted); box-shadow:none;
+    border-style:dashed; }
+  .cta .miss { margin-top:8px; text-align:center; font-family:"Geist Mono",monospace;
+    font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); }
+  .cta .n { margin-top:11px; font-size:13px; line-height:1.45; color:var(--muted); }
+
+  /* ——— правая колонка: превью карточки ——— */
+  .side { position:sticky; top:28px; }
+  .sidelab { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--muted); }
+  .card { margin-top:14px; border:1.5px solid var(--line); background:var(--panel);
+    box-shadow:5px 5px 0 var(--line); max-width:400px; }
+  .card .stamp { background:var(--line); color:var(--accent-ink); text-align:center;
+    padding:8px; font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; }
+  .card .band { height:132px; background:var(--bg-alt); border-bottom:1.5px solid var(--line);
+    display:flex; align-items:center; justify-content:center; }
+  .card .inits { width:84px; height:84px; border:1.5px solid var(--line); background:#7A6A52;
+    color:var(--bg); font-weight:900; font-size:32px; display:flex; align-items:center;
+    justify-content:center; }
+  .card .cb { padding:18px; }
+  .card .nm { font-size:24px; font-weight:900; text-transform:uppercase; letter-spacing:-.01em; }
+  .card .geo { margin-top:6px; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
+  .card p { margin:13px 0 0; font-size:15px; line-height:1.45; color:var(--muted); }
+  .card .money { margin-top:13px; font-family:"Geist Mono",monospace; font-size:17px; font-weight:700; }
+  .card .money span { font-size:12px; color:var(--muted); font-weight:400; }
+  .card .foot { margin-top:14px; padding-top:13px; border-top:1.5px solid var(--line);
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--muted); }
+  .card .mini { background:var(--accent); color:var(--accent-ink); border:1.5px solid var(--line);
+    padding:8px 12px; font-size:11px; letter-spacing:.1em; }
+  .req-box { margin-top:14px; max-width:400px; border:1.5px solid var(--line);
+    background:var(--panel); box-shadow:5px 5px 0 var(--line); }
+  .req-box .rh { background:var(--line); color:var(--accent-ink); padding:9px 14px;
+    font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; }
+  .req-box .rb { padding:6px 14px; }
+  .rrow { display:flex; gap:12px; padding:10px 0; border-bottom:1.5px solid var(--muted-d);
+    font-size:14px; line-height:1.4; }
+  .rrow:last-child { border-bottom:0; }
+  .rrow span { flex:none; width:104px; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.09em; text-transform:uppercase; color:var(--muted); padding-top:2px; }
+  .rrow b { font-weight:500; }
+  .req-box .rf { display:flex; gap:9px; padding:14px; border-top:1.5px solid var(--line);
+    background:var(--bg-alt); }
+  .req-box .rf .btn-s { flex:1; }
+
+  .sidenote { margin-top:18px; max-width:400px; font-size:14px; line-height:1.55; color:var(--muted);
+    border-left:3px solid var(--accent); padding-left:13px; }
+
+  footer { border-top:1.5px solid var(--line); padding:26px 0 46px;
+    font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--muted); }
+
+  .rowlist { border:1.5px solid var(--line); background:var(--panel);
+    box-shadow:4px 4px 0 var(--line); }
+  .clrow { display:flex; align-items:center; gap:12px; padding:13px 14px;
+    border-bottom:1.5px solid var(--muted-d); }
+  .clrow:last-child { border-bottom:0; }
+  .clrow .av { width:40px; height:40px; flex:none; border:1.5px solid var(--line);
+    background:var(--muted); color:var(--accent-ink); font-weight:900; font-size:14px;
+    display:flex; align-items:center; justify-content:center; }
+  .clrow .av.b { background:#5B6E57; } .clrow .av.c { background:#8A6A3B; }
+  .clrow .tx { flex:1; min-width:0; }
+  .clrow .tx b { display:block; font-size:14px; font-weight:900; text-transform:uppercase; }
+  .clrow .tx i { display:block; font-style:normal; margin-top:3px; font-size:12px;
+    line-height:1.35; color:var(--muted); }
+  .clrow .act { flex:none; font-family:"Geist Mono",monospace; font-size:10px;
+    letter-spacing:.1em; text-transform:uppercase; border:1.5px solid var(--line);
+    padding:7px 10px; background:var(--accent); color:var(--accent-ink); }
+  .clrow .act.wait { background:var(--panel); color:var(--muted); border-style:dashed; }
+  .clrow.me { background:var(--bg-alt); }
+
+  @media (max-width:900px) { .stage { grid-template-columns:1fr; gap:34px; } .side { position:static; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topnote">Макет, все данные на нём вымышлены. Каталога тренеров, кнопки «Связаться» и заявок от атлетов в продукте нет — это проект целиком. Предлагается открывать кабинет кнопкой из бота как мини-приложение Telegram: тогда логина и пароля не нужно, тренер уже опознан. Фото, виды спорта, «берёт сейчас», программы, цена, стаж и город у тренера не хранятся — это запрос на разработку. Клуб, город клуба и связь тренера с клубом есть (лига), но публичная выдача лиги пока выключена флагом.</div>
+
+  <div class="head">
+    <div class="kicker">Кабинет тренера</div>
+    <h1>Твоя карточка</h1>
+    <p>Экран, который тренер открывает из бота, чтобы заполнить карточку и посмотреть, как её увидит атлет.</p>
+  </div>
+
+  <div class="stage">
+
+    <!-- мини-апп -->
+    <div class="app">
+      <div class="bar"><span>Физкульт · Кабинет тренера</span><span class="x">Закрыть</span></div>
+      <div class="demoband">Макет · все данные вымышлены</div>
+
+      <div class="payoff">
+        <div class="t">Зачем это тебе</div>
+        <p>Атлет выбирает тренера по карточке — и приходит к тебе <b>уже с данными часов</b>: как спал, пульс покоя, что записалось. Каждое утро это приходит тебе письмом, без пересказов и дневников. Карточка — вход в эту работу.</p>
+      </div>
+
+      <div class="prog">
+        <div class="t">Карточка заполнена на 6 из 8</div>
+        <div class="s">Осталось фото. Город — если будешь брать очно.</div>
+        <div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+      </div>
+
+      <div class="sec">
+        <div class="lab"><span>Фото</span><span class="req">Нужно для публикации</span></div>
+        <div class="photo">
+          <div class="ph">Пусто</div>
+          <div class="col">
+            <span class="btn-s fill">Загрузить фото</span>
+            <span class="btn-s">Взять из Telegram</span>
+          </div>
+        </div>
+        <div class="hint">Лицо крупно, без логотипов и коллажей: атлет выбирает человека.</div>
+      </div>
+
+      <div class="sec">
+        <div class="lab"><span>Имя</span><span class="ok">Подставлено из Telegram</span></div>
+        <div class="field"><span>Антон Кравцов</span><span class="edit">Изменить</span></div>
+        <div class="hint">В карточке покажем как «Антон К.» — фамилию целиком не публикуем.</div>
+      </div>
+
+      <div class="sec">
+        <div class="lab"><span>Где ведёшь</span><span class="req">Нужно для очных</span></div>
+        <div class="field empty"><span>Город для очных тренировок</span><span class="edit">Выбрать</span></div>
+        <div class="switch">
+          <span class="sw"></span>
+          <span class="tx">Веду и онлайн<i>Тогда карточка не привязана к одному городу</i></span>
+        </div>
+        <div class="hint">Город клуба — Москва, но свой город указывается отдельно: вести можно не там, где клуб.</div>
+      </div>
+
+      <div class="sec">
+        <div class="lab"><span>Виды спорта</span><span class="req">Хотя бы один</span></div>
+        <div class="chips">
+          <span class="chip on">Бег</span>
+          <span class="chip on">Триатлон</span>
+          <span class="chip">Вело</span>
+          <span class="chip">Плавание</span>
+          <span class="chip">Трейл</span>
+          <span class="chip">Станок</span>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="lab"><span>Кого берёшь</span><span class="ok">Заполнено</span></div>
+        <div class="field"><span>Ставлю первый марафон и тяну от «добежать» к результату.</span><span class="edit">Изменить</span></div>
+        <div class="hint">Одна фраза, 280 знаков. Это первое, что читает атлет после имени.</div>
+      </div>
+
+      <div class="sec">
+        <div class="lab"><span>Берёшь ли сейчас</span><span class="ok">Заполнено</span></div>
+        <div class="switch">
+          <span class="sw"></span>
+          <span class="tx">Беру новых<i>Свободных мест: 2 — число ставишь сам</i></span>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="lab"><span>Программы</span><span class="ok">Заполнено</span></div>
+        <div class="rows">
+          <div class="row"><b>Марафон за 16 недель</b><span class="p">36 000 ₽</span></div>
+          <div class="row"><b>Ведение помесячно</b><span class="p">9 000 ₽ / мес</span></div>
+          <div class="row"><b>Разбор плана, разово</b><span class="p">5 000 ₽</span></div>
+        </div>
+        <div class="chips"><span class="chip add">+ Добавить программу</span></div>
+      </div>
+
+      <div class="sec">
+        <div class="lab"><span>Клуб</span><span class="ok">Подтверждён</span></div>
+        <div class="club">
+          <div class="n">Пятый круг</div>
+          <div class="m">Москва · 4 тренера и 31 спортсмен в Физкульте</div>
+          <div class="w">Клуб подтвердил тебя 14 ноября. Уйти из клуба — кнопкой в боте, там же, где выбирал: карточка останется, пропадёт только строка клуба.</div>
+        </div>
+      </div>
+
+      <div class="demoband">Макет · все данные вымышлены</div>
+      <div class="cta">
+        <span class="btn off">Опубликовать карточку</span>
+        <div class="miss">Не хватает фото</div>
+        <div class="n">Публикация откроет имя, фото, программы и цены всем, кто смотрит каталог. Снять с публикации можно в любой момент этой же кнопкой. Телефон, почту и переписку с Физкультом мы в карточку не кладём, а цену и оплату ты согласуешь с атлетом напрямую — Физкульт в расчётах не участвует.</div>
+      </div>
+    </div>
+
+    <!-- превью -->
+    <div class="side">
+      <div class="sidelab">Так карточку увидит атлет</div>
+      <div class="card">
+        <div class="stamp">Макет · всё вымышлено</div>
+        <div class="band"><div class="inits">АК</div></div>
+        <div class="cb">
+          <div class="nm">Антон&nbsp;К.</div>
+          <div class="geo">Онлайн везде · Бег, триатлон</div>
+          <p>Ставлю первый марафон и тяну от «добежать» к результату.</p>
+          <div class="money">Ведение — 9 000 ₽ <span>/ мес · ещё 2 программы</span></div>
+          <div class="foot"><span>Клуб «Пятый круг»</span><span class="mini">Связаться</span></div>
+        </div>
+        <div class="stamp">Макет · всё вымышлено</div>
+      </div>
+      <div class="sidenote">Превью обновляется на каждое изменение. Пока карточка не опубликована, её видишь только ты — прямо здесь, в кабинете.</div>
+
+      <div class="sidelab" style="margin-top:38px">Что придёт тебе, если атлет нажмёт «Связаться»</div>
+      <div class="req-box">
+        <div class="rh">Заявка от атлета · в бот · вымышлена</div>
+        <div class="rb">
+          <div class="rrow"><span>Цель</span><b>Марафон весной, выбежать из 3:30</b></div>
+          <div class="rrow"><span>Срок</span><b>Старт 19 апреля</b></div>
+          <div class="rrow"><span>Сейчас</span><b>Бегает 4 раза в неделю, 55 км</b></div>
+          <div class="rrow"><span>Комментарий</span><b>Прошлой осенью сошёл на 32-м километре</b></div>
+        </div>
+        <div class="rf"><span class="btn-s fill">Ответить</span><span class="btn-s">Не беру</span></div>
+      </div>
+      <div class="sidenote">В заявке — только то, что атлет написал сам. Его имя и связь открываются после твоего «Ответить»: пока тренер не взялся, человеку незачем оставлять о себе больше. Данные часов в заявку не попадают — их атлет открывает отдельно и сам, уже когда вы начали работать.</div>
+
+      <div class="sidelab" style="margin-top:38px">А так — строкой в каталоге, рядом с такими же</div>
+      <div class="rowlist">
+        <div class="demoband">Макет · все тренеры вымышлены</div>
+        <div class="clrow"><div class="av b">МЛ</div><div class="tx"><b>Михаил Л.</b><i>Бег · Казань и онлайн · ведение 7 500 ₽ / мес · с 2015 года</i></div><span class="act">Связаться</span></div>
+        <div class="clrow me"><div class="av">АК</div><div class="tx"><b>Антон К. — ты</b><i>Бег, триатлон · онлайн везде · ведение 9 000 ₽ / мес · фото нет</i></div><span class="act">Связаться</span></div>
+        <div class="clrow"><div class="av c">ИС</div><div class="tx"><b>Ирина С.</b><i>Бег · Москва и онлайн · ведение 12 000 ₽ / мес · сейчас не берёт</i></div><span class="act wait">Встать в лист</span></div>
+      </div>
+      <div class="sidenote">Трудный случай, а не витринный: рядом стоят трое, и все бегуны. Тогда выбор решают фото, цена и «берёт ли сейчас» — поэтому фото обязательно, а у того, кто не берёт, кнопка другая: иначе атлет заполнит заявку и получит отказ.</div>
+    </div>
+
+  </div>
+
+  <footer>Физкульт · макет кабинета тренера · 02.12.2026</footer>
+</div>
+</body>
+</html>
