@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2efe6">
+  <title>Fizkult Club League</title>
+  <meta name="description" content="Fizkult city, club and coach rankings based on real workouts. Find a club nearby or connect your own Telegram group.">
+  <link rel="canonical" href="https://fizkult.ai/en/clubs/">
+  <link rel="alternate" hreflang="ru" href="https://fizkult.ai/clubs/">
+  <link rel="alternate" hreflang="en" href="https://fizkult.ai/en/clubs/">
+  <link rel="alternate" hreflang="x-default" href="https://fizkult.ai/clubs/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Fizkult Club League">
+  <meta property="og:description" content="Fizkult city, club and coach rankings based on real workouts. Find a club nearby or connect your own Telegram group.">
+  <meta property="og:url" content="https://fizkult.ai/en/clubs/">
+  <meta property="og:image" content="https://fizkult.ai/assets/league/runners-social.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon/favicon-32.png" sizes="32x32">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/league/league.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Fizkult Club League", "description": "Fizkult city, club and coach rankings based on real workouts. Find a club nearby or connect your own Telegram group.", "url": "https://fizkult.ai/en/clubs/", "inLanguage": "en"}</script>
+  <script type="module" src="/assets/league/client.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/en/"><img src="/assets/icons/logo-mark.svg" width="27" height="27" alt=""> FIZKULT</a>
+      <a class="product" href="/en/clubs/">Club League</a>
+      <a class="lang" href="/clubs/" hreflang="ru" lang="ru" aria-label="Переключиться на русский">RU</a>
+      <a class="button button-small" href="https://t.me/fizkult_ai_bot?start=league_create" data-create>Create a club</a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero home-only" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <span class="eyebrow"><span aria-hidden="true"></span>Club League</span>
+          <h1 id="hero-title">Train together</h1>
+          <p>Find a club in your city, see how teams are doing, or connect your own chat. Rankings count workouts synced by Fizkult members.</p>
+          <div class="actions">
+            <a class="button" href="https://t.me/fizkult_ai_bot?start=league_create" data-create>Create a club</a>
+            <a class="button button-quiet" href="#rankings">Explore the rankings</a>
+          </div>
+        </div>
+        <figure class="hero-picture">
+          <img src="/assets/league/runners.webp" alt="" width="1080" height="720" fetchpriority="high">
+          <figcaption>Illustrative image</figcaption>
+        </figure>
+      </div>
+    </section>
+    <div id="rankings" class="wrap league-section">
+      <nav class="league-nav home-only" aria-label="League sections">
+        <a href="#cities">Cities</a>
+        <a href="#clubs">Clubs</a>
+        <a href="#trainers">Coaches</a>
+        <a href="#stories">Stories</a>
+      </nav>
+      <form class="league-filters home-only" aria-label="Ranking filters" hidden>
+        <label>Period
+          <select name="period">
+            <option value="current">Current round</option>
+            <option value="previous">Previous round</option>
+          </select>
+        </label>
+        <label>City
+          <select name="city"><option value="">All cities</option></select>
+        </label>
+      </form>
+      <!-- LEAGUE_CONTENT_START -->
+      <div id="league-content" data-state="loading" aria-busy="true">
+        <span id="cities"></span><span id="clubs"></span><span id="trainers"></span><span id="stories"></span>
+        <p class="notice" role="status">Loading results…</p>
+        <noscript><p class="notice">Enable JavaScript to load rankings.</p></noscript>
+      </div>
+      <!-- LEAGUE_CONTENT_END -->
+    </div>
+    <section class="setup home-only">
+      <div class="wrap setup-inner">
+        <div>
+          <h2>Already training with a group?</h2>
+          <p>Add the Fizkult bot to your Telegram group. Members can connect their devices, join the club and choose how they appear in the standings.</p>
+        </div>
+        <div class="actions">
+          <a class="button" href="https://t.me/fizkult_ai_bot?start=league_create" data-create>Create a club</a>
+          <a class="button button-quiet" href="/en/#clubs">About Fizkult clubs</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="/en/"><img src="/assets/icons/logo-mark.svg" width="22" height="22" alt=""> FIZKULT</a>
+      <a href="/en/privacy">Privacy</a>
+    </div>
+  </footer>
+</body>
+</html>
