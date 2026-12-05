@@ -60,6 +60,11 @@ section { scroll-margin-top: 1.25rem; }
 .sample + .sample { border-top: 1px solid var(--line); }
 .sample h4 { margin: 0; font-size: 1rem; line-height: 1.25; }
 .sample p { margin-top: .35rem; }
+.sample-profile { color: var(--muted); }
+.sample-steps { display: grid; gap: .48rem; margin: .65rem 0 0; }
+.sample-steps > div { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); gap: .65rem; }
+.sample-steps dt { font-weight: 750; }
+.sample-steps dd { margin: 0; }
 .roadmap { display: grid; grid-template-columns: minmax(10rem,.37fr) minmax(0,1fr); gap: 1rem; align-items: baseline; margin-top: 1.25rem; padding: 1.25rem; background: var(--sand); }
 .ink { background: var(--ink); color: var(--paper); }
 .ink .eyebrow { color: #ffc2b3; }
@@ -94,6 +99,7 @@ details p { margin-top: .5rem; max-width: 45rem; }
   .catalog, .profiles, .roadmap { grid-template-columns: 1fr; }
   .footer-content { align-items: start; flex-direction: column; }
   .week dl div, .week figcaption, .week > p { padding-inline: 1rem; }
+  .sample-steps > div { grid-template-columns: 1fr; gap: .1rem; }
   .week dl div { grid-template-columns: 4.8rem minmax(0, 1fr) auto; gap: .45rem; }
 }
 @media (prefers-reduced-motion: reduce) {
