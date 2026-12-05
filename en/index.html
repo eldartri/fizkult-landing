@@ -68,6 +68,8 @@
     text-decoration:none; text-transform:uppercase; letter-spacing:.02em;
     box-shadow:4px 4px 0 var(--line); transition:transform .1s, box-shadow .1s; }
   .btn:hover { transform:translate(2px,2px); box-shadow:2px 2px 0 var(--line); }
+  #try { scroll-margin-top:96px; }
+  .trial-availability { max-width:32rem; margin:10px 0 0; color:var(--muted); font-size:13px; }
   .btn.ghost { background:var(--panel); color:var(--ink); }
   .btn.inv { background:var(--ink); color:var(--bg); box-shadow:4px 4px 0 var(--accent-ink); border-color:var(--accent-ink); }
   .btn.inv:hover { box-shadow:2px 2px 0 var(--accent-ink); }
@@ -566,7 +568,7 @@
     </nav>
     <span class="est mono" aria-hidden="true">EST. 2026</span>
     <a class="lang" href="/" hreflang="ru" lang="ru" aria-label="Переключиться на русский">RU</a>
-    <a class="cta" href="https://t.me/fizkult_ai_bot?start=site_en">7 days free →</a>
+    <a class="cta" href="#try">7 days free →</a>
   </div>
 </header>
 
@@ -580,8 +582,12 @@
       <div class="kicker"><span class="knum">EN</span> For people who run, ride and swim</div>
       <h1>The coach who keeps an eye on you <span class="red">every day</span></h1>
       <p class="lead">Your Garmin piles up numbers — workouts, sleep, heart rate — and nobody reads them. Fizkult reads them and writes first every morning: how the night went, what it means for your training load and what to do today. It compares you not with the average athlete but with your own baseline.</p>
-      <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en">Try 7 days free →</a>
-      <div class="btn-note">Free · No card · 2 minutes to connect</div>
+      <div class="btn-row" id="try" tabindex="-1" role="group" aria-label="Try 7 days free">
+        <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en">Try in Telegram →</a>
+        <a class="btn" href="https://max.ru/se15267703_bot">Try in MAX →</a>
+      </div>
+      <div class="btn-note">7 days free · No card · 2 minutes to connect</div>
+      <p class="trial-availability">Automatic morning messages arrive in Telegram. In MAX, morning metrics are available from the menu.</p>
       <div class="tagline">Fizkult. But with numbers.</div>
       <div class="stamps" aria-hidden="true">
         <span class="stamp red">Garmin-native</span>
@@ -768,7 +774,7 @@
       </div>
     </div>
     <div style="margin-top:38px">
-      <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en">Open the coach in Telegram →</a>
+      <a class="btn" href="#try">Try for free →</a>
       <div class="btn-note">First 7 days — everything included, free</div>
     </div>
   </div>
@@ -932,7 +938,7 @@
       </div>
     </div>
     <div class="btn-row rv" style="margin-top:30px">
-      <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en">Start with the free week →</a>
+      <a class="btn" href="#try">Start with the free week →</a>
       <a class="btn ghost" href="/en/pricing#sostav">The full breakdown of plans →</a>
       <span class="btn-note">No need to choose now · the bot shows the plans when the week ends</span>
     </div>
@@ -1038,8 +1044,8 @@
   <div class="wedge" aria-hidden="true"></div>
   <div class="wrap inner">
     <h2>Your watch already knows.<br>Let somebody read it.</h2>
-    <p>Two minutes to connect — and a letter is waiting for you the very first morning. A week of full Pro free, no card. Not for you — just don't renew.</p>
-    <a class="btn inv" href="https://t.me/fizkult_ai_bot?start=site_en">Start the free week →</a>
+    <p>Connect your watch and see how the night went. A week of full Pro free, no card. Not for you — just don't renew.</p>
+    <a class="btn inv" href="#try">Start the free week →</a>
     <div class="btn-note">No card · Full Pro · No recurring charges</div>
     <div class="tagline" aria-hidden="true">Fizkult. But with numbers. · Est. 2026</div>
   </div>
@@ -1049,7 +1055,7 @@
 
 <div class="sticky-cta" id="stickyCta" aria-hidden="true">
   <span class="sc-note">7 days free<br>No card · 2 minutes</span>
-  <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en">Try it →</a>
+  <a class="btn" href="#try">Try it →</a>
 </div>
 
 <footer>
