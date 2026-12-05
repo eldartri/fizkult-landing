@@ -58,6 +58,7 @@ PRICE_PAGES = ["tarify.html", "en/pricing.html"]
 SITEMAP_FILES = {
     "https://fizkult.ai/": "index.html",
     "https://fizkult.ai/tarify": "tarify.html",
+    "https://fizkult.ai/plans": "plans.html",
     "https://fizkult.ai/oferta": "oferta.html",
     "https://fizkult.ai/privacy": "privacy.html",
     "https://fizkult.ai/en/": "en/index.html",
