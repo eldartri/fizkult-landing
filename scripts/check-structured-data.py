@@ -45,7 +45,7 @@ LDJSON = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
 # тот случай, когда агент цитирует нас словами, которых на странице нет.
 FAQ_PAGES = ["index.html", "en/index.html"] + sorted(
     str(p.relative_to(ROOT))
-    for d in ("garmin", "en/garmin", "calc", "en/calc")
+    for d in ("garmin", "en/garmin", "calc", "en/calc", "how")
     if (ROOT / d).is_dir()
     for p in (ROOT / d).glob("*.html")
     if p.name != "index.html"
@@ -151,6 +151,7 @@ SITEMAP_FILES = {
     "https://fizkult.ai/en/garmin/cycling-dynamics": "en/garmin/cycling-dynamics.html",
     "https://fizkult.ai/en/garmin/chest-strap": "en/garmin/chest-strap.html",
     "https://fizkult.ai/en/garmin/index-sleep-monitor-and-scales": "en/garmin/index-sleep-monitor-and-scales.html",
+    "https://fizkult.ai/how/google-health": "how/google-health.html",
     "https://fizkult.ai/calc/": "calc/index.html",
     "https://fizkult.ai/en/calc/": "en/calc/index.html",
     "https://fizkult.ai/calc/pace": "calc/pace.html",
@@ -172,6 +173,7 @@ PAGE_GLOBS = [
     "en/garmin/*.html",
     "calc/*.html",
     "en/calc/*.html",
+    "how/*.html",
 ]
 
 

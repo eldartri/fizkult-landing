@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Как подключить часы к Физкульту через Google Health</title>
+<meta name="description" content="Google Health сам по себе почти пуст: сон, пульс и тренировки приедут только через приложение часов и Health Connect или Apple Health. Два пути, таблица по маркам и ограничения.">
+<link rel="canonical" href="https://fizkult.ai/how/google-health">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Физкульт">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Как подключить часы к Физкульту через Google Health">
+<meta property="og:description" content="Google Health сам по себе почти пуст: сон, пульс и тренировки приедут только через приложение часов и Health Connect или Apple Health. Два пути, таблица по маркам и ограничения.">
+<meta property="og:url" content="https://fizkult.ai/how/google-health">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Физкульт — личный тренер в Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Как подключить часы к Физкульту через Google Health">
+<meta name="twitter:description" content="Google Health сам по себе почти пуст: сон, пульс и тренировки приедут только через приложение часов и Health Connect или Apple Health. Два пути, таблица по маркам и ограничения.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .dl { display:inline-flex; align-items:center; gap:10px; margin:0 0 32px; padding:12px 18px;
+    background:var(--panel); border:1.5px solid var(--line); text-decoration:none; color:var(--ink);
+    font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; font-weight:500; }
+  .dl:hover { background:var(--ink); color:var(--bg); }
+  .dl span { color:var(--muted); }
+  .dl:hover span { color:var(--bg); }
+  .tcap { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    text-transform:uppercase; margin:28px 0 8px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:440px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  blockquote { margin:24px 0; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); }
+  blockquote p { margin:0 0 10px; font-size:16px; }
+  blockquote cite { font-style:normal; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .src li { margin-bottom:10px; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+  .chain { background:var(--panel); border:1.5px solid var(--line); padding:16px 18px; margin:20px 0;
+    font-family:"Geist Mono",monospace; font-size:13px; letter-spacing:.04em; line-height:1.9; }
+  .chain i { font-style:normal; color:var(--accent); padding:0 4px; }
+  .box { margin:24px 0; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); border-left:6px solid var(--accent); }
+  .box p, .box li { font-size:15px; }
+  .box ul { margin:0; }
+  .box h3 { margin:0 0 10px; font-size:15px; font-weight:800; text-transform:uppercase; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Как подключить часы к Физкульту через Google Health",
+      "description": "Google Health сам по себе почти пуст: сон, пульс и тренировки приедут только через приложение часов и Health Connect или Apple Health. Два пути, таблица по маркам и ограничения.",
+      "inLanguage": "ru",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "mainEntityOfPage": "https://fizkult.ai/how/google-health",
+      "image": "https://fizkult.ai/assets/og/og-share-v2.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "about": [
+        "Google Health",
+        "Health Connect",
+        "Apple Health"
+      ],
+      "citation": [
+        "https://support.google.com/googlehealth/answer/14236404",
+        "https://support.google.com/googlehealth/answer/14236613",
+        "https://support.google.com/googlehealth/answer/17037331",
+        "https://support.google.com/googlehealth/answer/14506680"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Физкульт",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Подключение через Google Health",
+          "item": "https://fizkult.ai/how/google-health"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Почему в Google Health пусто после установки?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Сам по себе Google Health собирает с датчиков телефона шаги, дистанцию и калории. Сон, пульс и тренировки появятся, только когда подключён источник: приложение часов через Health Connect на Android или Apple Health на iPhone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "У меня Garmin. Нужен ли этот путь?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет. У Garmin своя прямая дверь в Физкульт, через Google Health идти не нужно."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Работает ли Google Health в России?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "В справке Google ничего не сказано о странах и регионах, где доступно приложение, поэтому ни «да», ни «нет» мы сказать не можем. Если не получается поставить приложение или войти, напиши в бота."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Сколько истории приедет с айфона?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Google Health читает и показывает три месяца истории из Apple Health, глубже не уходит. Это условие самого Google Health."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "У меня айфон и часы Samsung или Xiaomi. Есть ли путь?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Через Google Health нет: по справке Google, Samsung Galaxy Watch и Mi Fitness подключаются через Health Connect, а он работает только на Android."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Подключение · Google Health</div>
+    <div class="ends">
+      <a class="home" href="/" aria-label="На главную">FIZKULT.AI</a>
+    </div>
+  </div>
+
+  <h1>Как подключить часы к Физкульту через Google Health</h1>
+
+  <p class="lead">Google Health сам по себе почти пуст. Без подключённых источников он собирает только шаги, дистанцию и калории с датчиков телефона. Сон, пульс и тренировки сами в нём не появятся. Прямого подключения к часам у него нет: данные идут через приложение производителя. Эта страница объясняет, как довести их до Физкульта.</p>
+
+  <p class="note"><b>Сверено с источником: 05.12.2026.</b> Ссылки на прочитанные страницы справки Google — внизу. Если Google поменяет названия кнопок, ориентир — справка.</p>
+
+  <h2>Что Google Health собирает сам</h2>
+  <p>Шаги, дистанцию и калории с датчиков телефона. В справке Google это сказано так: «These activities include steps, distance, and calories burned» <a href="#source-1">[1]</a>. Больше ничего без источников в нём не появляется, поэтому человек, который поставил приложение и ждёт, что там окажутся его сон и тренировки, видит пустой экран.</p>
+
+  <h2>Как данные добираются до Физкульта</h2>
+  <p>Google Health не подключается напрямую к приборам. Справка пишет это про каждую марку из таблицы ниже: «The Google Health app does not connect directly to Oura devices», и та же строка стоит у Garmin, Xiaomi, Samsung, Whoop, Amazfit и Withings <a href="#source-2">[2]</a>. Поэтому у данных есть маршрут из пяти остановок:</p>
+  <div class="chain">часы <i>→</i> приложение производителя <i>→</i> Health Connect (Android) или Apple Health (iPhone) <i>→</i> Google Health <i>→</i> Физкульт</div>
+  <p>Если на какой-то остановке данные не выданы дальше, на следующей их не будет.</p>
+
+  <div class="box">
+    <h3>Если у тебя Garmin</h3>
+    <p>Этот путь тебе не нужен. У Garmin своя прямая дверь в Физкульт, подключай часы через неё.</p>
+  </div>
+
+  <h2>Таблица по маркам</h2>
+  <p class="tcap">Через что идёт · где работает · где синхронизировать <a href="#source-2">[2]</a></p>
+  <div class="scroll">
+  <table>
+    <tr><th>Марка</th><th>Через что идёт</th><th>Где работает</th><th>Где синхронизировать</th></tr>
+    <tr><td><b>Samsung Galaxy Watch</b></td><td>Health Connect</td><td>только Android</td><td>S Health. Включи Health Connect в S Health и отдельно дай согласие на обработку данных о здоровье в S Health</td></tr>
+    <tr><td><b>Xiaomi (Mi Fitness)</b></td><td>Health Connect</td><td>только Android</td><td>Mi Fitness</td></tr>
+    <tr><td><b>Oura</b></td><td>Health Connect или Apple Health</td><td>Android и iPhone</td><td>приложение Oura. Синхронизируй кольцо с ним регулярно, иначе данные в Google Health придут с опозданием</td></tr>
+    <tr><td><b>Amazfit (Zepp)</b></td><td>Health Connect или Apple Health</td><td>Android и iPhone</td><td>Zepp</td></tr>
+    <tr><td><b>Withings</b></td><td>Health Connect или Apple Health</td><td>Android и iPhone</td><td>приложение Withings</td></tr>
+  </table>
+  </div>
+  <p class="note">Из сервисов напрямую, без прослойки, Google Health подключается к Strava, Peloton, MyFitnessPal и Lingo by Abbott. Про Strava справка отдельно предупреждает: тренировки из Strava в Google Health через интеграцию Strava больше не приходят. Часов других марок в таблице нет, потому что Google не называет их среди своих источников так, чтобы мы могли на это опереться.</p>
+
+  <h2>Путь для Android</h2>
+  <ol>
+    <li><b>Поставь приложение Google Health</b> из Google Play. Для Health Connect нужен Android 9 или выше <a href="#source-4">[4]</a>.</li>
+    <li><b>Разреши приложению часов отдавать данные в Health Connect.</b> У Samsung это два действия: включить Health Connect в S Health и отдельно дать согласие на обработку данных о здоровье <a href="#source-2">[2]</a>.</li>
+    <li><b>Синхронизируй часы с приложением производителя</b> (S Health, Mi Fitness, Oura, Zepp, Withings). Из него данные уходят дальше.</li>
+    <li><b>В Google Health открой Connections</b> → «Partner apps» или «Apps and services» и добавь источник.</li>
+    <li><b>Вернись в бота</b> и нажми кнопку подключения Google Health. Она есть и в регистрации, и в разделе «Часы и данные».</li>
+  </ol>
+
+  <h2>Путь для iPhone</h2>
+  <p>Нужны iOS 16.4 или выше и взрослый аккаунт Google <a href="#source-3">[3]</a>. Приложение Google Health есть в App Store.</p>
+  <ol>
+    <li><b>Поставь Google Health</b> и войди взрослым аккаунтом Google.</li>
+    <li><b>Убедись, что приложение часов пишет в Apple Health</b> (Oura, Zepp, Withings) и что часы с ним синхронизированы.</li>
+    <li><b>В Google Health:</b> Connections → «Apps and services» → «Add connections» → «Apple Health» → «Get started».</li>
+    <li><b>На экране «Sync Google Health with Apple Health» нажми «Agree».</b> Дальше на экране Apple выдай разрешения: «Turn All Categories On» или категории по одной, затем «Allow» и «Done».</li>
+    <li><b>Вернись в бота</b> и нажми кнопку подключения Google Health. Она есть и в регистрации, и в разделе «Часы и данные».</li>
+  </ol>
+  <p>Разрешения можно поменять в двух местах. В Apple Health: вкладка Sharing → Apps → Google Health. В Google Health: Connections → «Apps and services» → «Connected» → «Apple Health» → «Manage data and access» <a href="#source-3">[3]</a>.</p>
+
+  <h2>Что нужно знать до подключения</h2>
+  <div class="box">
+    <ul>
+      <li><b>С айфона приезжают три месяца истории и не глубже.</b> Справка: «Google Health currently reads and displays three months of your historical data from Apple Health» <a href="#source-3">[3]</a>.</li>
+      <li><b>Health Connect есть только на Android 9 и выше</b> <a href="#source-4">[4]</a>.</li>
+      <li><b>Для Apple Health нужен iOS 16.4 или выше</b> <a href="#source-3">[3]</a>.</li>
+      <li><b>Айфон и часы Samsung или Xiaomi: пути через Google Health нет.</b> Эти марки подключаются через Health Connect, а он только для Android <a href="#source-2">[2]</a>.</li>
+      <li><b>Приложение Google Health есть на Android, iPhone и iPad.</b> О странах и регионах доступности в справке Google ничего нет, поэтому мы не говорим ни «доступно», ни «недоступно». Не получается поставить приложение или войти — напиши в бота.</li>
+    </ul>
+  </div>
+
+  <h2>Что будет после подключения</h2>
+  <ul>
+    <li>Бот подтянет историю, а не только данные со дня подключения: напишет, за какой период и сколько тренировок нашёл.</li>
+    <li>Если раньше ты подключал Garmin или Strava, бот покажет пересечение и не посчитает одну тренировку дважды.</li>
+    <li>Приедут сон с фазами и циклами, дневная активность и сама запись тренировки. Пульс и темп по ходу тренировки будут в ней, если часы так её записывают.</li>
+  </ul>
+  <p class="note">Сколько именно приедет, зависит от того, что выдали часы и приложение производителя на каждой остановке маршрута.</p>
+
+  <h2>Частые вопросы</h2>
+  <p><b>Почему в Google Health пусто после установки?</b><br>Сам по себе Google Health собирает с датчиков телефона шаги, дистанцию и калории. Сон, пульс и тренировки появятся, только когда подключён источник: приложение часов через Health Connect на Android или Apple Health на iPhone.</p>
+  <p><b>У меня Garmin. Нужен ли этот путь?</b><br>Нет. У Garmin своя прямая дверь в Физкульт, через Google Health идти не нужно.</p>
+  <p><b>Работает ли Google Health в России?</b><br>В справке Google ничего не сказано о странах и регионах, где доступно приложение, поэтому ни «да», ни «нет» мы сказать не можем. Если не получается поставить приложение или войти, напиши в бота.</p>
+  <p><b>Сколько истории приедет с айфона?</b><br>Google Health читает и показывает три месяца истории из Apple Health, глубже не уходит. Это условие самого Google Health.</p>
+  <p><b>У меня айфон и часы Samsung или Xiaomi. Есть ли путь?</b><br>Через Google Health нет: по справке Google, Samsung Galaxy Watch и Mi Fitness подключаются через Health Connect, а он работает только на Android.</p>
+
+  <h2>Источники</h2>
+  <p class="note">Сверено с источником: 05.12.2026. Читались страницы справки Google Health.</p>
+  <ol class="src">
+    <li id="source-1">Справка Google Health — какие данные приложение собирает само: шаги, дистанция, калории с датчиков телефона. <a href="https://support.google.com/googlehealth/answer/14236404" rel="nofollow noopener" target="_blank">support.google.com</a></li>
+    <li id="source-2">Справка Google Health — подключение устройств и сервисов: что идёт через Health Connect и Apple Health, где синхронизировать, какие сервисы подключаются напрямую. <a href="https://support.google.com/googlehealth/answer/14236613" rel="nofollow noopener" target="_blank">support.google.com</a></li>
+    <li id="source-3">Справка Google Health — подключение Apple Health: iOS 16.4, шаги, разрешения, три месяца истории. <a href="https://support.google.com/googlehealth/answer/17037331" rel="nofollow noopener" target="_blank">support.google.com</a></li>
+    <li id="source-4">Справка Google Health — Health Connect: Android 9 и выше. <a href="https://support.google.com/googlehealth/answer/14506680" rel="nofollow noopener" target="_blank">support.google.com</a></li>
+  </ol>
+
+  <p class="note">Физкульт не связан с Google, Samsung, Xiaomi, Oura, Zepp, Withings и Apple. Названия продуктов и сервисов принадлежат их владельцам.</p>
+
+  <div class="cta">
+    <div class="kicker">Подключи часы к fizkult.ai</div>
+    <h2>Данные дошли до Google Health — дальше бот</h2>
+    <p>Кнопка подключения Google Health есть в регистрации и в разделе «Часы и данные».</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot">Открыть бота в Telegram →</a>
+  </div>
+
+  <a class="back" href="/">На главную</a>
+</div>
+</body>
+</html>
