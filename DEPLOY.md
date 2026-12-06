@@ -52,3 +52,26 @@ git push
 - Frontend Dev перепишет inline React Babel на чистый bundle (production-ready)
 - Backend подключит `/privacy` и `/terms` страницы
 - Eldar: РКН уведомление + Strava badge approval (legal track)
+
+## Кабинет атлета и MCP
+
+Cloudflare Pages обслуживает кабинет, MCP и его OAuth-адреса на одном origin
+`https://fizkult.ai`. Pages Function передаёт эти запросы в `https://go.fizkult.ai`.
+Для другого окружения задайте `ATHLETE_API_ORIGIN` как HTTPS origin
+соответствующего API, без пути. На этом API и у Telegram-бота задайте
+`ATHLETE_WEB_URL` равным публичному HTTPS origin кабинета. Для карточек API
+и worker используют существующий внутренний render-сервис.
+
+Сначала выпустите API с маршрутами MCP и миграциями OAuth, затем выпустите
+лендинг вместе с `functions/` и `_routes.json`. Проверьте конфигурацию
+локально командой `node --test scripts/check-athlete-mcp-proxy.mjs`.
+После выкладки запрос к `/mcp` без токена должен вернуть OAuth challenge,
+а адрес метаданных в `WWW-Authenticate` должен вернуть публичные URL на том
+же origin. Проверяйте подключение и отзыв доступа через кабинет.
+
+Для Mini App из eldartri/fizkult-v2#6426 передаём cookie ответа POST
+`/athlete/api/telegram-session`. Из GET `/athlete/api/progress` передаём
+`day` и `activity_id`. В BotFather для того же бота задайте адрес
+`https://fizkult.ai/athlete/progress/`; API и отправители используют те же
+`ATHLETE_MINIAPP_SHORT_NAME` и `ATHLETE_MINIAPP_BOT_ID`. Пройдите вход из
+«Моих данных», выбор своей тренировки, возврат в бот и отзыв сессии.

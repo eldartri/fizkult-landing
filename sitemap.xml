@@ -1094,6 +1094,24 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/satiq-gps"/>
   </url>
 
+  <url>
+    <loc>https://fizkult.ai/clubs/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/clubs/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fizkult.ai/en/clubs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fizkult.ai/clubs/"/>
+  </url>
+
+  <url>
+    <loc>https://fizkult.ai/en/clubs/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/clubs/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fizkult.ai/en/clubs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fizkult.ai/clubs/"/>
+  </url>
+
   <!--
     Инструкция «как подключить часы через Google Health» (05.12.2026) —
     первая страница раздела /how/. Английской пары нет, поэтому у адреса нет

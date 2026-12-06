@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "include": [
+    "/clubs",
+    "/clubs/*",
+    "/en/clubs",
+    "/en/clubs/*",
+    "/api/public/club-league/v1",
+    "/athlete",
+    "/athlete/*",
+    "/mcp",
+    "/mcp/oauth/register",
+    "/mcp/oauth/authorize",
+    "/mcp/oauth/token",
+    "/.well-known/oauth-authorization-server",
+    "/.well-known/oauth-protected-resource",
+    "/.well-known/oauth-protected-resource/mcp"
+  ],
+  "exclude": []
+}
