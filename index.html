@@ -75,6 +75,8 @@
     text-decoration:none; text-transform:uppercase; letter-spacing:.02em;
     box-shadow:4px 4px 0 var(--line); transition:transform .1s, box-shadow .1s; }
   .btn:hover { transform:translate(2px,2px); box-shadow:2px 2px 0 var(--line); }
+  #try { scroll-margin-top:96px; }
+  .trial-availability { max-width:32rem; margin:10px 0 0; color:var(--muted); font-size:13px; }
   .btn.ghost { background:var(--panel); color:var(--ink); }
   .btn.inv { background:var(--ink); color:var(--bg); box-shadow:4px 4px 0 var(--accent-ink); border-color:var(--accent-ink); }
   .btn.inv:hover { box-shadow:2px 2px 0 var(--accent-ink); }
@@ -572,7 +574,7 @@
     </nav>
     <span class="est mono" aria-hidden="true">EST. 2026</span>
     <a class="lang" href="/en/" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
-    <a class="cta" href="https://t.me/fizkult_ai_bot?start=site_ru">7 дней бесплатно →</a>
+    <a class="cta" href="#try">7 дней бесплатно →</a>
   </div>
 </header>
 
@@ -586,8 +588,12 @@
       <div class="kicker"><span class="knum">RU</span> Для тех, кто бегает, крутит и плавает</div>
       <h1>Тренер, который следит за тобой <span class="red">каждый день</span></h1>
       <p class="lead">Твои часы Garmin копят цифры — тренировки, сон, пульс, — но никто их не читает. Физкульт читает и каждое утро пишет сам: как прошла ночь, что она значит для нагрузки и что делать сегодня. Сравнивает не со «средним атлетом», а с твоей собственной нормой.</p>
-      <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_ru">Попробовать 7 дней бесплатно →</a>
-      <div class="btn-note">Бесплатно · Без карты · 2 минуты на подключение</div>
+      <div class="btn-row" id="try" tabindex="-1" role="group" aria-label="Попробовать 7 дней бесплатно">
+        <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_ru">Попробовать в Telegram →</a>
+        <a class="btn" href="https://max.ru/se15267703_bot">Попробовать в MAX →</a>
+      </div>
+      <div class="btn-note">7 дней бесплатно · Без карты · 2 минуты на подключение</div>
+      <p class="trial-availability">Автоматические утренние сообщения приходят в Telegram. В MAX утренние показатели доступны в меню.</p>
       <div class="tagline">Физкульт. Но с цифрами.</div>
       <div class="stamps" aria-hidden="true">
         <span class="stamp red">Garmin-native</span>
@@ -774,7 +780,7 @@
       </div>
     </div>
     <div style="margin-top:38px">
-      <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_ru">Открыть тренера в Telegram →</a>
+      <a class="btn" href="#try">Попробовать бесплатно →</a>
       <div class="btn-note">Первые 7 дней — всё включено, бесплатно</div>
     </div>
   </div>
@@ -938,7 +944,7 @@
       </div>
     </div>
     <div class="btn-row rv" style="margin-top:30px">
-      <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_ru">Начать с бесплатной недели →</a>
+      <a class="btn" href="#try">Начать с бесплатной недели →</a>
       <a class="btn ghost" href="/tarify#sostav">Состав тарифов целиком →</a>
       <span class="btn-note">Выбирать сейчас не надо · тарифы бот покажет, когда неделя кончится</span>
     </div>
@@ -1045,8 +1051,8 @@
   <div class="wedge" aria-hidden="true"></div>
   <div class="wrap inner">
     <h2>Твои часы уже всё знают.<br>Пусть кто-то это прочитает.</h2>
-    <p>Две минуты на подключение — и первым же утром тебя ждёт письмо. Неделя полного Pro бесплатно, без карты. Не твоё — просто не продлевай.</p>
-    <a class="btn inv" href="https://t.me/fizkult_ai_bot?start=site_ru">Начать бесплатную неделю →</a>
+    <p>Подключи часы и посмотри, как прошла ночь. Неделя полного Pro бесплатно, без карты. Не твоё — просто не продлевай.</p>
+    <a class="btn inv" href="#try">Начать бесплатную неделю →</a>
     <div class="btn-note">Без карты · Полный Pro · Без автосписаний</div>
     <div class="tagline" aria-hidden="true">Физкульт. Но с цифрами. · Est. 2026</div>
   </div>
@@ -1056,7 +1062,7 @@
 
 <div class="sticky-cta" id="stickyCta" aria-hidden="true">
   <span class="sc-note">7 дней бесплатно<br>Без карты · 2 минуты</span>
-  <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_ru">Попробовать →</a>
+  <a class="btn" href="#try">Попробовать →</a>
 </div>
 
 <footer>
