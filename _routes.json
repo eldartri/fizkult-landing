@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "include": [
+    "/athlete",
+    "/athlete/*",
+    "/mcp",
+    "/mcp/oauth/register",
+    "/mcp/oauth/authorize",
+    "/mcp/oauth/token",
+    "/.well-known/oauth-authorization-server",
+    "/.well-known/oauth-protected-resource",
+    "/.well-known/oauth-protected-resource/mcp"
+  ],
+  "exclude": []
+}
