@@ -32,6 +32,11 @@
   </url>
 
   <url>
+    <loc>https://fizkult.ai/plans</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+
+  <url>
     <loc>https://fizkult.ai/tarify</loc>
     <lastmod>2026-11-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -1106,4 +1111,17 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fizkult.ai/en/clubs/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fizkult.ai/clubs/"/>
   </url>
+
+  <!--
+    Инструкция «как подключить часы через Google Health» (05.12.2026) —
+    первая страница раздела /how/. Английской пары нет, поэтому у адреса нет
+    xhtml:link: пара, объявленная в одну сторону, игнорируется целиком.
+  -->
+  <url>
+    <loc>https://fizkult.ai/how/google-health</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
 </urlset>
