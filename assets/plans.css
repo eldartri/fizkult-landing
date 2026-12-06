@@ -4,6 +4,9 @@
   --ink: #1a1a1a;
   --muted: #594f43;
   --red: #c8261a;
+  --red-deep: #9e241a;
+  --clay: #f5d7c3;
+  --cream: #fbf2e4;
   --line: #cbbda8;
   --white: #fff;
 }
@@ -47,11 +50,11 @@ section { scroll-margin-top: 1.25rem; }
 .section { padding-block: clamp(3rem, 7vw, 6rem); }
 .intro { max-width: 48rem; margin-bottom: 2rem; }
 .intro > p:last-child { margin-top: 1rem; font-size: 1.125rem; }
-.catalog { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1px; border: 1px solid var(--ink); background: var(--ink); }
-.catalog article { background: var(--white); padding: clamp(1.2rem, 3vw, 2rem); }
+.catalog { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; }
+.catalog article { border: 1px solid var(--line); background: var(--cream); padding: clamp(1.2rem, 3vw, 2rem); }
 .catalog article:last-child { grid-column: 1 / -1; }
 .catalog p { margin-top: .65rem; }
-.catalog .formats { color: var(--ink); font-weight: 760; }
+.catalog .formats { color: var(--red-deep); font-weight: 760; }
 .catalog .dose { color: var(--muted); }
 .dose b { margin-right: .3rem; }
 .intro .example-note { color: var(--muted); font-size: 1rem; }
@@ -66,50 +69,77 @@ section { scroll-margin-top: 1.25rem; }
 .sample-steps dt { font-weight: 750; }
 .sample-steps dd { margin: 0; }
 .roadmap { display: grid; grid-template-columns: minmax(10rem,.37fr) minmax(0,1fr); gap: 1rem; align-items: baseline; margin-top: 1.25rem; padding: 1.25rem; background: var(--sand); }
-.featured-plan { border-block: 1px solid var(--ink); background: var(--sand); }
-.plan-facts {
+.featured-plan { border-block: 1px solid var(--line); background: var(--sand); }
+.plan-layout {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-  margin: 0 0 2.5rem;
-  border: 1px solid var(--ink);
-  background: var(--ink);
+  grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
+  gap: clamp(1.5rem, 4.5vw, 4.5rem);
+  align-items: start;
 }
-.plan-facts > div { padding: 1rem 1.15rem; background: var(--paper); }
-.plan-facts dt { margin-bottom: .35rem; font-weight: 800; }
-.plan-facts dd { margin: 0; }
-.plan-calendar-note { margin-block: .6rem 1rem; color: var(--muted); }
-.plan-weeks { border: 1px solid var(--ink); background: var(--white); }
-.plan-week { max-width: none; border: 0; padding: 0; }
-.plan-week + .plan-week { border-top: 1px solid var(--line); }
+.plan-profile { min-width: 0; background: var(--cream); border: 1px solid var(--line); }
+.plan-cover { container-type: inline-size; padding: clamp(1.25rem, 3vw, 2.25rem); background: var(--red); color: var(--white); }
+.plan-cover .eyebrow { color: inherit; }
+.plan-cover h2 { font-size: 2rem; font-size: clamp(1.6rem, 13cqw, 3.15rem); }
+.plan-distance { margin-top: 1.4rem; font-size: clamp(3.8rem, 7.3vw, 6.15rem); font-weight: 900; line-height: .9; letter-spacing: -.065em; }
+.plan-distance small { font-size: .37em; letter-spacing: 0; }
+.plan-frequency { margin-top: .9rem; font-weight: 720; }
+.plan-facts { margin: 0; padding: .1rem clamp(1rem, 3vw, 2rem); }
+.plan-facts > div { padding-block: .85rem; }
+.plan-facts > div + div { border-top: 1px solid var(--line); }
+.plan-facts dt { font-weight: 800; color: var(--red-deep); }
+.plan-facts dd { margin: .18rem 0 0; }
+.plan-profile-link { display: inline-block; margin: .25rem clamp(1rem, 3vw, 2rem) 1.25rem; color: var(--red-deep); font-weight: 720; }
+.plan-calendar { min-width: 0; }
+.plan-calendar-heading { font-size: clamp(1.7rem, 3vw, 2.25rem); }
+.plan-calendar-note { margin-block: .6rem 1.2rem; color: var(--muted); }
+.plan-weeks { display: grid; gap: .5rem; }
+.plan-week { max-width: none; border: 1px solid var(--line); background: var(--cream); padding: 0; }
 .plan-week summary {
   display: grid;
-  grid-template-columns: .75rem 6rem minmax(0, 1fr) auto;
+  grid-template-columns: minmax(5rem, auto) minmax(0, 1fr) auto 1.25rem;
   gap: .65rem;
   align-items: center;
-  padding: .8rem 1rem;
+  padding: .83rem 1rem;
   list-style: none;
 }
 .plan-week summary::-webkit-details-marker { display: none; }
-.plan-week summary::before { content: "+"; color: var(--red); }
-.plan-week[open] summary::before { content: "−"; }
-.plan-week[open] summary, .plan-week summary:hover { background: var(--paper); }
-.plan-week summary span:last-child { font-variant-numeric: tabular-nums; }
-.plan-week summary:focus-visible { outline-offset: -4px; }
-.plan-days {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--line);
-  list-style: none;
+.plan-week summary::after {
+  content: "+";
+  grid-area: 1 / 4;
+  justify-self: end;
+  color: var(--red-deep);
+  font-size: 1.15rem;
+  line-height: 1;
 }
-.plan-days li { padding: 1rem; }
-.plan-days li + li { border-left: 1px solid var(--line); }
-.plan-days h4 { margin: 0; font-size: 1rem; line-height: 1.25; }
-.plan-days .sample-steps > div { grid-template-columns: 1fr; gap: 0; }
-.revision-example { margin-top: 1.25rem; padding: 1.2rem; border-left: 3px solid var(--red); background: var(--paper); }
-.revision-example p { max-width: 52rem; margin-top: .6rem; }
+.plan-week[open] { border-color: var(--red); }
+.plan-week[open] summary::after { content: "−"; }
+.plan-week summary:hover, .plan-week[open] summary { background: var(--clay); }
+.plan-week summary span:first-child { color: var(--red-deep); font-weight: 850; }
+.plan-week summary span:nth-child(2) { font-weight: 580; }
+.plan-week summary span:last-child { font-variant-numeric: tabular-nums; }
+.plan-week summary:focus-visible { outline-color: var(--red-deep); outline-offset: -4px; }
+.plan-days { margin: 0; padding: .25rem 1rem .3rem; list-style: none; }
+.plan-days li { position: relative; padding: .8rem 0 .8rem 3.1rem; }
+.plan-days li + li { border-top: 1px solid var(--line); }
+.plan-days h4 { margin: 0; font-size: 1.05rem; line-height: 1.25; }
+.plan-day {
+  position: absolute;
+  top: .68rem;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  min-height: 2rem;
+  background: var(--clay);
+  color: var(--red-deep);
+  font-size: .86rem;
+  font-weight: 850;
+}
+.plan-days .sample-steps { gap: .4rem; }
+.plan-days .sample-steps dt { color: var(--red-deep); }
+.revision-example { margin-top: 1.3rem; padding: 1.2rem; border-left: 4px solid var(--red); background: var(--clay); scroll-margin-top: 1.25rem; }
+.revision-example h3 { color: var(--red-deep); }
+.revision-example p { margin-top: .6rem; }
 .ink { background: var(--ink); color: var(--paper); }
 .ink .eyebrow { color: #ffc2b3; }
 .profiles, .adapt-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.25rem; margin: 0; }
@@ -132,7 +162,7 @@ details p { margin-top: .5rem; max-width: 45rem; }
 .footer-content { padding-block: 2rem; }
 .footer-content p { margin-top: .15rem; }
 @media (max-width: 48rem) {
-  .hero-grid, .adapt-grid { grid-template-columns: 1fr; }
+  .hero-grid, .adapt-grid, .plan-layout { grid-template-columns: 1fr; }
   .week { max-width: 33rem; }
 }
 @media (max-width: 35rem) {
@@ -140,11 +170,13 @@ details p { margin-top: .5rem; max-width: 45rem; }
   .navigation { gap: .65rem; }
   .navigation nav { order: 1; width: 100%; gap: .65rem 1.25rem; }
   .top-bot { font-size: .875rem; }
-  .catalog, .profiles, .roadmap, .plan-facts, .plan-days { grid-template-columns: 1fr; }
-  .plan-days li + li { border-left: 0; border-top: 1px solid var(--line); }
-  .plan-week summary { grid-template-columns: .6rem minmax(0, 1fr) auto; gap: .15rem .55rem; }
-  .plan-week summary span:nth-child(2) { grid-area: 2 / 2 / auto / -1; font-size: .875rem; font-weight: 500; }
-  .plan-week summary span:last-child { grid-area: 1 / 3; }
+  .catalog, .profiles, .roadmap { grid-template-columns: 1fr; }
+  .plan-week summary { grid-template-columns: minmax(0, 1fr) auto 1.15rem; gap: .12rem .55rem; }
+  .plan-week summary::after { grid-area: 1 / 3; }
+  .plan-week summary span:nth-child(2) { grid-area: 2 / 1 / auto / -1; font-size: .875rem; }
+  .plan-week summary span:last-child { grid-area: 1 / 2; }
+  .plan-days li { padding-left: 2.7rem; }
+  .plan-day { width: 2.1rem; }
   .footer-content { align-items: start; flex-direction: column; }
   .week dl div, .week figcaption, .week > p { padding-inline: 1rem; }
   .sample-steps > div { grid-template-columns: 1fr; gap: .1rem; }
