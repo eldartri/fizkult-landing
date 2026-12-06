@@ -11,9 +11,9 @@
      нельзя — Вебмастер перепроверяет права и снимает их при пропаже. -->
 <meta name="yandex-verification" content="fa413c079ba916e2" />
 <title>Физкульт — личный тренер в Telegram: читает твой Garmin и говорит, что делать сегодня</title>
-<meta name="description" content="Часы Garmin копят твои цифры — Физкульт их читает. Каждое утро сам пишет: как прошла ночь и что делать сегодня. Разбор тренировки, тренер в том же чате. Есть Тренерская для тренеров и клубы для групп. 7 дней бесплатно, без карты.">
+<meta name="description" content="Физкульт читает тренировки, сон и пульс из Garmin и Google Health, а тренировки — и из Zwift. Попробуй бесплатно в Telegram и подключи MAX к своему профилю.">
 <meta property="og:title" content="Твои часы всё видят. Физкульт — читает и говорит, что делать">
-<meta property="og:description" content="Личный тренер в Telegram для тех, кто бегает, крутит и плавает с Garmin. Каждое утро пишет сам, помнит твою историю, разбирает тренировки. 7 дней бесплатно.">
+<meta property="og:description" content="AI-тренер в Telegram с подключением MAX. Читает данные Garmin и Google Health, разбирает тренировки. 7 дней бесплатно, без карты.">
 <meta property="og:url" content="https://fizkult.ai/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Физкульт">
@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="Физкульт — личный тренер в Telegram, который читает твой Garmin">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Твои часы всё видят. Физкульт — читает и говорит, что делать">
-<meta name="twitter:description" content="Личный тренер в Telegram для тех, кто бегает, крутит и плавает с Garmin. Каждое утро пишет сам, помнит твою историю, разбирает тренировки. 7 дней бесплатно.">
+<meta name="twitter:description" content="AI-тренер в Telegram с подключением MAX. Читает данные Garmin и Google Health, разбирает тренировки. 7 дней бесплатно, без карты.">
 <meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
 <link rel="alternate" hreflang="ru" href="https://fizkult.ai/">
 <link rel="alternate" hreflang="en" href="https://fizkult.ai/en/">
@@ -76,12 +76,12 @@
     box-shadow:4px 4px 0 var(--line); transition:transform .1s, box-shadow .1s; }
   .btn:hover { transform:translate(2px,2px); box-shadow:2px 2px 0 var(--line); }
   #try { scroll-margin-top:96px; }
-  .trial-availability { max-width:32rem; margin:10px 0 0; color:var(--muted); font-size:13px; }
   .btn.ghost { background:var(--panel); color:var(--ink); }
   .btn.inv { background:var(--ink); color:var(--bg); box-shadow:4px 4px 0 var(--accent-ink); border-color:var(--accent-ink); }
   .btn.inv:hover { box-shadow:2px 2px 0 var(--accent-ink); }
   .btn-note { margin-top:12px; font-family:"Geist Mono",monospace; font-size:10px;
     letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  .channel-note { max-width:32rem; margin:10px 0 0; color:var(--muted); font-size:13px; }
   .final .btn-note { color:var(--accent-ink); opacity:.85; }
 
   /* sticky mobile CTA (appears via JS after hero scrolls out; page works without JS) */
@@ -429,7 +429,7 @@
       "@id": "https://fizkult.ai/#webpage",
       "url": "https://fizkult.ai/",
       "name": "Физкульт — личный тренер в Telegram: читает твой Garmin и говорит, что делать сегодня",
-      "description": "Часы Garmin копят твои цифры — Физкульт их читает. Каждое утро сам пишет: как прошла ночь и что делать сегодня.",
+      "description": "AI-тренер с поддержкой Garmin, Google Health и Zwift. Бесплатный старт в Telegram, привязка существующего профиля к MAX.",
       "isPartOf": {
         "@id": "https://fizkult.ai/#website"
       },
@@ -471,7 +471,7 @@
           "name": "У меня Polar, Suunto или Apple Watch",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Сами, за две минуты, подключаются Garmin и Zwift. Остальные приборы мы подключаем по одному, и сроков, которых у нас нет, не называем. Напиши в бот, что у тебя за прибор, — нам важно знать, чего просят чаще."
+            "text": "Сами, без заявки, подключаются Garmin, Zwift и Google Health. Первые два — за две минуты. Google Health дольше: сначала часы должны отдать данные в Health Connect или Apple Health. Этим путём заходят Oura, Amazfit и Withings — и на Android, и на айфоне; Samsung Galaxy Watch и Xiaomi — на Android, а на айфоне через Apple Health заходят Apple Watch. Как это сделать, по шагам — на отдельной странице. Остальные приборы мы подключаем по одному, и сроков, которых у нас нет, не называем. Напиши в бот, что у тебя за прибор, — нам важно знать, чего просят чаще."
           }
         },
         {
@@ -479,7 +479,7 @@
           "name": "Что придёт в первое же утро?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Первое утро после того, как история доедет и пройдёт первая ночь с часами на руке: сон с оценкой ночи, восстановление и готовность, тренировки недели, вчерашний день и слова тренера о том, что со всем этим делать сегодня. И вопрос, как ты себя чувствуешь, — ответ он тоже учитывает. Пока ночей мало, он так и говорит: норму считать не на чем. Норма набирается за первые недели — и дальше сравнение идёт с ней."
+            "text": "Первое утро после того, как история доедет и пройдёт первая ночь с часами на руке: сон с оценкой ночи, восстановление и готовность, тренировки недели, вчерашний день. И вопрос, как ты себя чувствуешь. Под письмом кнопка «ИИ-разбор»: по ней вторым сообщением приходят слова тренера о том, что со всем этим делать сегодня. Пока ночей мало, рядом с числом не будет строки «обычно столько-то»: норму не на чем считать. Она набирается за первые недели — и дальше сравнение идёт с ней."
           }
         },
         {
@@ -587,13 +587,14 @@
     <div>
       <div class="kicker"><span class="knum">RU</span> Для тех, кто бегает, крутит и плавает</div>
       <h1>Тренер, который следит за тобой <span class="red">каждый день</span></h1>
-      <p class="lead">Твои часы Garmin копят цифры — тренировки, сон, пульс, — но никто их не читает. Физкульт читает и каждое утро пишет сам: как прошла ночь, что она значит для нагрузки и что делать сегодня. Сравнивает не со «средним атлетом», а с твоей собственной нормой.</p>
+      <p class="lead">Физкульт читает тренировки, сон и пульс, которые передают Garmin и Google Health, а тренировки — ещё и из Zwift. Каждое утро в Telegram пишет, как прошла ночь, что она значит для нагрузки и что делать сегодня. Сравнивает показатели с твоей личной нормой.</p>
       <div class="btn-row" id="try" tabindex="-1" role="group" aria-label="Попробовать 7 дней бесплатно">
         <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_ru">Попробовать в Telegram →</a>
         <a class="btn" href="https://max.ru/se15267703_bot">Попробовать в MAX →</a>
       </div>
-      <div class="btn-note">7 дней бесплатно · Без карты · 2 минуты на подключение</div>
-      <p class="trial-availability">Автоматические утренние сообщения приходят в Telegram. В MAX утренние показатели доступны в меню.</p>
+      <div class="btn-note">7 дней бесплатно · Без карты</div>
+      <p class="channel-note">Автоматические утренние сообщения приходят в Telegram. В MAX утренние показатели доступны в меню.</p>
+      <p class="channel-note">Уже есть профиль? В <a href="https://t.me/fizkult_ai_bot">боте Telegram</a> нажми <strong>Настройки → Привязать MAX</strong>, чтобы пользоваться Физкультом в <a href="https://max.ru/se15267703_bot">MAX</a>.</p>
       <div class="tagline">Физкульт. Но с цифрами.</div>
       <div class="stamps" aria-hidden="true">
         <span class="stamp red">Garmin-native</span>
@@ -731,7 +732,7 @@
       <div class="card">
         <div class="chead"><span class="tag">Каждое утро</span><span class="cn">01</span></div>
         <h3>Утро</h3>
-        <p>Приходит само. Сон с оценкой ночи, восстановление и готовность, тренировки недели, вчерашний день — и слова тренера о том, что со всем этим делать. В конце он спрашивает, как ты себя чувствуешь.</p>
+        <p>Приходит само. Сон с оценкой ночи, восстановление и готовность, тренировки недели, вчерашний день. В конце он спрашивает, как ты себя чувствуешь. Под письмом кнопка «ИИ-разбор»: по ней вторым сообщением приходят слова тренера о том, что со всем этим делать сегодня.</p>
       </div>
       <div class="card">
         <div class="chead"><span class="tag">/today</span><span class="cn">02</span></div>
@@ -993,14 +994,15 @@
       <details>
         <summary>У меня Polar, Suunto или Apple Watch<span></span></summary>
         <div class="a">
-          <p>Сами, за две минуты, подключаются Garmin и Zwift. Остальные приборы мы подключаем по одному, и сроков, которых у нас нет, не называем. Напиши в <a href="https://t.me/fizkult_ai_bot?start=site_device">бот</a>, что у тебя за прибор, — нам важно знать, чего просят чаще.</p>
+          <p>Сами, без заявки, подключаются Garmin, Zwift и Google Health. Первые два — за две минуты. Google Health дольше: сначала часы должны отдать данные в Health Connect или Apple Health. Этим путём заходят Oura, Amazfit и Withings — и на Android, и на айфоне; Samsung Galaxy Watch и Xiaomi — на Android, а на айфоне через Apple Health заходят Apple Watch. Как это сделать, по шагам — <a href="/how/google-health">на отдельной странице</a>.</p>
+          <p>Остальные приборы мы подключаем по одному, и сроков, которых у нас нет, не называем. Напиши в <a href="https://t.me/fizkult_ai_bot?start=site_device">бот</a>, что у тебя за прибор, — нам важно знать, чего просят чаще.</p>
         </div>
       </details>
       <details>
         <summary>Что придёт в первое же утро?<span></span></summary>
         <div class="a">
-          <p>Первое утро после того, как история доедет и пройдёт первая ночь с часами на руке: сон с оценкой ночи, восстановление и готовность, тренировки недели, вчерашний день и слова тренера о том, что со всем этим делать сегодня. И вопрос, как ты себя чувствуешь, — ответ он тоже учитывает.</p>
-          <p>Пока ночей мало, он так и говорит: норму считать не на чем. Норма набирается за первые недели — и дальше сравнение идёт с ней.</p>
+          <p>Первое утро после того, как история доедет и пройдёт первая ночь с часами на руке: сон с оценкой ночи, восстановление и готовность, тренировки недели, вчерашний день. И вопрос, как ты себя чувствуешь. Под письмом кнопка «ИИ-разбор»: по ней вторым сообщением приходят слова тренера о том, что со всем этим делать сегодня.</p>
+          <p>Пока ночей мало, рядом с числом не будет строки «обычно столько-то»: норму не на чем считать. Она набирается за первые недели — и дальше сравнение идёт с ней.</p>
         </div>
       </details>
       <details>

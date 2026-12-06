@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fizkult — a personal coach in Telegram: reads your Garmin and tells you what to do today</title>
-<meta name="description" content="Your Garmin piles up numbers — Fizkult reads them. Every morning it writes first: how the night went and what to do today. Workout breakdowns, a coach in the same chat. There's a Coach's room for coaches and clubs for groups. 7 days free, no card.">
+<meta name="description" content="Fizkult reads workouts, sleep and heart rate from Garmin and Google Health, plus workouts from Zwift. Start free in Telegram and link MAX to your profile.">
 <meta property="og:title" content="Your watch sees everything. Fizkult reads it and tells you what to do">
-<meta property="og:description" content="A personal coach in Telegram for people who run, ride and swim with a Garmin. Writes first every morning, remembers your history, breaks down your workouts. 7 days free.">
+<meta property="og:description" content="An AI coach in Telegram with MAX linking. Works with Garmin and Google Health and breaks down your workouts. 7 days free, no card.">
 <meta property="og:url" content="https://fizkult.ai/en/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fizkult">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Fizkult — a personal coach in Telegram that reads your Garmin">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Your watch sees everything. Fizkult reads it and tells you what to do">
-<meta name="twitter:description" content="A personal coach in Telegram for people who run, ride and swim with a Garmin. Writes first every morning, remembers your history, breaks down your workouts. 7 days free.">
+<meta name="twitter:description" content="An AI coach in Telegram with MAX linking. Works with Garmin and Google Health and breaks down your workouts. 7 days free, no card.">
 <meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
 <link rel="alternate" hreflang="ru" href="https://fizkult.ai/">
 <link rel="alternate" hreflang="en" href="https://fizkult.ai/en/">
@@ -69,12 +69,12 @@
     box-shadow:4px 4px 0 var(--line); transition:transform .1s, box-shadow .1s; }
   .btn:hover { transform:translate(2px,2px); box-shadow:2px 2px 0 var(--line); }
   #try { scroll-margin-top:96px; }
-  .trial-availability { max-width:32rem; margin:10px 0 0; color:var(--muted); font-size:13px; }
   .btn.ghost { background:var(--panel); color:var(--ink); }
   .btn.inv { background:var(--ink); color:var(--bg); box-shadow:4px 4px 0 var(--accent-ink); border-color:var(--accent-ink); }
   .btn.inv:hover { box-shadow:2px 2px 0 var(--accent-ink); }
   .btn-note { margin-top:12px; font-family:"Geist Mono",monospace; font-size:10px;
     letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  .channel-note { max-width:32rem; margin:10px 0 0; color:var(--muted); font-size:13px; }
   .final .btn-note { color:var(--accent-ink); opacity:.85; }
 
   /* sticky mobile CTA (appears via JS after hero scrolls out; page works without JS) */
@@ -423,7 +423,7 @@
       "@id": "https://fizkult.ai/en/#webpage",
       "url": "https://fizkult.ai/en/",
       "name": "Fizkult — a personal coach in Telegram: reads your Garmin and tells you what to do today",
-      "description": "Your Garmin piles up numbers — Fizkult reads them. Every morning it writes first: how the night went and what to do today. Workout breakdowns, a coach in the same chat. There's a Coach's room for coaches and clubs for groups. 7 days free, no card.",
+      "description": "An AI coach with Garmin, Google Health and Zwift. Start free in Telegram and link your existing profile to MAX.",
       "isPartOf": {
         "@id": "https://fizkult.ai/en/#website"
       },
@@ -465,7 +465,7 @@
           "name": "I have a Polar, a Suunto or an Apple Watch",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Garmin and Zwift connect on their own, in two minutes. Other devices we add one at a time, and we don't name dates we don't have. Write to the bot and tell us what you wear — we want to know what gets asked for most."
+            "text": "Garmin, Zwift and Google Health connect on their own, with no request to us. The first two take two minutes. Google Health takes longer: your watch has to reach Health Connect or Apple Health first. Oura, Amazfit and Withings come in that way on both Android and iPhone; Samsung Galaxy Watch and Xiaomi on Android, and on an iPhone the Apple Watch comes in through Apple Health. The step-by-step guide is in Russian for now. Other devices we add one at a time, and we don't name dates we don't have. Write to the bot and tell us what you wear — we want to know what gets asked for most."
           }
         },
         {
@@ -473,7 +473,7 @@
           "name": "What arrives on the very first morning?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The first morning after your history has come across and you've had a first night with the watch on: sleep with a verdict on the night, recovery and readiness, the week's workouts, yesterday, and the coach's words on what to do with all of it today. Plus the question of how you feel — it takes your answer into account too. While there are still few nights, it says so: there isn't enough to work out a baseline from. The baseline builds up over the first weeks — and from then on the comparison runs against it."
+            "text": "The first morning after your history has come across and you've had a first night with the watch on: sleep with a verdict on the night, recovery and readiness, the week's workouts, yesterday. Plus the question of how you feel. Under the letter there's an AI-analysis button: tap it and the coach's words on what to do with all of it today arrive as a second message. While there are still few nights, there will be no \"usually this much\" line next to the number: there's nothing to work the baseline out from. It builds up over the first weeks — and from then on the comparison runs against it."
           }
         },
         {
@@ -581,13 +581,14 @@
     <div>
       <div class="kicker"><span class="knum">EN</span> For people who run, ride and swim</div>
       <h1>The coach who keeps an eye on you <span class="red">every day</span></h1>
-      <p class="lead">Your Garmin piles up numbers — workouts, sleep, heart rate — and nobody reads them. Fizkult reads them and writes first every morning: how the night went, what it means for your training load and what to do today. It compares you not with the average athlete but with your own baseline.</p>
+      <p class="lead">Fizkult reads the workouts, sleep and heart rate your devices share through Garmin and Google Health, plus workouts from Zwift. Each morning in Telegram it tells you how the night went, what that means for your training load and what to do today. It compares your data with your own baseline.</p>
       <div class="btn-row" id="try" tabindex="-1" role="group" aria-label="Try 7 days free">
         <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en">Try in Telegram →</a>
         <a class="btn" href="https://max.ru/se15267703_bot">Try in MAX →</a>
       </div>
-      <div class="btn-note">7 days free · No card · 2 minutes to connect</div>
-      <p class="trial-availability">Automatic morning messages arrive in Telegram. In MAX, morning metrics are available from the menu.</p>
+      <div class="btn-note">7 days free · No card</div>
+      <p class="channel-note">Automatic morning messages arrive in Telegram. In MAX, morning metrics are available from the menu.</p>
+      <p class="channel-note">Already have a profile? In the <a href="https://t.me/fizkult_ai_bot">Telegram bot</a>, tap <strong>Settings → Link MAX</strong> to use Fizkult in <a href="https://max.ru/se15267703_bot">MAX</a>.</p>
       <div class="tagline">Fizkult. But with numbers.</div>
       <div class="stamps" aria-hidden="true">
         <span class="stamp red">Garmin-native</span>
@@ -725,7 +726,7 @@
       <div class="card">
         <div class="chead"><span class="tag">Every morning</span><span class="cn">01</span></div>
         <h3>Morning</h3>
-        <p>Arrives on its own. Sleep with a verdict on the night, recovery and readiness, the week's workouts, yesterday — and the coach's words on what to do with all of it. At the end it asks how you feel.</p>
+        <p>Arrives on its own. Sleep with a verdict on the night, recovery and readiness, the week's workouts, yesterday. At the end it asks how you feel. Under the letter there's an AI-analysis button: tap it and the coach's words on what to do with all of it arrive as a second message.</p>
       </div>
       <div class="card">
         <div class="chead"><span class="tag">/today</span><span class="cn">02</span></div>
@@ -987,14 +988,15 @@
       <details>
         <summary>I have a Polar, a Suunto or an Apple Watch<span></span></summary>
         <div class="a">
-          <p>Garmin and Zwift connect on their own, in two minutes. Other devices we add one at a time, and we don't name dates we don't have. Write to the <a href="https://t.me/fizkult_ai_bot?start=site_device">bot</a> and tell us what you wear — we want to know what gets asked for most.</p>
+          <p>Garmin, Zwift and Google Health connect on their own, with no request to us. The first two take two minutes. Google Health takes longer: your watch has to reach Health Connect or Apple Health first. Oura, Amazfit and Withings come in that way on both Android and iPhone; Samsung Galaxy Watch and Xiaomi on Android, and on an iPhone the Apple Watch comes in through Apple Health. The <a href="/how/google-health">step-by-step guide</a> is in Russian for now.</p>
+          <p>Other devices we add one at a time, and we don't name dates we don't have. Write to the <a href="https://t.me/fizkult_ai_bot?start=site_device">bot</a> and tell us what you wear — we want to know what gets asked for most.</p>
         </div>
       </details>
       <details>
         <summary>What arrives on the very first morning?<span></span></summary>
         <div class="a">
-          <p>The first morning after your history has come across and you've had a first night with the watch on: sleep with a verdict on the night, recovery and readiness, the week's workouts, yesterday, and the coach's words on what to do with all of it today. Plus the question of how you feel — it takes your answer into account too.</p>
-          <p>While there are still few nights, it says so: there isn't enough to work out a baseline from. The baseline builds up over the first weeks — and from then on the comparison runs against it.</p>
+          <p>The first morning after your history has come across and you've had a first night with the watch on: sleep with a verdict on the night, recovery and readiness, the week's workouts, yesterday. Plus the question of how you feel. Under the letter there's an AI-analysis button: tap it and the coach's words on what to do with all of it today arrive as a second message.</p>
+          <p>While there are still few nights, there will be no "usually this much" line next to the number: there's nothing to work the baseline out from. It builds up over the first weeks — and from then on the comparison runs against it.</p>
         </div>
       </details>
       <details>
