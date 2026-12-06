@@ -60,3 +60,44 @@ test('Telegram session cookie reaches progress and logout clears it', async cont
     {path: '/athlete/api/session', method: 'DELETE', query: ''},
   ]);
 });
+
+test('MAX login exchanges data through Pages and only its exact session route sets a cookie', async ({mock}) => {
+  const base = 'https://fizkult.ai';
+  const sessionPath = '/athlete/api/max-session';
+  const cookie = '__Host-fizkult-athlete=max-session';
+  const upstreamCookie = cookie + '; Secure; HttpOnly; SameSite=Strict; Path=/';
+  const fetch = mock.method(globalThis, 'fetch', async (url, options) => {
+    if (url.pathname === sessionPath) {
+      if (options.headers.get('Origin') !== base) return new Response(null, {status: 403});
+      assert.deepEqual(await new Response(options.body).json(), {init_data: 'signed-start-data'});
+      return new Response(null, {status: 204, headers: {'Set-Cookie': upstreamCookie}});
+    }
+    return new Response('MAX cabinet', {headers: {'Set-Cookie': 'unrelated=strip-this'}});
+  });
+  const call = (path, options) => onRequest({request: new Request(base + path, options), env: {}});
+  const auth = (origin) => ({
+    method: 'POST',
+    headers: {'Content-Type': 'application/json', Origin: origin, Authorization: 'Ignored'},
+    body: JSON.stringify({init_data: 'signed-start-data'}),
+  });
+
+  const denied = await call(sessionPath, auth('https://elsewhere.example'));
+  assert.equal(denied.status, 403);
+  assert.equal(denied.headers.get('Set-Cookie'), null);
+  const login = await call(sessionPath + '?init_data=ignored', auth(base));
+  assert.equal(login.status, 204);
+  assert.equal(login.headers.get('Set-Cookie'), upstreamCookie);
+  assert.equal(login.headers.get('Cache-Control'), 'private, no-store');
+  const [target, options] = fetch.mock.calls[1].arguments;
+  assert.equal(target.href, 'https://go.fizkult.ai' + sessionPath);
+  assert.equal(options.headers.get('Authorization'), null);
+
+  const page = await call('/athlete/max/', {headers: {Cookie: 'other=ignored; ' + cookie}});
+  assert.equal(await page.text(), 'MAX cabinet');
+  assert.equal(page.headers.get('Set-Cookie'), null);
+  const [pageUrl, pageOptions] = fetch.mock.calls[2].arguments;
+  assert.equal(pageUrl.pathname, '/athlete/max/');
+  assert.equal(pageOptions.headers.get('Cookie'), cookie);
+  const otherRoute = await call(sessionPath + '/another');
+  assert.equal(otherRoute.headers.get('Set-Cookie'), null);
+});

@@ -8,7 +8,11 @@ const MCP_HEADERS = [
 ];
 const AUTHORIZE = '/mcp/oauth/authorize';
 const REVOKE = '/athlete/mcp/revoke';
-const SESSION_PATHS = new Set(['/athlete/api/session', '/athlete/api/telegram-session']);
+const SESSION_PATHS = new Set([
+  '/athlete/api/session',
+  '/athlete/api/telegram-session',
+  '/athlete/api/max-session',
+]);
 const PROGRESS = '/athlete/api/progress';
 const METHODS = new Map([
   ['/mcp', ['GET', 'POST', 'DELETE']],
