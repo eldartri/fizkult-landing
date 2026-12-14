@@ -19,7 +19,9 @@ export async function loadPublicLeague(env, lang, period, story = "") {
   else url.searchParams.set("period", period);
   const response = await fetch(url, {
     headers: { Accept: "application/json" },
-    redirect: "error",
+    // Pages compatibility dates may lack redirect:"error". Read the status
+    // without following Location; the non-OK check below rejects redirects.
+    redirect: "manual",
     signal: AbortSignal.timeout(4500),
   });
   if (response.status === 404 && story) return null;

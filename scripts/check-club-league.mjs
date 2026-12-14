@@ -26,11 +26,17 @@ const sample = {
 const calls = [];
 let revoked = false;
 let outage = false;
+let redirect = false;
 globalThis.fetch = async (url, options) => {
+  if (options.redirect === "error") throw new TypeError("Unsupported redirect mode");
+  assert.equal(options.redirect, "manual");
   assert.equal(url.origin, "https://league-fixture.invalid");
   assert.equal(url.pathname, "/api/public/club-league/v1");
   assert.equal(options.headers.Accept, "application/json");
   calls.push(url);
+  if (redirect) return new Response(null, {
+    status: 302, headers: { Location: "https://redirect-fixture.invalid/" },
+  });
   if (outage) return new Response("error", { status: 500 });
   if (url.searchParams.has("story")) {
     if (revoked || url.searchParams.get("story") !== "athlete-share-demo") return new Response(null, { status: 404 });
@@ -160,6 +166,14 @@ assert.equal(response.headers.get("Cache-Control"), "no-store");
 assert.doesNotMatch(body, /Четыре недели тренировок|Недель с тренировками/);
 assert.equal((await handleLeagueAPI(context("/api/public/club-league/v1?story=athlete-share-demo"))).status, 404);
 assert.equal((await handleLeagueAPI(context("/api/public/club-league/v1?story=bad_slug"))).status, 404);
+
+redirect = true;
+const callsBeforeRedirect = calls.length;
+response = await handleLeagueAPI(context("/api/public/club-league/v1"));
+assert.equal(response.status, 503);
+assert.equal(response.headers.get("Location"), null);
+assert.equal(calls.length, callsBeforeRedirect + 1);
+redirect = false;
 
 outage = true;
 response = await handleLeaguePage(context("/clubs/"));
