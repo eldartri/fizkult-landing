@@ -24,7 +24,7 @@ export const leagueText = {
     leadership: "Показатели рассчитаны по синхронизированным тренировкам, которые вошли в зачёт Физкульта.",
     methodology: "Как считается рейтинг",
     about: "Учитываются публичные результаты участвующих клубов и тренеров. Числа отражают только данные Физкульта. Раунд длится четыре недели. В зачёт активности идут спортсмены, тренировавшиеся хотя бы в трёх из них. При нулевом результате место не присваивается. Результаты текущего раунда могут меняться.",
-    create: "Подключить клуб в пилоте", createHere: "Подключить клуб в пилоте", join: "Вступить в клуб",
+    join: "Вступить в клуб",
     share: "Поделиться", copy: "Скопировать ссылку", telegram: "Отправить в Telegram", copied: "Ссылка скопирована",
     copyPrompt: "Скопируйте ссылку", allCities: "Все города", cityStory: "Город за раунд", clubStory: "Ритм клуба",
     storyLabel: "История Физкульта", personalStory: "Четыре недели тренировок", weeksActive: "Недель с тренировками", weeksTotal: "Всего недель",
@@ -48,7 +48,7 @@ export const leagueText = {
     leadership: "These figures are based on synced workouts counted in the Fizkult standings.",
     methodology: "How the rankings work",
     about: "Rankings include public results from participating clubs and coaches. Figures cover Fizkult data only. A round lasts four weeks. An athlete counts as active after training in at least three of those weeks. A result of zero has no rank. Current standings may change.",
-    create: "Set up a pilot club", createHere: "Set up a pilot club", join: "Join the club",
+    join: "Join the club",
     share: "Share", copy: "Copy link", telegram: "Send in Telegram", copied: "Link copied",
     copyPrompt: "Copy the link", allCities: "All cities", cityStory: "City this round", clubStory: "Club activity",
     storyLabel: "Fizkult story", personalStory: "Four weeks of workouts", weeksActive: "Weeks with workouts", weeksTotal: "Total weeks",
@@ -115,11 +115,6 @@ export function readPage(url) {
     period: periodFrom(url.searchParams.get("period")),
     citySlug: cleanSlug(url.searchParams.get("city")),
   };
-}
-
-export function createUrl(citySlug) {
-  const safeCity = cleanSlug(citySlug);
-  return TELEGRAM + (safeCity ? `league_create_${safeCity}` : "league_create");
 }
 
 function joinUrl(club, fromStory = false) {
@@ -400,7 +395,7 @@ export function renderEntity(data, page) {
     <p class="intro">${integer(item.active) ? words.leadership : words.noPublishedResult}</p>
     ${stats(item, page)}
     ${!standalone ? periodLinks(page, words) : ""}
-    <div class="actions">${club ? action(words.join, joinUrl(club, page.entity === "story")) : action(city ? words.createHere : words.create, createUrl(city?.slug))}</div>
+    ${club ? `<div class="actions">${action(words.join, joinUrl(club, page.entity === "story"))}</div>` : ""}
     ${shareControls(page, meta.title)}
     ${details}
   </article>`;

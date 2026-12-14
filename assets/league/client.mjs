@@ -1,5 +1,5 @@
 import {
-  createUrl, escapeHTML, leaguePath, normalizeLeague, pagePath, readPage,
+  escapeHTML, leaguePath, normalizeLeague, pagePath, readPage,
   renderDirectory, text,
 } from "./render.mjs";
 
@@ -11,12 +11,6 @@ const langLink = document.querySelector(".lang");
 const otherLang = page.lang === "en" ? "ru" : "en";
 let data = null;
 let pending;
-
-function configureJoinButtons() {
-  document.querySelectorAll("[data-create]").forEach((button) => {
-    button.href = createUrl(page.citySlug || document.body.dataset.city);
-  });
-}
 
 function setViewURL() {
   const url = new URL(location.href);
@@ -43,7 +37,6 @@ function showDirectory(syncURL = false) {
   content.dataset.state = "ready";
   content.innerHTML = renderDirectory(data, page);
   content.removeAttribute("aria-busy");
-  configureJoinButtons();
 }
 
 async function loadDirectory() {
@@ -140,7 +133,6 @@ if (page.entity) {
       <a href="${escapeHTML(pagePath(page.lang, null, "", page.period))}">${words.product}</a></p>`;
   }
   startShare();
-  configureJoinButtons();
 } else {
   startDirectory();
 }

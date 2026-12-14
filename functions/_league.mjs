@@ -75,7 +75,7 @@ function fillContent(html, markup, state, data = null) {
     () => `<div id="league-content" data-state="${state}">${markup}</div>${bootstrap}`);
 }
 
-function fillDetailMetadata(html, page, metadata, citySlug) {
+function fillDetailMetadata(html, page, metadata) {
   const words = text(page.lang);
   const title = escapeHTML(`${metadata.title} · ${words.product}`);
   const description = escapeHTML(metadata.description);
@@ -84,7 +84,7 @@ function fillDetailMetadata(html, page, metadata, citySlug) {
   const englishURL = PUBLIC_ORIGIN + pagePath("en", page.entity, page.slug);
   const link = pagePath(page.lang === "en" ? "ru" : "en", page.entity, page.slug, page.period);
   return html
-    .replace("<body>", `<body data-detail="true" data-city="${escapeHTML(citySlug)}">`)
+    .replace("<body>", '<body data-detail="true">')
     .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${title}</title>`)
     .replace(/(<meta (?:name="description"|property="og:description") content=")[^"]+("?>)/g,
       (_, prefix, end) => prefix + description + end)
@@ -96,14 +96,6 @@ function fillDetailMetadata(html, page, metadata, citySlug) {
     .replace(/(<a class="lang" href=")[^"]+(")/, (_, prefix, end) => prefix + link + end)
     .replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, "")
     .replace("</head>", metadata.found && !personalStorySlug(page.entity, page.slug) ? "</head>" : '  <meta name="robots" content="noindex">\n</head>');
-}
-
-function detailCity(data, page) {
-  if (page.entity === "city") return page.slug;
-  if (page.entity === "story") return data.stories.find((item) => item.slug === page.slug)?.city_slug;
-  const clubSlug = page.entity === "trainer" ?
-    data.trainers.find((item) => item.slug === page.slug)?.club_slug : page.slug;
-  return data.clubs.find((item) => item.slug === clubSlug)?.city_slug;
 }
 
 function htmlResponse(html, status, head) {
@@ -136,7 +128,7 @@ export async function handleLeaguePage({ request, env, next }) {
     }
     const meta = entityMetadata(data, page);
     return htmlResponse(fillDetailMetadata(fillContent(html, renderEntity(data, page), "ready"),
-      page, meta, detailCity(data, page)), meta.found ? 200 : 404, head);
+      page, meta), meta.found ? 200 : 404, head);
   } catch {
     if (directory) return htmlResponse(html, 200, head);
     const words = text(page.lang);

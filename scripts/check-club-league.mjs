@@ -83,6 +83,8 @@ for (const [prefix, lang, zeroShare, noResult] of [
   response = await handleLeaguePage(context(base));
   body = await response.text();
   assert.equal(response.status, 200);
+  assert.doesNotMatch(body, /league_create|data-create/);
+  assert.match(body, lang === "ru" ? /Готовим пилот Лиги/ : /The Club League pilot is in preparation/);
   assert.match(body, lang === "ru" ? /числу активных спортсменов.*?числом зачётных тренировок/ :
     /number of active athletes.*?more qualifying workouts/);
   assert.deepEqual(resultCells(body, base + "city/moscow/"), ["—", "—", "1"]);
@@ -102,6 +104,7 @@ for (const [prefix, lang, zeroShare, noResult] of [
     response = await handleLeaguePage(context(base + path));
     body = await response.text();
     assert.equal(response.status, 200);
+    assert.doesNotMatch(body, /league_create|data-create/);
     assert.ok(body.includes(`<meta property="og:description" content="${noResult}">`));
     assert.ok(body.includes(`<p class="intro">${noResult}</p>`));
     assert.doesNotMatch(body, /<dl class="stats"><\/dl>|<dt>(Активные|Active|Доля активных|Active share|Место|Rank)<\/dt>/);
