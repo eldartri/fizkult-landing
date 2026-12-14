@@ -56,6 +56,8 @@ PRICE_PAGES = ["tarify.html", "en/pricing.html"]
 # `/tarify.html` на `/tarify`, поэтому в карте стоит адрес без расширения,
 # а на диске лежит файл с ним.
 SITEMAP_FILES = {
+    "https://fizkult.ai/clubs/": "clubs/index.html",
+    "https://fizkult.ai/en/clubs/": "en/clubs/index.html",
     "https://fizkult.ai/": "index.html",
     "https://fizkult.ai/tarify": "tarify.html",
     "https://fizkult.ai/plans": "plans.html",
@@ -167,6 +169,8 @@ SITEMAP_FILES = {
 # Страницы, которые сверяются на canonical/noindex: корень, английская версия
 # и разборы. Каталог `drafts/` сюда не входит — он закрыт редиректом.
 PAGE_GLOBS = [
+    "clubs/*.html",
+    "en/clubs/*.html",
     "*.html",
     "en/*.html",
     "garmin/*.html",
