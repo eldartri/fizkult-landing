@@ -438,7 +438,12 @@ def _norm_start(href: str, ru_slug: str = "", en_slug: str = "") -> str:
     href = re.sub(r"(start=site)_en_", r"\1_", href)
     href = re.sub(r"(start=site)_en\b", r"\1_ru", href)
     if ru_slug and en_slug and en_slug != ru_slug:
-        href = re.sub(rf"(start=site)_{re.escape(en_slug)}\b", rf"\1_{ru_slug}", href)
+        # `\b` здесь не годится: в `site_pricing_back` после имени страницы
+        # идёт `_`, а он словообразующий — границы слова нет, и составная
+        # метка (имя страницы + место кнопки) мимо замены проходила.
+        href = re.sub(
+            rf"(start=site)_{re.escape(en_slug)}(?![A-Za-z0-9])", rf"\1_{ru_slug}", href
+        )
     return href
 
 
