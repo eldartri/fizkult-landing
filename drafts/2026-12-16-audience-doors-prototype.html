@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Макет: три двери и примерка — прототип к разбору структуры 16.12.2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Токены и компоненты сняты с живого index.html без изменений.
+     Новое здесь — только .doors, .seg, .proto, .roster, .week, .mark. */
+  :root {
+    --bg:#EFE6D6; --bg-alt:#E5D9C3; --panel:#FFFFFF; --ink:#1A1A1A;
+    --muted:#5B5347; --muted-d:#C9C2B5; --accent:#C8261A; --accent-ink:#EFE6D6; --line:#1A1A1A;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Geist",system-ui,sans-serif; line-height:1.55; font-variant-numeric:tabular-nums; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 20px; }
+  a { color:inherit; }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+  .dark a:focus-visible, .dark button:focus-visible { outline-color:var(--bg); }
+  h1,h2,h3 { letter-spacing:-.03em; text-transform:uppercase; font-weight:900; margin:0; }
+  h2 { font-size:clamp(28px,4.6vw,46px); line-height:.96; margin-bottom:12px; }
+  .red { color:var(--accent); }
+  .sub { color:var(--muted); font-size:16px; max-width:600px; margin:0; }
+  .dark .sub { color:var(--muted-d); }
+  section { padding:72px 0; }
+  .dark { background:var(--ink); color:var(--bg); border-top:1.5px solid var(--line); border-bottom:1.5px solid var(--line); }
+  .alt { background:var(--bg-alt); border-top:1.5px solid var(--line); }
+  .kicker { display:flex; align-items:center; gap:10px; font-family:"Geist Mono",monospace;
+    font-size:11px; letter-spacing:.16em; text-transform:uppercase; margin-bottom:16px; }
+  .kicker .knum { background:var(--accent); color:var(--accent-ink); padding:2px 8px; font-weight:700; letter-spacing:.1em; }
+  .btn { display:inline-block; background:var(--accent); color:var(--accent-ink);
+    border:1.5px solid var(--line); padding:16px 28px; font-weight:800; font-size:15px;
+    text-decoration:none; text-transform:uppercase; letter-spacing:.02em;
+    box-shadow:4px 4px 0 var(--line); transition:transform .1s, box-shadow .1s; }
+  .btn:hover { transform:translate(2px,2px); box-shadow:2px 2px 0 var(--line); }
+  .btn.inv { background:var(--ink); color:var(--bg); box-shadow:4px 4px 0 var(--accent-ink); border-color:var(--accent-ink); }
+  .btn-note { margin-top:12px; font-family:"Geist Mono",monospace; font-size:10px;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  .dark .btn-note { color:var(--muted-d); }
+
+  /* пометка макета: на каждом вымышленном блоке, а не только в шапке */
+  .mark { display:inline-block; font-family:"Geist Mono",monospace; font-size:9px; font-weight:700;
+    letter-spacing:.16em; text-transform:uppercase; background:var(--accent); color:var(--accent-ink);
+    border:1.5px solid var(--line); padding:3px 8px; }
+  .protobar { background:var(--accent); color:var(--accent-ink); border-bottom:1.5px solid var(--line);
+    font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+    padding:9px 0; line-height:1.6; }
+  .pagecut { background:var(--ink); color:var(--bg); font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.14em; text-transform:uppercase; padding:10px 0; border-top:1.5px solid var(--line); }
+  .pagecut b { color:#F0A79F; }
+
+  /* header */
+  header { border-bottom:1.5px solid var(--line); background:var(--bg); position:sticky; top:0; z-index:10; }
+  .nav { display:flex; align-items:center; justify-content:space-between; padding:14px 20px; gap:16px; flex-wrap:wrap; row-gap:0; }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:900; font-size:18px; text-transform:uppercase; letter-spacing:-.02em; }
+  .nav-links { display:flex; align-items:center; gap:18px; font-family:"Geist Mono",monospace;
+    font-size:11px; letter-spacing:.1em; text-transform:uppercase; }
+  .nav-links a { text-decoration:none; padding:4px 0; }
+  .nav-links a:hover { color:var(--accent); }
+  .nav-links a[aria-current] { border-bottom:3px solid var(--accent); }
+  .nav-links .gap { width:1.5px; height:14px; background:var(--line); }
+  .nav a.cta { font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em;
+    color:var(--accent-ink); background:var(--ink); padding:9px 14px; text-decoration:none;
+    box-shadow:3px 3px 0 var(--accent); white-space:nowrap; }
+
+  /* hero */
+  .hero { position:relative; overflow:hidden; padding:72px 0 76px; border-bottom:1.5px solid var(--line); }
+  .hero .wedge { position:absolute; right:-170px; bottom:-300px; width:480px; height:480px; background:var(--accent); transform:rotate(-14deg); }
+  .hero .inner { position:relative; z-index:1; display:grid; grid-template-columns:1.15fr .85fr; gap:48px; align-items:center; }
+  .hero h1 { font-size:clamp(40px,6.4vw,76px); line-height:.94; letter-spacing:-.04em; }
+  .hero p.lead { font-size:18px; color:var(--muted); max-width:520px; margin:24px 0 32px; }
+
+  /* ticket */
+  .ticket { background:var(--panel); border:1.5px solid var(--line); box-shadow:6px 6px 0 var(--line);
+    padding:22px 22px 20px; max-width:400px; width:100%; justify-self:center; position:relative; }
+  .trow { display:flex; justify-content:space-between; align-items:baseline; padding:7px 0; }
+  .trow .k { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+  .trow .v { font-weight:900; font-size:20px; letter-spacing:-.02em; }
+  .trow .v small { font-family:"Geist Mono",monospace; font-size:10px; font-weight:600; color:var(--muted); margin-left:6px; letter-spacing:.04em; }
+  .trow .v i { font-style:normal; color:var(--accent); }
+  .hatch { height:12px; margin:14px 0; border-top:1.5px solid var(--line); border-bottom:1.5px solid var(--line);
+    background:repeating-linear-gradient(-45deg, var(--ink) 0 2px, transparent 2px 9px); }
+  .verdict { background:var(--ink); color:var(--bg); padding:14px 16px; }
+  .verdict .vk { font-family:"Geist Mono",monospace; font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted-d); margin-bottom:5px; }
+  .verdict .vt { font-weight:900; text-transform:uppercase; letter-spacing:-.01em; font-size:16px; line-height:1.25; }
+  .verdict .vt em { font-style:normal; color:#F0A79F; }
+
+  /* НОВОЕ · переключатель-сегмент: жёсткие состояния, без плавности кроме .12s */
+  .seg { display:flex; border:1.5px solid var(--line); margin-bottom:14px; }
+  .seg button { flex:1; font:700 10px "Geist Mono",monospace; letter-spacing:.12em; text-transform:uppercase;
+    background:var(--panel); color:var(--ink); border:0; border-right:1.5px solid var(--line);
+    padding:11px 8px; min-height:44px; cursor:pointer; transition:background .12s, color .12s; }
+  .seg button:last-child { border-right:0; }
+  .seg button[aria-pressed="true"] { background:var(--ink); color:var(--bg); }
+  .seg button:hover:not([aria-pressed="true"]) { background:var(--bg-alt); }
+  .dark .seg { border-color:var(--bg); }
+  .dark .seg button { border-right-color:var(--ink); }
+  .dark .seg button[aria-pressed="true"] { background:var(--accent); color:var(--accent-ink); }
+  /* без JS панели стоят одна под другой — страница читается целиком */
+  .js [data-panel][hidden] { display:none; }
+
+  /* НОВОЕ · три двери */
+  .doors-sec { padding:0; border-bottom:1.5px solid var(--line); }
+  .doors { display:grid; grid-template-columns:repeat(3,1fr); }
+  .door { display:block; text-decoration:none; padding:22px 22px 24px; border-right:1.5px solid var(--line);
+    background:var(--panel); transition:background .12s, color .12s; position:relative; }
+  .door:last-child { border-right:0; }
+  .door:hover { background:var(--ink); color:var(--bg); }
+  .door:hover .dk, .door:hover p { color:var(--muted-d); }
+  .door[aria-current] { background:var(--bg-alt); }
+  .door[aria-current]::before { content:""; position:absolute; left:0; top:0; width:100%; height:5px; background:var(--accent); }
+  .door .dk { font:700 10px "Geist Mono",monospace; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .door h3 { font-size:19px; margin:8px 0 6px; line-height:1.05; }
+  .door p { margin:0; font-size:13.5px; color:var(--muted); }
+  .door .go { display:block; margin-top:12px; font:700 11px "Geist Mono",monospace; letter-spacing:.1em; text-transform:uppercase; }
+
+  /* НОВОЕ · сводка тренера */
+  .proto { display:grid; grid-template-columns:1.1fr .9fr; gap:28px; margin-top:36px; align-items:start; }
+  .roster { background:var(--panel); color:var(--ink); border:1.5px solid var(--bg); box-shadow:8px 8px 0 var(--accent); padding:18px 18px 16px; }
+  .roster .rh { display:flex; justify-content:space-between; align-items:center; gap:10px;
+    font:700 10px "Geist Mono",monospace; letter-spacing:.14em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); padding-bottom:10px; margin-bottom:4px; }
+  .rrow { padding:12px 0; border-bottom:1px dashed rgba(0,0,0,.25); }
+  .rrow:last-of-type { border-bottom:0; }
+  .rrow .who { font-weight:900; text-transform:uppercase; letter-spacing:-.01em; font-size:15px; }
+  .rrow .facts { font-family:"Geist Mono",monospace; font-size:12px; margin-top:4px; line-height:1.6; }
+  .rrow .facts b { font-weight:700; }
+  .rrow.empty .facts { color:var(--muted); }
+  .rrow[hidden] { display:none; }
+  .unseen { list-style:none; margin:0; padding:0; }
+  .unseen li { padding:12px 0 12px 26px; position:relative; border-bottom:1px dashed rgba(0,0,0,.25); font-size:14px; }
+  .unseen li:last-child { border-bottom:0; }
+  .unseen li::before { content:"\2715"; position:absolute; left:0; color:var(--accent); font-weight:700; }
+  .unseen b { text-transform:uppercase; letter-spacing:-.01em; }
+  .side { border:1.5px solid var(--bg); padding:20px; }
+  .side h3 { font-size:16px; margin-bottom:8px; }
+  .side p { margin:0 0 14px; font-size:13.5px; color:var(--muted-d); }
+  .tog { display:block; width:100%; text-align:left; font:700 11px "Geist Mono",monospace; letter-spacing:.08em;
+    text-transform:uppercase; background:var(--ink); color:var(--bg); border:1.5px solid var(--bg);
+    padding:13px 14px; min-height:44px; cursor:pointer; transition:background .12s, color .12s; }
+  .tog:hover { background:var(--bg); color:var(--ink); }
+  .tog[aria-pressed="true"] { background:var(--accent); color:var(--accent-ink); }
+  .echo { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.04em; color:var(--muted-d); margin-top:12px; min-height:3.2em; }
+
+  /* НОВОЕ · зачёт недели */
+  .week { background:var(--panel); border:1.5px solid var(--line); box-shadow:6px 6px 0 var(--line); padding:20px; }
+  .days { display:grid; grid-template-columns:repeat(7,1fr); border:1.5px solid var(--line); }
+  .days button { font:700 11px "Geist Mono",monospace; letter-spacing:.06em; background:var(--panel); color:var(--ink);
+    border:0; border-right:1.5px solid var(--line); min-height:52px; padding:0; cursor:pointer; transition:background .12s, color .12s; }
+  .days button:last-child { border-right:0; }
+  .days button[aria-pressed="true"] { background:var(--accent); color:var(--accent-ink); }
+  .lbl { font:700 10px "Geist Mono",monospace; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin:18px 0 8px; display:block; }
+  .lbl:first-of-type { margin-top:12px; }
+  input[type=range] { -webkit-appearance:none; appearance:none; width:100%; height:12px; margin:6px 0;
+    background:repeating-linear-gradient(-45deg, var(--ink) 0 2px, transparent 2px 9px);
+    border-top:1.5px solid var(--line); border-bottom:1.5px solid var(--line); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:22px; height:28px; background:var(--accent); border:1.5px solid var(--line); cursor:pointer; }
+  input[type=range]::-moz-range-thumb { width:22px; height:28px; background:var(--accent); border:1.5px solid var(--line); border-radius:0; cursor:pointer; }
+  .tally { background:var(--ink); color:var(--bg); padding:14px 16px; margin-top:18px; }
+  .tally .vk { font:400 9px "Geist Mono",monospace; letter-spacing:.16em; text-transform:uppercase; color:var(--muted-d); margin-bottom:5px; }
+  .tally .vt { font-weight:900; text-transform:uppercase; font-size:18px; line-height:1.2; }
+  .tally .vs { font-family:"Geist Mono",monospace; font-size:11px; color:var(--muted-d); margin-top:6px; }
+  .chk { display:flex; gap:10px; align-items:flex-start; font-size:14px; margin-top:4px; cursor:pointer; }
+  .chk input { accent-color:var(--accent); width:20px; height:20px; margin:1px 0 0; flex-shrink:0; }
+  .tbl { width:100%; border-collapse:collapse; font-family:"Geist Mono",monospace; font-size:12px; margin-top:10px; }
+  .tbl th, .tbl td { text-align:left; padding:9px 8px; border-bottom:1px dashed rgba(0,0,0,.25); }
+  .tbl th { font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); border-bottom:1.5px solid var(--line); }
+  .tbl td:last-child, .tbl th:last-child { text-align:right; }
+  .tbl tr.me td { background:var(--bg); font-weight:700; }
+  .tbl tr[hidden] { display:none; }
+
+  /* липкая панель: подпись и цель берутся у раздела, который сейчас на экране */
+  .sticky-cta { position:fixed; left:0; right:0; bottom:0; z-index:40; display:none;
+    align-items:center; justify-content:space-between; gap:14px; background:var(--ink); color:var(--bg);
+    border-top:1.5px solid var(--line); padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .sticky-cta .sc-note { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted-d); line-height:1.5; }
+  .sticky-cta .btn { padding:12px 16px; font-size:12px; box-shadow:3px 3px 0 var(--accent); border-color:var(--bg); white-space:nowrap; }
+  @media (max-width:700px) { .js .sticky-cta.on { display:flex; } body { padding-bottom:64px; } }
+
+  @media (max-width:1000px) {
+    .hero .inner { grid-template-columns:1fr; gap:36px; }
+    .ticket { justify-self:start; }
+    .nav-links { order:3; width:100%; gap:14px; padding:0 0 10px; }
+    .proto { grid-template-columns:1fr; }
+  }
+  @media (max-width:760px) {
+    .doors { grid-template-columns:1fr; }
+    .door { border-right:0; border-bottom:1.5px solid var(--line); padding:16px 20px 18px; }
+    .door:last-child { border-bottom:0; }
+    .door p { display:none; }
+    .door h3 { font-size:17px; margin:6px 0 0; }
+    .door .go { position:absolute; right:20px; top:50%; margin:-8px 0 0; }
+    section { padding:56px 0; }
+    .nav-links .gap { display:none; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; } html { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+
+<div class="protobar"><div class="wrap">Макет к разбору структуры · 16.12.2026 · не публикуется. Строки без пометки сняты с живой страницы; всё с пометкой «новая строка» ждёт копирайтера и сверки с кодом. Люди в примерах вымышлены.</div></div>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">
+      <svg width="22" height="22" viewBox="0 0 100 100" fill="none" aria-hidden="true"><circle cx="50" cy="50" r="29" stroke="#C8261A" stroke-width="13"/><rect x="44" y="6" width="12" height="88" fill="#1A1A1A"/></svg>
+      ФИЗКУЛЬТ
+    </div>
+    <!-- Пять дверей вместо восьми ссылок. Ни одна не якорь: на телефоне остаются все. -->
+    <nav class="nav-links" aria-label="Разделы">
+      <a href="#top" aria-current="page">Себе</a>
+      <a href="#p-coach">Тренерам</a>
+      <a href="#p-club">Клубам</a>
+      <span class="gap" aria-hidden="true"></span>
+      <a href="#top">Тарифы</a>
+      <a href="#top">Разборы</a>
+    </nav>
+    <a class="cta" id="navCta" href="#top">7 дней бесплатно →</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ===== ГЛАВНАЯ: первый экран ===== -->
+<section class="hero" data-cta="Попробовать →" data-note="7 дней бесплатно<br>Без карты · 2 минуты">
+  <div class="wedge" aria-hidden="true"></div>
+  <div class="wrap inner">
+    <div>
+      <div class="kicker"><span class="knum">RU</span> Для тех, кто бегает, крутит и плавает</div>
+      <h1>Тренер, который следит за тобой <span class="red">каждый день</span></h1>
+      <p class="lead">Твои часы Garmin копят цифры — тренировки, сон, пульс, — но никто их не читает. Физкульт читает и каждое утро пишет сам: как прошла ночь, что она значит для нагрузки и что делать сегодня.</p>
+      <a class="btn" href="#top">Попробовать 7 дней бесплатно →</a>
+      <div class="btn-note">Бесплатно · Без карты · 2 минуты на подключение</div>
+    </div>
+
+    <!-- Примерка №1. Раздел 06 «Он ещё говорит „жми“» переезжает сюда вторым
+         состоянием той же карточки: числа и слова взяты из index.html без правок. -->
+    <div class="ticket" data-tabs>
+      <div class="seg" role="group" aria-label="Два утра одной недели">
+        <button type="button" data-tab="tue" aria-pressed="true">Вторник · тормозит</button>
+        <button type="button" data-tab="thu" aria-pressed="false">Четверг · «жми»</button>
+      </div>
+      <div data-panel="tue">
+        <div class="trow"><span class="k">😴 Сон</span><span class="v">6:10 <i>▼</i><small>обычно 7:20</small></span></div>
+        <div class="trow"><span class="k">❤️ Пульс покоя</span><span class="v">52 <i>▲</i><small>обычно 48</small></span></div>
+        <div class="trow"><span class="k">🔋 Готовность</span><span class="v">54<small>/100 · средняя</small></span></div>
+        <div class="hatch" aria-hidden="true"></div>
+        <div class="verdict"><div class="vk">Что делать сегодня</div>
+          <div class="vt">Лёгкий кросс ≤ 50′.<br><em>Интервалы 5×3′ → четверг</em></div></div>
+      </div>
+      <div data-panel="thu" hidden>
+        <div class="trow"><span class="k">😴 Сон</span><span class="v">7:40 <i>▲</i></span></div>
+        <div class="trow"><span class="k">❤️ Пульс покоя</span><span class="v">47 <i>▼</i></span></div>
+        <div class="trow"><span class="k">Нагрузка · 7 дней</span><span class="v">−9%</span></div>
+        <div class="hatch" aria-hidden="true"></div>
+        <div class="verdict"><div class="vk">Физкульт говорит</div>
+          <div class="vt"><em>Зелёный свет.</em><br>Интервалы 5×3′ — сегодня</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ГЛАВНАЯ: три двери, сразу под первым экраном ===== -->
+<section class="doors-sec" aria-label="Для кого">
+  <div class="doors">
+    <a class="door" href="#top" aria-current="true">
+      <span class="dk">Тренируюсь сам <span class="mark">новая строка</span></span>
+      <h3>Мне нужен тренер на каждый день</h3>
+      <p>Ты здесь. Дальше — как это выглядит в чате и сколько стоит.</p>
+      <span class="go">Читать дальше ↓</span>
+    </a>
+    <a class="door" href="#p-coach">
+      <span class="dk">Веду людей <span class="mark">новая строка</span></span>
+      <h3>Ведёшь людей? Есть Тренерская</h3>
+      <p>Ты видишь своих спортсменов каждое утро — не раз в неделю на тренировке.</p>
+      <span class="go">Тренерам →</span>
+    </a>
+    <a class="door" href="#p-club">
+      <span class="dk">У нас группа <span class="mark">новая строка</span></span>
+      <h3>Бот в вашей группе считает постоянство</h3>
+      <p>Беговой клуб, вело-команда, чат друзей, которые обещали друг другу не сдуться в ноябре.</p>
+      <span class="go">Клубам →</span>
+    </a>
+  </div>
+</section>
+
+<!-- ===== ОТДЕЛЬНАЯ СТРАНИЦА /treneram: ключевой блок ===== -->
+<div class="pagecut"><div class="wrap">Ниже — фрагмент будущей страницы <b>/treneram</b>. Своя шапка, свой первый экран, своя кнопка.</div></div>
+
+<section id="p-coach" class="dark" data-cta="Написать про статус →" data-note="Тренерам<br>Статус открываем руками">
+  <div class="wrap">
+    <div class="kicker"><span class="knum">01</span> Тренерам</div>
+    <h2>Твоё утро<br>в <span class="red">Тренерской</span> <span class="mark">новая строка</span></h2>
+    <p class="sub">Одно письмо каждое утро: сон и пульс за ночь у каждого, тренировки, о которых ты ещё не знал, а по тем, у кого сегодня чисел нет, — дата последних данных.</p>
+
+    <div class="proto" data-tabs>
+      <div>
+        <div class="seg" role="group" aria-label="Граница доступа">
+          <button type="button" data-tab="see" aria-pressed="true">Что ты видишь</button>
+          <button type="button" data-tab="unsee" aria-pressed="false">Чего не видишь</button>
+        </div>
+
+        <div class="roster" data-panel="see">
+          <div class="rh"><span>Сводка · ВТ · утро</span><span class="mark">Пример · люди вымышлены</span></div>
+          <div class="rrow">
+            <div class="who">Анна М.</div>
+            <div class="facts">Сон <b>7:05</b> · пульс покоя <b>49</b><br>Вчера: бег 8,2 км — <b>новая тренировка</b></div>
+          </div>
+          <div class="rrow" id="rowIgor">
+            <div class="who">Игорь С.</div>
+            <div class="facts">Сон <b>5:40</b> · пульс покоя <b>58</b><br>Тренировок вчера не было</div>
+          </div>
+          <div class="rrow empty">
+            <div class="who">Дина Р.</div>
+            <div class="facts">Данных за сегодня нет<br>Последние данные — 13.12</div>
+          </div>
+        </div>
+
+        <div class="roster" data-panel="unsee" hidden>
+          <div class="rh"><span>Остаётся у спортсмена</span><span class="mark">Пример</span></div>
+          <ul class="unseen">
+            <li><b>Его Утро.</b> Письмо, которое Физкульт пишет ему самому.</li>
+            <li><b>Его Разборы.</b> Что тренер в чате сказал про тренировку и неделю.</li>
+            <li><b>Его переписка с коучем.</b> Вопросы, которые он задаёт в чате.</li>
+          </ul>
+          <p style="margin:12px 0 0; font-size:13.5px; color:var(--muted)">Ты получаешь числа: состояние и факты тренировок. Спортсмен читает это же на экране согласия, до того как согласится.</p>
+        </div>
+      </div>
+
+      <div class="side">
+        <h3>Доступ открывает спортсмен</h3>
+        <p>Каждый сам решает, открывать доступ или нет, и может отозвать его в любой момент — тогда он просто пропадёт из сводки. Попробуй за Игоря.</p>
+        <button type="button" class="tog" id="revoke" aria-pressed="false">Игорь отзывает доступ</button>
+        <div class="echo" id="revokeEcho" aria-live="polite">В сводке трое.</div>
+      </div>
+    </div>
+
+    <div style="margin-top:36px">
+      <a class="btn inv" href="#top">Написать про статус тренера →</a>
+      <div class="btn-note">Статус тренера открываем руками — расскажи, кого и сколько ты тренируешь</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ОТДЕЛЬНАЯ СТРАНИЦА /klubam: ключевой блок ===== -->
+<div class="pagecut"><div class="wrap">Ниже — фрагмент будущей страницы <b>/klubam</b>.</div></div>
+
+<section id="p-club" class="alt" data-cta="Хочу бота в группу →" data-note="Клубам<br>Открываем по заявке">
+  <div class="wrap">
+    <div class="kicker"><span class="knum">01</span> Клубам и командам</div>
+    <h2>Отметь свою неделю <span class="mark">новая строка</span></h2>
+    <p class="sub">День, в который была тренировка, идёт в зачёт сезона. Не километры и не темп — дни. Быстрый и медленный в этом чате равны.</p>
+
+    <div class="proto">
+      <div class="week">
+        <span class="lbl" id="daysLbl">В какие дни ты тренировался</span>
+        <div class="days" role="group" aria-labelledby="daysLbl" id="days">
+          <button type="button" aria-pressed="true">ПН</button>
+          <button type="button" aria-pressed="false">ВТ</button>
+          <button type="button" aria-pressed="true">СР</button>
+          <button type="button" aria-pressed="false">ЧТ</button>
+          <button type="button" aria-pressed="false">ПТ</button>
+          <button type="button" aria-pressed="true">СБ</button>
+          <button type="button" aria-pressed="false">ВС</button>
+        </div>
+        <label class="lbl" for="km">Сколько километров в день: <span id="kmOut">8</span></label>
+        <input type="range" id="km" min="1" max="40" value="8">
+        <div class="tally" aria-live="polite">
+          <div class="vk">В зачёт сезона за неделю</div>
+          <div class="vt" id="tallyT">3 дня</div>
+          <div class="vs" id="tallyS">Километры крути как хочешь — зачёт тот же.</div>
+        </div>
+      </div>
+
+      <div class="week">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px">
+          <span class="lbl" style="margin:0">Таблица в чате клуба</span>
+          <span class="mark">Пример · люди вымышлены</span>
+        </div>
+        <table class="tbl">
+          <thead><tr><th>Кто</th><th>Дней в зачёте</th></tr></thead>
+          <tbody>
+            <tr><td>Марина</td><td>5</td></tr>
+            <tr class="me" id="meRow" hidden><td>Ты</td><td id="meDays">3</td></tr>
+            <tr><td>Костя</td><td>2</td></tr>
+          </tbody>
+        </table>
+        <label class="chk" style="margin-top:16px">
+          <input type="checkbox" id="showMe">
+          <span>Я выбрал, как меня показывать <span class="mark">новая строка</span></span>
+        </label>
+        <p style="margin:10px 0 0; font-size:13px; color:var(--muted)">Пока человек сам не выбрал, как его показывать, его в таблице нет — ни именем, ни строкой.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:36px">
+      <a class="btn" href="#top">Хочу бота в свою группу →</a>
+      <div class="btn-note">Клубы открываем руками, по заявке</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="sticky-cta" id="stickyCta" aria-hidden="true">
+  <span class="sc-note" id="scNote">7 дней бесплатно<br>Без карты · 2 минуты</span>
+  <a class="btn" id="scBtn" href="#top">Попробовать →</a>
+</div>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+
+  // Переключатели-сегменты: одна панель на экране, остальные скрыты.
+  document.querySelectorAll('[data-tabs]').forEach(function (box) {
+    var btns = box.querySelectorAll('[data-tab]'), panels = box.querySelectorAll('[data-panel]');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        panels.forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== b.getAttribute('data-tab'); });
+      });
+    });
+  });
+
+  // Отзыв доступа: строка просто пропадает из сводки.
+  var rv = document.getElementById('revoke'), row = document.getElementById('rowIgor'),
+      echo = document.getElementById('revokeEcho');
+  rv.addEventListener('click', function () {
+    var off = rv.getAttribute('aria-pressed') !== 'true';
+    rv.setAttribute('aria-pressed', String(off));
+    row.hidden = off;
+    rv.textContent = off ? 'Игорь открывает доступ снова' : 'Игорь отзывает доступ';
+    echo.textContent = off ? 'В сводке двое. Игоря в ней нет — ни именем, ни строкой.' : 'В сводке трое.';
+  });
+
+  // Зачёт недели: считаются дни, километры на счёт не влияют.
+  var days = document.getElementById('days'), km = document.getElementById('km'),
+      kmOut = document.getElementById('kmOut'), tT = document.getElementById('tallyT'),
+      tS = document.getElementById('tallyS'), meDays = document.getElementById('meDays'),
+      showMe = document.getElementById('showMe'), meRow = document.getElementById('meRow');
+  function word(n) { return n === 1 ? 'день' : (n >= 2 && n <= 4 ? 'дня' : 'дней'); }
+  function upd() {
+    var n = days.querySelectorAll('[aria-pressed="true"]').length, k = +km.value;
+    kmOut.textContent = k;
+    tT.textContent = n + ' ' + word(n);
+    tS.textContent = n ? 'Набегано ' + (n * k) + ' км — в зачёт идут дни, не они.' : 'Ни одного дня — и километры тут не помогут.';
+    meDays.textContent = n;
+  }
+  days.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); upd();
+  });
+  km.addEventListener('input', upd);
+  showMe.addEventListener('change', function () { meRow.hidden = !showMe.checked; });
+  upd();
+
+  // Липкая панель и кнопка шапки говорят с тем, чей раздел на экране.
+  var bar = document.getElementById('stickyCta'), btn = document.getElementById('scBtn'),
+      note = document.getElementById('scNote'), nav = document.getElementById('navCta');
+  if ('IntersectionObserver' in window) {
+    bar.classList.add('on'); bar.setAttribute('aria-hidden', 'false');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        btn.textContent = e.target.getAttribute('data-cta');
+        note.innerHTML = e.target.getAttribute('data-note');
+        nav.textContent = e.target.id === 'p-coach' ? 'Статус тренера →' :
+                          e.target.id === 'p-club' ? 'Бот в группу →' : '7 дней бесплатно →';
+      });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    document.querySelectorAll('section[data-cta]').forEach(function (s) { io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
