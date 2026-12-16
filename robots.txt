@@ -11,12 +11,18 @@
 # строки Disallow ниже стоят для тех роботов, которые читают robots.txt
 # раньше, чем получают редирект.
 #
+# Каталог `/preview/` — прототипы на показ владельцу: страницы отдаются
+# (иначе их не открыть с телефона), но закрыты `noindex` в самой странице и
+# строкой ниже, и в `sitemap.xml` не стоят. Это временное: решение принято —
+# каталог удаляется.
+#
 # Новый каталог с внутренним содержимым — строка здесь И строка в
 # `_redirects`. Новая публичная страница — строка в `sitemap.xml`.
 
 User-agent: *
 Allow: /
 Disallow: /drafts/
+Disallow: /preview/
 Disallow: /source/
 Disallow: /scripts/
 
@@ -26,6 +32,7 @@ Disallow: /scripts/
 User-agent: Yandex
 Allow: /
 Disallow: /drafts/
+Disallow: /preview/
 Disallow: /source/
 Disallow: /scripts/
 Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&ysclid&gclid&fbclid
