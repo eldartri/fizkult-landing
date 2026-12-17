@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2efe6">
+  <title>Лига клубов Физкульт</title>
+  <meta name="description" content="Опубликованные рейтинги городов, клубов и тренеров Физкульта по реальным тренировкам.">
+  <link rel="canonical" href="https://fizkult.ai/clubs/">
+  <link rel="alternate" hreflang="ru" href="https://fizkult.ai/clubs/">
+  <link rel="alternate" hreflang="en" href="https://fizkult.ai/en/clubs/">
+  <link rel="alternate" hreflang="x-default" href="https://fizkult.ai/clubs/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Лига клубов Физкульт">
+  <meta property="og:description" content="Опубликованные рейтинги городов, клубов и тренеров Физкульта по реальным тренировкам.">
+  <meta property="og:url" content="https://fizkult.ai/clubs/">
+  <meta property="og:image" content="https://fizkult.ai/assets/league/runners-social.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon/favicon-32.png" sizes="32x32">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/league/league.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Лига клубов Физкульт", "description": "Опубликованные рейтинги городов, клубов и тренеров Физкульта по реальным тренировкам.", "url": "https://fizkult.ai/clubs/", "inLanguage": "ru"}</script>
+  <script type="module" src="/assets/league/client.mjs"></script>
+  <style>
+    .backnav { display:flex; gap:18px; align-items:center; margin-left:auto; flex-wrap:wrap; }
+    .backnav a { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.08em;
+      text-transform:uppercase; text-decoration:none; opacity:.72; }
+    .backnav a:first-child { opacity:1; font-weight:600; }
+    .backnav a:hover { opacity:1; text-decoration:underline; }
+    .steps3 { margin:10px 0 12px; padding-left:20px; display:flex; flex-direction:column; gap:6px; }
+    .fineprint { font-size:14px; opacity:.72; }
+    .site-footer .footer-inner { flex-wrap:wrap; gap:16px; }
+    @media (max-width:760px) { .backnav { order:3; width:100%; margin-left:0; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/"><img src="/assets/icons/logo-mark.svg" width="27" height="27" alt=""> ФИЗКУЛЬТ</a>
+      <a class="product" href="/clubs/">Лига клубов</a>
+      <nav class="backnav" aria-label="Разделы сайта">
+        <a href="/">← На главную</a>
+        <a href="/#who">Кому полезно</a>
+        <a href="/calc/">Полезное</a>
+        <a href="/tarify">Тарифы</a>
+      </nav>
+      <a class="lang" href="/en/clubs/" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero home-only" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <span class="eyebrow"><span aria-hidden="true"></span>Лига клубов</span>
+          <h1 id="hero-title">Тренируемся вместе</h1>
+          <p>Смотрите опубликованные результаты городов, клубов и тренеров. В зачёт идут тренировки, которые синхронизировали участники Физкульта.</p>
+          <div class="actions">
+            <a class="button button-quiet" href="#rankings">Смотреть рейтинги</a>
+          </div>
+        </div>
+        <figure class="hero-picture">
+          <img src="/assets/league/runners.webp" alt="" width="1080" height="720" fetchpriority="high">
+          <figcaption>Изображение для иллюстрации</figcaption>
+        </figure>
+      </div>
+    </section>
+    <div id="rankings" class="wrap league-section">
+      <nav class="league-nav home-only" aria-label="Разделы лиги">
+        <a href="#cities">Города</a>
+        <a href="#clubs">Клубы</a>
+        <a href="#trainers">Тренеры</a>
+        <a href="#stories">Истории</a>
+      </nav>
+      <form class="league-filters home-only" aria-label="Фильтры рейтинга" hidden>
+        <label>Период
+          <select name="period">
+            <option value="current">Текущий раунд</option>
+            <option value="previous">Прошлый раунд</option>
+          </select>
+        </label>
+        <label>Город
+          <select name="city"><option value="">Все города</option></select>
+        </label>
+      </form>
+      <!-- LEAGUE_CONTENT_START -->
+      <div id="league-content" data-state="loading" aria-busy="true">
+        <span id="cities"></span><span id="clubs"></span><span id="trainers"></span><span id="stories"></span>
+        <p class="notice" role="status">Загружаем результаты…</p>
+        <noscript><p class="notice">Чтобы загрузить результаты, включите JavaScript.</p></noscript>
+      </div>
+      <!-- LEAGUE_CONTENT_END -->
+    </div>
+    <section class="setup home-only">
+      <div class="wrap setup-inner">
+        <div>
+          <h2>Привести свой клуб</h2>
+          <p>Бот встаёт в чат клуба и считает дни с тренировкой — не километры и не победы. Три шага, всё в Telegram:</p>
+          <ol class="steps3">
+            <li>Выбираешь город из списка.</li>
+            <li>Жмёшь «Добавить в группу» — ссылка живёт 30 минут.</li>
+            <li>Бот входит в чат клуба и начинает считать.</li>
+          </ol>
+          <p class="fineprint">Вручную затаскивать бота в чат не надо — он войдёт по этой кнопке. В публичный рейтинг попадают только участники, которые дали согласие; имена и тренировки на сайте не появляются.</p>
+        </div>
+        <div class="actions">
+          <a class="button" href="https://t.me/fizkult_ai_bot?start=league_create">Зарегистрировать клуб →</a>
+          <a class="button button-quiet" href="/#clubs">О клубах в Физкульте</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="/"><img src="/assets/icons/logo-mark.svg" width="22" height="22" alt=""> ФИЗКУЛЬТ</a>
+      <a href="/">На главную</a>
+      <a href="/#who">Кому полезно</a>
+      <a href="/calc/">Калькуляторы</a>
+      <a href="/garmin/">Разборы метрик Garmin</a>
+      <a href="/privacy">Конфиденциальность</a>
+    </div>
+  </footer>
+</body>
+</html>
