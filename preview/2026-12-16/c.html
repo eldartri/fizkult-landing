@@ -174,21 +174,33 @@
   @media (prefers-reduced-motion: reduce) { .marquee .track { animation:none; } }
 
   /* ───────── три аудитории ───────── */
-  .aud { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:38px; align-items:stretch; }
+  .aud { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:34px; align-items:stretch; }
   .acard { position:relative; display:flex; flex-direction:column; background:var(--panel);
     border:1.5px solid var(--line); box-shadow:6px 6px 0 var(--line); scroll-margin-top:84px; }
   .acard .who { position:absolute; top:-13px; left:18px; z-index:2; background:var(--ink); color:var(--bg);
     font-family:"Geist Mono",monospace; font-size:11px; font-weight:700; letter-spacing:.16em;
     text-transform:uppercase; padding:4px 11px; border:1.5px solid var(--line); }
-  .aframe { position:relative; min-height:268px; padding:34px 18px 22px; border-bottom:1.5px solid var(--line);
+  .aframe { position:relative; min-height:150px; padding:28px 14px 14px; border-bottom:1.5px solid var(--line);
     display:flex; flex-direction:column; justify-content:center; gap:10px; }
   .aframe .ex { top:10px; right:10px; transform:rotate(4deg); }
   .a-ath .aframe { background:var(--bg-alt); }
   .a-tr  .aframe { background:var(--ink); }
   .a-cl  .aframe { background:var(--accent); }
-  .abody { padding:22px 20px 22px; display:flex; flex-direction:column; flex:1; }
-  .abody h3 { font-size:23px; line-height:1.02; }
-  .abody .line { margin:12px 0 20px; font-size:15px; color:var(--muted); }
+  .abody { padding:18px 18px 18px; display:flex; flex-direction:column; flex:1; }
+  .abody h3 { font-size:20px; line-height:1.05; }
+  /* три явные строки отличия: для кого · что делает · какую боль закрывает */
+  .trio { margin:14px 0 16px; display:flex; flex-direction:column; gap:9px; }
+  .trio .row { display:grid; grid-template-columns:76px 1fr; gap:10px; align-items:start;
+    border-top:1.5px solid var(--line); padding-top:9px; }
+  .trio .row:first-child { border-top:0; padding-top:0; }
+  .trio dt { font-family:"Geist Mono",monospace; font-size:9.5px; letter-spacing:.12em;
+    text-transform:uppercase; font-weight:700; color:var(--accent); padding-top:2px; }
+  .trio dd { margin:0; font-size:14px; line-height:1.4; color:var(--ink); }
+  .trio .pain dd { color:var(--muted); font-style:italic; }
+  .swipe { display:none; align-items:center; gap:8px; margin-top:10px;
+    font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.14em;
+    text-transform:uppercase; font-weight:700; color:var(--muted); }
+  .swipe i { flex:1; height:1.5px; background:var(--line); opacity:.35; font-style:normal; }
   .abody .act { margin-top:auto; }
   .abody .btn { width:100%; text-align:center; }
   .more { margin-top:16px; border-top:1.5px solid var(--line); }
@@ -229,7 +241,7 @@
   .cl-h { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase;
     color:var(--accent-ink); font-weight:700; }
   .days { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; }
-  .day { aspect-ratio:1/1.15; background:var(--accent-ink); border:1.5px solid var(--line);
+  .day { aspect-ratio:1/1; background:var(--accent-ink); border:1.5px solid var(--line);
     display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:5px 0 4px;
     font-family:"Geist Mono",monospace; font-size:9px; font-weight:700; letter-spacing:.06em; }
   .day b { font-size:17px; line-height:1; font-weight:900; opacity:0; }
@@ -417,7 +429,13 @@
     .hero .inner { grid-template-columns:1fr; gap:46px; }
     .hero .beam { display:none; }
     .letter { justify-self:start; }
-    .aud { grid-template-columns:1fr; gap:34px; max-width:520px; }
+    .aud { display:flex; gap:14px; max-width:none; overflow-x:auto; scroll-snap-type:x mandatory;
+      padding:14px 20px 12px; margin:34px -20px 0; -webkit-overflow-scrolling:touch;
+      scrollbar-width:none; }
+    .aud::-webkit-scrollbar { display:none; }
+    .acard { flex:0 0 76vw; max-width:360px; scroll-snap-align:center; }
+    .aframe { min-height:132px; }
+    .swipe { display:flex; }
     .duo { grid-template-columns:1fr; gap:14px; }
     .duo .arrow svg { transform:rotate(90deg); }
     .tiles { grid-template-columns:repeat(3,1fr); }
@@ -564,7 +582,11 @@
         </div>
         <div class="abody">
           <h3>Весь тренер — в&nbsp;одном чате</h3>
-          <p class="line">Обычный диалог — как с тренером, который в курсе.</p>
+          <dl class="trio">
+            <div class="row"><dt>Кому</dt><dd>Тому, кто бегает, крутит или плавает — сам или по плану тренера</dd></div>
+            <div class="row"><dt>Что&nbsp;делает</dt><dd>Разбирает ночь и тренировки каждое утро и отвечает в чате на любой вопрос</dd></div>
+            <div class="row pain"><dt>Боль</dt><dd>«Часы считают, а что с этим делать сегодня — непонятно»</dd></div>
+          </dl>
           <div class="act">
             <a class="btn sm" href="https://t.me/fizkult_ai_bot?start=site_doors">Открыть тренера в Telegram →</a>
             <div class="btn-note">Первые 7 дней — всё включено, бесплатно</div>
@@ -590,10 +612,14 @@
         </div>
         <div class="abody">
           <h3>Ведёшь людей? Есть <span class="red">Тренерская</span></h3>
-          <p class="line">Ты видишь своих спортсменов каждое утро — не раз в неделю на тренировке.</p>
+          <dl class="trio">
+            <div class="row"><dt>Кому</dt><dd>Тренеру, который ведёт людей — очно или онлайн</dd></div>
+            <div class="row"><dt>Что&nbsp;делает</dt><dd>Шлёт сводку по всей группе каждое утро и даёт отправить план прямо в чат спортсмену</dd></div>
+            <div class="row pain"><dt>Боль</dt><dd>«Вижу ученика раз в неделю и не знаю, что было между»</dd></div>
+          </dl>
           <div class="act">
             <a class="btn sm" href="https://t.me/fizkult_ai_bot?start=site_coach">Открыть Тренерскую в Telegram →</a>
-            <div class="btn-note">На входе бот спросит, тренируешься сам или тренируешь других. Выберешь «Тренирую других» — Тренерская откроется сразу, свои часы для этого не нужны</div>
+            <div class="btn-note">Впервые в боте? На входе он спросит, тренируешься сам или тренируешь других: выберешь «Тренирую других» — Тренерская откроется сразу. Уже в боте — напиши, откроем руками</div>
           </div>
           <details class="more">
             <summary>Как устроена Тренерская</summary>
@@ -635,7 +661,11 @@
         </div>
         <div class="abody">
           <h3>Бот в вашей группе считает <span class="red">постоянство</span></h3>
-          <p class="line">День, в который была тренировка, идёт в зачёт сезона.</p>
+          <dl class="trio">
+            <div class="row"><dt>Кому</dt><dd>Клубу, команде, беговому чату — любой группе в Telegram</dd></div>
+            <div class="row"><dt>Что&nbsp;делает</dt><dd>Считает дни с тренировкой в зачёт сезона и ведёт общую лигу клубов</dd></div>
+            <div class="row pain"><dt>Боль</dt><dd>«Запал держится месяц, а потом люди тихо отваливаются»</dd></div>
+          </dl>
           <div class="act">
             <a class="btn sm" href="https://fizkult.ai/clubs/">Смотреть лигу клубов →</a>
             <div class="btn-note">Подключение новых клубов пока закрыто</div>
@@ -656,6 +686,8 @@
       </article>
 
     </div>
+
+    <div class="swipe" aria-hidden="true"><span>Атлету</span><i></i><span>Тренеру</span><i></i><span>Клубу</span></div>
   </div>
 </section>
 
