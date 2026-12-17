@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Прототип C · визуальный — главная fizkult.ai</title>
+<title>Физкульт — личный тренер в Telegram: читает твой Garmin и говорит, что делать сегодня</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -177,19 +177,20 @@
   .aud { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:34px; align-items:stretch; }
   .acard { position:relative; display:flex; flex-direction:column; background:var(--panel);
     border:1.5px solid var(--line); box-shadow:6px 6px 0 var(--line); scroll-margin-top:84px; }
-  .acard .who { position:absolute; top:-13px; left:18px; z-index:2; background:var(--ink); color:var(--bg);
-    font-family:"Geist Mono",monospace; font-size:11px; font-weight:700; letter-spacing:.16em;
-    text-transform:uppercase; padding:4px 11px; border:1.5px solid var(--line); }
-  .aframe { position:relative; min-height:150px; padding:28px 14px 14px; border-bottom:1.5px solid var(--line);
+  .acard .who { display:block; background:var(--ink); color:var(--bg);
+    font-size:30px; font-weight:800; line-height:1; letter-spacing:-.01em;
+    text-transform:uppercase; padding:14px 16px 13px; border-bottom:1.5px solid var(--line); }
+  .a-tr .who { background:var(--accent); }
+  .a-cl .who { background:var(--ink); color:var(--accent); }
+  .aframe { position:relative; min-height:150px; padding:16px 14px 14px; border-bottom:1.5px solid var(--line);
     display:flex; flex-direction:column; justify-content:center; gap:10px; }
   .aframe .ex { top:10px; right:10px; transform:rotate(4deg); }
-  .a-ath .aframe { background:var(--bg-alt); }
+  .a-ath .aframe { background:var(--bg-alt); padding-top:26px; }
   .a-tr  .aframe { background:var(--ink); }
   .a-cl  .aframe { background:var(--accent); }
   .abody { padding:18px 18px 18px; display:flex; flex-direction:column; flex:1; }
-  .abody h3 { font-size:20px; line-height:1.05; }
   /* три явные строки отличия: для кого · что делает · какую боль закрывает */
-  .trio { margin:14px 0 16px; display:flex; flex-direction:column; gap:9px; }
+  .trio { margin:2px 0 16px; display:flex; flex-direction:column; gap:9px; }
   .trio .row { display:grid; grid-template-columns:76px 1fr; gap:10px; align-items:start;
     border-top:1.5px solid var(--line); padding-top:9px; }
   .trio .row:first-child { border-top:0; padding-top:0; }
@@ -435,6 +436,7 @@
     .aud::-webkit-scrollbar { display:none; }
     .acard { flex:0 0 76vw; max-width:360px; scroll-snap-align:center; }
     .aframe { min-height:132px; }
+    .acard .who { font-size:24px; padding:12px 14px 11px; }
     .swipe { display:flex; }
     .duo { grid-template-columns:1fr; gap:14px; }
     .duo .arrow svg { transform:rotate(90deg); }
@@ -515,7 +517,7 @@
   <div class="wrap inner">
     <div>
       <div class="kicker"><span class="knum">RU</span> Для тех, кто бегает, крутит и плавает</div>
-      <h1>Тренер, который следит за тобой <span class="red">каждый день</span></h1>
+      <h1>Тренер, который помогает тебе <span class="red">каждый день</span></h1>
       <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_hero">Попробовать 7 дней бесплатно →</a>
       <div class="btn-note">Бесплатно · Без карты</div>
     </div>
@@ -567,7 +569,7 @@
 <section id="who">
   <div class="wrap">
     <div class="kicker rv"><span class="knum">01</span> Атлету · Тренеру · Клубу</div>
-    <h2 class="rv">Смотрит за&nbsp;тобой. За&nbsp;твоими учениками. За&nbsp;твоим клубом.</h2>
+    <h2 class="rv">Помогает тебе.<br>Твоим ученикам. Твоему клубу.</h2>
 
     <div class="aud">
 
@@ -581,11 +583,10 @@
           <div class="bub me" data-a="up" style="--d:1.9s"><span class="mt">Ты · 07:17</span>Ставь. Договорились.</div>
         </div>
         <div class="abody">
-          <h3>Весь тренер — в&nbsp;одном чате</h3>
           <dl class="trio">
-            <div class="row"><dt>Кому</dt><dd>Тому, кто бегает, крутит или плавает — сам или по плану тренера</dd></div>
-            <div class="row"><dt>Что&nbsp;делает</dt><dd>Разбирает ночь и тренировки каждое утро и отвечает в чате на любой вопрос</dd></div>
-            <div class="row pain"><dt>Боль</dt><dd>«Часы считают, а что с этим делать сегодня — непонятно»</dd></div>
+            <div class="row"><dt>Кому</dt><dd>Бегаешь, крутишь или плаваешь — сам или по плану тренера</dd></div>
+            <div class="row"><dt>Что&nbsp;делает</dt><dd>Каждое утро разбирает ночь и говорит, что делать сегодня</dd></div>
+            <div class="row pain"><dt>Боль</dt><dd>«Часы считают, а что делать — непонятно»</dd></div>
           </dl>
           <div class="act">
             <a class="btn sm" href="https://t.me/fizkult_ai_bot?start=site_doors">Открыть тренера в Telegram →</a>
@@ -602,7 +603,7 @@
 
       <!-- Тренер -->
       <article class="acard a-tr rv" id="trainers">
-        <span class="who">Тренерам</span>
+        <span class="who">Тренеру</span>
         <div class="aframe seq" role="img" aria-label="Пример утренней сводки по группе: у двоих спортсменов сон и пульс за ночь, у третьего чисел нет — показана дата последних данных">
           <span class="ex">Пример</span>
           <div class="sv-h">Сводка по группе · утро</div>
@@ -611,19 +612,20 @@
           <div class="sv nodata" data-a="up" style="--d:1.05s"><span class="nm">Олег</span><span class="c">данных нет · последние 14.12</span></div>
         </div>
         <div class="abody">
-          <h3>Ведёшь людей? Есть <span class="red">Тренерская</span></h3>
           <dl class="trio">
-            <div class="row"><dt>Кому</dt><dd>Тренеру, который ведёт людей — очно или онлайн</dd></div>
-            <div class="row"><dt>Что&nbsp;делает</dt><dd>Шлёт сводку по всей группе каждое утро и даёт отправить план прямо в чат спортсмену</dd></div>
-            <div class="row pain"><dt>Боль</dt><dd>«Вижу ученика раз в неделю и не знаю, что было между»</dd></div>
+            <div class="row"><dt>Кому</dt><dd>Ведёшь людей — очно или онлайн</dd></div>
+            <div class="row"><dt>Что&nbsp;делает</dt><dd>Сводка по всей группе каждое утро, план — прямо в чат ученику</dd></div>
+            <div class="row pain"><dt>Боль</dt><dd>«Вижу ученика раз в неделю, а что между — не знаю»</dd></div>
           </dl>
           <div class="act">
             <a class="btn sm" href="https://t.me/fizkult_ai_bot?start=site_coach">Открыть Тренерскую в Telegram →</a>
-            <div class="btn-note">Впервые в боте? На входе он спросит, тренируешься сам или тренируешь других: выберешь «Тренирую других» — Тренерская откроется сразу. Уже в боте — напиши, откроем руками</div>
+            <div class="btn-note">Откроется сразу на входе — заявку писать не надо</div>
           </div>
           <details class="more">
             <summary>Как устроена Тренерская</summary>
             <div class="in">
+              <h4>Как открыть</h4>
+              <p>Впервые в боте — на входе он спросит, тренируешься сам или тренируешь других: выбираешь «Тренирую других», и Тренерская твоя. Уже пользуешься ботом как атлет — напиши в него, откроют руками.</p>
               <h4>Утренняя сводка по всей группе</h4>
               <p>Одно письмо каждое утро: сон и пульс за ночь у каждого, тренировки, о которых ты ещё не знал, а по тем, у кого сегодня чисел нет, — дата последних данных. «Данных нет» и «ничего не делал» — разные строки.</p>
               <h4>Приглашение — ссылкой</h4>
@@ -643,7 +645,7 @@
 
       <!-- Клуб -->
       <article class="acard a-cl rv" id="clubs">
-        <span class="who">Клубам и командам</span>
+        <span class="who">Клубу</span>
         <div class="aframe seq" id="clubframe" role="img" aria-label="Пример недели в клубе: тренировки были в понедельник, среду, четверг и субботу — четыре дня идут в зачёт сезона. Ступени: Старт, Ритм, Ход">
           <span class="ex">Пример</span>
           <div class="cl-h">Неделя · дни в зачёт</div>
@@ -660,11 +662,10 @@
           <div class="rungs"><span data-a="up" style="--d:2.2s">Старт</span><span data-a="up" style="--d:2.4s">Ритм</span><span data-a="up" style="--d:2.6s">Ход</span></div>
         </div>
         <div class="abody">
-          <h3>Бот в вашей группе считает <span class="red">постоянство</span></h3>
           <dl class="trio">
-            <div class="row"><dt>Кому</dt><dd>Клубу, команде, беговому чату — любой группе в Telegram</dd></div>
-            <div class="row"><dt>Что&nbsp;делает</dt><dd>Считает дни с тренировкой в зачёт сезона и ведёт общую лигу клубов</dd></div>
-            <div class="row pain"><dt>Боль</dt><dd>«Запал держится месяц, а потом люди тихо отваливаются»</dd></div>
+            <div class="row"><dt>Кому</dt><dd>Клуб, команда, беговой чат — любая группа в Telegram</dd></div>
+            <div class="row"><dt>Что&nbsp;делает</dt><dd>Считает дни с тренировкой в зачёт сезона и ведёт лигу клубов</dd></div>
+            <div class="row pain"><dt>Боль</dt><dd>«Запал держится месяц, потом тихо отваливаются»</dd></div>
           </dl>
           <div class="act">
             <a class="btn sm" href="https://fizkult.ai/clubs/">Смотреть лигу клубов →</a>
@@ -1013,7 +1014,7 @@
         <svg width="22" height="22" viewBox="0 0 100 100" fill="none" aria-hidden="true"><circle cx="50" cy="50" r="29" stroke="#C8261A" stroke-width="13"/><rect x="44" y="6" width="12" height="88" fill="#EFE6D6"/></svg>
         ФИЗКУЛЬТ
       </div>
-      <p>Личный тренер, который следит за тобой каждый день.</p>
+      <p>Личный тренер, который помогает тебе каждый день.</p>
     </div>
     <div>
       <div class="col-h">Разделы</div>
