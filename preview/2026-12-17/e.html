@@ -495,8 +495,8 @@
   /* Телефон с вкладками: продукт показывает себя сам, без прокрутки */
   .tabs { display:flex; border:1.5px solid var(--line); border-bottom:0; }
   .tabs button { flex:1; appearance:none; background:var(--bg-alt); border:0; cursor:pointer;
-    font-family:"Geist Mono",monospace; font-size:10.5px; letter-spacing:.06em;
-    text-transform:uppercase; padding:11px 4px; color:var(--ink);
+    font-family:"Geist Mono",monospace; font-size:9.5px; letter-spacing:.03em;
+    text-transform:uppercase; padding:11px 2px; color:var(--ink);
     border-right:1.5px solid var(--line); }
   .tabs button:last-child { border-right:0; }
   .tabs button[aria-selected="true"] { background:var(--accent); color:#fff; }
@@ -507,6 +507,16 @@
   /* общий штамп держит top:-12px; внутри экрана он тянул чёрную полосу во всю высоту */
   .scr .ex { top:auto; left:auto; }
 
+  /* Источники: штампы вместо длинной фразы */
+  .srcs { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:16px 0 0; }
+  .srcs .sl { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--muted); margin-right:2px; min-width:62px; }
+  .srcs .sc { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.05em;
+    text-transform:uppercase; border:1.5px solid var(--line); background:var(--panel);
+    padding:5px 9px; }
+  .dnote { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.05em;
+    text-transform:uppercase; color:var(--muted); margin:12px 0 0; line-height:1.5; }
+
   /* Три двери */
   .who3 { display:grid; grid-template-columns:repeat(3,1fr); gap:0;
     border:1.5px solid var(--line); background:var(--panel); }
@@ -514,10 +524,20 @@
   .w3:last-child { border-right:0; }
   .w3 .wh { background:var(--ink); color:var(--bg); font-size:30px; font-weight:800;
     line-height:1; text-transform:uppercase; padding:14px 16px 13px;
-    border-bottom:1.5px solid var(--line); }
+    border-bottom:1.5px solid var(--line);
+    display:flex; align-items:center; gap:10px; }
+  .w3 .wnum { font-family:"Geist Mono",monospace; font-size:13px; letter-spacing:.08em;
+    font-weight:500; border:1.5px solid currentColor; padding:3px 6px 2px; opacity:.85; }
+  .w3 .wnm { flex:1; }
+  .w3 .wmark { width:34px; height:34px; flex:none; }
+  .w3 .wmark * { stroke:currentColor; fill:none; stroke-width:2.4; }
+  .w3 .wmark .fl { fill:currentColor; stroke:none; }
   .w3.tr .wh { background:var(--accent); }
   .w3.cl .wh { background:var(--ink); color:var(--accent); }
-  .w3 .wb { padding:18px 16px 20px; display:flex; flex-direction:column; gap:12px; flex:1; }
+  .w3 .wb { padding:16px 16px 20px; display:flex; flex-direction:column; gap:10px; flex:1; }
+  .w3 .wq { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.04em;
+    line-height:1.5; text-transform:uppercase; color:var(--muted);
+    border-left:3px solid var(--accent); padding-left:10px; }
   .w3 .wl { font-size:16.5px; line-height:1.42; font-weight:600; }
   .w3 .wn { font-family:"Geist Mono",monospace; font-size:10.5px; letter-spacing:.07em;
     text-transform:uppercase; color:var(--muted); margin-top:auto; }
@@ -687,7 +707,15 @@
     <div>
       <div class="kicker"><span class="knum">RU</span> Бег · вело · плавание</div>
       <h1>Личный тренер,<br>который <span class="red">помогает тебе</span><br>каждый день</h1>
-      <p class="sub">Читает твои часы Garmin. Каждое утро — письмо с твоими цифрами и личной нормой, по кнопке — разбор словами и шаг на сегодня. Всё в Telegram, ставить нечего.</p>
+      <p class="sub">Каждое утро — письмо с твоими цифрами и личной нормой, по кнопке — разбор словами и шаг на сегодня. Ставить нечего: всё в чате.</p>
+      <div class="srcs" aria-label="Откуда берутся данные">
+        <span class="sl">Читает</span>
+        <span class="sc">Garmin</span><span class="sc">Apple&nbsp;Watch</span><span class="sc">Zwift</span><span class="sc">Google&nbsp;Health</span>
+      </div>
+      <div class="srcs" aria-label="Где живёт бот">
+        <span class="sl">Живёт в</span>
+        <span class="sc">Telegram</span><span class="sc">MAX</span>
+      </div>
       <div class="cta-row">
         <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_hero">Попробовать 7 дней бесплатно →</a>
         <span class="pn">Без карты · 2 минуты</span>
@@ -700,6 +728,7 @@
         <button type="button" role="tab" id="t-s2" aria-controls="s2" aria-selected="false">Словами</button>
         <button type="button" role="tab" id="t-s3" aria-controls="s3" aria-selected="false">Спор</button>
         <button type="button" role="tab" id="t-s4" aria-controls="s4" aria-selected="false">Разбор</button>
+        <button type="button" role="tab" id="t-s5" aria-controls="s5" aria-selected="false">Еда</button>
       </div>
       <div class="phone">
         <div class="ph-top"><span>Физкульт · Telegram</span><span class="live"><i></i>На связи</span></div>
@@ -742,8 +771,21 @@
           <div class="flegend">сравниваю с пятью твоими пробежками за 6 месяцев · 🟢 как всегда · 🟡 заметно ушло</div>
           <span class="ex">Пример</span>
         </div>
+        <div class="scr" id="s5">
+          <div class="st">Питание · 13:42</div>
+          <div class="bub me"><div class="bk">Ты</div>📷 Фото обеда</div>
+          <div class="bub">
+            <div class="bk">Физкульт</div>
+            Около 620 ккал (диапазон 540–700). Белок: около 38 г.
+            <span class="nx">Так · Меньше · Больше</span>
+          </div>
+          <div class="flegend">🍽 Вчера дефицит около 480 ккал при расходе 3120 ккал по данным Garmin.</div>
+          <span class="ex">Пример</span>
+        </div>
+
         </div>
       </div>
+      <div class="dnote">Нажимай вкладки — это то, что приходит в чат. Еда — на Pro и в пробную неделю.<br>MAX — вторая дверь к тому же аккаунту: вход через Telegram, дальше можно писать и там.</div>
     </div>
   </div>
 </section>
@@ -751,30 +793,33 @@
 <!-- ═════ Кому полезно ═════ -->
 <section id="who">
   <div class="wrap">
-    <div class="kicker rv"><span class="knum">01</span> Кому полезно</div>
+    <div class="kicker rv"><span class="knum">?</span> Кому полезно</div>
     <h2 class="rv">Тебе. Твоим ученикам.<br><span class="red">Твоему клубу.</span></h2>
 
     <div class="who3 rv" style="margin-top:26px">
       <div class="w3 ath" id="athletes">
-        <div class="wh">Атлету</div>
+        <div class="wh"><span class="wnum">01</span><span class="wnm">Атлету</span><svg class="wmark" viewBox="0 0 34 34" aria-hidden="true"><circle class="fl" cx="21" cy="7" r="3.6"/><path d="M7 29 L14 20 L20 23 L18 15 L27 12"/></svg></div>
         <div class="wb">
-          <div class="wl">Бегаешь, крутишь или плаваешь — сам или по плану тренера. Утро, разбор тренировки и недели — словами.</div>
+          <div class="wq">Бегаешь, крутишь или плаваешь — сам или по плану тренера.</div>
+          <div class="wl">Каждое утро знаешь, в какой ты форме и что делать сегодня. Разбор тренировки и недели приходит словами, а не графиком.</div>
           <a class="btn sm" href="https://t.me/fizkult_ai_bot?start=site_athlete">Начать бесплатно →</a>
           <div class="wn">7 дней · без карты</div>
         </div>
       </div>
       <div class="w3 tr" id="trainers">
-        <div class="wh">Тренеру</div>
+        <div class="wh"><span class="wnum">02</span><span class="wnm">Тренеру</span><svg class="wmark" viewBox="0 0 34 34" aria-hidden="true"><circle class="fl" cx="7" cy="17" r="4"/><path d="M11 17 H18 M18 17 L26 8 M18 17 H26 M18 17 L26 26"/><circle cx="28" cy="7" r="3"/><circle cx="28" cy="17" r="3"/><circle cx="28" cy="27" r="3"/></svg></div>
         <div class="wb">
-          <div class="wl">Ведёшь людей: сводка по всей группе каждое утро, план — прямо в чат ученику.</div>
+          <div class="wq">Ведёшь людей и тонешь в переписке «как ты сегодня».</div>
+          <div class="wl">Сводка по всей группе каждое утро: кто недоспал, кто перебрал, к кому идти первым. План уезжает прямо в чат ученику.</div>
           <a class="btn sm ghost" href="https://t.me/fizkult_ai_bot?start=site_coach">Открыть Тренерскую →</a>
           <div class="wn">Откроется на входе · заявку писать не надо</div>
         </div>
       </div>
       <div class="w3 cl" id="clubs">
-        <div class="wh">Клубу</div>
+        <div class="wh"><span class="wnum">03</span><span class="wnm">Клубу</span><svg class="wmark" viewBox="0 0 34 34" aria-hidden="true"><rect class="fl" x="4" y="6" width="26" height="5"/><rect class="fl" x="4" y="15" width="19" height="5"/><rect class="fl" x="4" y="24" width="12" height="5"/></svg></div>
         <div class="wb">
-          <div class="wl">Клуб, команда, беговой чат: считает дни с тренировкой в зачёт сезона и ведёт лигу клубов.</div>
+          <div class="wq">Клуб, команда или беговой чат, где все считают сами.</div>
+          <div class="wl">Считает дни с тренировкой в зачёт сезона и ведёт общую лигу клубов — таблица обновляется сама.</div>
           <a class="btn sm ghost" href="https://fizkult.ai/clubs/">Смотреть лигу →</a>
           <div class="wn">Подключение новых клубов пока закрыто</div>
         </div>
@@ -786,7 +831,7 @@
 <!-- ═════ Дальше ═════ -->
 <section class="links" aria-label="Дальше">
   <div class="wrap">
-    <div class="kicker"><span class="knum">02</span> Дальше</div>
+    <div class="kicker"><span class="knum">→</span> Дальше</div>
     <div class="lrow">
       <a href="https://fizkult.ai/tarify">Тарифы и что входит →</a>
       <a href="https://fizkult.ai/garmin/">Разборы метрик Garmin →</a>
@@ -818,7 +863,7 @@
     </div>
     <div>
       <div class="col-h">Работает с</div>
-      <p style="margin:0; font-size:13px; color:var(--muted-d)">Garmin · Telegram</p>
+      <p style="margin:0; font-size:13px; color:var(--muted-d)">Garmin · Apple Watch · Zwift · Google Health<br>Telegram · MAX</p>
     </div>
     <div>
       <div class="col-h">Документы</div>
@@ -834,7 +879,7 @@
 <script>
 document.documentElement.classList.add('js');
 (function () {
-  var ids = ['s1', 's2', 's3', 's4'];
+  var ids = ['s1', 's2', 's3', 's4', 's5'];
   var scrs = ids.map(function (id) { return document.getElementById(id); });
   var btns = ids.map(function (id) { return document.getElementById('t-' + id); });
   if (scrs.some(function (s) { return !s; }) || btns.some(function (b) { return !b; })) return;
