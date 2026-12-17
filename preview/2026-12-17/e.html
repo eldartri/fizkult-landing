@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Физкульт — личный тренер в Telegram: читает твой Garmin и говорит, что делать сегодня</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Дизайн-код — с живой главной без изменений: палитра, шрифты, рамка 1.5px,
+     жёсткая тень без размытия, красный клин, моно-кикеры. */
+  :root {
+    --bg:#EFE6D6; --bg-alt:#E5D9C3; --panel:#FFFFFF; --ink:#1A1A1A;
+    --muted:#5B5347; --muted-d:#C9C2B5; --accent:#C8261A; --accent-ink:#EFE6D6; --line:#1A1A1A;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Geist",system-ui,sans-serif; line-height:1.55;
+    font-variant-numeric:tabular-nums; overflow-x:hidden; }
+  ::selection { background:var(--accent); color:var(--accent-ink); }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 20px; }
+  .mono { font-family:"Geist Mono",monospace; }
+  a { color:inherit; }
+  a:focus-visible, button:focus-visible, summary:focus-visible {
+    outline:3px solid var(--accent); outline-offset:3px; }
+  .dark a:focus-visible, .dark summary:focus-visible, footer a:focus-visible { outline-color:var(--bg); }
+  .skip { position:absolute; left:-9999px; top:0; background:var(--ink); color:var(--bg);
+    padding:10px 16px; z-index:100; font-weight:700; }
+  .skip:focus { left:0; }
+
+  .kicker { display:flex; align-items:center; gap:10px; font-family:"Geist Mono",monospace;
+    font-size:11px; letter-spacing:.16em; text-transform:uppercase; margin-bottom:16px; }
+  .kicker .knum { background:var(--accent); color:var(--accent-ink); padding:2px 8px;
+    font-weight:700; letter-spacing:.1em; }
+  .dark .kicker { color:var(--bg); }
+
+  h1,h2,h3 { letter-spacing:-.03em; text-transform:uppercase; font-weight:900; margin:0; }
+  h2 { font-size:clamp(28px,4.6vw,46px); line-height:.96; margin-bottom:12px; }
+  h2 .red, h3 .red { color:var(--accent); }
+  .sub { color:var(--muted); font-size:16px; max-width:580px; margin:0; }
+  .dark .sub { color:var(--muted-d); }
+  section { padding:76px 0; }
+
+  .btn { display:inline-block; background:var(--accent); color:var(--accent-ink);
+    border:1.5px solid var(--line); padding:16px 28px; font-weight:800; font-size:15px;
+    text-decoration:none; text-transform:uppercase; letter-spacing:.02em;
+    box-shadow:4px 4px 0 var(--line); transition:transform .1s, box-shadow .1s; }
+  .btn:hover { transform:translate(2px,2px); box-shadow:2px 2px 0 var(--line); }
+  .btn.ghost { background:var(--panel); color:var(--ink); }
+  .btn.inv { background:var(--ink); color:var(--bg); box-shadow:4px 4px 0 var(--accent-ink); border-color:var(--accent-ink); }
+  .btn.inv:hover { box-shadow:2px 2px 0 var(--accent-ink); }
+  .btn.sm { padding:13px 18px; font-size:13px; }
+  .btn-note { margin-top:12px; font-family:"Geist Mono",monospace; font-size:10px;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  .dark .btn-note { color:var(--muted-d); }
+  .btn-row { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+
+  /* «Пример» — штамп живёт на самом кадре и переживает кадрирование */
+  .ex { position:absolute; top:-12px; right:-10px; transform:rotate(5deg); z-index:2;
+    background:var(--accent); color:var(--accent-ink); font-family:"Geist Mono",monospace;
+    font-size:9px; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+    padding:4px 9px; border:1.5px solid var(--line); }
+
+  /* заглушки под текст и визуал — их закрывает маркетинг */
+  .stub { display:inline-block; border:1.5px dashed var(--accent); color:var(--accent);
+    font-family:"Geist Mono",monospace; font-size:12px; font-weight:600; letter-spacing:.02em;
+    text-transform:none; line-height:1.45; padding:8px 12px; background:rgba(200,38,26,.06); }
+
+  /* sticky mobile CTA */
+  .sticky-cta { position:fixed; left:0; right:0; bottom:0; z-index:40; display:none;
+    align-items:center; justify-content:space-between; gap:14px;
+    background:var(--ink); color:var(--bg); border-top:1.5px solid var(--line);
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .sticky-cta .sc-note { font-family:"Geist Mono",monospace; font-size:10px;
+    letter-spacing:.1em; text-transform:uppercase; color:var(--muted-d); line-height:1.5; }
+  .sticky-cta .btn { padding:12px 18px; font-size:13px; box-shadow:3px 3px 0 var(--accent);
+    border-color:var(--bg); white-space:nowrap; }
+  @media (max-width:700px) { .js .sticky-cta.on { display:flex; } }
+
+  /* header */
+  header { border-bottom:1.5px solid var(--line); background:var(--bg); position:sticky; top:0; z-index:30; }
+  .nav { display:flex; align-items:center; justify-content:space-between; padding:14px 20px; gap:14px; }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:900; font-size:18px;
+    text-transform:uppercase; letter-spacing:-.02em; }
+  .logo svg { flex-shrink:0; display:block; }
+  .nav-links { display:flex; align-items:center; gap:18px; font-family:"Geist Mono",monospace;
+    font-size:11px; letter-spacing:.1em; text-transform:uppercase; }
+  .nav-links a { text-decoration:none; white-space:nowrap; }
+  .nav-links a:hover { color:var(--accent); }
+  .nav a.cta { font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em;
+    color:var(--accent-ink); background:var(--ink); padding:9px 14px; text-decoration:none;
+    box-shadow:3px 3px 0 var(--accent); white-space:nowrap; }
+  .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em;
+    font-weight:700; text-decoration:none; color:var(--ink);
+    border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .lang:hover { background:var(--ink); color:var(--bg); }
+  /* меню страниц на узком экране: одна кнопка вместо второй строки ссылок */
+  .menu { display:none; position:relative; }
+  .menu summary { list-style:none; cursor:pointer; width:38px; height:34px; border:1.5px solid var(--line);
+    display:flex; flex-direction:column; justify-content:center; gap:5px; padding:0 9px; background:var(--panel); }
+  .menu summary::-webkit-details-marker { display:none; }
+  .menu summary i { display:block; height:2px; background:var(--ink); }
+  .menu .sheet { position:absolute; right:0; top:44px; min-width:220px; background:var(--panel);
+    border:1.5px solid var(--line); box-shadow:6px 6px 0 var(--line); padding:8px 0; }
+  .menu .sheet a { display:block; padding:12px 18px; text-decoration:none; font-family:"Geist Mono",monospace;
+    font-size:12px; letter-spacing:.1em; text-transform:uppercase; }
+  .menu .sheet a + a { border-top:1px dashed rgba(0,0,0,.2); }
+  @media (max-width:1000px) {
+    .nav-links { display:none; }
+    .menu { display:block; }
+    .nav .sp { margin-left:auto; }
+  }
+  @media (max-width:420px) {
+    .logo { font-size:16px; gap:8px; }
+    .nav { gap:10px; padding:12px 16px; }
+    .nav a.cta { font-size:11px; padding:9px 10px; letter-spacing:.02em; }
+    .lang { display:none; }
+  }
+
+  /* ───────── hero ───────── */
+  .hero { position:relative; overflow:hidden; padding:72px 0 84px; border-bottom:1.5px solid var(--line); }
+  .hero .wedge { position:absolute; right:-170px; bottom:-300px; width:480px; height:480px;
+    background:var(--accent); transform:rotate(-14deg); }
+  .hero .beam { position:absolute; right:38%; top:-60px; width:8px; height:460px;
+    background:var(--ink); transform:rotate(16deg); }
+  .hero .inner { position:relative; z-index:1; display:grid; grid-template-columns:1.1fr .9fr;
+    gap:56px; align-items:center; }
+  .hero h1 { font-size:clamp(40px,6.4vw,76px); line-height:.94; letter-spacing:-.04em; margin-bottom:34px; }
+  .hero h1 .red { color:var(--accent); }
+
+  /* утреннее письмо */
+  .letter { position:relative; max-width:400px; width:100%; justify-self:center; }
+  .ticket { background:var(--panel); border:1.5px solid var(--line); box-shadow:6px 6px 0 var(--line);
+    padding:20px 20px 18px; position:relative; transform:rotate(-1.4deg); }
+  .ticket .thead { display:flex; justify-content:space-between; align-items:center;
+    font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); padding-bottom:12px; margin-bottom:8px; }
+  .ticket .thead .live { display:inline-flex; align-items:center; gap:7px; color:var(--accent); font-weight:700; }
+  .ticket .thead .live i { width:7px; height:7px; background:var(--accent); display:inline-block; }
+  .mrow { display:grid; grid-template-columns:1fr auto 26px; align-items:center; column-gap:10px;
+    padding:12px 0; border-bottom:1px dashed rgba(0,0,0,.2); }
+  .mrow .k { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--muted); }
+  .mrow .vv { text-align:right; line-height:1.05; }
+  .mrow .v { display:block; font-weight:900; font-size:30px; letter-spacing:-.03em; }
+  .mrow .v small { font-size:13px; font-weight:700; letter-spacing:0; color:var(--muted); }
+  .mrow .n { display:block; font-family:"Geist Mono",monospace; font-size:10.5px; font-weight:600;
+    color:var(--muted); letter-spacing:.04em; margin-top:4px; }
+  .mrow .m { font-size:20px; line-height:1; text-align:center; }
+  .kb { margin-top:14px; }
+  .kbbtn { display:block; width:100%; font:inherit; cursor:pointer; text-align:center;
+    background:var(--bg); color:var(--ink); border:1.5px solid var(--line); padding:12px;
+    font-weight:800; font-size:14px; letter-spacing:.01em; box-shadow:3px 3px 0 var(--line); }
+  .verdict { position:relative; background:var(--ink); color:var(--bg); padding:16px 18px;
+    margin:18px 0 0 22px; border:1.5px solid var(--line); box-shadow:6px 6px 0 var(--accent); transform:rotate(.8deg); }
+  .verdict::before { content:""; position:absolute; left:18px; top:-19px; width:1.5px; height:18px; background:var(--ink); }
+  .verdict .vk { font-family:"Geist Mono",monospace; font-size:9px; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--muted-d); margin-bottom:6px; }
+  .verdict .vt { font-weight:900; text-transform:uppercase; letter-spacing:-.01em; font-size:17px; line-height:1.22; }
+  .verdict .vt em { font-style:normal; color:#F0A79F; }
+
+  /* marquee */
+  .marquee { background:var(--ink); border-bottom:1.5px solid var(--line); overflow:hidden;
+    display:flex; padding:13px 0; }
+  .marquee .track { display:flex; flex-shrink:0; min-width:100%; animation:mq 30s linear infinite; }
+  .mq-item { color:var(--bg); font-family:"Geist Mono",monospace; font-size:12px; font-weight:600;
+    letter-spacing:.16em; text-transform:uppercase; white-space:nowrap; padding:0 14px;
+    display:inline-flex; align-items:center; gap:28px; }
+  .mq-item .sq { width:9px; height:9px; background:var(--accent); display:inline-block; flex-shrink:0; }
+  @keyframes mq { to { transform:translateX(-100%); } }
+  @media (prefers-reduced-motion: reduce) { .marquee .track { animation:none; } }
+
+  /* ───────── три аудитории ───────── */
+  .aud { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:34px; align-items:stretch; }
+  .acard { position:relative; display:flex; flex-direction:column; background:var(--panel);
+    border:1.5px solid var(--line); box-shadow:6px 6px 0 var(--line); scroll-margin-top:84px; }
+  .acard .who { display:block; background:var(--ink); color:var(--bg);
+    font-size:30px; font-weight:800; line-height:1; letter-spacing:-.01em;
+    text-transform:uppercase; padding:14px 16px 13px; border-bottom:1.5px solid var(--line); }
+  .a-tr .who { background:var(--accent); }
+  .a-cl .who { background:var(--ink); color:var(--accent); }
+  .aframe { position:relative; min-height:150px; padding:16px 14px 14px; border-bottom:1.5px solid var(--line);
+    display:flex; flex-direction:column; justify-content:center; gap:10px; }
+  .aframe .ex { top:10px; right:10px; transform:rotate(4deg); }
+  .a-ath .aframe { background:var(--bg-alt); padding-top:26px; }
+  .a-tr  .aframe { background:var(--ink); }
+  .a-cl  .aframe { background:var(--accent); }
+  .abody { padding:18px 18px 18px; display:flex; flex-direction:column; flex:1; }
+  /* три явные строки отличия: для кого · что делает · какую боль закрывает */
+  .trio { margin:2px 0 16px; display:flex; flex-direction:column; gap:9px; }
+  .trio .row { display:grid; grid-template-columns:76px 1fr; gap:10px; align-items:start;
+    border-top:1.5px solid var(--line); padding-top:9px; }
+  .trio .row:first-child { border-top:0; padding-top:0; }
+  .trio dt { font-family:"Geist Mono",monospace; font-size:9.5px; letter-spacing:.12em;
+    text-transform:uppercase; font-weight:700; color:var(--accent); padding-top:2px; }
+  .trio dd { margin:0; font-size:14px; line-height:1.4; color:var(--ink); }
+  .trio .pain dd { color:var(--muted); font-style:italic; }
+  .swipe { display:none; align-items:center; gap:8px; margin-top:10px;
+    font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.14em;
+    text-transform:uppercase; font-weight:700; color:var(--muted); }
+  .swipe i { flex:1; height:1.5px; background:var(--line); opacity:.35; font-style:normal; }
+  .abody .act { margin-top:auto; }
+  .abody .btn { width:100%; text-align:center; }
+  .more { margin-top:16px; border-top:1.5px solid var(--line); }
+  .more summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center;
+    padding:14px 0 0; font-family:"Geist Mono",monospace; font-size:11px; font-weight:700;
+    letter-spacing:.14em; text-transform:uppercase; }
+  .more summary::-webkit-details-marker { display:none; }
+  .more summary::after { content:"+"; font-size:18px; color:var(--accent); line-height:1; transition:transform .15s; }
+  .more[open] summary::after { transform:rotate(45deg); }
+  .more .in { padding-top:6px; }
+  .more .in h4 { margin:14px 0 4px; font-size:13.5px; font-weight:900; text-transform:uppercase; letter-spacing:-.01em; }
+  .more .in p { margin:0; font-size:13.5px; color:var(--muted); line-height:1.5; }
+  .more .in b { color:var(--ink); }
+
+  /* кадр атлета: диалог */
+  .bub { max-width:88%; padding:11px 13px; font-size:14px; line-height:1.4; font-weight:600;
+    border:1.5px solid var(--line); background:var(--panel); }
+  .bub .mt { display:block; font-family:"Geist Mono",monospace; font-size:9px; letter-spacing:.14em;
+    text-transform:uppercase; margin-bottom:5px; font-weight:700; color:var(--accent); }
+  .bub.me { align-self:flex-end; background:var(--bg); box-shadow:-4px 4px 0 var(--accent); }
+  .bub.me .mt { color:var(--muted); text-align:right; }
+  .bub.co { align-self:flex-start; box-shadow:4px 4px 0 var(--accent); }
+
+  /* кадр тренера: сводка группы */
+  .sv-h { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--muted-d); margin-bottom:2px; }
+  .sv { display:grid; grid-template-columns:1fr auto auto; gap:12px; align-items:baseline;
+    background:var(--panel); border:1.5px solid var(--bg); padding:10px 12px; }
+  .sv .nm { font-weight:900; text-transform:uppercase; font-size:14px; letter-spacing:-.01em; }
+  .sv .c { font-weight:900; font-size:18px; letter-spacing:-.02em; white-space:nowrap; }
+  .sv .c small { display:block; font-family:"Geist Mono",monospace; font-size:8.5px; font-weight:600;
+    letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+  .sv.nodata { grid-template-columns:1fr auto; background:transparent; color:var(--bg); border-style:dashed; }
+  .sv.nodata .c { font-family:"Geist Mono",monospace; font-size:10.5px; font-weight:600; letter-spacing:.06em;
+    text-transform:uppercase; color:var(--muted-d); }
+
+  /* кадр клуба: дни в зачёт */
+  .cl-h { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--accent-ink); font-weight:700; }
+  .days { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; }
+  .day { aspect-ratio:1/1; background:var(--accent-ink); border:1.5px solid var(--line);
+    display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:5px 0 4px;
+    font-family:"Geist Mono",monospace; font-size:9px; font-weight:700; letter-spacing:.06em; }
+  .day b { font-size:17px; line-height:1; font-weight:900; opacity:0; }
+  .day.on { background:var(--ink); color:var(--bg); }
+  .day.on b { opacity:1; }
+  .tally { display:flex; align-items:baseline; justify-content:space-between; gap:12px; color:var(--accent-ink);
+    border-top:1.5px solid var(--line); padding-top:10px; margin-top:4px; }
+  .tally span { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; }
+  .tally strong { font-size:44px; font-weight:900; line-height:.9; letter-spacing:-.04em; }
+  .rungs { display:flex; gap:6px; }
+  .rungs span { flex:1; text-align:center; border:1.5px solid var(--line); background:var(--accent-ink); color:var(--ink);
+    font-family:"Geist Mono",monospace; font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; padding:5px 0; }
+
+  /* граница доступа тренера — схемой */
+  .gate { display:grid; grid-template-columns:1fr 1fr; gap:0; border:1.5px solid var(--line); margin-top:10px; }
+  .gate div { padding:10px 12px; }
+  .gate div + div { border-left:1.5px solid var(--line);
+    background:repeating-linear-gradient(-45deg, rgba(26,26,26,.1) 0 2px, transparent 2px 9px); }
+  .gate .gh { font-family:"Geist Mono",monospace; font-size:9px; font-weight:700; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--accent); margin-bottom:6px; }
+  .gate span { display:block; font-size:13px; font-weight:800; line-height:1.5; }
+
+  /* ───────── как это работает: три схемы ───────── */
+  .alt { background:var(--bg-alt); border-top:1.5px solid var(--line); border-bottom:1.5px solid var(--line); }
+  .flow { display:grid; grid-template-columns:repeat(3,1fr); gap:0; border:1.5px solid var(--line);
+    background:var(--panel); box-shadow:6px 6px 0 var(--line); margin-top:38px; }
+  .fstep { padding:22px 22px 24px; border-right:1.5px solid var(--line); position:relative; }
+  .fstep:last-child { border-right:none; }
+  .fstep .n { font-family:"Geist Mono",monospace; font-size:12px; font-weight:700; color:var(--accent-ink);
+    background:var(--accent); display:inline-block; padding:3px 9px; letter-spacing:.1em; }
+  .fstep svg { display:block; width:100%; height:auto; margin:14px 0 12px; }
+  .fstep h3 { font-size:19px; line-height:1.05; }
+  .fstep svg text { font-family:"Geist Mono",monospace; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+
+  /* ───────── решения ───────── */
+  .dark { background:var(--ink); color:var(--bg); border-top:1.5px solid var(--line); border-bottom:1.5px solid var(--line); }
+  .dark h2 { color:var(--bg); }
+  .duo { display:grid; grid-template-columns:1fr 64px 1fr; gap:20px; align-items:stretch; margin-top:40px; }
+  .duo .panel { position:relative; background:var(--panel); color:var(--ink); border:1.5px solid var(--bg);
+    box-shadow:6px 6px 0 var(--accent); padding:24px; }
+  .duo .panel.go { background:var(--accent); color:var(--accent-ink); border-color:var(--bg);
+    box-shadow:6px 6px 0 var(--bg); display:flex; flex-direction:column; justify-content:center; }
+  .duo .ph { font-family:"Geist Mono",monospace; font-size:10px; font-weight:700; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--accent); margin-bottom:12px; }
+  .duo .go .ph { color:var(--accent-ink); opacity:.85; }
+  .duo .arrow { display:flex; align-items:center; justify-content:center; }
+  .duo .big { font-size:clamp(26px,3.2vw,38px); font-weight:900; text-transform:uppercase;
+    letter-spacing:-.03em; line-height:1; }
+  .duo .small { margin:14px 0 0; font-size:14.5px; font-weight:600; }
+  .drow { display:flex; justify-content:space-between; align-items:baseline; padding:9px 0; border-bottom:1px dashed rgba(0,0,0,.2); }
+  .drow .k { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+  .drow .v { font-weight:900; font-size:26px; letter-spacing:-.03em; }
+  .drow .v i { font-style:normal; color:var(--accent); font-size:16px; }
+  .spark { display:block; width:100%; height:44px; margin-top:14px; }
+
+  /* ───────── что умеет ───────── */
+  .tiles { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-top:34px; }
+  .tile { background:var(--panel); border:1.5px solid var(--line); box-shadow:4px 4px 0 var(--line); position:relative; }
+  .tile::before { content:""; position:absolute; top:0; left:0; width:34px; height:5px; background:var(--accent); }
+  .tile summary { list-style:none; cursor:pointer; padding:20px 16px 16px; min-height:108px;
+    display:flex; flex-direction:column; justify-content:space-between; gap:12px; }
+  .tile summary::-webkit-details-marker { display:none; }
+  .tile .tag { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--accent); font-weight:600; display:flex; justify-content:space-between; gap:8px; }
+  .tile .tag::after { content:"+"; font-size:16px; line-height:.8; transition:transform .15s; }
+  .tile[open] .tag::after { transform:rotate(45deg); }
+  .tile h3 { font-size:16px; line-height:1.08; }
+  .tile p { margin:0; padding:0 16px 18px; font-size:13.5px; color:var(--muted); line-height:1.5; max-width:560px; }
+  .tile[open] { grid-column:1 / -1; box-shadow:6px 6px 0 var(--accent); }
+  .tile[open] summary { min-height:0; }
+
+  /* ───────── тарифы ───────── */
+  .prices { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:38px; }
+  .pr { background:var(--panel); border:1.5px solid var(--line); box-shadow:4px 4px 0 var(--line); padding:18px 16px; }
+  .pr.hot { background:var(--ink); color:var(--bg); box-shadow:6px 6px 0 var(--accent); }
+  .pr .name { font-family:"Geist Mono",monospace; font-size:11px; font-weight:700; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--accent); }
+  .pr.hot .name { color:#F0A79F; }
+  .pr .price { font-size:clamp(30px,3.6vw,42px); font-weight:900; letter-spacing:-.03em; line-height:1; margin:10px 0 6px; white-space:nowrap; }
+  .pr .per { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.06em; color:var(--muted); }
+  .pr.hot .per { color:var(--muted-d); }
+  .pr .who { font-size:13px; font-weight:600; margin-top:10px; line-height:1.35; }
+
+  .mx { margin-top:26px; background:var(--panel); border:1.5px solid var(--line); box-shadow:6px 6px 0 var(--line); }
+  .mx .r { display:grid; grid-template-columns:minmax(0,1fr) repeat(3,84px); align-items:center; border-bottom:1px dashed rgba(0,0,0,.2); }
+  .mx .r:last-child { border-bottom:none; }
+  .mx .r > * { padding:12px 8px; }
+  .mx .r > :first-child { padding-left:16px; font-size:14px; font-weight:700; line-height:1.25; }
+  .mx .c { text-align:center; font-family:"Geist Mono",monospace; font-size:10px; font-weight:700;
+    letter-spacing:.04em; text-transform:uppercase; line-height:1.25; border-left:1.5px solid var(--line); align-self:stretch;
+    display:flex; align-items:center; justify-content:center; }
+  .mx .hd { border-bottom:1.5px solid var(--line); }
+  .mx .hd .c { font-size:11px; letter-spacing:.12em; color:var(--accent); }
+  .mx .c.p { background:var(--ink); color:var(--bg); }
+  .mx .hd .c.p { color:#F0A79F; }
+  .mx .dot { width:12px; height:12px; background:var(--accent); display:block; }
+  .mx .no { width:12px; height:2px; background:var(--muted); opacity:.5; display:block; }
+  .mx .c.p .no { background:var(--muted-d); }
+  .fold { margin-top:22px; max-width:760px; border:1.5px solid var(--line); background:var(--panel); }
+  .fold summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:16px;
+    padding:15px 18px; font-weight:800; font-size:14px; text-transform:uppercase; letter-spacing:-.01em; }
+  .fold summary::-webkit-details-marker { display:none; }
+  .fold summary::after { content:"+"; font-family:"Geist Mono",monospace; font-size:20px; color:var(--accent); line-height:1; transition:transform .15s; }
+  .fold[open] summary::after { transform:rotate(45deg); }
+  .fold p { margin:0; padding:0 18px 18px; font-size:14px; color:var(--muted); }
+  .fold p b { color:var(--ink); }
+
+  /* ───────── честно ───────── */
+  .tri { display:grid; grid-template-columns:1fr 1fr 1.25fr; gap:18px; margin-top:36px; }
+  .hc { background:var(--panel); color:var(--ink); border:1.5px solid var(--bg); box-shadow:6px 6px 0 var(--accent); padding:22px; }
+  .hc .hk { font-family:"Geist Mono",monospace; font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .hc .ht { font-size:21px; font-weight:900; text-transform:uppercase; letter-spacing:-.02em; line-height:1.06; margin-top:10px; }
+  .marks { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px; }
+  .mk { display:flex; align-items:center; gap:9px; border:1.5px solid var(--line); padding:9px 10px; background:var(--bg);
+    font-size:13px; font-weight:800; line-height:1.15; }
+  .mk i { font-style:normal; font-size:22px; line-height:1; }
+
+  /* faq */
+  .faq { max-width:760px; margin-top:38px; border:1.5px solid var(--line); background:var(--panel);
+    box-shadow:6px 6px 0 var(--line); }
+  .faq details { border-bottom:1.5px solid var(--line); }
+  .faq details:last-child { border-bottom:none; }
+  .faq summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between;
+    align-items:center; gap:16px; padding:19px 22px; font-weight:800; font-size:15.5px;
+    text-transform:uppercase; letter-spacing:-.01em; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary::after { content:"+"; font-family:"Geist Mono",monospace; font-size:20px; font-weight:600;
+    color:var(--accent); flex-shrink:0; line-height:1; transition:transform .15s; }
+  .faq details[open] summary::after { transform:rotate(45deg); }
+  .faq details[open] summary { background:var(--bg); }
+  .faq .a { padding:0 22px 20px; font-size:14px; color:var(--muted); max-width:640px; }
+  .faq .a p { margin:12px 0 0; }
+  .faq .a a { color:var(--ink); }
+
+  /* final */
+  .final { background:var(--accent); color:var(--accent-ink); text-align:center;
+    position:relative; overflow:hidden; border-top:1.5px solid var(--line); padding:96px 0; }
+  .final .wedge { position:absolute; left:-120px; top:-140px; width:340px; height:340px;
+    background:var(--ink); transform:rotate(18deg); opacity:.16; }
+  .final .inner { position:relative; z-index:1; }
+  .final h2 { color:var(--accent-ink); font-size:clamp(30px,5.4vw,54px); margin-bottom:34px; }
+  .final .btn-note { color:var(--accent-ink); opacity:.85; }
+  .final .channel-note { max-width:32rem; margin:22px auto 0; font-size:13px; opacity:.9; }
+  .final .tagline { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.16em;
+    text-transform:uppercase; margin-top:26px; opacity:.85; }
+
+  footer { background:var(--ink); color:var(--bg); }
+  .foot { display:flex; justify-content:space-between; flex-wrap:wrap; gap:32px; padding:48px 0; }
+  .foot .about p { margin:10px 0 0; font-size:13px; color:var(--muted-d); max-width:300px; }
+  .foot .col-h { font-family:"Geist Mono",monospace; font-size:10px; color:var(--muted-d);
+    letter-spacing:.16em; text-transform:uppercase; margin-bottom:10px; }
+  .foot a { color:var(--bg); font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.06em; display:block; padding:4px 0; }
+  .legal { border-top:1px solid rgba(255,255,255,.14); padding:20px 0 90px; }
+  .legal p { margin:0; font-family:"Geist Mono",monospace; font-size:10px; color:var(--muted-d);
+    letter-spacing:.06em; line-height:1.7; }
+
+  /* ───────── движение ─────────
+     Без JS и при prefers-reduced-motion всё стоит в конечном состоянии:
+     класс .mo вешает скрипт, и только если движение разрешено.
+     Каждая последовательность (.seq) проигрывается один раз — когда блок
+     вошёл в экран, ему ставится .run. Задержка шага — в --d. */
+  .mo .rv { opacity:0; transform:translateY(16px); transition:opacity .5s ease, transform .5s ease; }
+  .mo .rv.in { opacity:1; transform:none; }
+
+  .mo .seq [data-a] { opacity:0; transition:opacity .34s ease var(--d,0s),
+      transform .42s cubic-bezier(.2,.9,.25,1.15) var(--d,0s), clip-path .4s ease var(--d,0s),
+      background-color .3s ease var(--d,0s), color .3s ease var(--d,0s), stroke-dashoffset .7s ease var(--d,0s); }
+  .mo .seq [data-a="up"]   { transform:translateY(12px); }
+  .mo .seq [data-a="pop"]  { transform:scale(.2); }
+  .mo .seq [data-a="wipe"] { clip-path:inset(0 100% 0 0); }
+  .mo .seq [data-a="draw"] { opacity:1; stroke-dasharray:var(--len,200); stroke-dashoffset:var(--len,200); }
+  .mo .seq [data-a="tick"] { opacity:1; background:var(--accent-ink); color:var(--ink); }
+  .mo .seq [data-a="tick"] b { opacity:0; transition:opacity .2s ease var(--d,0s); }
+  .mo .seq.run [data-a] { opacity:1; transform:none; clip-path:inset(0 0 0 0); stroke-dashoffset:0; }
+  .mo .seq.run [data-a="tick"] { background:var(--ink); color:var(--bg); }
+  .mo .seq.run [data-a="tick"] b { opacity:1; }
+  .mo .seq .mrow .v, .mo .seq .mrow .n, .mo .seq .mrow .m { display:block; }
+  @keyframes press { 0%,100% { transform:none; box-shadow:3px 3px 0 var(--line); background:var(--bg); }
+    45% { transform:translate(3px,3px); box-shadow:0 0 0 var(--line); background:var(--accent); color:var(--accent-ink); } }
+  .mo .seq.run .kbbtn { animation:press .5s ease 3.35s 1 both; }
+
+  /* responsive */
+  @media (max-width:1000px) {
+    .hero .inner { grid-template-columns:1fr; gap:46px; }
+    .hero .beam { display:none; }
+    .letter { justify-self:start; }
+    .aud { display:flex; gap:14px; max-width:none; overflow-x:auto; scroll-snap-type:x mandatory;
+      padding:14px 20px 12px; margin:34px -20px 0; -webkit-overflow-scrolling:touch;
+      scrollbar-width:none; }
+    .aud::-webkit-scrollbar { display:none; }
+    .acard { flex:0 0 76vw; max-width:360px; scroll-snap-align:center; }
+    .aframe { min-height:132px; }
+    .acard .who { font-size:24px; padding:12px 14px 11px; }
+    .swipe { display:flex; }
+    .duo { grid-template-columns:1fr; gap:14px; }
+    .duo .arrow svg { transform:rotate(90deg); }
+    .tiles { grid-template-columns:repeat(3,1fr); }
+    .prices { grid-template-columns:1fr 1fr; }
+    .tri { grid-template-columns:1fr; max-width:520px; }
+  }
+  @media (max-width:800px) {
+    .flow { grid-template-columns:1fr; }
+    .fstep { border-right:none; border-bottom:1.5px solid var(--line); }
+    .fstep:last-child { border-bottom:none; }
+    .fstep svg { max-width:340px; }
+  }
+  @media (max-width:560px) {
+    section { padding:58px 0; }
+    .hero { padding:44px 0 64px; }
+    .hero h1 { margin-bottom:26px; }
+    .hero .btn { display:block; text-align:center; padding:17px 12px; }
+    .hero .wedge { right:-240px; bottom:-330px; }
+    .tiles { grid-template-columns:1fr 1fr; gap:12px; }
+    .tile summary { padding:18px 12px 14px; }
+    .tile h3 { font-size:14.5px; }
+    .prices { gap:12px; }
+    .pr { padding:16px 12px; }
+    .mx .r { grid-template-columns:minmax(0,1fr) repeat(3,58px); }
+    .mx .r > :first-child { font-size:13px; padding-left:12px; }
+    .mx .c { font-size:9px; padding:10px 3px; }
+    .mx .hd .c { font-size:10px; letter-spacing:.04em; }
+    .btn-row .btn { width:100%; text-align:center; }
+    .final { padding:72px 0; }
+  }
+</style>
+<style>
+  /* ═══ Прототип E: главная отвечает «что это» и «кому», дальше — переходы ═══ */
+
+  .hwrap { display:flex; align-items:center; justify-content:space-between; gap:24px;
+    padding-top:14px; padding-bottom:14px; }
+  .hcta { display:flex; align-items:center; gap:14px; }
+  .nav-e { display:flex; align-items:center; gap:22px; margin-left:auto; }
+  .nav-e a { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--ink); text-decoration:none; opacity:.72; }
+  .nav-e a:hover { opacity:1; }
+
+  /* Первый экран */
+  .top { border-bottom:1.5px solid var(--line); background:var(--bg); position:relative;
+    overflow:hidden; }
+  .top-grid { max-width:1180px; margin:0 auto; padding:40px 20px 44px; display:grid;
+    grid-template-columns:1fr 360px; gap:54px; align-items:center; }
+  .top h1 { font-size:clamp(38px,4.8vw,62px); line-height:.95; letter-spacing:-.02em;
+    text-transform:uppercase; margin:12px 0 0; }
+  .top .sub { font-size:19px; line-height:1.45; margin:18px 0 0; max-width:27em; }
+  .top .cta-row { display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin:26px 0 0; }
+  .top .pn { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--muted); }
+
+  /* Телефон с вкладками: продукт показывает себя сам, без прокрутки */
+  .tabs { display:flex; border:1.5px solid var(--line); border-bottom:0; }
+  .tabs button { flex:1; appearance:none; background:var(--bg-alt); border:0; cursor:pointer;
+    font-family:"Geist Mono",monospace; font-size:10.5px; letter-spacing:.06em;
+    text-transform:uppercase; padding:11px 4px; color:var(--ink);
+    border-right:1.5px solid var(--line); }
+  .tabs button:last-child { border-right:0; }
+  .tabs button[aria-selected="true"] { background:var(--accent); color:#fff; }
+  .tabs button:focus-visible { outline:3px solid var(--ink); outline-offset:-3px; }
+  .demo .phone { position:relative; width:100%; height:400px; border-radius:0 0 22px 22px;
+    box-shadow:8px 8px 0 var(--line); }
+  .demo .scr { padding:16px 14px; }
+  /* общий штамп держит top:-12px; внутри экрана он тянул чёрную полосу во всю высоту */
+  .scr .ex { top:auto; left:auto; }
+
+  /* Три двери */
+  .who3 { display:grid; grid-template-columns:repeat(3,1fr); gap:0;
+    border:1.5px solid var(--line); background:var(--panel); }
+  .w3 { border-right:1.5px solid var(--line); display:flex; flex-direction:column; }
+  .w3:last-child { border-right:0; }
+  .w3 .wh { background:var(--ink); color:var(--bg); font-size:30px; font-weight:800;
+    line-height:1; text-transform:uppercase; padding:14px 16px 13px;
+    border-bottom:1.5px solid var(--line); }
+  .w3.tr .wh { background:var(--accent); }
+  .w3.cl .wh { background:var(--ink); color:var(--accent); }
+  .w3 .wb { padding:18px 16px 20px; display:flex; flex-direction:column; gap:12px; flex:1; }
+  .w3 .wl { font-size:16.5px; line-height:1.42; font-weight:600; }
+  .w3 .wn { font-family:"Geist Mono",monospace; font-size:10.5px; letter-spacing:.07em;
+    text-transform:uppercase; color:var(--muted); margin-top:auto; }
+  .w3 .btn.sm { align-self:flex-start; }
+
+  /* Полоса переходов */
+  .links { background:var(--bg-alt); border-top:1.5px solid var(--line);
+    border-bottom:1.5px solid var(--line); }
+  .links .wrap { padding:28px 20px; }
+  .lrow { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 0; }
+  .lrow a { font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em;
+    text-transform:uppercase; text-decoration:none; color:var(--ink);
+    border:1.5px solid var(--line); padding:10px 14px; background:var(--panel); }
+  .lrow a:hover { background:var(--ink); color:var(--bg); }
+
+  #who, .links, .top { padding:0; }
+  #who > .wrap { padding:40px 20px 44px; }
+  .links > .wrap { padding:26px 20px 30px; }
+  #who h2 { font-size:clamp(28px,3.4vw,42px); }
+
+  @media (max-width:1000px) {
+    .top-grid { grid-template-columns:1fr; gap:30px; padding:32px 20px 34px; }
+    .who3 { grid-template-columns:1fr; }
+    .w3 { border-right:0; border-bottom:1.5px solid var(--line); }
+    .w3:last-child { border-bottom:0; }
+    .w3 .wh { font-size:24px; padding:12px 14px 11px; }
+    .nav-e { display:none; }
+  }
+</style>
+<style>
+  /* ═══ Прототип D: одна мысль на экран, картинка вместо абзаца ═══ */
+
+  /* Сцена: телефон стоит, прокрутка листает его экраны. */
+  .stage { padding:0; background:var(--bg-alt); border-top:1.5px solid var(--line);
+    border-bottom:1.5px solid var(--line); position:relative; }
+  .stage-head { padding:64px 0 0; }
+  .stage-grid { display:grid; grid-template-columns:1fr 390px; gap:48px;
+    max-width:1120px; margin:0 auto; padding:0 20px; align-items:start; }
+  .ph-col { position:sticky; top:0; height:100vh; display:flex; align-items:center;
+    justify-content:center; }
+  .phone { position:relative; width:360px; max-width:100%; height:min(620px,74vh);
+    background:var(--panel); border:1.5px solid var(--line); border-radius:26px;
+    box-shadow:10px 10px 0 var(--line); overflow:hidden; }
+  .ph-top { height:36px; border-bottom:1.5px solid var(--line); background:var(--bg);
+    display:flex; align-items:center; justify-content:space-between; padding:0 14px;
+    font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--muted); }
+  .ph-top .live { display:flex; align-items:center; gap:6px; color:var(--accent); font-weight:700; }
+  .ph-top .live i { width:6px; height:6px; background:var(--accent); border-radius:50%; display:block; }
+  .scr { position:absolute; left:0; right:0; top:36px; bottom:0; padding:16px 14px;
+    opacity:0; transform:translateY(16px); transition:opacity .45s ease, transform .45s ease;
+    overflow:hidden; }
+  .scr.on { opacity:1; transform:none; }
+  .scr .ex { position:absolute; right:10px; bottom:10px; background:var(--ink); color:var(--bg);
+    font-family:"Geist Mono",monospace; font-size:9px; letter-spacing:.16em;
+    text-transform:uppercase; padding:3px 7px; }
+  .scr .st { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--muted); margin-bottom:10px; }
+
+  .frow { display:grid; grid-template-columns:auto 1fr auto; gap:8px; align-items:baseline;
+    padding:9px 0; border-bottom:1px solid rgba(26,26,26,.12); }
+  .frow .fk { font-size:13px; font-weight:600; }
+  .frow .fv { text-align:right; font-family:"Geist Mono",monospace; font-size:15px; font-weight:700; }
+  .frow .fv small { font-size:10px; font-weight:500; color:var(--muted); }
+  .frow .fn { display:block; font-family:"Geist",sans-serif; font-size:10px; font-weight:500;
+    color:var(--muted); letter-spacing:0; }
+  .frow .fm { font-size:13px; }
+  .fkb { margin-top:14px; border:1.5px dashed var(--line); background:var(--bg);
+    text-align:center; padding:11px; font-weight:800; font-size:13px; }
+  .bub { border:1.5px solid var(--line); padding:10px 12px; margin-bottom:10px; font-size:13px;
+    line-height:1.45; box-shadow:3px 3px 0 var(--line); }
+  .bub .bk { font-family:"Geist Mono",monospace; font-size:9px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--accent); margin-bottom:5px; }
+  .bub.me { background:var(--bg-alt); margin-left:34px; }
+  .bub.me .bk { color:var(--muted); }
+  .bub .nx { display:block; margin-top:8px; padding-top:8px; border-top:1px solid rgba(26,26,26,.15);
+    font-weight:700; }
+  .flist { font-family:"Geist Mono",monospace; font-size:12.5px; line-height:2.1; }
+  .flist b { font-family:"Geist",sans-serif; font-weight:600; }
+  .flegend { font-size:10px; color:var(--muted); margin-top:12px; font-style:italic; }
+
+  .chapters { padding:0; }
+  .ch { min-height:100vh; display:flex; flex-direction:column; justify-content:center;
+    padding:48px 0; }
+  .ch .cn { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.18em;
+    text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:14px; }
+  .ch h3 { font-size:clamp(30px,4.4vw,52px); line-height:.95; margin-bottom:14px; }
+  .ch p { font-size:clamp(16px,1.5vw,19px); color:var(--muted); max-width:420px; margin:0;
+    line-height:1.5; }
+  .mo .ch { opacity:.3; transition:opacity .45s ease; }
+  .mo .ch.active { opacity:1; }
+
+  /* Три двери: одна строка на дверь. */
+  .doors { display:grid; grid-template-columns:repeat(3,1fr); gap:0;
+    border:1.5px solid var(--line); background:var(--panel); box-shadow:8px 8px 0 var(--line); }
+  .door { border-right:1.5px solid var(--line); display:flex; flex-direction:column; }
+  .door:last-child { border-right:0; }
+  .door .dh { background:var(--ink); color:var(--bg); font-size:clamp(22px,2.4vw,32px);
+    font-weight:900; letter-spacing:-.01em; line-height:1; text-transform:uppercase;
+    padding:16px; border-bottom:1.5px solid var(--line); }
+  .d-tr .dh { background:var(--accent); color:var(--accent-ink); }
+  .d-cl .dh { background:var(--ink); color:var(--accent); }
+  .door .db { padding:18px 16px 20px; display:flex; flex-direction:column; gap:12px; flex:1; }
+  .door .dl { font-size:16px; font-weight:600; line-height:1.35; }
+  .door .dn { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--muted); margin-top:auto; }
+  .door .btn { align-self:flex-start; }
+
+  /* Как начать: три шага значками. */
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .step { border:1.5px solid var(--line); background:var(--panel); padding:22px 20px 24px;
+    box-shadow:6px 6px 0 var(--line); }
+  .step .sn { width:40px; height:40px; background:var(--accent); color:var(--accent-ink);
+    border:1.5px solid var(--line); display:flex; align-items:center; justify-content:center;
+    font-weight:900; font-size:18px; margin-bottom:14px; }
+  .step h3 { font-size:21px; margin-bottom:8px; }
+  .step p { margin:0; font-size:15px; color:var(--muted); line-height:1.45; }
+  .step .tm { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--accent); font-weight:700; margin-top:12px; }
+
+  /* Без JS экраны телефона идут лентой — ничего не прячем. */
+  html:not(.js) .ph-col { position:static; height:auto; }
+  html:not(.js) .phone { height:auto; }
+  html:not(.js) .scr { position:static; opacity:1; transform:none; border-bottom:1.5px solid var(--line); }
+  html:not(.js) .ch { min-height:0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scr { transition:none; }
+    .ch { transition:none; }
+  }
+
+  @media (max-width:1000px) {
+    .stage-grid { grid-template-columns:1fr; gap:0; }
+    .ph-col { position:sticky; top:52px; height:auto; padding:14px 0 10px;
+      background:linear-gradient(180deg,var(--bg-alt) 72%,rgba(229,217,195,0)); z-index:5; }
+    .phone { width:min(340px,92%); height:min(430px,54vh); box-shadow:6px 6px 0 var(--line); }
+    .ch { min-height:62vh; padding:26px 0; }
+    .ch h3 { font-size:30px; }
+    .doors { grid-template-columns:1fr; }
+    .door { border-right:0; border-bottom:1.5px solid var(--line); }
+    .door:last-child { border-bottom:0; }
+    .steps { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hwrap">
+    <a class="logo" href="#main"><span class="lmark">Ф</span> Физкульт</a>
+    <nav class="nav-e" aria-label="Разделы">
+      <a href="#who">Кому</a>
+      <a href="https://fizkult.ai/tarify">Тарифы</a>
+    </nav>
+    <div class="hcta">
+      <a class="lang" href="/en/" hreflang="en" lang="en">EN</a>
+      <a class="btn sm" href="https://t.me/fizkult_ai_bot?start=site_nav">7 дней бесплатно →</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ═════ Что это ═════ -->
+<section class="top" aria-label="Что это">
+  <div class="top-grid">
+    <div>
+      <div class="kicker"><span class="knum">RU</span> Бег · вело · плавание</div>
+      <h1>Личный тренер,<br>который <span class="red">помогает тебе</span><br>каждый день</h1>
+      <p class="sub">Читает твои часы Garmin. Каждое утро — письмо с твоими цифрами и личной нормой, по кнопке — разбор словами и шаг на сегодня. Всё в Telegram, ставить нечего.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_hero">Попробовать 7 дней бесплатно →</a>
+        <span class="pn">Без карты · 2 минуты</span>
+      </div>
+    </div>
+
+    <div class="demo">
+      <div class="tabs" role="tablist" aria-label="Что приходит в чат">
+        <button type="button" role="tab" id="t-s1" aria-controls="s1" aria-selected="true">Утро</button>
+        <button type="button" role="tab" id="t-s2" aria-controls="s2" aria-selected="false">Словами</button>
+        <button type="button" role="tab" id="t-s3" aria-controls="s3" aria-selected="false">Спор</button>
+        <button type="button" role="tab" id="t-s4" aria-controls="s4" aria-selected="false">Разбор</button>
+      </div>
+      <div class="phone">
+        <div class="ph-top"><span>Физкульт · Telegram</span><span class="live"><i></i>На связи</span></div>
+        <div class="ph-body">
+<div class="scr" id="s1">
+          <div class="st">Утро · вторник · 07:12</div>
+          <div class="frow"><span class="fk">😴 Сон</span><span class="fv">6:10<span class="fn">обычно 7:20</span></span><span class="fm">🟡</span></div>
+          <div class="frow"><span class="fk">❤️ Пульс покоя</span><span class="fv">52<span class="fn">обычно 48</span></span><span class="fm">🟡</span></div>
+          <div class="frow"><span class="fk">🔋 Готовность</span><span class="fv">54<small>/100</small><span class="fn">средняя</span></span><span class="fm"></span></div>
+          <div class="fkb">ИИ-разбор</div>
+          <span class="ex">Пример</span>
+        </div>
+
+        <div class="scr" id="s2">
+          <div class="st">Физкульт · 07:13</div>
+          <div class="bub">
+            <div class="bk">Слова тренера</div>
+            Ночь короче твоей обычной, пульс покоя выше нормы — после воскресного длинного ты ещё не вернулся.
+            <span class="nx">➡️ Сегодня: лёгкий кросс до 50 минут. Интервалы переношу на четверг.</span>
+          </div>
+          <span class="ex">Пример</span>
+        </div>
+
+        <div class="scr" id="s3">
+          <div class="st">Тот же чат · 07:16</div>
+          <div class="bub me"><div class="bk">Ты</div>А если всё-таки сделаю интервалы? Жалко ломать неделю.</div>
+          <div class="bub"><div class="bk">Физкульт</div>Неделя не сломается — сломается сессия: на таком пульсе ты не добежишь свои отрезки в темпе. Сделай кросс сегодня, интервалы в четверг — неделя останется целой.</div>
+          <span class="ex">Пример</span>
+        </div>
+
+        <div class="scr" id="s4">
+          <div class="st">Разбор тренировки · 19:40</div>
+          <div class="flist">
+            <b>📊 Вся тренировка</b><br>
+            🟢 дистанция 12.4 км — 11.8<br>
+            🟡 темп 5:12 /км — быстрее 5:41<br>
+            🟢 пульс 156 ср — 154<br>
+            🟢 набор высоты 86 м — 74
+          </div>
+          <div class="flegend">сравниваю с пятью твоими пробежками за 6 месяцев · 🟢 как всегда · 🟡 заметно ушло</div>
+          <span class="ex">Пример</span>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ Кому полезно ═════ -->
+<section id="who">
+  <div class="wrap">
+    <div class="kicker rv"><span class="knum">01</span> Кому полезно</div>
+    <h2 class="rv">Тебе. Твоим ученикам.<br><span class="red">Твоему клубу.</span></h2>
+
+    <div class="who3 rv" style="margin-top:26px">
+      <div class="w3 ath" id="athletes">
+        <div class="wh">Атлету</div>
+        <div class="wb">
+          <div class="wl">Бегаешь, крутишь или плаваешь — сам или по плану тренера. Утро, разбор тренировки и недели — словами.</div>
+          <a class="btn sm" href="https://t.me/fizkult_ai_bot?start=site_athlete">Начать бесплатно →</a>
+          <div class="wn">7 дней · без карты</div>
+        </div>
+      </div>
+      <div class="w3 tr" id="trainers">
+        <div class="wh">Тренеру</div>
+        <div class="wb">
+          <div class="wl">Ведёшь людей: сводка по всей группе каждое утро, план — прямо в чат ученику.</div>
+          <a class="btn sm ghost" href="https://t.me/fizkult_ai_bot?start=site_coach">Открыть Тренерскую →</a>
+          <div class="wn">Откроется на входе · заявку писать не надо</div>
+        </div>
+      </div>
+      <div class="w3 cl" id="clubs">
+        <div class="wh">Клубу</div>
+        <div class="wb">
+          <div class="wl">Клуб, команда, беговой чат: считает дни с тренировкой в зачёт сезона и ведёт лигу клубов.</div>
+          <a class="btn sm ghost" href="https://fizkult.ai/clubs/">Смотреть лигу →</a>
+          <div class="wn">Подключение новых клубов пока закрыто</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ Дальше ═════ -->
+<section class="links" aria-label="Дальше">
+  <div class="wrap">
+    <div class="kicker"><span class="knum">02</span> Дальше</div>
+    <div class="lrow">
+      <a href="https://fizkult.ai/tarify">Тарифы и что входит →</a>
+      <a href="https://fizkult.ai/garmin/">Разборы метрик Garmin →</a>
+      <a href="https://fizkult.ai/calc/">Калькуляторы →</a>
+      <a href="https://fizkult.ai/clubs/">Лига клубов →</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap foot">
+    <div class="about">
+      <div class="logo" style="color:var(--bg)">
+        <svg width="22" height="22" viewBox="0 0 100 100" fill="none" aria-hidden="true"><circle cx="50" cy="50" r="29" stroke="#C8261A" stroke-width="13"/><rect x="44" y="6" width="12" height="88" fill="#EFE6D6"/></svg>
+        ФИЗКУЛЬТ
+      </div>
+      <p>Личный тренер, который помогает тебе каждый день.</p>
+    </div>
+    <div>
+      <div class="col-h">Разделы</div>
+      <a href="https://fizkult.ai/tarify">Что входит в тарифы</a>
+      <a href="https://fizkult.ai/tarify">Тарифы и состав</a>
+      <a href="#who">Тренерам</a>
+      <a href="https://fizkult.ai/clubs/">Клубам и командам</a>
+      <a href="https://fizkult.ai/garmin/">Разборы метрик Garmin</a>
+      <a href="https://fizkult.ai/calc/">Калькуляторы</a>
+      <a href="https://fizkult.ai/clubs/">Лига клубов</a>
+    </div>
+    <div>
+      <div class="col-h">Работает с</div>
+      <p style="margin:0; font-size:13px; color:var(--muted-d)">Garmin · Telegram</p>
+    </div>
+    <div>
+      <div class="col-h">Документы</div>
+      <a href="https://fizkult.ai/oferta.html">Условия, оплата и возврат</a>
+      <a href="https://fizkult.ai/privacy.html">Политика обработки ПДн</a>
+      <a href="mailto:hello@fizkult.ai">hello@fizkult.ai</a>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <p>Сервис не заменяет врача и тренера, не является медицинской услугой. Исполнитель: самозанятый Файзуллин Эльдар Гомилевич, ИНН 027710621544. © 2026 FIZKULT.AI</p>
+  </div>
+</footer>
+<script>
+document.documentElement.classList.add('js');
+(function () {
+  var ids = ['s1', 's2', 's3', 's4'];
+  var scrs = ids.map(function (id) { return document.getElementById(id); });
+  var btns = ids.map(function (id) { return document.getElementById('t-' + id); });
+  if (scrs.some(function (s) { return !s; }) || btns.some(function (b) { return !b; })) return;
+  function show(i) {
+    scrs.forEach(function (s, j) { s.classList.toggle('on', j === i); });
+    btns.forEach(function (b, j) { b.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
+  }
+  btns.forEach(function (b, i) { b.addEventListener('click', function () { show(i); }); });
+  show(0);
+})();
+</script>
+
+</body>
+</html>
