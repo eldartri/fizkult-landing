@@ -46,8 +46,10 @@ site_en_<раздел>[_<место>]     — её английский двой
 
 | Страница | Метки |
 |---|---|
-| `index.html` | `site_nav` · `site_hero` · `site_doors` · `site_tiers` · `site_final` · `site_sticky` · `site_device` · `site_coach` · `site_coach_faq` · `site_club_solo` |
+| `index.html` | `site_nav` · `site_hero` · `site_athlete` · `site_coach` · `site_coach_faq` · `site_device` · `site_band` · `site_final` · `site_club_solo` |
 | `en/index.html` | те же места с `site_en_…` |
+| `how/index.html` | `site_how` (первый экран) · `site_how_nav` · `site_how_doors` · `site_how_tiers` · `site_how_coach` · `site_how_club_solo` · `site_how_final` |
+| `en/how/index.html` | те же места с `site_en_how_…` |
 | `tarify.html` | `site_tarify_nav` · `…_trial` · `…_light` · `…_basic` · `…_pro` · `…_final` · `…_back` · `…_footer` |
 | `en/pricing.html` | те же места с `site_en_pricing_…` |
 | `plans.html` | `site_plans_top` · `site_plans_end` |
@@ -56,7 +58,9 @@ site_en_<раздел>[_<место>]     — её английский двой
 | `how/google-health.html` | `site_gh_device_step` · `site_gh_device_end` |
 | `404.html` | `site_404` (страница общая на оба языка — единственное место без языкового признака) |
 
-Всего 145 меток, ни одна не повторяется в двух файлах и ни одна не делится между языками — проверено скриптом по дереву перед выпуском.
+Всего 157 меток, ни одна не повторяется в двух файлах и ни одна не делится между языками — проверено по дереву перед выпуском (`?start=site_…` по всем `*.html`, кроме `preview/` и `source/`).
+
+**Правка 18.12.2026 — главная разъехалась на две страницы.** Длинный рассказ уехал с `/` на `/how/` (и `/en/how/`), и метки уехали вместе с ним: `site_doors` и `site_tiers` теперь живут как `site_how_doors` и `site_how_tiers`. На короткой главной появились `site_athlete` (карточка атлета) и `site_band` (красная полоса перед вопросами), исчезла `site_sticky` — липкой панели на ней нет. Счёт сменился со 145 на 157: двенадцать новых меток и две ушедшие. Старые значения в выгрузке стартов не переименовывать — до 18.12 они означали ровно то, что написано в прошлой редакции этой карты.
 
 ## Прочие ссылки страницы
 
