@@ -31,6 +31,31 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fizkult.ai/"/>
   </url>
 
+  <!--
+    Длинный рассказ о продукте (18.12.2026). Главная стала короткой, и весь
+    текст про утро, разборы, Тренерскую, клубы и состав тарифов переехал
+    сюда; адреса разборов и калькуляторов не менялись.
+  -->
+  <url>
+    <loc>https://fizkult.ai/how/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/how/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fizkult.ai/en/how/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fizkult.ai/how/"/>
+  </url>
+
+  <url>
+    <loc>https://fizkult.ai/en/how/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/how/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fizkult.ai/en/how/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fizkult.ai/how/"/>
+  </url>
+
   <url>
     <loc>https://fizkult.ai/plans</loc>
     <lastmod>2026-12-05</lastmod>

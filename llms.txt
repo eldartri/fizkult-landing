@@ -32,11 +32,12 @@
 
 ## Страницы
 
-- [Главная](https://fizkult.ai/): что делает сервис, кому и как подключается.
+- [Главная](https://fizkult.ai/): короткая страница — что это, кому полезно (атлету, тренеру, клубу) и что приходит в чат.
+- [Как это работает](https://fizkult.ai/how/): длинный рассказ — из чего собрано утреннее письмо, как читается разбор тренировки и недели, что видит тренер, как считаются дни в клубе и что входит в каждый тариф.
 - [Тарифы и состав](https://fizkult.ai/tarify): таблица уровней, словарь понятий, правила счётчиков, оплаты, переходов и возврата. Официальная ссылка на цены.
 - [Условия, оплата и возврат](https://fizkult.ai/oferta): действующая оферта.
 - [Политика обработки персональных данных](https://fizkult.ai/privacy).
-- [Fizkult in English](https://fizkult.ai/en/) · [Pricing](https://fizkult.ai/en/pricing) · [Terms of service](https://fizkult.ai/en/terms) · [Privacy policy](https://fizkult.ai/en/privacy) · [Garmin metrics explained](https://fizkult.ai/en/garmin/).
+- [Fizkult in English](https://fizkult.ai/en/) · [How it works](https://fizkult.ai/en/how/) · [Pricing](https://fizkult.ai/en/pricing) · [Terms of service](https://fizkult.ai/en/terms) · [Privacy policy](https://fizkult.ai/en/privacy) · [Garmin metrics explained](https://fizkult.ai/en/garmin/).
 
 ## Разборы метрик Garmin
 

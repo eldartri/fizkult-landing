@@ -388,13 +388,271 @@
   .plan.hot li.no { color:var(--muted-d); }
   .plan.hot li.no::before { color:var(--muted-d); }
   @media (max-width:900px) { .two { grid-template-columns:1fr; } }
+
+  /* ═══ Прототип E (третий круг): что это · кому · бесплатное ═══ */
+
+  .hwrap { display:flex; align-items:center; justify-content:space-between; gap:24px;
+    padding-top:14px; padding-bottom:14px; }
+  .hcta { display:flex; align-items:center; gap:14px; }
+  .nav-e { display:flex; align-items:center; gap:22px; margin-left:auto; }
+  .nav-e a { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--ink); text-decoration:none; opacity:.72; }
+  .nav-e a:hover { opacity:1; }
+  .logo svg { display:block; flex-shrink:0; }
+
+  /* Первый экран */
+  .top { border-bottom:1.5px solid var(--line); background:var(--bg); position:relative;
+    overflow:hidden; }
+  .top-grid { max-width:1180px; margin:0 auto; padding:38px 20px 42px; display:grid;
+    grid-template-columns:1fr 360px; gap:54px; align-items:center; }
+  .top h1 { font-size:clamp(38px,4.8vw,62px); line-height:.95; letter-spacing:-.02em;
+    text-transform:uppercase; margin:12px 0 0; }
+  .top .sub { font-size:19px; line-height:1.45; margin:18px 0 0; max-width:27em; }
+  .top .cta-row { display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin:24px 0 0; }
+  .top .pn { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--muted); }
+
+  .srcs { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:16px 0 0; }
+  .srcs .sl { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--muted); margin-right:2px; min-width:62px; }
+  .srcs .sc { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.05em;
+    text-transform:uppercase; border:1.5px solid var(--line); background:var(--panel);
+    padding:5px 9px; }
+  .srcs .sn { font-family:"Geist Mono",monospace; font-size:10px; color:var(--muted);
+    text-transform:uppercase; letter-spacing:.05em; }
+
+  /* Телефон с вкладками */
+  .tabs { display:flex; border:1.5px solid var(--line); border-bottom:0; }
+  .tabs button { flex:1; appearance:none; background:var(--bg-alt); border:0; cursor:pointer;
+    font-family:"Geist Mono",monospace; font-size:9.5px; letter-spacing:.03em;
+    text-transform:uppercase; padding:11px 2px; color:var(--ink);
+    border-right:1.5px solid var(--line); }
+  .tabs button:last-child { border-right:0; }
+  .tabs button[aria-selected="true"] { background:var(--accent); color:#fff; }
+  .tabs button:focus-visible { outline:3px solid var(--ink); outline-offset:-3px; }
+  .demo .phone { position:relative; width:100%; height:390px; border-radius:0 0 22px 22px;
+    box-shadow:8px 8px 0 var(--line); }
+  .demo .scr { padding:16px 14px; }
+  .scr .ex { top:auto; left:auto; font-size:11px; padding:2px 7px; }
+  .demo .gate { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.05em;
+    text-transform:uppercase; color:var(--muted); margin:14px 0 0; text-align:center;
+    border:0; background:none; padding:0; box-shadow:none; }
+
+  /* Полоса призыва после бесплатного */
+  .band { background:var(--accent); color:#fff; border-bottom:1.5px solid var(--line);
+    padding:0; }
+  .band .wrap { padding:24px 20px; display:flex; align-items:center; justify-content:space-between;
+    gap:20px; flex-wrap:wrap; }
+  .band p { margin:0; font-size:clamp(18px,2.2vw,26px); line-height:1.15; font-weight:800;
+    text-transform:uppercase; letter-spacing:-.01em; max-width:20em; }
+  .band .btn { background:#fff; color:var(--ink); border-color:#fff; }
+
+  /* Три двери */
+  .who3 { display:grid; grid-template-columns:repeat(3,1fr); gap:0;
+    border:1.5px solid var(--line); background:var(--panel); }
+  .w3 { border-right:1.5px solid var(--line); display:flex; flex-direction:column; }
+  .w3:last-child { border-right:0; }
+  .w3 .wh { background:var(--ink); color:var(--bg); padding:12px 16px 11px;
+    border-bottom:1.5px solid var(--line); display:flex; align-items:center; gap:12px; }
+  .w3 .wnum { font-family:"Geist Mono",monospace; font-size:30px; font-weight:400;
+    line-height:1; letter-spacing:-.03em; opacity:.5; }
+  .w3 .wnm { flex:1; font-size:28px; font-weight:800; line-height:1; text-transform:uppercase; }
+  .w3 .wmark { width:30px; height:30px; flex:none; }
+  .w3 .wmark * { stroke:currentColor; fill:none; stroke-width:2.4; }
+  .w3 .wmark .fl { fill:currentColor; stroke:none; }
+  .w3.tr .wh { background:var(--accent); }
+  .w3.cl .wh { background:var(--ink); color:var(--accent); }
+
+  /* Кадр-пример внутри двери */
+  .wfig { position:relative; margin:0; border-bottom:1.5px solid var(--line);
+    background:var(--bg-alt); padding:12px 14px 26px; min-height:104px; }
+  .wfig .fr { display:flex; justify-content:space-between; gap:8px; font-size:12.5px;
+    line-height:1.5; padding:3px 0; border-bottom:1px solid var(--line); }
+  .wfig .fr:last-of-type { border-bottom:0; }
+  .wfig .fr b { font-weight:700; }
+  .wfig .fm { font-family:"Geist Mono",monospace; font-size:10.5px; color:var(--muted);
+    text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px; }
+  .wfig .fx { font-size:12.5px; line-height:1.45; }
+  .wfig .ex2 { position:absolute; right:8px; bottom:6px; background:var(--ink); color:var(--bg);
+    font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.08em;
+    text-transform:uppercase; padding:2px 7px; }
+  .days { display:flex; gap:5px; margin:4px 0 7px; }
+  .days i { width:18px; height:18px; border:1.5px solid var(--line); display:block; }
+  .days i.on { background:var(--accent); border-color:var(--accent); }
+
+  .w3 .wb { padding:14px 16px 18px; display:flex; flex-direction:column; gap:11px; flex:1; }
+  .w3 .wq { font-family:"Geist Mono",monospace; font-size:10.5px; letter-spacing:.04em;
+    line-height:1.5; text-transform:uppercase; color:var(--muted);
+    border-left:3px solid var(--accent); padding-left:9px; }
+  .wul { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px; }
+  .wul li { font-size:14.5px; line-height:1.35; font-weight:600; padding-left:19px;
+    position:relative; }
+  .wul li::before { content:""; position:absolute; left:0; top:.46em; width:9px; height:9px;
+    background:var(--accent); }
+  .w3.cl .wul li::before { background:var(--ink); }
+  .w3 .wn { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.06em;
+    line-height:1.5; text-transform:uppercase; color:var(--muted); margin-top:auto; }
+  .w3 .btn.sm { align-self:flex-start; }
+  .w3 .wlink { font-family:"Geist Mono",monospace; font-size:10.5px; letter-spacing:.06em;
+    text-transform:uppercase; color:var(--ink); }
+
+  /* Полезная информация */
+  .free2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:24px; }
+  .fc { position:relative; border:1.5px solid var(--line); background:var(--panel);
+    box-shadow:6px 6px 0 var(--line); padding:22px 22px 20px; text-decoration:none;
+    color:var(--ink); display:flex; flex-direction:column; gap:12px;
+    transition:box-shadow .15s, transform .15s; }
+  .fc:hover { box-shadow:9px 9px 0 var(--accent); transform:translate(-2px,-2px); }
+  .fc .fstamp { position:absolute; top:-11px; right:16px; background:var(--accent); color:#fff;
+    font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.1em;
+    text-transform:uppercase; padding:4px 9px; transform:rotate(-2deg); }
+  .fc h3 { font-size:clamp(22px,2.4vw,30px); line-height:1; text-transform:uppercase;
+    margin:0; letter-spacing:-.01em; }
+  .fc p { margin:0; font-size:15px; line-height:1.45; }
+  .chips { display:flex; flex-wrap:wrap; gap:7px; }
+  .chips span { font-family:"Geist Mono",monospace; font-size:10.5px; letter-spacing:.04em;
+    text-transform:uppercase; border:1.5px solid var(--line); padding:4px 8px;
+    background:var(--bg-alt); }
+  .fc .fgo { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.08em;
+    text-transform:uppercase; margin-top:auto; }
+
+  #who, #free, .top { padding:0; }
+  #who > .wrap { padding:38px 20px 40px; }
+  #free { background:var(--bg-alt); border-top:1.5px solid var(--line);
+    border-bottom:1.5px solid var(--line); }
+  #free > .wrap { padding:34px 20px 38px; }
+  #who h2, #free h2 { font-size:clamp(26px,3.2vw,40px); }
+
+  @media (max-width:1000px) {
+    .top-grid { grid-template-columns:1fr; gap:28px; padding:30px 20px 32px; }
+    .who3 { grid-template-columns:1fr; }
+    .w3 { border-right:0; border-bottom:1.5px solid var(--line); }
+    .w3:last-child { border-bottom:0; }
+    .w3 .wnm { font-size:23px; }
+    .free2 { grid-template-columns:1fr; }
+    .nav-e a.jump { display:none; }
+    .nav-e { gap:14px; }
+  }
+
+  /* ═══ Прототип D: одна мысль на экран, картинка вместо абзаца ═══ */
+
+  /* Сцена: телефон стоит, прокрутка листает его экраны. */
+  .stage { padding:0; background:var(--bg-alt); border-top:1.5px solid var(--line);
+    border-bottom:1.5px solid var(--line); position:relative; }
+  .stage-head { padding:64px 0 0; }
+  .stage-grid { display:grid; grid-template-columns:1fr 390px; gap:48px;
+    max-width:1120px; margin:0 auto; padding:0 20px; align-items:start; }
+  .ph-col { position:sticky; top:0; height:100vh; display:flex; align-items:center;
+    justify-content:center; }
+  .phone { position:relative; width:360px; max-width:100%; height:min(620px,74vh);
+    background:var(--panel); border:1.5px solid var(--line); border-radius:26px;
+    box-shadow:10px 10px 0 var(--line); overflow:hidden; }
+  .ph-top { height:36px; border-bottom:1.5px solid var(--line); background:var(--bg);
+    display:flex; align-items:center; justify-content:space-between; padding:0 14px;
+    font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--muted); }
+  .ph-top .live { display:flex; align-items:center; gap:6px; color:var(--accent); font-weight:700; }
+  .ph-top .live i { width:6px; height:6px; background:var(--accent); border-radius:50%; display:block; }
+  .scr { position:absolute; left:0; right:0; top:36px; bottom:0; padding:16px 14px;
+    opacity:0; transform:translateY(16px); transition:opacity .45s ease, transform .45s ease;
+    overflow:hidden; }
+  .scr.on { opacity:1; transform:none; }
+  .scr .ex { position:absolute; right:10px; bottom:10px; background:var(--ink); color:var(--bg);
+    font-family:"Geist Mono",monospace; font-size:9px; letter-spacing:.16em;
+    text-transform:uppercase; padding:3px 7px; }
+  .scr .st { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--muted); margin-bottom:10px; }
+
+  .frow { display:grid; grid-template-columns:auto 1fr auto; gap:8px; align-items:baseline;
+    padding:9px 0; border-bottom:1px solid rgba(26,26,26,.12); }
+  .frow .fk { font-size:13px; font-weight:600; }
+  .frow .fv { text-align:right; font-family:"Geist Mono",monospace; font-size:15px; font-weight:700; }
+  .frow .fv small { font-size:10px; font-weight:500; color:var(--muted); }
+  .frow .fn { display:block; font-family:"Geist",sans-serif; font-size:10px; font-weight:500;
+    color:var(--muted); letter-spacing:0; }
+  .frow .fm { font-size:13px; }
+  .fkb { margin-top:14px; border:1.5px dashed var(--line); background:var(--bg);
+    text-align:center; padding:11px; font-weight:800; font-size:13px; }
+  .bub { border:1.5px solid var(--line); padding:10px 12px; margin-bottom:10px; font-size:13px;
+    line-height:1.45; box-shadow:3px 3px 0 var(--line); }
+  .bub .bk { font-family:"Geist Mono",monospace; font-size:9px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--accent); margin-bottom:5px; }
+  .bub.me { background:var(--bg-alt); margin-left:34px; }
+  .bub.me .bk { color:var(--muted); }
+  .bub .nx { display:block; margin-top:8px; padding-top:8px; border-top:1px solid rgba(26,26,26,.15);
+    font-weight:700; }
+  .flist { font-family:"Geist Mono",monospace; font-size:12.5px; line-height:2.1; }
+  .flist b { font-family:"Geist",sans-serif; font-weight:600; }
+  .flegend { font-size:10px; color:var(--muted); margin-top:12px; font-style:italic; }
+
+  .chapters { padding:0; }
+  .ch { min-height:100vh; display:flex; flex-direction:column; justify-content:center;
+    padding:48px 0; }
+  .ch .cn { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.18em;
+    text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:14px; }
+  .ch h3 { font-size:clamp(30px,4.4vw,52px); line-height:.95; margin-bottom:14px; }
+  .ch p { font-size:clamp(16px,1.5vw,19px); color:var(--muted); max-width:420px; margin:0;
+    line-height:1.5; }
+  .mo .ch { opacity:.3; transition:opacity .45s ease; }
+  .mo .ch.active { opacity:1; }
+
+  /* Три двери: одна строка на дверь. */
+  .doors { display:grid; grid-template-columns:repeat(3,1fr); gap:0;
+    border:1.5px solid var(--line); background:var(--panel); box-shadow:8px 8px 0 var(--line); }
+  .door { border-right:1.5px solid var(--line); display:flex; flex-direction:column; }
+  .door:last-child { border-right:0; }
+  .door .dh { background:var(--ink); color:var(--bg); font-size:clamp(22px,2.4vw,32px);
+    font-weight:900; letter-spacing:-.01em; line-height:1; text-transform:uppercase;
+    padding:16px; border-bottom:1.5px solid var(--line); }
+  .d-tr .dh { background:var(--accent); color:var(--accent-ink); }
+  .d-cl .dh { background:var(--ink); color:var(--accent); }
+  .door .db { padding:18px 16px 20px; display:flex; flex-direction:column; gap:12px; flex:1; }
+  .door .dl { font-size:16px; font-weight:600; line-height:1.35; }
+  .door .dn { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--muted); margin-top:auto; }
+  .door .btn { align-self:flex-start; }
+
+  /* Как начать: три шага значками. */
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .step { border:1.5px solid var(--line); background:var(--panel); padding:22px 20px 24px;
+    box-shadow:6px 6px 0 var(--line); }
+  .step .sn { width:40px; height:40px; background:var(--accent); color:var(--accent-ink);
+    border:1.5px solid var(--line); display:flex; align-items:center; justify-content:center;
+    font-weight:900; font-size:18px; margin-bottom:14px; }
+  .step h3 { font-size:21px; margin-bottom:8px; }
+  .step p { margin:0; font-size:15px; color:var(--muted); line-height:1.45; }
+  .step .tm { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--accent); font-weight:700; margin-top:12px; }
+
+  /* Без JS экраны телефона идут лентой — ничего не прячем. */
+  html:not(.js) .ph-col { position:static; height:auto; }
+  html:not(.js) .phone { height:auto; }
+  html:not(.js) .scr { position:static; opacity:1; transform:none; border-bottom:1.5px solid var(--line); }
+  html:not(.js) .ch { min-height:0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scr { transition:none; }
+    .ch { transition:none; }
+  }
+
+  @media (max-width:1000px) {
+    .stage-grid { grid-template-columns:1fr; gap:0; }
+    .ph-col { position:sticky; top:52px; height:auto; padding:14px 0 10px;
+      background:linear-gradient(180deg,var(--bg-alt) 72%,rgba(229,217,195,0)); z-index:5; }
+    .phone { width:min(340px,92%); height:min(430px,54vh); box-shadow:6px 6px 0 var(--line); }
+    .ch { min-height:62vh; padding:26px 0; }
+    .ch h3 { font-size:30px; }
+    .doors { grid-template-columns:1fr; }
+    .door { border-right:0; border-bottom:1.5px solid var(--line); }
+    .door:last-child { border-bottom:0; }
+    .steps { grid-template-columns:1fr; }
+  }
+
+  header .logo { text-decoration:none; color:inherit; }
+  /* Вступление длинной страницы живёт без правой колонки. */
+  .hero.solo .inner { display:block; }
+  .hero.solo .lead { max-width:64ch; }
 </style>
-<!--
-  Разметка для поисковиков и ИИ-ответов (29.10.2026).
-  Ответы в FAQPage — те же, что видит человек в секции «Вопросы» ниже, без
-  HTML и ссылок. Поправил вопрос на странице — поправь и здесь: разметка,
-  разошедшаяся с текстом, в Яндексе и Google считается обманом, а не опечаткой.
--->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -494,7 +752,7 @@
           "name": "У меня уже есть тренер. Зачем мне это?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Тренер видит тебя раз в неделю — Физкульт смотрит на твоё утро каждый день между вашими встречами. Он работает с планом твоего тренера, а не против него. А если твой тренер тоже в Физкульте, он может открыть Тренерскую: прислать тебе план прямо в чат и каждое утро видеть сводку по всем своим спортсменам. Доступ открываешь ты сам и отзываешь в любой момент — подробнее выше."
+            "text": "Тренер видит тебя раз в неделю — Физкульт смотрит на твоё утро каждый день между вашими встречами. Он работает с планом твоего тренера, а не против него. А если твой тренер тоже в Физкульте, он может открыть Тренерскую: прислать тебе план прямо в чат и каждое утро видеть сводку по всем своим спортсменам. Доступ открываешь ты сам и отзываешь в любой момент — подробнее — на странице «Как это работает»."
           }
         },
         {
@@ -553,417 +811,223 @@
 <a class="skip" href="#main">К содержанию</a>
 
 <header>
-  <div class="wrap nav">
-    <div class="logo">
-      <svg width="22" height="22" viewBox="0 0 100 100" fill="none" aria-hidden="true"><circle cx="50" cy="50" r="29" stroke="#C8261A" stroke-width="13"/><rect x="44" y="6" width="12" height="88" fill="#1A1A1A"/></svg>
-      ФИЗКУЛЬТ
-    </div>
-    <!-- Сначала якоря этой страницы (class="jump" — на телефоне прячутся,
-         их работу делает прокрутка), потом отдельные страницы: у них своей
-         другой двери нет. -->
-    <nav class="nav-links" aria-label="Разделы">
-      <a class="jump" href="#scenarios">Что умеет</a>
-      <a class="jump" href="#trainers">Тренерам</a>
-      <a class="jump" href="#clubs">Клубам</a>
-      <a class="jump" href="#faq">Вопросы</a>
-      <a href="/plans">Планы</a>
+  <div class="wrap hwrap">
+    <a class="logo" href="/"><svg width="22" height="22" viewBox="0 0 100 100" fill="none" aria-hidden="true"><circle cx="50" cy="50" r="29" stroke="#C8261A" stroke-width="13"/><rect x="44" y="6" width="12" height="88" fill="#1A1A1A"/></svg> ФИЗКУЛЬТ</a>
+    <nav class="nav-e" aria-label="Разделы">
+      <a href="/how/">Как работает</a>
+      <a class="jump" href="#who">Кому</a>
+      <a class="jump" href="#free">Полезное</a>
       <a href="/tarify">Тарифы</a>
-      <a href="/garmin/">Разборы</a>
-      <a href="/calc/">Калькуляторы</a>
-      <a href="/clubs/">Лига клубов</a>
     </nav>
-    <span class="est mono" aria-hidden="true">EST. 2026</span>
-    <a class="lang" href="/en/" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
-    <a class="cta" href="https://t.me/fizkult_ai_bot?start=site_nav">7 дней бесплатно →</a>
+    <div class="hcta">
+      <a class="lang" href="/en/" hreflang="en" lang="en">EN</a>
+      <a class="btn sm" href="https://t.me/fizkult_ai_bot?start=site_nav">7 дней бесплатно →</a>
+    </div>
   </div>
 </header>
-
 <main id="main">
 
-<section class="hero" aria-label="Главное">
-  <div class="wedge" aria-hidden="true"></div>
-  <div class="beam" aria-hidden="true"></div>
-  <div class="wrap inner">
+<!-- ═════ Что это ═════ -->
+<section class="top" aria-label="Что это">
+  <div class="top-grid">
     <div>
-      <div class="kicker"><span class="knum">RU</span> Для тех, кто бегает, крутит и плавает</div>
-      <h1>Тренер, который следит за тобой <span class="red">каждый день</span></h1>
-      <p class="lead">Физкульт читает тренировки, сон и пульс, которые передают Garmin и Google Health, а тренировки — ещё и из Zwift. Каждое утро в Telegram пишет, как прошла ночь и какая у тебя готовность, — а по кнопке разбирает словами, что это значит для нагрузки и что делать сегодня. Сравнивает показатели с твоей личной нормой.</p>
-      <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_hero">Попробовать 7 дней бесплатно →</a>
-      <div class="btn-note">Бесплатно · Без карты</div>
-      <p class="channel-note">Уже есть профиль? В <a href="https://t.me/fizkult_ai_bot">боте Telegram</a> нажми <strong>Настройки → Привязать MAX</strong>, чтобы пользоваться Физкультом в <a href="https://max.ru/se15267703_bot">MAX</a>.</p>
-      <div class="tagline">Физкульт. Но с цифрами.</div>
-      <div class="stamps" aria-hidden="true">
-        <span class="stamp red">Garmin-native</span>
-        <span class="stamp">Telegram</span>
-        <span class="stamp">Бег · Вело · Плавание</span>
-        <span class="stamp">Claude Opus 5</span>
+      <div class="kicker"><span class="knum">🏃</span> Бег · вело · плавание</div>
+      <h1>Личный тренер,<br>который <span class="red">помогает тебе</span><br>каждый день</h1>
+      <p class="sub">Читает твои часы и каждое утро пишет в Telegram: как прошла ночь и какая сегодня готовность. По кнопке — разбор словами и шаг на сегодня: лёгкий кросс или интервалы.</p>
+      <div class="srcs" aria-label="Откуда берутся данные">
+        <span class="sl">Читает</span>
+        <span class="sc">Garmin</span><span class="sc">Apple&nbsp;Watch</span><span class="sc">Zwift</span><span class="sc">Google&nbsp;Health</span>
+      </div>
+      <div class="srcs" aria-label="Где живёт бот">
+        <span class="sl">Живёт в</span>
+        <span class="sc">Telegram</span><span class="sc">MAX</span>
+        <span class="sn">вход через Telegram</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_hero">Попробовать 7 дней бесплатно →</a>
+        <span class="pn">Без карты · дальше <a href="/tarify">от 299 ₽/мес</a> · <a href="/how/">как это работает</a></span>
       </div>
     </div>
 
-    <div class="ticket" role="img" aria-label="Пример утреннего письма: сон 6 часов 10 минут при норме 7 часов 20 минут, пульс покоя 52 при обычных 48, готовность средняя 54 из 100, решение — лёгкий кросс до 50 минут, интервалы перенесены на четверг">
-      <span class="corner">Утро · 07:12</span>
-      <div class="thead">
-        <span>Утро · ВТ</span>
-        <span class="live"><i></i>На связи</span>
+    <div class="demo">
+      <div class="tabs" role="tablist" aria-label="Что приходит в чат">
+        <button type="button" role="tab" id="t-s1" aria-controls="s1" aria-selected="true">Утро</button>
+        <button type="button" role="tab" id="t-s2" aria-controls="s2" aria-selected="false">Словами</button>
+        <button type="button" role="tab" id="t-s3" aria-controls="s3" aria-selected="false">Спор</button>
+        <button type="button" role="tab" id="t-s4" aria-controls="s4" aria-selected="false">Разбор</button>
+        <button type="button" role="tab" id="t-s5" aria-controls="s5" aria-selected="false">Еда</button>
       </div>
-      <div class="trow">
-        <span class="k">😴 Сон</span>
-        <span class="v">6:10 <span class="dn">▼</span><small>обычно 7:20</small></span>
-      </div>
-      <div class="tviz">
-        <div class="vl">Сон · 7 ночей</div>
-        <svg width="100%" height="44" viewBox="0 0 220 44" preserveAspectRatio="none" fill="none" aria-hidden="true">
-          <line x1="0" y1="39" x2="220" y2="39" stroke="#1A1A1A" stroke-width="1" opacity=".22"/>
-          <path d="M0,10 L37,17 L73,13 L110,20 L147,16 L183,24 L214,34" stroke="#1A1A1A" stroke-width="2.4" fill="none"/>
-          <rect x="210" y="30" width="8" height="8" fill="#C8261A"/>
-        </svg>
-      </div>
-      <div class="trow">
-        <span class="k">❤️ Пульс покоя</span>
-        <span class="v">52 <span class="up">▲</span><small>обычно 48</small></span>
-      </div>
-      <div class="trow">
-        <span class="k">🔋 Готовность</span>
-        <span class="v">54<small>/100 · средняя</small></span>
-      </div>
-      <div class="tviz">
-        <div class="vl">Нагрузка · 7 дней</div>
-        <svg width="100%" height="48" viewBox="0 0 220 48" preserveAspectRatio="none" fill="none" aria-hidden="true">
-          <rect x="0" y="11" width="39" height="29" fill="#C8261A"/>
-          <rect x="45" y="19" width="39" height="21" fill="#1A1A1A" opacity=".86"/>
-          <rect x="90" y="26" width="39" height="14" fill="#1A1A1A" opacity=".72"/>
-          <rect x="135" y="32" width="39" height="8" fill="#1A1A1A" opacity=".58"/>
-          <rect x="181" y="36" width="39" height="4" fill="#1A1A1A" opacity=".44"/>
-          <text x="19" y="47" text-anchor="middle" font-family="Geist Mono,monospace" font-size="7" font-weight="700" fill="#1A1A1A" opacity=".65">ПН</text>
-          <text x="64" y="47" text-anchor="middle" font-family="Geist Mono,monospace" font-size="7" font-weight="700" fill="#1A1A1A" opacity=".65">ВТ</text>
-          <text x="109" y="47" text-anchor="middle" font-family="Geist Mono,monospace" font-size="7" font-weight="700" fill="#1A1A1A" opacity=".65">СР</text>
-          <text x="154" y="47" text-anchor="middle" font-family="Geist Mono,monospace" font-size="7" font-weight="700" fill="#1A1A1A" opacity=".65">ЧТ</text>
-          <text x="200" y="47" text-anchor="middle" font-family="Geist Mono,monospace" font-size="7" font-weight="700" fill="#1A1A1A" opacity=".65">ПТ</text>
-        </svg>
-      </div>
-      <div class="hatch" aria-hidden="true"></div>
-      <div class="verdict">
-        <div class="vk">Что делать сегодня</div>
-        <div class="vt">Лёгкий кросс ≤ 50′.<br><em>Интервалы 5×3′ → четверг</em></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="marquee" aria-hidden="true">
-  <div class="track">
-    <span class="mq-item"><span class="sq"></span>Утро — каждое утро<span class="sq"></span>Разбор тренировки<span class="sq"></span>Разбор недели<span class="sq"></span>Тренер в том же чате<span class="sq"></span>Тренерская<span class="sq"></span>Клубы<span class="sq"></span>Garmin-native&nbsp;&nbsp;</span>
-  </div>
-  <div class="track">
-    <span class="mq-item"><span class="sq"></span>Утро — каждое утро<span class="sq"></span>Разбор тренировки<span class="sq"></span>Разбор недели<span class="sq"></span>Тренер в том же чате<span class="sq"></span>Тренерская<span class="sq"></span>Клубы<span class="sq"></span>Garmin-native&nbsp;&nbsp;</span>
-  </div>
-</div>
-
-<section id="how">
-  <div class="wrap">
-    <div class="kicker rv"><span class="knum">01</span> Как это работает</div>
-    <h2 class="rv">Две минуты —<br>и тренер на связи</h2>
-    <p class="sub rv">Ничего не вносить руками, ничего не настраивать. Дальше он говорит сам.</p>
-    <div class="steps rv">
-      <div class="step">
-        <span class="n">01</span>
-        <h3>Подключи часы Garmin</h3>
-        <p>Две минуты в боте: жмёшь ссылку, разрешаешь доступ — всё. Только оставь включённой галочку <b>Historical Data</b>: с ней приедет вся прошлая история, и тренер знает твою норму с первого дня.</p>
-      </div>
-      <div class="step">
-        <span class="n">02</span>
-        <h3>Он считает твою норму</h3>
-        <p>Сколько ты обычно спишь, какой у тебя обычно пульс покоя, сколько ты обычно тренируешься. Дальше он сравнивает тебя с тобой — и говорит, где сегодня ушло от твоего обычного, а не от чужой таблицы норм.</p>
-      </div>
-      <div class="step">
-        <span class="n">03</span>
-        <h3>Дальше он пишет сам</h3>
-        <p>Каждое утро — как прошла ночь, а по кнопке — что делать сегодня. После тренировки — разбор. По воскресеньям — разбор недели. Спросить можно в любой момент: он в том же чате.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="chat" class="dark">
-  <div class="wrap">
-    <div class="kicker rv"><span class="knum">02</span> Так это выглядит в чате</div>
-    <h2 class="rv">Утро. Тренер уже<br>посмотрел твою <span class="red">ночь</span></h2>
-    <p class="sub rv">Не дашборд, который надо расшифровывать. Обычный диалог — как с тренером, который в курсе.</p>
-
-    <div class="tg rv">
-      <div class="tg-head">
-        <svg width="26" height="26" viewBox="0 0 100 100" fill="none" aria-hidden="true"><circle cx="50" cy="50" r="29" stroke="#C8261A" stroke-width="13"/><rect x="44" y="6" width="12" height="88" fill="#EFE6D6"/></svg>
-        <span class="tname">Физкульт</span>
-        <span class="tstat">тренер · на связи</span>
-      </div>
-      <div class="tg-body">
-        <div class="msg coach">
-          <span class="mt">Физкульт · 07:12</span>
-          Доброе утро. Сон <b>6:10</b> — третья ночь подряд ниже твоей нормы <b>7:20</b>. Пульс покоя <b>52</b>, обычно у тебя 48. По плану сегодня интервалы <b>5×3′</b>, но на таком фоне я бы их не трогал — переносим на четверг. Сегодня лёгкий кросс до 50 минут, разговорный темп.
+      <div class="phone">
+        <div class="ph-top"><span>Физкульт · Telegram</span><span class="live"><i></i>На связи</span></div>
+        <div class="ph-body">
+<div class="scr" id="s1">
+          <div class="st">Утро · вторник · 07:12</div>
+          <div class="frow"><span class="fk">😴 Сон</span><span class="fv">6:10<span class="fn">обычно 7:20</span></span><span class="fm">🟡</span></div>
+          <div class="frow"><span class="fk">❤️ Пульс покоя</span><span class="fv">52<span class="fn">обычно 48</span></span><span class="fm">🟡</span></div>
+          <div class="frow"><span class="fk">🔋 Готовность</span><span class="fv">54<small>/100</small><span class="fn">средняя</span></span><span class="fm"></span></div>
+          <div class="fkb">ИИ-разбор</div>
+          <span class="ex">Пример</span>
         </div>
-        <div class="msg user">
-          <span class="mt">Ты · 07:15</span>
-          А если всё-таки сделаю интервалы? Жалко ломать неделю.
+
+        <div class="scr" id="s2">
+          <div class="st">Физкульт · 07:13</div>
+          <div class="bub">
+            <div class="bk">Слова тренера</div>
+            Ночь короче твоей обычной, пульс покоя выше нормы — после воскресного длинного ты ещё не вернулся.
+            <span class="nx">➡️ Сегодня: лёгкий кросс до 50 минут. Интервалы — в четверг.</span>
+          </div>
+          <span class="ex">Пример</span>
         </div>
-        <div class="msg coach">
-          <span class="mt">Физкульт · 07:16</span>
-          Неделя не сломается — сломается сессия. На недовосстановлении ты не удержишь темп в последних двух отрезках, и вместо развития получишь просто усталость. В четверг, после двух нормальных ночей, те же <b>5×3′</b> дадут полный эффект. Тогда сегодня — кросс, интервалы переносим?
+
+        <div class="scr" id="s3">
+          <div class="st">Тот же чат · 07:16</div>
+          <div class="bub me"><div class="bk">Ты</div>А если всё-таки сделаю интервалы? Жалко ломать неделю.</div>
+          <div class="bub"><div class="bk">Физкульт</div>Неделя от этого не сломается — просядет сессия: на таком пульсе отрезки, скорее всего, не выйдут в темпе. Сделай кросс сегодня, интервалы в четверг — так недели хватит на обе работы.</div>
+          <span class="ex">Пример</span>
         </div>
-        <div class="msg user">
-          <span class="mt">Ты · 07:17</span>
-          Ставь. Договорились.
+
+        <div class="scr" id="s4">
+          <div class="st">Разбор тренировки · 19:40</div>
+          <div class="flist">
+            <b>📊 Вся тренировка</b><br>
+            🟢 дистанция 12.4 км — 11.8<br>
+            🟡 темп 5:12 /км — быстрее 5:41<br>
+            🟢 пульс 156 ср — 154<br>
+            🟢 набор высоты 86 м — 74
+          </div>
+          <div class="flegend">сравниваю с пятью твоими пробежками за 6 месяцев · 🟢 как всегда · 🟡 заметно ушло</div>
+          <span class="ex">Пример</span>
+        </div>
+        <div class="scr" id="s5">
+          <div class="st">Питание · 13:42</div>
+          <div class="bub me"><div class="bk">Ты</div>📷 Фото обеда</div>
+          <div class="bub">
+            <div class="bk">Физкульт</div>
+            Около 620 ккал (диапазон 540–700). Белок: около 38 г.
+            <span class="nx">Так · Меньше · Больше</span>
+          </div>
+          <div class="flegend">Pro · 🍽 Вчера дефицит около 480 ккал при расходе 3120 ккал по данным Garmin.</div>
+          <span class="ex">Пример</span>
+        </div>
+
         </div>
       </div>
-    </div>
-    <p class="tg-note rv">Диалог — пример. Твой будет по твоим цифрам.<br>Утром первым приходит письмо с числами — слова тренера раскрывает кнопка «ИИ-разбор» под ним.<br><b>В чате отвечает Claude Opus 5</b> — тренер говорит по твоей ситуации, и с ним можно спорить.</p>
-  </div>
-</section>
-
-<section id="scenarios">
-  <div class="wrap">
-    <div class="kicker rv"><span class="knum">03</span> Что умеет</div>
-    <h2 class="rv">Весь тренер —<br>в одном чате</h2>
-    <p class="sub rv">Каждая карточка ниже — команда в Telegram или сообщение, которое приходит само. Сейчас Физкульт помогает следовать плану, который прислал ты или твой тренер. Собственные планы Физкульта готовятся к выпуску.</p>
-    <div class="grid rv">
-      <div class="card">
-        <div class="chead"><span class="tag">Каждое утро</span><span class="cn">01</span></div>
-        <h3>Утро</h3>
-        <p>Приходит само. Сон с оценкой ночи, восстановление и готовность, тренировки недели, вчерашний день. В конце он спрашивает, как ты себя чувствуешь. Под письмом кнопка «ИИ-разбор»: по ней вторым сообщением приходят слова тренера о том, что со всем этим делать сегодня.</p>
-      </div>
-      <div class="card">
-        <div class="chead"><span class="tag">/today</span><span class="cn">02</span></div>
-        <h3>🏠 Сегодня</h3>
-        <p>Утреннее письмо, к которому можно вернуться в любой момент дня. Ничего не пересчитывает заново — показывает то самое утро, которое ты читал.</p>
-      </div>
-      <div class="card">
-        <div class="chead"><span class="tag">/coach</span><span class="cn">03</span></div>
-        <h3>💬 Тренер</h3>
-        <p>Спроси что угодно — он отвечает, зная твою историю, твой сон и твой план. Не поисковая выдача, а разговор про тебя.</p>
-      </div>
-      <div class="card">
-        <div class="chead"><span class="tag">После финиша</span><span class="cn">04</span></div>
-        <h3>Разбор тренировки</h3>
-        <p>Закончил — получил: что это была за работа, как её перенесло тело, к чему она в твоей неделе. С цифрами тренировки и разбивкой по кругам, если круги были.</p>
-      </div>
-      <div class="card">
-        <div class="chead"><span class="tag">/weekly_review</span><span class="cn">05</span></div>
-        <h3>📅 Разбор недели</h3>
-        <p>По воскресеньям — что произошло за неделю и с чем идёшь в следующую. Тариф Pro.</p>
-      </div>
-      <div class="card">
-        <div class="chead"><span class="tag">/profile</span><span class="cn">06</span></div>
-        <h3>🧬 Спортивный профиль</h3>
-        <p>Что ты набегал, наездил и наплавал — и как тело это переносит.</p>
-      </div>
-      <div class="card">
-        <div class="chead"><span class="tag">/plan</span><span class="cn">07</span></div>
-        <h3>🎯 Мой план</h3>
-        <p>Пришли свой план текстом — хоть списком из заметок. Тренер держит его перед глазами каждый день и отмечает, что сделано. Есть живой тренер — он может прислать план прямо тебе.</p>
-      </div>
-      <div class="card">
-        <div class="chead"><span class="tag">/memory</span><span class="cn">08</span></div>
-        <h3>🧠 Память</h3>
-        <p>Цели, ограничения, обстоятельства — всё, на что он опирается, лежит открыто. Можно дописать, поправить, выключить или удалить. Ничего не запоминается за твоей спиной.</p>
-      </div>
-      <div class="card">
-        <div class="chead"><span class="tag">/team</span><span class="cn">09</span></div>
-        <h3>👥 Команда</h3>
-        <p>Кто видит твои данные. Открыл доступ тренеру — здесь же и отзываешь, в один тап, без объяснений.</p>
-      </div>
-      <div class="card">
-        <div class="chead"><span class="tag">/data</span><span class="cn">10</span></div>
-        <h3>🔌 Что ты про меня знаешь</h3>
-        <p>Полный список того, что приехало с твоих часов, и состояние связи. Видно, за какие дни данные есть, а где часы молчали, — и почему.</p>
-      </div>
-    </div>
-    <div style="margin-top:38px">
-      <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_doors">Открыть тренера в Telegram →</a>
-      <div class="btn-note">Первые 7 дней — всё включено, бесплатно</div>
+      <p class="gate">🍽 Питание — на Pro и в пробную неделю</p>
     </div>
   </div>
 </section>
 
-<section id="trainers" class="dark">
+<!-- ═════ Кому полезно ═════ -->
+<section id="who">
   <div class="wrap">
-    <div class="kicker rv"><span class="knum">04</span> Тренерам</div>
-    <h2 class="rv">Ведёшь людей?<br>Есть <span class="red">Тренерская</span></h2>
-    <p class="sub rv">Ты видишь своих спортсменов каждое утро — не раз в неделю на тренировке. Одним письмом, без опросов «ну как ты сегодня».</p>
-    <div class="two rv">
-      <div class="feat">
-        <h3>Утренняя сводка по всей группе</h3>
-        <p>Одно письмо каждое утро: сон и пульс за ночь у каждого, тренировки, о которых ты ещё не знал, а по тем, у кого сегодня чисел нет, — дата последних данных. «Данных нет» и «ничего не делал» — разные строки.</p>
-      </div>
-      <div class="feat">
-        <h3>Приглашение — ссылкой</h3>
-        <p>Отправляешь ссылку тем, кого тренируешь. Каждый сам решает, открывать доступ или нет, и может отозвать его в любой момент — тогда он просто пропадёт из сводки.</p>
-      </div>
-      <div class="feat">
-        <h3>План — прямо спортсмену</h3>
-        <p>Отправляешь план из Тренерской — он приходит спортсмену в чат, тот принимает или отказывается. В карточке видно состояние: ждёт ответа, принят, отклонён.</p>
-      </div>
-      <div class="feat">
-        <h3>Граница, которую видят оба</h3>
-        <p>Ты получаешь числа: состояние и факты тренировок. Ты <b>не видишь</b> его Утро, Разборы и переписку с коучем — они остаются между ним и тренером в чате. Спортсмен читает это же на экране согласия, до того как согласится.</p>
-      </div>
-    </div>
-    <div style="margin-top:36px">
-      <a class="btn inv" href="https://t.me/fizkult_ai_bot?start=site_coach">Открыть Тренерскую в Telegram →</a>
-      <div class="btn-note" style="color:var(--muted-d)">Впервые в боте? На входе он спросит, тренируешься сам или тренируешь других: выберешь «Тренирую других» — Тренерская откроется сразу. Уже в боте — напиши, откроем руками</div>
-    </div>
-  </div>
-</section>
+    <div class="kicker rv"><span class="knum">?</span> Кому полезно</div>
+    <h2 class="rv">Атлету. Тренеру.<br><span class="red">Клубу.</span></h2>
 
-<section id="clubs" class="alt">
-  <div class="wrap">
-    <div class="kicker rv"><span class="knum">05</span> Клубам и командам</div>
-    <h2 class="rv">Бот в вашей группе<br>считает <span class="red">постоянство</span></h2>
-    <p class="sub rv">Беговой клуб, вело-команда, чат друзей, которые обещали друг другу не сдуться в ноябре.</p>
-    <div class="steps rv">
-      <div class="step">
-        <span class="n">01</span>
-        <h3>Правило одно</h3>
-        <p>День, в который была тренировка, идёт в зачёт сезона. Не километры и не темп — дни. Быстрый и медленный в этом чате равны, и это осознанно: постоянство держится не скоростью.</p>
-      </div>
-      <div class="step">
-        <span class="n">02</span>
-        <h3>Сезон и ступени</h3>
-        <p>Сезон идёт до своей даты, у каждого — своя ступень: Старт, Ритм, Ход. Не пьедестал: мы отмечаем приход, а не место. Таблицу можно попросить в чате в любой момент.</p>
-      </div>
-      <div class="step">
-        <span class="n">03</span>
-        <h3>Никто не появляется молча</h3>
-        <p>Пока человек сам не выбрал, как его показывать, его в таблице нет — ни именем, ни строкой. Клуб не выносит в общий чат ничьи данные без разрешения.</p>
-      </div>
-    </div>
-    <div style="margin-top:36px">
-      <div class="btn-row">
-        <a class="btn" href="/clubs/">Смотреть лигу клубов →</a>
-        <a class="btn ghost" href="https://t.me/fizkult_ai_bot?start=site_club_solo">Сначала попробовать самому →</a>
-      </div>
-      <div class="btn-note">Подключение новых клубов пока закрыто</div>
-    </div>
-  </div>
-</section>
-
-<section id="decisions">
-  <div class="wrap">
-    <div class="kicker rv"><span class="knum">06</span> Решения, а не цифры</div>
-    <h2 class="rv">Он не только тормозит.<br>Он ещё говорит <span class="red">«жми»</span></h2>
-    <p class="sub rv">Сказать «сегодня полегче» умеет любой счётчик готовности. Тренер нужен, чтобы ещё и назвать день, когда можно добавить, — и объяснить, ради чего. Это тот же четверг, на который в среду переехали интервалы.</p>
-    <div class="duo rv">
-      <div class="panel">
-        <div class="ph">Четверг · те же три числа</div>
-        <div class="trow"><span class="k">Сон</span><span class="v">7:40 <span class="up">▲</span></span></div>
-        <div class="trow"><span class="k">Пульс покоя</span><span class="v">47 <span class="dn">▼</span></span></div>
-        <div class="trow"><span class="k">Нагрузка · 7 дней</span><span class="v">−9%</span></div>
-        <div class="tviz">
-          <div class="vl">Сон · тренд</div>
-          <svg width="100%" height="40" viewBox="0 0 220 40" preserveAspectRatio="none" fill="none" aria-hidden="true">
-            <line x1="0" y1="36" x2="220" y2="36" stroke="#1A1A1A" stroke-width="1" opacity=".22"/>
-            <path d="M0,31 L37,25 L73,27 L110,19 L147,16 L183,11 L214,7" stroke="#1A1A1A" stroke-width="2.4" fill="none"/>
-          </svg>
+    <div class="who3 rv" style="margin-top:24px">
+      <div class="w3 ath" id="athletes">
+        <div class="wh"><span class="wnum">01</span><span class="wnm">Атлету</span><svg class="wmark" viewBox="0 0 34 34" aria-hidden="true"><circle class="fl" cx="21" cy="7" r="3.6"/><path d="M7 29 L14 20 L20 23 L18 15 L27 12"/></svg></div>
+        <div class="wfig">
+          <div class="fm">Утро · вторник · 07:12</div>
+          <div class="fr"><span>😴 Сон</span><span><b>6:10</b> · обычно 7:20 🟡</span></div>
+          <div class="fr"><span>❤️ Пульс покоя</span><span><b>52</b> · обычно 48 🟡</span></div>
+          <div class="fr"><span>🔋 Готовность</span><span><b>54</b>/100 · средняя</span></div>
+          <span class="ex2">Пример</span>
+        </div>
+        <div class="wb">
+          <div class="wq">Часы считают всё — а что из этого следует сегодня, решаешь ты сам.</div>
+          <ul class="wul">
+            <li>Утро: твои цифры и норма по твоей истории</li>
+            <li>ИИ-разбор: тренировка, неделя и шаг на сегодня</li>
+            <li>Спорит по делу и помнит, что ты ему говорил</li>
+            <li>Фото еды — калории и белок (на Pro)</li>
+          </ul>
+          <a class="btn sm" href="https://t.me/fizkult_ai_bot?start=site_athlete">Начать бесплатно →</a>
+          <div class="wn">7 дней · без карты</div>
         </div>
       </div>
-      <div class="arrow" aria-hidden="true">
-        <svg width="42" height="42" viewBox="0 0 42 42" fill="none"><path d="M4 21H36M36 21L25 10M36 21L25 32" stroke="#1A1A1A" stroke-width="3"/></svg>
+
+      <div class="w3 tr" id="trainers">
+        <div class="wh"><span class="wnum">02</span><span class="wnm">Тренеру</span><svg class="wmark" viewBox="0 0 34 34" aria-hidden="true"><circle class="fl" cx="7" cy="17" r="4"/><path d="M11 17 H18 M18 17 L26 8 M18 17 H26 M18 17 L26 26"/><circle cx="28" cy="7" r="3"/><circle cx="28" cy="17" r="3"/><circle cx="28" cy="27" r="3"/></svg></div>
+        <div class="wfig">
+          <div class="fm">Сводка по группе · 07:05</div>
+          <div class="fr"><span>Антон</span><span>сон 7:40 🟢 · вчера 12 км</span></div>
+          <div class="fr"><span>Марина</span><span>сон 5:50 🔴 · вчера пусто</span></div>
+          <div class="fr"><span>Игорь</span><span>данных нет с 14.12</span></div>
+          <span class="ex2">Пример</span>
+        </div>
+        <div class="wb">
+          <div class="wq">Ведёшь людей и тонешь в переписке «ну как ты сегодня».</div>
+          <ul class="wul">
+            <li>Сводка по всей группе каждое утро</li>
+            <li>Состояние, тренировки, неделя — и ничего лишнего</li>
+            <li>План уезжает прямо к нему в чат</li>
+            <li>Доступ он открывает и отзывает сам</li>
+          </ul>
+          <a class="btn sm ghost" href="https://t.me/fizkult_ai_bot?start=site_coach">Открыть Тренерскую →</a>
+          <div class="wn">Открывается сразу</div>
+        </div>
       </div>
-      <div class="panel inkp">
-        <div class="ph">Физкульт говорит</div>
-        <div class="big"><span class="red">Зелёный свет</span>.<br>Интервалы 5×3′ — сегодня.</div>
-        <p class="small">«Две нормальные ночи, пульс покоя вернулся к твоим 47. До твоего старта шесть недель, и эта работа в них ещё как влезает. Неделя не потеряна — она переложена.»</p>
+
+      <div class="w3 cl" id="clubs">
+        <div class="wh"><span class="wnum">03</span><span class="wnm">Клубу</span><svg class="wmark" viewBox="0 0 34 34" aria-hidden="true"><rect class="fl" x="4" y="6" width="26" height="5"/><rect class="fl" x="4" y="15" width="19" height="5"/><rect class="fl" x="4" y="24" width="12" height="5"/></svg></div>
+        <div class="wfig">
+          <div class="fm">Чат клуба · неделя</div>
+          <div class="days" aria-hidden="true"><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i></div>
+          <div class="fx">В зачёт сезона идут <b>дни с тренировкой</b>, не километры.<br>Твоя ступень: <b>Ритм</b>.</div>
+          <span class="ex2">Пример</span>
+        </div>
+        <div class="wb">
+          <div class="wq">Табличка в заметках живёт до третьей недели.</div>
+          <ul class="wul">
+            <li>Бот живёт в чате клуба и считает дни</li>
+            <li>Сезон и ступени: Старт · Ритм · Ход</li>
+            <li>Таблицу можно спросить прямо в чате</li>
+            <li>Рейтинг клубов по городам — на сайте</li>
+          </ul>
+          <a class="btn sm ghost" href="/clubs/">Посмотреть лигу клубов →</a>
+          <div class="wn">Подключение новых клубов пока закрыто<br><a class="wlink" href="https://t.me/fizkult_ai_bot?start=site_club_solo">Сначала попробовать самому →</a></div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="pricing" class="alt">
+<!-- ═════ Полезная информация ═════ -->
+<section id="free">
   <div class="wrap">
-    <div class="kicker rv"><span class="knum">07</span> Тарифы</div>
-    <h2 class="rv">Сначала —<br>7 дней <span class="red">бесплатно</span></h2>
-    <p class="sub rv">Первая неделя — полный Pro, бесплатно и без карты. Дальше — 299, 499 или 999 ₽ в месяц: <b>месяц Pro стоит меньше одной тренировки с живым тренером</b>. У Basic и Pro есть год — он выходит как десять месяцев вместо двенадцати.</p>
+    <div class="kicker rv"><span class="knum">★</span> Полезная информация</div>
+    <h2 class="rv">Бесплатно<br><span class="red">и без регистрации</span></h2>
 
-    <div class="plans rv">
-      <div class="plan">
-        <div class="name">Пробный период</div>
-        <div class="who">Полный Pro — попробуй всё</div>
-        <div class="price">0 ₽</div>
-        <div class="per">7 дней · всё из Pro</div>
-        <ul>
-          <li>Все функции Pro без ограничений</li>
-          <li>Неделя идёт с момента регистрации — часы стоит подключить сразу</li>
-          <li>Без карты — платишь, только если решишь остаться</li>
-        </ul>
-      </div>
-
-      <div class="plan">
-        <div class="name">Light</div>
-        <div class="who">Цифры без слов — для тех, кто читает их сам</div>
-        <div class="price">299 ₽</div>
-        <div class="per">за 30 дней · ≈10 ₽ в день</div>
-        <div class="year">только месяц · года у этого уровня нет</div>
-        <ul>
-          <li>Готовность от 0 до 100 — собираю её из пяти величин и считаю от твоей нормы, а не от таблицы по возрасту</li>
-          <li>Утро каждый день: сон, пульс, нагрузка недели</li>
-          <li>Экран «Сегодня» и «Мои данные»</li>
-          <li class="no">Слов тренера нет — числа никто не комментирует</li>
-          <li class="no">Без автоматических сводок тренировок и чата с тренером</li>
-        </ul>
-      </div>
-
-      <div class="plan">
-        <div class="name">Basic</div>
-        <div class="who">Понимай, что стоит за цифрами</div>
-        <div class="price">499 ₽</div>
-        <div class="per">за 30 дней · ≈17 ₽ в день</div>
-        <div class="year">или <b>4 990 ₽ за год</b> · ≈14 ₽ в день</div>
-        <ul>
-          <li>Утро каждый день, экран «Сегодня» и ИИ-разбор Утра по кнопке</li>
-          <li>Автоматическая сводка с цифрами после каждой поддерживаемой тренировки, до трёх ИИ-разборов по выбору в неделю</li>
-          <li>До трёх текстовых вопросов тренеру в сутки</li>
-          <li>Спортивный профиль, план, память, «Команда»</li>
-          <li class="no">Разбора недели нет — он в Pro</li>
-        </ul>
-      </div>
-
-      <div class="plan hot">
-        <div class="badge">Полная версия тренера</div>
-        <div class="name">Pro</div>
-        <div class="who">Разбирай каждую тренировку и всю неделю</div>
-        <div class="price">999 ₽</div>
-        <div class="per">за 30 дней · ≈33 ₽ в день</div>
-        <div class="year">или <b>9 990 ₽ за год</b> · ≈27 ₽ в день</div>
-        <ul>
-          <li>Всё из Basic</li>
-          <li>ИИ-разборы тренировок по кнопке без недельной тарифной квоты</li>
-          <li>Текстовые вопросы без дневной тарифной квоты, голосовые и разбор скриншотов</li>
-          <li>Разбор нагрузки и восстановления в воскресенье вечером</li>
-        </ul>
-      </div>
+    <div class="free2 rv">
+      <a class="fc" href="/calc/">
+        <span class="fstamp">Бесплатно</span>
+        <h3>Калькуляторы</h3>
+        <p>Посчитать темп, зоны и прогноз результата — прямо на странице, ничего не устанавливая.</p>
+        <div class="chips"><span>Темп и время</span><span>Зоны пульса</span><span>Прогноз на дистанцию</span></div>
+        <div class="fgo">Открыть калькуляторы →</div>
+      </a>
+      <a class="fc" href="/garmin/">
+        <span class="fstamp">Бесплатно</span>
+        <h3>Разборы метрик&nbsp;Garmin</h3>
+        <p>Как часы считают свои числа, чему в них верить и что с ними делать. Сорок два разбора по первоисточникам.</p>
+        <div class="chips"><span>Body Battery</span><span>HRV Status</span><span>Recovery Time</span><span>FTP</span><span>Lactate Threshold</span><span>Race Predictor</span></div>
+        <div class="fgo">Открыть разборы →</div>
+      </a>
     </div>
-    <div class="btn-row rv" style="margin-top:30px">
-      <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_tiers">Начать с бесплатной недели →</a>
-      <a class="btn ghost" href="/tarify#sostav">Состав тарифов целиком →</a>
-      <span class="btn-note">Выбирать сейчас не надо · тарифы бот покажет, когда неделя кончится</span>
-    </div>
-    <p class="sub rv" style="margin-top:22px; max-width:760px"><b>Платить — картой через ЮKassa или Robokassa:</b> ссылку на оплату присылает сам бот, он же спросит, какая у вас карта — российского банка или зарубежного. Платёжная страница у кассы, на сайте платить негде. <b>Автосписаний мы не подключаем:</b> доступ кончается в свою дату, деньги сами не уходят — отменять нечего. <a href="oferta.html" style="color:var(--ink)">Условия и возврат</a>.</p>
   </div>
 </section>
 
-<section class="dark honest">
+<!-- ═════ Призыв ═════ -->
+<section class="band" aria-label="Попробовать">
   <div class="wrap">
-    <div class="kicker rv"><span class="knum">08</span> Честно</div>
-    <h2 class="rv">Что Физкульт —<br>и чего он <span class="red">не делает</span></h2>
-    <div class="box rv">
-      <p><b>Физкульт — <span class="red">это</span></b> тренер, который каждый день в курсе твоих цифр, помнит то, что ты сам разрешил помнить, и говорит простым языком, что делать.</p>
-      <p><b>Физкульт — <span class="red">это не</span></b> врач и не замена живому тренеру. Диагнозов он не ставит и медицинских рекомендаций не даёт. Есть свой тренер — Физкульт работает с его планом, а не против него.</p>
-      <p><b>И <span class="red">не выдумывает</span>.</b> Если данных за ночь не пришло — он скажет, что сравнивать сегодня не с чем, а не подставит красивое число. Метки в письме об этом и говорят: 🟢 как обычно · 🟡 заметно ушло · 🔴 сильно ушло · ⚪ сегодня не сравниваю.</p>
-    </div>
+    <p>Понял, как мы считаем? Теперь — про твои цифры.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_band">Попробовать 7 дней бесплатно →</a>
   </div>
 </section>
 
 <section id="faq">
   <div class="wrap">
-    <div class="kicker rv"><span class="knum">09</span> Вопросы</div>
+    <div class="kicker rv"><span class="knum">!</span> Вопросы</div>
     <h2 class="rv">Что спрашивают<br>перед стартом</h2>
     <div class="faq rv">
       <details>
@@ -1011,7 +1075,7 @@
         <summary>У меня уже есть тренер. Зачем мне это?<span></span></summary>
         <div class="a">
           <p>Тренер видит тебя раз в неделю — Физкульт смотрит на твоё утро каждый день между вашими встречами. Он работает с планом твоего тренера, а не против него.</p>
-          <p>А если твой тренер тоже в Физкульте, он может открыть <b>Тренерскую</b>: прислать тебе план прямо в чат и каждое утро видеть сводку по всем своим спортсменам. Доступ открываешь ты сам и отзываешь в любой момент — <a href="#trainers">подробнее выше</a>.</p>
+          <p>А если твой тренер тоже в Физкульте, он может открыть <b>Тренерскую</b>: прислать тебе план прямо в чат и каждое утро видеть сводку по всем своим спортсменам. Доступ открываешь ты сам и отзываешь в любой момент — <a href="/how/#trainers">подробнее — на странице «Как это работает»</a>.</p>
         </div>
       </details>
       <details>
@@ -1057,11 +1121,6 @@
 
 </main>
 
-<div class="sticky-cta" id="stickyCta" aria-hidden="true">
-  <span class="sc-note">7 дней бесплатно<br>Без карты · 2 минуты</span>
-  <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_sticky">Попробовать →</a>
-</div>
-
 <footer>
   <div class="wrap foot">
     <div class="about">
@@ -1069,27 +1128,27 @@
         <svg width="22" height="22" viewBox="0 0 100 100" fill="none" aria-hidden="true"><circle cx="50" cy="50" r="29" stroke="#C8261A" stroke-width="13"/><rect x="44" y="6" width="12" height="88" fill="#EFE6D6"/></svg>
         ФИЗКУЛЬТ
       </div>
-      <p>Личный тренер, который следит за тобой каждый день.</p>
+      <p>Личный тренер, который помогает тебе каждый день.</p>
     </div>
     <div>
       <div class="col-h">Разделы</div>
-      <a href="#scenarios">Что умеет</a>
+      <a href="/how/">Как это работает</a>
+      <a href="#who">Кому полезно</a>
       <a href="/plans">Тренировочные планы</a>
       <a href="/tarify">Тарифы и состав</a>
-      <a href="#trainers">Тренерам</a>
-      <a href="#clubs">Клубам и командам</a>
+      <a href="#free">Полезная информация</a>
       <a href="/garmin/">Разборы метрик Garmin</a>
       <a href="/calc/">Калькуляторы</a>
       <a href="/clubs/">Лига клубов</a>
     </div>
     <div>
       <div class="col-h">Работает с</div>
-      <p style="margin:0; font-size:13px; color:var(--muted-d)">Garmin · Telegram</p>
+      <p style="margin:0; font-size:13px; color:var(--muted-d)">Garmin · Apple Watch · Zwift · Google Health<br>Telegram · MAX</p>
     </div>
     <div>
       <div class="col-h">Документы</div>
-      <a href="oferta.html">Условия, оплата и возврат</a>
-      <a href="privacy.html">Политика обработки ПДн</a>
+      <a href="/oferta.html">Условия, оплата и возврат</a>
+      <a href="/privacy.html">Политика обработки ПДн</a>
       <a href="mailto:hello@fizkult.ai">hello@fizkult.ai</a>
     </div>
   </div>
@@ -1097,36 +1156,33 @@
     <p>Сервис не заменяет врача и тренера, не является медицинской услугой. Исполнитель: самозанятый Файзуллин Эльдар Гомилевич, ИНН 027710621544. © 2026 FIZKULT.AI</p>
   </div>
 </footer>
-
 <script>
+document.documentElement.classList.add('js');
 (function () {
-  document.documentElement.classList.add('js');
-  var bar = document.getElementById('stickyCta'),
-      hero = document.querySelector('.hero'),
-      fin = document.querySelector('.final');
-  if (bar && hero && fin && 'IntersectionObserver' in window) {
-    var pastHero = false, atFinal = false, atFoot = false;
-    var upd = function () {
-      var on = pastHero && !atFinal && !atFoot;
-      bar.classList.toggle('on', on);
-      bar.setAttribute('aria-hidden', String(!on));
-    };
-    new IntersectionObserver(function (e) { pastHero = !e[0].isIntersecting; upd(); }).observe(hero);
-    new IntersectionObserver(function (e) { atFinal = e[0].isIntersecting; upd(); }).observe(fin);
-    var foot = document.querySelector('footer');
-    if (foot) { new IntersectionObserver(function (e) { atFoot = e[0].isIntersecting; upd(); }).observe(foot); }
+  var ids = ['s1', 's2', 's3', 's4', 's5'];
+  var scrs = ids.map(function (id) { return document.getElementById(id); });
+  var btns = ids.map(function (id) { return document.getElementById('t-' + id); });
+  if (scrs.some(function (s) { return !s; }) || btns.some(function (b) { return !b; })) return;
+  var cur = 0, timer = null, stopped = false;
+  function show(i) {
+    cur = i;
+    scrs.forEach(function (s, j) { s.classList.toggle('on', j === i); });
+    btns.forEach(function (b, j) { b.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
   }
-  if (!('IntersectionObserver' in window) ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll('.rv').forEach(function (el) { el.classList.add('in'); });
-    return;
+  function stop() { stopped = true; if (timer) { clearInterval(timer); timer = null; } }
+  btns.forEach(function (b, i) { b.addEventListener('click', function () { stop(); show(i); }); });
+  show(0);
+  var slow = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!slow) {
+    var demo = document.querySelector('.demo');
+    if (demo) {
+      demo.addEventListener('mouseenter', stop);
+      demo.addEventListener('focusin', stop);
+      demo.addEventListener('click', stop);
+      demo.addEventListener('touchstart', stop, { passive: true });
+    }
+    timer = setInterval(function () { if (!stopped) { show((cur + 1) % ids.length); } }, 7500);
   }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-  document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
 })();
 </script>
 

@@ -30,6 +30,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAIRS = [
     ("clubs/index.html", "en/clubs/index.html", "/en/clubs/", "/clubs/"),
     ("index.html", "en/index.html", "/en/", "/"),
+    ("how/index.html", "en/how/index.html", "/en/how/", "/how/"),
     ("tarify.html", "en/pricing.html", "/en/pricing", "/tarify"),
     ("privacy.html", "en/privacy.html", "/en/privacy", "/privacy"),
     ("oferta.html", "en/terms.html", "/en/terms", "/oferta"),

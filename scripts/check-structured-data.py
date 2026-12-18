@@ -59,6 +59,8 @@ SITEMAP_FILES = {
     "https://fizkult.ai/clubs/": "clubs/index.html",
     "https://fizkult.ai/en/clubs/": "en/clubs/index.html",
     "https://fizkult.ai/": "index.html",
+    "https://fizkult.ai/how/": "how/index.html",
+    "https://fizkult.ai/en/how/": "en/how/index.html",
     "https://fizkult.ai/tarify": "tarify.html",
     "https://fizkult.ai/plans": "plans.html",
     "https://fizkult.ai/oferta": "oferta.html",
