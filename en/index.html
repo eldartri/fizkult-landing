@@ -645,6 +645,35 @@
   /* Вступление длинной страницы живёт без правой колонки. */
   .hero.solo .inner { display:block; }
   .hero.solo .lead { max-width:64ch; }
+
+  /* Выпадающее «Полезное»: заказ владельца 19.12 — бесплатные страницы
+     (разборы метрик, калькуляторы, планы, лига) должны быть в шапке, а не
+     только якорем на главной, который на узком окне ещё и прячется.
+     Сделано на <details>: открывается и с клавиатуры, и без скрипта. */
+  .drop { position:relative; }
+  .drop > summary { list-style:none; cursor:pointer; color:var(--ink);
+    white-space:nowrap; }
+  .drop > summary::-webkit-details-marker { display:none; }
+  .drop > summary::after { content:"▾"; margin-left:6px; font-size:12px; line-height:1;
+    vertical-align:middle; }
+  .drop > summary:hover, .drop[open] > summary { color:var(--accent); }
+  .drop-menu { position:absolute; top:calc(100% + 12px); left:-14px; z-index:70;
+    display:flex; flex-direction:column; min-width:232px; padding:6px 0;
+    background:var(--bg); border:1.5px solid var(--ink);
+    box-shadow:4px 4px 0 var(--ink); }
+  .drop-menu a { padding:9px 14px; color:var(--ink); text-decoration:none;
+    white-space:nowrap; opacity:1; }
+  .drop-menu a:hover { background:var(--ink); color:var(--bg); }
+  /* Узкая шапка короткой главной. Она собрана одной нерастяжимой строкой:
+     логотип, меню, кнопка. Пока пунктов было три, на телефоне строка ещё
+     влезала; с «Полезным» она стала шире окна и кнопка уезжала за край
+     (замер браузером: прокрутка 628 при окне 500). Пускаем меню второй
+     строкой — ровно так же, как это сделано на длинной странице. */
+  @media (max-width:760px) {
+    .hwrap { flex-wrap:wrap; row-gap:10px; gap:14px; }
+    .hwrap .nav-e { order:3; width:100%; margin-left:0; }
+    .drop-menu { left:-14px; right:auto; }
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -809,7 +838,15 @@
     <nav class="nav-e" aria-label="Sections">
       <a href="/en/how/">How it works</a>
       <a class="jump" href="#who">Who it's for</a>
-      <a class="jump" href="#free">Free tools</a>
+      <details class="drop">
+        <summary>Free tools</summary>
+        <div class="drop-menu">
+          <a href="/en/garmin/">Garmin metrics</a>
+          <a href="/en/calc/">Calculators</a>
+          <a href="/plans" hreflang="ru">Training plans (RU)</a>
+          <a href="/en/clubs/">Club League</a>
+        </div>
+      </details>
       <a href="/en/pricing">Pricing</a>
     </nav>
     <div class="hcta">
@@ -1178,6 +1215,17 @@
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
   document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
+})();
+
+(function () {
+  var drops = document.querySelectorAll('details.drop');
+  if (!drops.length) return;
+  document.addEventListener('click', function (e) {
+    drops.forEach(function (d) { if (!d.contains(e.target)) { d.open = false; } });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { drops.forEach(function (d) { d.open = false; }); }
+  });
 })();
 
 (function () {
