@@ -142,6 +142,13 @@ function list(value, fields, clean = cleanSlug) {
   ));
 }
 
+// The invitation arrives ready-made (locale-resolved) from the backend; only its shape is checked here.
+function enrollmentFrom(value) {
+  const ok = (field) => typeof value?.[field] === "string" && value[field].trim() !== "";
+  return value && typeof value === "object" && ok("title") && ok("text")
+    ? { title: value.title, text: value.text } : null;
+}
+
 export function normalizeLeague(data) {
   if (!data || !["cities", "clubs", "trainers", "stories"].every((key) => Array.isArray(data[key]))) {
     throw new TypeError("Invalid league response");
@@ -152,6 +159,7 @@ export function normalizeLeague(data) {
       ends_at: typeof data.round.ends_at === "string" ? data.round.ends_at : null,
       status: data.round.status === "closed" ? "closed" : "current",
     } : null,
+    enrollment: enrollmentFrom(data.enrollment),
     cities: list(data.cities, ["slug", "name", "active", "clubs", "rank"]),
     clubs: list(data.clubs, ["slug", "name", "city_slug", "active", "eligible", "percent", "rank", "join_url"]),
     trainers: list(data.trainers, ["slug", "name", "club_slug", "active", "eligible", "rank"]),
@@ -290,7 +298,11 @@ export function renderDirectory(data, page) {
   const stories = filter ? data.stories.filter((item) =>
     item.city_slug === page.citySlug || clubSlugs.has(item.club_slug)) : data.stories;
   const empty = filter ? words.emptyFiltered : words.empty;
+  const invite = data.enrollment ? `<aside class="notice" id="enrollment" aria-labelledby="enrollment-title">
+      <h2 id="enrollment-title">${escapeHTML(data.enrollment.title)}</h2><p>${escapeHTML(data.enrollment.text)}</p>
+    </aside>` : "";
   return `<p class="period-note">${escapeHTML(roundText(data.round, page.lang))}</p>
+    ${invite}
     ${section("cities", words.cities, words.cityIntro, tableFor("city", data.cities, data, page, words.empty))}
     ${section("clubs", words.clubs, words.clubIntro, tableFor("club", cityClubs, data, page, empty))}
     ${section("trainers", words.trainers, words.trainerIntro, tableFor("trainer", trainers, data, page, empty))}

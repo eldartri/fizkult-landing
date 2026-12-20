@@ -26,6 +26,7 @@ const sample = {
 const calls = [];
 let revoked = false;
 let outage = false;
+let enrollment; // undefined: key absent; otherwise function(lang) -> value
 let redirect = false;
 globalThis.fetch = async (url, options) => {
   if (options.redirect === "error") throw new TypeError("Unsupported redirect mode");
@@ -41,7 +42,8 @@ globalThis.fetch = async (url, options) => {
   if (url.searchParams.has("story")) {
     if (revoked || url.searchParams.get("story") !== "athlete-share-demo") return new Response(null, { status: 404 });
   }
-  return Response.json(sample);
+  if (enrollment === undefined) return Response.json(sample);
+  return Response.json({ ...sample, enrollment: enrollment(url.searchParams.get("lang")) });
 };
 const env = {
   FIZKULT_LEAGUE_API_ORIGIN: "https://league-fixture.invalid",
@@ -166,6 +168,34 @@ assert.equal(response.headers.get("Cache-Control"), "no-store");
 assert.doesNotMatch(body, /Четыре недели тренировок|Недель с тренировками/);
 assert.equal((await handleLeagueAPI(context("/api/public/club-league/v1?story=athlete-share-demo"))).status, 404);
 assert.equal((await handleLeagueAPI(context("/api/public/club-league/v1?story=bad_slug"))).status, 404);
+
+// Enrollment invitation: passed through from upstream in the requested language, shape-checked, escaped.
+const invite = (lang) => lang === "en"
+  ? { title: "Season open <b>", text: "Add the bot to your club group & it will appear.", junk: hiddenMarker }
+  : { title: "Сезон открыт", text: "Добавьте бота в группу клуба.", junk: hiddenMarker };
+enrollment = invite;
+response = await handleLeaguePage(context("/clubs/"));
+body = await response.text();
+assert.match(body, /id="enrollment"[\s\S]*Сезон открыт[\s\S]*Добавьте бота в группу клуба\./);
+assert.ok(body.indexOf('id="enrollment"') < body.indexOf('id="cities"'), "invitation precedes the sections");
+assert.doesNotMatch(body, new RegExp(hiddenMarker));
+response = await handleLeaguePage(context("/en/clubs/"));
+body = await response.text();
+assert.equal(calls.at(-1).searchParams.get("lang"), "en");
+assert.match(body, /Season open &lt;b&gt;/);
+assert.match(body, /club group &amp; it will appear/);
+assert.doesNotMatch(body, /Сезон открыт/);
+const api = await (await handleLeagueAPI(context("/api/public/club-league/v1?lang=en"))).json();
+assert.deepEqual(Object.keys(api.enrollment), ["title", "text"]);
+for (const bad of [null, "x", [], { title: "t" }, { title: 1, text: "t" }, { title: "t", text: "  " }]) {
+  enrollment = () => bad;
+  body = await (await handleLeaguePage(context("/clubs/"))).text();
+  assert.doesNotMatch(body, /id="enrollment"|class="notice"/, JSON.stringify(bad));
+  assert.equal((await (await handleLeagueAPI(context("/api/public/club-league/v1"))).json()).enrollment, null);
+}
+enrollment = undefined;
+body = await (await handleLeaguePage(context("/clubs/"))).text();
+assert.doesNotMatch(body, /id="enrollment"/);
 
 redirect = true;
 const callsBeforeRedirect = calls.length;
