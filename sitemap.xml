@@ -61,6 +61,18 @@
     <lastmod>2026-12-05</lastmod>
   </url>
 
+  <!--
+    Коммерческая страница под запросы «тренер по бегу онлайн», «ИИ-тренер»,
+    «тренер по бегу» (20.12.2026). Английской пары нет, поэтому у адреса
+    нет xhtml:link.
+  -->
+  <url>
+    <loc>https://fizkult.ai/ai-trener-po-begu</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
   <url>
     <loc>https://fizkult.ai/tarify</loc>
     <lastmod>2026-11-21</lastmod>

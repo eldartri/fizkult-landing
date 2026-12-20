@@ -43,7 +43,10 @@ LDJSON = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
 # До 21.11.2026 здесь стояли только два лендинга, и FAQ пяти разборов
 # не сверялся ни разу: разметка могла разойтись с текстом молча, а это ровно
 # тот случай, когда агент цитирует нас словами, которых на странице нет.
-FAQ_PAGES = ["index.html", "en/index.html"] + sorted(
+# 20.12.2026 к списку добавлена коммерческая страница в корне: она лежит не в
+# каталоге разборов, поэтому автосбором ниже не ловится, и её FAQ остался бы
+# несверенным — ровно та дыра, которую закрывали 21.11.
+FAQ_PAGES = ["index.html", "en/index.html", "ai-trener-po-begu.html"] + sorted(
     str(p.relative_to(ROOT))
     for d in ("garmin", "en/garmin", "calc", "en/calc", "how")
     if (ROOT / d).is_dir()
@@ -63,6 +66,7 @@ SITEMAP_FILES = {
     "https://fizkult.ai/en/how/": "en/how/index.html",
     "https://fizkult.ai/tarify": "tarify.html",
     "https://fizkult.ai/plans": "plans.html",
+    "https://fizkult.ai/ai-trener-po-begu": "ai-trener-po-begu.html",
     "https://fizkult.ai/oferta": "oferta.html",
     "https://fizkult.ai/privacy": "privacy.html",
     "https://fizkult.ai/en/": "en/index.html",
