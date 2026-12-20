@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тренировки в Garmin Connect: как создать и отправить в часы</title>
+<meta name="description" content="Как собрать свою тренировку в Garmin Connect, отправить её в часы и запустить. Точные названия кнопок по руководствам fēnix 8 и Forerunner 265, ловушка календаря, интервалы без телефона и что делать, если тренировки в часах нет.">
+<link rel="canonical" href="https://fizkult.ai/how/garmin-workouts">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Физкульт">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Тренировки в Garmin Connect: как создать и отправить в часы">
+<meta property="og:description" content="Как собрать свою тренировку в Garmin Connect, отправить её в часы и запустить. Точные названия кнопок по руководствам fēnix 8 и Forerunner 265, ловушка календаря, интервалы без телефона и что делать, если тренировки в часах нет.">
+<meta property="og:url" content="https://fizkult.ai/how/garmin-workouts">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Физкульт — личный тренер в Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Тренировки в Garmin Connect: как создать и отправить в часы">
+<meta name="twitter:description" content="Как собрать свою тренировку в Garmin Connect, отправить её в часы и запустить. Точные названия кнопок по руководствам fēnix 8 и Forerunner 265, ловушка календаря, интервалы без телефона и что делать, если тренировки в часах нет.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .tcap { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    text-transform:uppercase; margin:28px 0 8px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:440px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .src li { margin-bottom:10px; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+  .chain { background:var(--panel); border:1.5px solid var(--line); padding:16px 18px; margin:20px 0;
+    font-family:"Geist Mono",monospace; font-size:13px; letter-spacing:.04em; line-height:1.9; }
+  .chain i { font-style:normal; color:var(--accent); padding:0 4px; }
+  .box { margin:24px 0; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); border-left:6px solid var(--accent); }
+  .box p, .box li { font-size:15px; }
+  .box ul { margin:0; }
+  .box h3 { margin:0 0 10px; font-size:15px; font-weight:800; text-transform:uppercase; }
+  .router { margin:0 0 28px; padding:18px 20px; background:var(--ink); color:var(--bg); }
+  .router h3 { margin:0 0 10px; font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; color:#E8A79F; font-weight:500; }
+  .router ul { margin:0; padding-left:20px; }
+  .router li { font-size:15px; margin-bottom:7px; }
+  .router a { color:#F2A79F; }
+  .stop { margin:18px 0; padding:0; }
+  .stop li { margin-bottom:14px; }
+  .stop b { display:block; }
+  .steps li { margin-bottom:10px; }
+  .q { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Тренировки в Garmin Connect: как создать, отправить в часы и запустить",
+      "description": "Как собрать свою тренировку в Garmin Connect, отправить её в часы и запустить. Точные названия кнопок по руководствам fēnix 8 и Forerunner 265, ловушка календаря, интервалы без телефона и что делать, если тренировки в часах нет.",
+      "inLanguage": "ru",
+      "datePublished": "2026-12-20",
+      "dateModified": "2026-12-20",
+      "mainEntityOfPage": "https://fizkult.ai/how/garmin-workouts",
+      "image": "https://fizkult.ai/assets/og/og-share-v2.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      },
+      "about": [
+        "Garmin Connect",
+        "Структурированная тренировка",
+        "Календарь тренировок"
+      ],
+      "citation": [
+        "https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/RU-RU/GUID-D6E80F0C-F319-47D1-AF95-0884F3386635.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-F41EAFB3-6CC9-42DE-9C6C-9E358DBB0671/RU-RU/GUID-25FDD387-C59C-4102-8BCA-5F5291B12432.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-F41EAFB3-6CC9-42DE-9C6C-9E358DBB0671/RU-RU/GUID-6E339F62-28D2-4C2A-8534-F90D8C27D6E2.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/RU-RU/GUID-3AA7B50B-EBE5-4A29-A15A-316849BA9BDB.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-F41EAFB3-6CC9-42DE-9C6C-9E358DBB0671/RU-RU/GUID-71017882-35BA-457C-9F94-E4BE2C882E48.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/RU-RU/GUID-0DC94101-1486-420B-8EA5-EFF3B32C3B0D.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/RU-RU/GUID-F5EB9C7C-A74E-4A26-BFB5-1E6DA4399067.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-F41EAFB3-6CC9-42DE-9C6C-9E358DBB0671/RU-RU/GUID-6EC17A6A-ECF6-4620-AE7D-9BCD0114ED1C.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/RU-RU/GUID-8B12E7E0-9E6B-4BDD-B10E-0ACECA1CE441.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/RU-RU/GUID-C3DF6A79-08C1-419E-9027-9245A6CA8628.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/RU-RU/GUID-A2FB338B-0E75-4149-A5EE-BA66064D2ABF.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/RU-RU/GUID-71798B16-A9A9-4D0F-BF64-50DD65AFC0D5.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/RU-RU/GUID-542FB2A1-D6D2-4C77-8573-65E87182BFAD.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/RU-RU/GUID-FD71D73A-C744-4779-A6C3-2FA9AB89B228.html",
+        "https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/RU-RU/GUID-476303CC-9A30-4D97-B3E2-978EAE76647B.html"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Физкульт",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Тренировки в Garmin Connect",
+          "item": "https://fizkult.ai/how/garmin-workouts"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Можно ли создать тренировку прямо в часах, без телефона?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Интервальную — да: отрезок, отдых, количество повторов и разминка задаются на самих часах, и такая тренировка хранится в них, пока её не поменять. Многоэтапную тренировку с разными целями на каждом этапе собирают в Garmin Connect и отправляют на устройство."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Я хочу внести тренировку, которую уже сделал, а часы её не записали. Это та же инструкция?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет, это другое действие, и на этой странице его нет. Здесь — про тренировку, которую планируют заранее: собрал, отправил в часы, пробежал по ней. Занятие, которое уже состоялось, к структурированным тренировкам отношения не имеет."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Отправил тренировку, а в часах её нет. Где искать?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Сначала синхронизация: тренировка едет в часы в ближайшую связь с телефоном, и её можно запустить с часов вручную. Если синхронизация прошла, дело обычно в занятии — руководство прямо пишет, что в списке отображаются только тренировки, совместимые с выбранным занятием."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Запланированные тренировки уходят в часы сами?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Их отправляют из календаря Garmin Connect, и дальше они лежат на часах независимо от того, выполнил ты их или пропустил. Ловушка в другом: при отправке запланированных тренировок из Garmin Connect существующий календарь тренировок на часах перезаписывается."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли поправить тренировку, когда она уже в часах?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Интервальную, собранную на часах, — да, через «Больше → Изменить тренировку» или «START → Правка», и она хранится до следующей правки. Про тренировку, присланную из Garmin Connect, руководства этого не говорят, поэтому своего ответа мы не добавляем: правь в приложении и отправляй заново."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "У меня другая модель Garmin. Инструкция подойдёт?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Порядок один и тот же: занятие, затем пункт «Тренировка», затем список. Отличаются подписи и кнопки — в двух руководствах, которые мы читали, одно и то же место названо по-разному. Ищи не кнопку из текста, а этот порядок."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Может ли Физкульт отправить тренировку в мои часы?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет, мы этого не делаем. Наша часть начинается раньше и продолжается позже: утром приходит письмо с числами, а по кнопке «ИИ-разбор» — слова, добавлять сегодня, держать ровно или снизить. После тренировки её разбор словами открывается такой же кнопкой."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Инструкция · Garmin Connect</div>
+    <div class="ends">
+      <a class="home" href="/" aria-label="На главную">FIZKULT.AI</a>
+    </div>
+  </div>
+
+  <h1>Тренировки в Garmin Connect: как создать, отправить в часы и запустить</h1>
+
+  <p class="lead">Многоэтапная тренировка в часах сама не появляется: её собирают в Garmin Connect и отправляют на устройство. Простые интервалы — наоборот, задаются прямо на часах, без телефона. Весь путь первого способа — четыре шага.</p>
+
+  <div class="chain">1. собрать в приложении или на сайте <i>→</i> 2. «Отправить на устройство» <i>→</i> 3. синхронизация с телефоном <i>→</i> 4. запустить из списка на часах</div>
+
+  <div class="router">
+    <h3>Коротко, чтобы не читать всё</h3>
+    <ul>
+      <li><b>Нужна своя тренировка в часах</b> — <a href="#create">собрать</a>, <a href="#send">отправить</a>, <a href="#start">запустить</a>.</li>
+      <li><b>Отправил, а в часах нет</b> — <a href="#missing">три причины по порядку</a>.</li>
+      <li><b>«А это платно?»</b> — <a href="#paid">что входит в Garmin Connect+</a>.</li>
+      <li><b>Нужны интервалы здесь и сейчас</b> — <a href="#intervals">их задают на самих часах</a>.</li>
+      <li><b>Нужен план на несколько недель</b> — <a href="#calendar">календарь</a> и <a href="#plans">готовые планы</a>.</li>
+      <li><b>Не этапы, а одна цифра на всю работу</b> — <a href="#goal">цель вместо тренировки</a>.</li>
+      <li><b>Часы поставили оценку, и она непонятна</b> — <a href="#score">что такое результат выполнения</a>.</li>
+      <li><b>Хочешь внести тренировку, которую уже сделал</b> — это другое действие, и на этой странице его нет: здесь про тренировку, которую планируют заранее.</li>
+    </ul>
+  </div>
+
+  <h2 id="create">1. Как собрать свою тренировку</h2>
+  <p>В приложении Garmin Connect путь такой <a href="#source-2">[2]</a>:</p>
+  <ol class="steps">
+    <li>Открыть меню приложения.</li>
+    <li>Выбрать <b>Трен. и планирование → Тренировки → Создать тренировку</b>.</li>
+    <li>Выбрать занятие — бег, велосипед, плавание и так далее. Занятие важно: от него зависит, в каком списке тренировка потом окажется на часах.</li>
+    <li>Собрать этапы: разминку, работу, отдых, заминку, у каждого — своя цель и длительность.</li>
+    <li>Сохранить и дать имя. Тренировка появится в общем списке.</li>
+  </ol>
+  <p>Как это выглядит на знакомом примере: разминка 15 минут → отрезок 1000 м с целевым темпом → трусца 200 м → повтор пять раз → заминка 10 минут. Цель каждого этапа задаётся не только темпом: это может быть пульсовая зона, мощность или просто длительность — выбираешь сам, часы потом ведут именно по ней.</p>
+  <p>В этом же окне есть <b>Звуковое примечание</b> — короткая заметка к тренировке или к отдельному этапу, которая звучит в наушниках по Bluetooth. Руководство отмечает, что она доступна для всех тренировок, кроме плавания <a href="#source-2">[2]</a>. Для интервалов это удобнее, чем смотреть на экран: напоминание про технику приходит голосом в начале отрезка.</p>
+  <p>В браузере — тот же раздел <b>Трен. и планирование → Тренировки</b>: руководство называет сайт connect.garmin.com равноправным входом наряду с приложением и дальше ведёт по одному пути — «найдите тренировку или создайте и сохраните новую» <a href="#source-1">[1]</a>.</p>
+
+  <h2 id="send">2. Как отправить её в часы</h2>
+  <ol class="steps">
+    <li>В приложении открыть <b>Трен. и планирование → Тренировки</b>.</li>
+    <li>Выбрать тренировку из списка.</li>
+    <li>Нажать <b>Отправка на устройство</b> — на других моделях та же кнопка называется <b>Отправить на устройство</b>.</li>
+    <li>Выбрать часы из списка совместимых и дождаться синхронизации <a href="#source-3">[3]</a>.</li>
+  </ol>
+  <p>Слово «совместимых» здесь про устройства, а не про занятия: приложение предлагает выбрать те часы, которые эту тренировку проведут. Второе «совместимое» встретится ниже, на самих часах, и будет означать другое — подходящее занятие.</p>
+
+  <h2 id="start">3. Как запустить тренировку на часах</h2>
+  <p>На fēnix 8 из циферблата: <b>Занятия</b> → нужное занятие → меню → <b>Тренировка</b> → <b>Библиотека тренировок</b> <a href="#source-4">[4]</a>. На Forerunner 265 то же самое набирается кнопками: <b>START</b> → занятие → <b>UP</b> → <b>Тренировка → Тренировки</b> <a href="#source-5">[5]</a>. Дальше выбрать тренировку, при необходимости нажать <b>Начать тренировку</b> и запустить таймер занятия.</p>
+  <p>Если у тебя третья модель и подпись не совпала, <b>ищи не кнопку, а порядок: занятие → пункт «Тренировка» → список</b>. Он одинаков в обоих руководствах, которые мы читали, и меняются вокруг него только слова.</p>
+  <div class="scroll">
+    <table>
+      <tr><th>Одно и то же место</th><th>fēnix 8</th><th>Forerunner 265</th></tr>
+      <tr><td>Список загруженных тренировок</td><td>Библиотека тренировок</td><td>Тренировки</td></tr>
+      <tr><td>Вход в меню занятия</td><td>Кнопка меню</td><td>Кнопка UP</td></tr>
+      <tr><td>Правка интервалов на часах</td><td>Больше → Изменить тренировку</td><td>START → Правка</td></tr>
+    </table>
+  </div>
+  <p>Руководство предупреждает прямо здесь: <b>«В списке отображаются только тренировки, совместимые с выбранным занятием»</b> <a href="#source-4">[4]</a>. После старта часы ведут по этапам: показывают текущий этап, примечание к нему и цель, а для силовых, йоги, кардио и пилатеса на fēnix 8 добавляется анимация упражнения <a href="#source-4">[4]</a>.</p>
+
+  <h2 id="missing">Отправил, а тренировки в часах нет</h2>
+  <ol class="stop">
+    <li><b>Синхронизации не было.</b> Тренировка уезжает в часы в ближайшую связь с телефоном, а не в момент нажатия кнопки. Её можно не ждать: на fēnix 8 удержать кнопку, открыть меню элементов управления и выбрать <b>Синхронизация</b> <a href="#source-6">[6]</a>.</li>
+    <li><b>Ты смотришь не в том занятии.</b> Список на часах фильтруется по совместимости с выбранным занятием <a href="#source-4">[4]</a>. Тренировка, созданная для бега, в велосипеде не покажется.</li>
+    <li><b>Ты ищешь её в календаре, а отправлял в библиотеку.</b> Это два разных списка: <a href="#calendar">календарь</a> живёт по датам, библиотека — просто списком.</li>
+  </ol>
+  <p class="note">Сколько тренировок помещается в часы, ни одно из прочитанных руководств не говорит, поэтому числа мы не придумываем.</p>
+
+  <h2 id="paid">Что из этого платно</h2>
+  <p>У Garmin есть платный тариф Garmin Connect+. В перечень его возможностей руководство включает ИИ-аналитику Active Intelligence, рекомендации Garmin Trails, статистику занятия в реальном времени, LiveTrack+, регистрацию данных о питании, информационную панель эффективности, социальные функции, отслеживание занятий в помещении и инструкции по тренировкам — «дополнительную поддержку и рекомендации от экспертов по программам тренировок Garmin Тренер» <a href="#source-15">[15]</a>.</p>
+  <p>Создания тренировки и отправки её на устройство в этом перечне не названо.</p>
+
+  <h2 id="intervals">Интервалы без телефона</h2>
+  <p>Самый частый запрос — «пять по тысяче через двести трусцой» — закрывается прямо на часах, без приложения. На Forerunner 265: <b>START</b> → занятие → <b>UP</b> → <b>Тренировка → Интервалы → Структурированные повторы</b>, затем <b>START → Правка</b> <a href="#source-8">[8]</a>. На fēnix 8 путь тот же по смыслу: <b>Тренировка → Интервалы</b> или <b>Цели и интервалы → Интервалы</b>, правка через <b>Больше → Изменить тренировку</b> <a href="#source-9">[9]</a>.</p>
+  <p>Настраиваются четыре вещи: <b>Интервал</b> — тип и длительность работы, <b>Отдых</b> — тип и длительность восстановления, <b>Повтор</b> — сколько раз, <b>Разминка</b> — включить неограниченный по времени разогрев, который ты заканчиваешь сам кнопкой. Заминка есть во всех интервальных тренировках и тоже не ограничена временем <a href="#source-8">[8]</a>.</p>
+  <p>Собранная так тренировка <b>хранится на часах, пока её не изменить снова</b> <a href="#source-9">[9]</a>. Поэтому недельный цикл с одними и теми же отрезками достаточно задать один раз.</p>
+
+  <h2 id="calendar">Календарь тренировок и его ловушка</h2>
+  <p>Календарь на часах — это продолжение расписания, составленного в аккаунте Garmin Connect. Несколько тренировок ставят на даты, отправляют на устройство, и они показываются в мини-виджете календаря: выбрал день — посмотрел или начал <a href="#source-7">[7]</a>.</p>
+  <ul>
+    <li><b>Запланированная тренировка остаётся на часах независимо от того, выполнил ты её или пропустил</b> — сама она не исчезает <a href="#source-7">[7]</a>.</li>
+    <li><b>«При отправке запланированных тренировок из Garmin Connect существующий календарь тренировок перезаписывается»</b> <a href="#source-7">[7]</a>. То, что стояло в календаре на часах раньше, после такой отправки не сохранится.</li>
+  </ul>
+
+  <h2 id="goal">Цель вместо тренировки</h2>
+  <p>Если этапы не нужны, а нужна одна цифра на всю работу, часы умеют держать цель: <b>Расстояние и время</b>, <b>Расстояние и темп</b>, <b>Расстояние и скорость</b>, <b>Только расстояние</b> или <b>Калории</b>. Прогресс к цели показывается по ходу занятия <a href="#source-10">[10]</a>. Это тот же механизм, что в Virtual Partner: вместо списка отрезков — одна линия, от которой ты отстаёшь или уходишь вперёд.</p>
+
+  <h2 id="plans">Готовые планы и «тренировка на сегодня»</h2>
+  <p>В аккаунте есть два разных источника готовых тренировок, и их легко перепутать.</p>
+  <p><b>Планы «Garmin Тренер».</b> Берутся в приложении: <b>Трен. и планирование → Планы тренировок «Garmin Тренер»</b>, выбираешь план, ставишь в расписание, дальше он живёт в календаре <a href="#source-11">[11]</a>. План адаптивный — подстраивается под твою форму и под дату забега, если она указана; на часах появляется мини-виджет «Тренер Garmin» <a href="#source-12">[12]</a>.</p>
+  <p><b>Предлагаемая ежедневная тренировка.</b> Это не план, а подсказка на один день, и у неё есть входное условие: нужен показатель VO2 Max для этого занятия. Руководство добавляет оговорку, которую стоит знать заранее — <b>в день отдыха или когда ты выполняешь другой план тренировок, рекомендация не показывается</b>. Предложения на неделю вперёд смотрят через <b>Больше → Возможные варианты</b>, а обновляется предложение само, по тренировочным привычкам, времени восстановления и VO2 Max <a href="#source-13">[13]</a>. Почему совета может не быть именно сегодня — пять причин разобраны отдельно: <a href="/garmin/daily-suggested-workouts">ежедневная тренировка Garmin</a>.</p>
+
+  <h2 id="score">Как часы оценят выполнение</h2>
+  <p>После тренировки на экране появляется <b>результат выполнения</b> — процент того, насколько точно ты попал в цели этапов. Активные этапы весят больше всего, разминка и восстановление влияют слабее, <b>заминка не влияет вовсе</b> <a href="#source-14">[14]</a>.</p>
+  <div class="scroll">
+    <table>
+      <tr><th>Результат</th><th>Как его называет Garmin</th></tr>
+      <tr><td>67–100 %</td><td>Хороший результат</td></tr>
+      <tr><td>34–66 %</td><td>Средний результат</td></tr>
+      <tr><td>0–33 %</td><td>Низкий результат</td></tr>
+    </table>
+  </div>
+  <p class="note">Показывается только для пробежек и велотренировок <a href="#source-14">[14]</a>.</p>
+  <p>Что это число значит и чего не значит. Оно измеряет <b>точность исполнения</b>: попал в заданный коридор — высокий процент. Пользы тренировки оно не измеряет. Сто процентов за лёгкий кросс и сто процентов за работу на пороге — одинаковое число о совершенно разных днях. И наоборот: отрезки, которые ты сознательно отбегал тише плана, потому что ночь была рваная, дадут низкий процент при вполне разумном решении.</p>
+  <p class="note">Подробный разбор этой цифры — с весом этапов и старой редакцией руководства, где процент считался иначе: <a href="/garmin/workout-execution-score">результат выполнения тренировки Garmin</a>.</p>
+
+  <h2 id="coach">Где часы ставят число, а не объясняют его</h2>
+  <p>Всё описанное выше — это структура: что делать следующие сорок минут и насколько точно ты в неё попал. Часы умеют и больше: утренний отчёт, предлагаемая на сегодня тренировка, адаптивный план. Но всё это приходит числами и названиями ступеней. Число на экране не говорит, почему сегодня вышло именно так, и не связывает твой результат с тем, как ты спал и что было в предыдущие недели.</p>
+  <p>Эту часть берёт на себя Физкульт. Сразу о границе: <b>мы не кладём тренировку в часы</b> — наша часть начинается раньше и продолжается позже.</p>
+  <ul>
+    <li><b>Утром — письмо</b>: сон за ночь, «Готовность» числом из ста, тренировки недели и вчерашний день. У сна и недельного объёма рядом стоит хвост «обычно столько-то» — твоя личная норма, посчитанная по твоим же записям, а не по среднему человеку. У готовности такого хвоста нет: это сводное число сразу из нескольких величин.</li>
+    <li><b>Под письмом кнопка «ИИ-разбор» — и приходят слова</b>, двумя блоками: «🔎 Сейчас» и «➡️ Следующий шаг». Второй отвечает ровно на тот вопрос, которого нет у часов: добавлять сегодня, держать ровно или снизить — с опорой на твой план на сегодня, если он у тебя есть.</li>
+    <li><b>После тренировки — её разбор словами</b>, тоже по кнопке: не опись цифр, а что в ней получилось.</li>
+    <li><b>Если прибавил слишком резко — сообщение само</b>, не дожидаясь вопроса. Дословно, как оно приходит (число подставляется твоё):</li>
+  </ul>
+  <div class="box">
+    <p>⚡ <b>Ты прибавил быстро</b></p>
+    <p>За последние семь дней нагрузки в 1,8 раза больше, чем в твои обычные четыре недели. Считаю по твоим тренировкам, не по чужой норме.</p>
+    <p>Прибавлять — правильно, но не так круто и не две недели подряд. Предлагаю: на этой неделе не прибавляй. Оставь объём как есть и посмотри на утреннюю готовность — держится, значит дальше можно расти.</p>
+    <p>Как ты?</p>
+    <p class="note">Пример: 1,8 — подставленное значение, у тебя будет своё. Такое сообщение уходит не каждую неделю, а когда прибавка действительно крутая и объём набран.</p>
+  </div>
+  <p>Часы ведут тебя по тренировке. Физкульт говорит словами, с чем ты в неё входишь и чем она обернулась. <a href="https://t.me/fizkult_ai_bot?start=site_how_garmin_workouts">Открыть бота в Telegram →</a></p>
+
+  <h2>Частые вопросы</h2>
+  <p><b>Можно ли создать тренировку прямо в часах, без телефона?</b><br>Интервальную — да: отрезок, отдых, количество повторов и разминка задаются на самих часах, и такая тренировка хранится в них, пока её не поменять. Многоэтапную тренировку с разными целями на каждом этапе собирают в Garmin Connect и отправляют на устройство.</p>
+  <p><b>Я хочу внести тренировку, которую уже сделал, а часы её не записали. Это та же инструкция?</b><br>Нет, это другое действие, и на этой странице его нет. Здесь — про тренировку, которую планируют заранее: собрал, отправил в часы, пробежал по ней. Занятие, которое уже состоялось, к структурированным тренировкам отношения не имеет.</p>
+  <p><b>Отправил тренировку, а в часах её нет. Где искать?</b><br>Сначала синхронизация: тренировка едет в часы в ближайшую связь с телефоном, и её можно запустить с часов вручную. Если синхронизация прошла, дело обычно в занятии — руководство прямо пишет, что в списке отображаются только тренировки, совместимые с выбранным занятием.</p>
+  <p><b>Запланированные тренировки уходят в часы сами?</b><br>Их отправляют из календаря Garmin Connect, и дальше они лежат на часах независимо от того, выполнил ты их или пропустил. Ловушка в другом: при отправке запланированных тренировок из Garmin Connect существующий календарь тренировок на часах перезаписывается.</p>
+  <p><b>Можно ли поправить тренировку, когда она уже в часах?</b><br>Интервальную, собранную на часах, — да, через «Больше → Изменить тренировку» или «START → Правка», и она хранится до следующей правки. Про тренировку, присланную из Garmin Connect, руководства этого не говорят, поэтому своего ответа мы не добавляем: правь в приложении и отправляй заново.</p>
+  <p><b>У меня другая модель Garmin. Инструкция подойдёт?</b><br>Порядок один и тот же: занятие, затем пункт «Тренировка», затем список. Отличаются подписи и кнопки — в двух руководствах, которые мы читали, одно и то же место названо по-разному. Ищи не кнопку из текста, а этот порядок.</p>
+  <p><b>Может ли Физкульт отправить тренировку в мои часы?</b><br>Нет, мы этого не делаем. Наша часть начинается раньше и продолжается позже: утром приходит письмо с числами, а по кнопке «ИИ-разбор» — слова, добавлять сегодня, держать ровно или снизить. После тренировки её разбор словами открывается такой же кнопкой.</p>
+
+  <h2>Источники</h2>
+  <p class="note"><b>Сверено с источником: 20.12.2026.</b> Читались руководства пользователя Garmin на русском языке — fēnix 8 Series (v10, ноябрь 2026) и часы серии Forerunner 265 (v9, июнь 2025). Названия кнопок приведены по ним и могут меняться с обновлениями.</p>
+  <ol class="src">
+    <li id="source-1">fēnix 8 Series — «Выполнение тренировки из Garmin Connect»: учётная запись, приложение или connect.garmin.com, путь «Трен. и планирование → Тренировки», кнопка «Отправить на устройство». <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/RU-RU/GUID-D6E80F0C-F319-47D1-AF95-0884F3386635.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-2">Forerunner 265 — «Создание пользовательской тренировки в Garmin Connect»: «Трен. и планирование → Тренировки → Создать тренировку», выбор занятия, звуковое примечание, сохранение. <a href="https://www8.garmin.com/manuals/webhelp/GUID-F41EAFB3-6CC9-42DE-9C6C-9E358DBB0671/RU-RU/GUID-25FDD387-C59C-4102-8BCA-5F5291B12432.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-3">Forerunner 265 — «Отправка пользовательской тренировки на часы»: выбор тренировки из списка и совместимых часов. <a href="https://www8.garmin.com/manuals/webhelp/GUID-F41EAFB3-6CC9-42DE-9C6C-9E358DBB0671/RU-RU/GUID-6E339F62-28D2-4C2A-8534-F90D8C27D6E2.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-4">fēnix 8 Series — «Начало тренировки»: «Библиотека тренировок», «Календарь тренировок», фильтр списка по совместимости с занятием, анимация упражнений. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/RU-RU/GUID-3AA7B50B-EBE5-4A29-A15A-316849BA9BDB.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-5">Forerunner 265 — «Начало тренировки»: START, UP, «Тренировка → Тренировки», просмотр этапов кнопкой DOWN. <a href="https://www8.garmin.com/manuals/webhelp/GUID-F41EAFB3-6CC9-42DE-9C6C-9E358DBB0671/RU-RU/GUID-71017882-35BA-457C-9F94-E4BE2C882E48.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-6">fēnix 8 Series — «Синхронизация данных с помощью Garmin Connect вручную»: удержать кнопку, меню элементов управления, «Синхронизация». <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/RU-RU/GUID-0DC94101-1486-420B-8EA5-EFF3B32C3B0D.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-7">fēnix 8 Series — «О календаре тренировок»: мини-виджет календаря, тренировка остаётся независимо от выполнения, перезапись календаря при отправке. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/RU-RU/GUID-F5EB9C7C-A74E-4A26-BFB5-1E6DA4399067.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-8">Forerunner 265 — «Интервальные тренировки»: структурированные повторы, «Правка», интервал, отдых, повтор, разминка, неограниченная заминка. <a href="https://www8.garmin.com/manuals/webhelp/GUID-F41EAFB3-6CC9-42DE-9C6C-9E358DBB0671/RU-RU/GUID-6EC17A6A-ECF6-4620-AE7D-9BCD0114ED1C.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-9">fēnix 8 Series — «Настройка интервальной тренировки»: «Цели и интервалы», «Больше → Изменить тренировку», хранение до следующей правки. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/RU-RU/GUID-8B12E7E0-9E6B-4BDD-B10E-0ACECA1CE441.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-10">fēnix 8 Series — «Установка цели тренировки»: Virtual Partner, расстояние и время, темп, скорость, калории. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/RU-RU/GUID-C3DF6A79-08C1-419E-9027-9245A6CA8628.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-11">fēnix 8 Series — «Использование планов тренировок Garmin Connect»: «Трен. и планирование → Планы тренировок „Garmin Тренер“». <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/RU-RU/GUID-A2FB338B-0E75-4149-A5EE-BA66064D2ABF.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-12">fēnix 8 Series — «Планы тренировок функции Garmin Тренер»: адаптивный план, подстройка под форму и дату забега, мини-виджет. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/RU-RU/GUID-71798B16-A9A9-4D0F-BF64-50DD65AFC0D5.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-13">fēnix 8 Series — «Выполнение предлагаемой ежедневной тренировки»: условие VO2 Max, молчание в день отдыха и при другом плане, «Возможные варианты». <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/RU-RU/GUID-542FB2A1-D6D2-4C77-8573-65E87182BFAD.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-14">fēnix 8 Series — «Результат выполнения тренировки»: пороги 67–100, 34–66, 0–33, вес этапов, только бег и велосипед. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/RU-RU/GUID-FD71D73A-C744-4779-A6C3-2FA9AB89B228.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+    <li id="source-15">fēnix 8 Series — «Тарифный план Garmin Connect+»: перечень возможностей платного тарифа. <a href="https://www8.garmin.com/manuals/webhelp/GUID-EECCAC99-90D6-4AB1-9A3A-EC433D3365E2/RU-RU/GUID-476303CC-9A30-4D97-B3E2-978EAE76647B.html" rel="nofollow noopener" target="_blank">www8.garmin.com</a></li>
+  </ol>
+
+  <p class="note">Физкульт — независимый сервис, не аффилирован с Garmin и не одобрен ею. Garmin, Garmin Connect, Garmin Connect+, Garmin Trails, Active Intelligence, «Garmin Тренер», fēnix, Forerunner, Virtual Partner и LiveTrack — товарные знаки Garmin Ltd. или её подразделений; Telegram — знак своего владельца.</p>
+
+  <div class="cta">
+    <div class="kicker">fizkult.ai · личный тренер в Telegram</div>
+    <h2>Часы ставят число. Физкульт объясняет твой день словами</h2>
+    <p>Подключаешь часы кнопкой в боте. Две просьбы оттуда же: синхронизируй часы в Garmin Connect заранее — если они давно не отдавали данные в приложение, забирать будет нечего; и на странице подключения включи галочку <code>Historical Data</code>, иначе приедут только новые тренировки, без прошлой истории. Дальше по утрам приходит письмо: сон, готовность, нагрузка недели — рядом с личной нормой, которая складывается по мере накопления дней. Первые семь дней открыто всё.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_how_garmin_workouts">Открыть бота в Telegram →</a>
+  </div>
+
+  <a class="back" href="/how/">← Как это работает</a>
+</div>
+</body>
+</html>
