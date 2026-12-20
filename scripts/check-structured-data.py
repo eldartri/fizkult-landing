@@ -46,7 +46,7 @@ LDJSON = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
 # 20.12.2026 к списку добавлена коммерческая страница в корне: она лежит не в
 # каталоге разборов, поэтому автосбором ниже не ловится, и её FAQ остался бы
 # несверенным — ровно та дыра, которую закрывали 21.11.
-FAQ_PAGES = ["index.html", "en/index.html", "ai-trener-po-begu.html"] + sorted(
+FAQ_PAGES = ["index.html", "en/index.html", "ai-trener-po-begu.html", "plans.html"] + sorted(
     str(p.relative_to(ROOT))
     for d in ("garmin", "en/garmin", "calc", "en/calc", "how")
     if (ROOT / d).is_dir()

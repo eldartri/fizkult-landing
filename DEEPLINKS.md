@@ -52,7 +52,7 @@ site_en_<раздел>[_<место>]     — её английский двой
 | `en/how/index.html` | те же места с `site_en_how_…` |
 | `tarify.html` | `site_tarify_nav` · `…_trial` · `…_light` · `…_basic` · `…_pro` · `…_final` · `…_back` · `…_footer` |
 | `en/pricing.html` | те же места с `site_en_pricing_…` |
-| `plans.html` | `site_plans_top` · `site_plans_end` |
+| `plans.html` | `site_plans_top` · `site_plans_limits` · `site_plans_end` |
 | `calc/*` | `site_calc_<калькулятор>` (кнопка на странице) и `…_out` (кнопка под результатом); английские — `site_en_calc_…` |
 | `garmin/*` (50 страниц) | `site_garmin_<метрика>`; английские — `site_en_garmin_<метрика>` |
 | `how/google-health.html` | `site_gh_device_step` · `site_gh_device_end` |
