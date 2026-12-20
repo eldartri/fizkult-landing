@@ -52,6 +52,7 @@ FAQ_PAGES = [
     "ai-trener-po-begu.html",
     "plans.html",
     "onlajn-trener.html",
+    "velotrenirovki.html",
 ] + sorted(
     str(p.relative_to(ROOT))
     for d in ("garmin", "en/garmin", "calc", "en/calc", "how")
@@ -74,6 +75,7 @@ SITEMAP_FILES = {
     "https://fizkult.ai/plans": "plans.html",
     "https://fizkult.ai/ai-trener-po-begu": "ai-trener-po-begu.html",
     "https://fizkult.ai/onlajn-trener": "onlajn-trener.html",
+    "https://fizkult.ai/velotrenirovki": "velotrenirovki.html",
     "https://fizkult.ai/oferta": "oferta.html",
     "https://fizkult.ai/privacy": "privacy.html",
     "https://fizkult.ai/en/": "en/index.html",
