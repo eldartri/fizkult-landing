@@ -171,31 +171,46 @@ assert.equal((await handleLeagueAPI(context("/api/public/club-league/v1?story=ba
 
 // Enrollment invitation: passed through from upstream in the requested language, shape-checked, escaped.
 const invite = (lang) => lang === "en"
-  ? { title: "Season open <b>", text: "Add the bot to your club group & it will appear.", junk: hiddenMarker }
-  : { title: "Сезон открыт", text: "Добавьте бота в группу клуба.", junk: hiddenMarker };
+  ? { title: "Season open <b>", text: "Add the bot to your club group & it will appear.", action: "Add the bot <i>", junk: hiddenMarker }
+  : { title: "Сезон открыт", text: "Добавьте бота в группу клуба.", action: "Добавить бота в клуб", junk: hiddenMarker };
 enrollment = invite;
 response = await handleLeaguePage(context("/clubs/"));
 body = await response.text();
 assert.match(body, /id="enrollment"[\s\S]*Сезон открыт[\s\S]*Добавьте бота в группу клуба\./);
 assert.ok(body.indexOf('id="enrollment"') < body.indexOf('id="cities"'), "invitation precedes the sections");
 assert.doesNotMatch(body, new RegExp(hiddenMarker));
+// The invitation ends in an action leading to the bot with the club-registration tail and the site label.
+assert.match(body, /id="enrollment"[\s\S]*<a class="button" href="https:\/\/t\.me\/fizkult_ai_bot\?start=league_create_utm_site-clubs">Добавить бота в клуб<\/a>[\s\S]*<\/aside>/);
+assert.ok(body.indexOf("league_create_utm_site-clubs") < body.indexOf('id="cities"'));
+const tail = /start=(league_create_utm_[^"]+)"/.exec(body)[1];
+assert.match(tail, /^league_create_utm_[A-Za-z0-9-]{1,24}$/, "tail must parse on the backend");
 response = await handleLeaguePage(context("/en/clubs/"));
 body = await response.text();
 assert.equal(calls.at(-1).searchParams.get("lang"), "en");
 assert.match(body, /Season open &lt;b&gt;/);
 assert.match(body, /club group &amp; it will appear/);
 assert.doesNotMatch(body, /Сезон открыт/);
+assert.match(body, /href="https:\/\/t\.me\/fizkult_ai_bot\?start=league_create_utm_site-clubs-en">Add the bot &lt;i&gt;<\/a>/);
+assert.match(body.match(/start=(league_create_utm_[^"]+)"/)[1], /^league_create_utm_[A-Za-z0-9-]{1,24}$/);
 const api = await (await handleLeagueAPI(context("/api/public/club-league/v1?lang=en"))).json();
-assert.deepEqual(Object.keys(api.enrollment), ["title", "text"]);
+assert.deepEqual(Object.keys(api.enrollment), ["title", "text", "action"]);
 for (const bad of [null, "x", [], { title: "t" }, { title: 1, text: "t" }, { title: "t", text: "  " }]) {
   enrollment = () => bad;
   body = await (await handleLeaguePage(context("/clubs/"))).text();
-  assert.doesNotMatch(body, /id="enrollment"|class="notice"/, JSON.stringify(bad));
+  assert.doesNotMatch(body, /id="enrollment"|class="notice"|league_create/, JSON.stringify(bad));
   assert.equal((await (await handleLeagueAPI(context("/api/public/club-league/v1"))).json()).enrollment, null);
+}
+// Invalid action: the invitation text stays, the link does not appear (no half-built button).
+for (const badAction of [1, "  ", null, {}]) {
+  enrollment = () => ({ title: "Сезон открыт", text: "Добавьте бота.", action: badAction });
+  body = await (await handleLeaguePage(context("/clubs/"))).text();
+  assert.match(body, /id="enrollment"/);
+  assert.doesNotMatch(body, /league_create|class="button"[^>]*t\.me/, JSON.stringify(badAction));
+  assert.deepEqual(Object.keys((await (await handleLeagueAPI(context("/api/public/club-league/v1"))).json()).enrollment), ["title", "text"]);
 }
 enrollment = undefined;
 body = await (await handleLeaguePage(context("/clubs/"))).text();
-assert.doesNotMatch(body, /id="enrollment"/);
+assert.doesNotMatch(body, /id="enrollment"|league_create/);
 
 redirect = true;
 const callsBeforeRedirect = calls.length;

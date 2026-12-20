@@ -1,5 +1,8 @@
 const ORIGIN = "https://fizkult.ai";
 const TELEGRAM = "https://t.me/fizkult_ai_bot?start=";
+// Club registration tail; `_utm_<label>` lands raw in users.acquisition_source (backend parse_create:
+// label is [A-Za-z0-9-]{1,24}, no underscores). The label marks arrivals from this showcase, per language.
+const CREATE_TAIL = { ru: "league_create_utm_site-clubs", en: "league_create_utm_site-clubs-en" };
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const STORY_PERIOD_SLUG = /^([a-z0-9]+(?:-[a-z0-9]+)*)--(\d{4}-\d{2}-\d{2})$/;
 const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
@@ -145,8 +148,10 @@ function list(value, fields, clean = cleanSlug) {
 // The invitation arrives ready-made (locale-resolved) from the backend; only its shape is checked here.
 function enrollmentFrom(value) {
   const ok = (field) => typeof value?.[field] === "string" && value[field].trim() !== "";
-  return value && typeof value === "object" && ok("title") && ok("text")
-    ? { title: value.title, text: value.text } : null;
+  if (!(value && typeof value === "object" && ok("title") && ok("text"))) return null;
+  return ok("action")
+    ? { title: value.title, text: value.text, action: value.action }
+    : { title: value.title, text: value.text };
 }
 
 export function normalizeLeague(data) {
@@ -300,6 +305,7 @@ export function renderDirectory(data, page) {
   const empty = filter ? words.emptyFiltered : words.empty;
   const invite = data.enrollment ? `<aside class="notice" id="enrollment" aria-labelledby="enrollment-title">
       <h2 id="enrollment-title">${escapeHTML(data.enrollment.title)}</h2><p>${escapeHTML(data.enrollment.text)}</p>
+      ${action(escapeHTML(data.enrollment.action ?? ""), data.enrollment.action ? TELEGRAM + CREATE_TAIL[page.lang] : "")}
     </aside>` : "";
   return `<p class="period-note">${escapeHTML(roundText(data.round, page.lang))}</p>
     ${invite}
