@@ -53,6 +53,11 @@ FAQ_PAGES = [
     "plans.html",
     "onlajn-trener.html",
     "velotrenirovki.html",
+    "analiz-trenirovki.html",
+    "beg-s-nulya.html",
+    "podgotovka-k-polumarafonu.html",
+    "sportivnye-chasy.html",
+    "garmin-connect.html",
 ] + sorted(
     str(p.relative_to(ROOT))
     for d in ("garmin", "en/garmin", "calc", "en/calc", "how")
@@ -76,6 +81,11 @@ SITEMAP_FILES = {
     "https://fizkult.ai/ai-trener-po-begu": "ai-trener-po-begu.html",
     "https://fizkult.ai/onlajn-trener": "onlajn-trener.html",
     "https://fizkult.ai/velotrenirovki": "velotrenirovki.html",
+    "https://fizkult.ai/analiz-trenirovki": "analiz-trenirovki.html",
+    "https://fizkult.ai/beg-s-nulya": "beg-s-nulya.html",
+    "https://fizkult.ai/podgotovka-k-polumarafonu": "podgotovka-k-polumarafonu.html",
+    "https://fizkult.ai/sportivnye-chasy": "sportivnye-chasy.html",
+    "https://fizkult.ai/garmin-connect": "garmin-connect.html",
     "https://fizkult.ai/oferta": "oferta.html",
     "https://fizkult.ai/privacy": "privacy.html",
     "https://fizkult.ai/en/": "en/index.html",

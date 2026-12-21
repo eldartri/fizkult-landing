@@ -60,6 +60,11 @@ site_en_<раздел>[_<место>]     — её английский двой
 | `ai-trener-po-begu.html` | `site_ai_coach_mid` (середина) · `site_ai_coach` (конец) |
 | `onlajn-trener.html` | `site_online_coach` |
 | `velotrenirovki.html` | `site_bike` |
+| `analiz-trenirovki.html` | `site_analysis` |
+| `beg-s-nulya.html` | `site_beg_start` |
+| `podgotovka-k-polumarafonu.html` | `site_half` |
+| `sportivnye-chasy.html` | `site_watches` |
+| `garmin-connect.html` | `site_garmin_connect` |
 | `404.html` | `site_404` (страница общая на оба языка — единственное место без языкового признака) |
 
 Всего 164 метки (пересчёт 20.12.2026), ни одна не повторяется в двух файлах и ни одна не делится между языками — проверено по дереву перед выпуском (`?start=site_…` по всем `*.html`, кроме `preview/` и `source/`).
