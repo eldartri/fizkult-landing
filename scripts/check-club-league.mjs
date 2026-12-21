@@ -92,7 +92,11 @@ for (const [prefix, lang, zeroShare, noResult] of [
   body = await response.text();
   assert.equal(response.status, 200);
   assert.doesNotMatch(body, /league_create|data-create/);
-  assert.match(body, lang === "ru" ? /Готовим пилот Лиги/ : /The Club League pilot is in preparation/);
+  // Блок под рейтингом объясняет, КАК открыть клуб. До 21.12.2026 он говорил
+  // «Подключение новых клубов ещё не открыто», пока живой API уже отдавал
+  // `enrollment` с кнопкой набора: страница в один экран утверждала и то, и
+  // обратное. Сторож держит заголовок, чтобы объяснение не пропало молча.
+  assert.match(body, lang === "ru" ? /Как открыть клуб/ : /How to open a club/);
   assert.match(body, lang === "ru" ? /числу активных спортсменов.*?числом зачётных тренировок/ :
     /number of active athletes.*?more qualifying workouts/);
   assert.deepEqual(resultCells(body, base + "city/moscow/"), ["—", "—", "1"]);
