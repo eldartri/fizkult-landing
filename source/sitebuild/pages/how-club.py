@@ -213,5 +213,5 @@ PAGE = {
   "cta_url": "https://t.me/fizkultai_club",
   "cta_btn": "Открыть клубного бота →",
   "start": "site_how_club",
-  "back_extra": ' · <a href="/how/">Что Физкульт делает</a> · <a href="/how/trener">Как вести своих спортсменов</a> · <a href="/clubs/">Лига клубов</a>',
+  "back_extra": ' · <a href="/how/">Что Физкульт делает</a> · <a href="/how/start">Что происходит в первый день</a> · <a href="/how/trener">Как вести своих спортсменов</a> · <a href="/clubs/">Лига клубов</a>',
 }

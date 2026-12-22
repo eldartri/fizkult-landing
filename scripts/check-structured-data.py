@@ -202,6 +202,7 @@ SITEMAP_FILES = {
     "https://fizkult.ai/en/garmin/index-sleep-monitor-and-scales": "en/garmin/index-sleep-monitor-and-scales.html",
     "https://fizkult.ai/how/google-health": "how/google-health.html",
     "https://fizkult.ai/how/garmin-workouts": "how/garmin-workouts.html",
+    "https://fizkult.ai/how/start": "how/start.html",
     "https://fizkult.ai/how/club": "how/club.html",
     "https://fizkult.ai/how/trener": "how/trener.html",
     "https://fizkult.ai/calc/": "calc/index.html",
