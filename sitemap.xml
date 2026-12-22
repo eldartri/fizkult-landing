@@ -1286,6 +1286,12 @@
     xhtml:link.
   -->
   <url>
+    <loc>https://fizkult.ai/how/club</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://fizkult.ai/how/trener</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>

@@ -57,6 +57,7 @@ site_en_<раздел>[_<место>]     — её английский двой
 | `garmin/*` (50 страниц) | `site_garmin_<метрика>`; английские — `site_en_garmin_<метрика>` |
 | `how/google-health.html` | `site_gh_device_step` · `site_gh_device_end` |
 | `how/garmin-workouts.html` | `site_how_garmin_workouts` |
+| `how/club.html` | `site_how_club` |
 | `how/trener.html` | `site_how_trener` |
 | `ai-trener-po-begu.html` | `site_ai_coach_mid` (середина) · `site_ai_coach` (конец) |
 | `onlajn-trener.html` | `site_online_coach` |

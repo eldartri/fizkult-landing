@@ -91,7 +91,7 @@ def render(p: dict) -> str:
     <div class="kicker">{p.get("cta_kicker", "Семь дней полного Pro")}</div>
     <h2>{p["cta_h2"]}</h2>
     {p["cta_body"]}
-    <a class="btn" href="https://t.me/fizkult_ai_bot?start={p["start"]}">Открыть бота в Telegram →</a>
+    <a class="btn" href="{p.get("cta_url", f'https://t.me/fizkult_ai_bot?start={p["start"]}')}">{p.get("cta_btn", "Открыть бота в Telegram →")}</a>
   </div>
 
   <p class="back"><a href="/">← На главную</a>{p.get("back_extra", "")}</p>
