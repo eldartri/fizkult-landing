@@ -65,9 +65,19 @@ site_en_<раздел>[_<место>]     — её английский двой
 | `podgotovka-k-polumarafonu.html` | `site_half` |
 | `sportivnye-chasy.html` | `site_watches` |
 | `garmin-connect.html` | `site_garmin_connect` |
+| `trenirovki-po-pulsu.html` | `site_hr_training` |
+| `trenirovki-po-plavaniyu.html` | `site_swim` |
+| `trener-v-telegram.html` | `site_telegram` |
+| `dnevnik-trenirovok.html` | `site_diary` |
+| `silovye-trenirovki.html` | `site_strength` |
+| `beg-10-km.html` | `site_10k` |
+| `kak-sostavit-plan-trenirovok.html` | `site_howplan` |
+| `trenirovki-zimoj.html` | `site_winter` |
+| `vosstanovlenie-posle-trenirovki.html` | `site_recovery` |
+| `zwift.html` | `site_zwift` |
 | `404.html` | `site_404` (страница общая на оба языка — единственное место без языкового признака) |
 
-Всего 164 метки (пересчёт 20.12.2026), ни одна не повторяется в двух файлах и ни одна не делится между языками — проверено по дереву перед выпуском (`?start=site_…` по всем `*.html`, кроме `preview/` и `source/`).
+Всего 184 метки (пересчёт 22.12.2026 замером, не арифметикой: +10 — вторая волна наполнения, по одной метке на страницу), ни одна не повторяется в двух файлах и ни одна не делится между языками — проверено по дереву перед выпуском (`?start=site_…` по всем `*.html`, кроме `preview/` и `source/`).
 
 **Правка 18.12.2026 — главная разъехалась на две страницы.** Длинный рассказ уехал с `/` на `/how/` (и `/en/how/`), и метки уехали вместе с ним: `site_doors` и `site_tiers` теперь живут как `site_how_doors` и `site_how_tiers`. На короткой главной появились `site_athlete` (карточка атлета) и `site_band` (красная полоса перед вопросами), исчезла `site_sticky` — липкой панели на ней нет. Счёт сменился со 145 на 157: двенадцать новых меток и две ушедшие. Старые значения в выгрузке стартов не переименовывать — до 18.12 они означали ровно то, что написано в прошлой редакции этой карты.
 
