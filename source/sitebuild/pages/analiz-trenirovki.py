@@ -124,5 +124,5 @@ PAGE = {
   "cta_h2": "Получи разбор после ближайшей тренировки",
   "cta_body": '<p>Подключи часы и пробегись, прокатись или проплыви как обычно. Сводка придёт сразу после занятия, а слова разбора — по кнопке «ИИ-разбор». Первые семь дней — полный Pro.</p>',
   "start": "site_analysis",
-  "back_extra": ' · <a href="/ai-trener-po-begu">ИИ-тренер по бегу</a> · <a href="/velotrenirovki">Велотренировки</a> · <a href="/garmin-connect">Garmin Connect</a> · <a href="/trenirovki-po-pulsu">Тренировки по пульсу</a> · <a href="/vosstanovlenie-posle-trenirovki">Восстановление</a>',
+  "back_extra": ' · <a href="/ai-trener-po-begu">ИИ-тренер по бегу</a> · <a href="/velotrenirovki">Велотренировки</a> · <a href="/garmin-connect">Garmin Connect</a> · <a href="/trenirovki-po-pulsu">Тренировки по пульсу</a> · <a href="/vosstanovlenie-posle-trenirovki">Восстановление</a> · <a href="/forma-i-ustalost">Форма и усталость</a>',
 }

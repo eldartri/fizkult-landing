@@ -110,5 +110,5 @@ PAGE = {
   "cta_h2": "Пусть эти три признака считает тренер, а не ты",
   "cta_body": '<p>Семь дней полного Pro: утреннее письмо с метками и «обычно», сводка и разбор каждой тренировки, неделя плана, которая сама сбавляет, когда тяжело. Все признаки из этой страницы — по твоим же данным.</p><p class="note" style="margin-top:0">При подключении Garmin отметь <b>Historical Data</b>: приедет прошлая история, и «обычно» посчитается сразу, а не начнёт копиться с нуля.</p>',
   "start": "site_recovery",
-  "back_extra": ' · <a href="/analiz-trenirovki">Анализ тренировки</a> · <a href="/garmin-connect">Garmin Connect</a> · <a href="/trenirovki-po-pulsu">Тренировки по пульсу</a>',
+  "back_extra": ' · <a href="/analiz-trenirovki">Анализ тренировки</a> · <a href="/garmin-connect">Garmin Connect</a> · <a href="/trenirovki-po-pulsu">Тренировки по пульсу</a> · <a href="/forma-i-ustalost">Форма и усталость</a>',
 }

@@ -74,6 +74,7 @@ site_en_<раздел>[_<место>]     — её английский двой
 | `kak-sostavit-plan-trenirovok.html` | `site_howplan` |
 | `trenirovki-zimoj.html` | `site_winter` |
 | `vosstanovlenie-posle-trenirovki.html` | `site_recovery` |
+| `forma-i-ustalost.html` | `site_fatigue` |
 | `zwift.html` | `site_zwift` |
 | `404.html` | `site_404` (страница общая на оба языка — единственное место без языкового признака) |
 
