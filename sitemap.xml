@@ -1280,6 +1280,18 @@
     (20.12.2026) — вторая страница раздела /how/. Английской пары нет,
     поэтому у адреса нет xhtml:link.
   -->
+  <!--
+    Инструкция «как тренеру вести своих спортсменов» (22.12.2026) — третья
+    страница раздела /how/. Английской пары нет, поэтому у адреса нет
+    xhtml:link.
+  -->
+  <url>
+    <loc>https://fizkult.ai/how/trener</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
   <url>
     <loc>https://fizkult.ai/how/garmin-workouts</loc>
     <lastmod>2026-12-20</lastmod>

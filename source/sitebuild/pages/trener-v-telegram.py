@@ -142,5 +142,5 @@ PAGE = {
   "cta_h2": "Открой бота и подключи часы",
   "cta_body": '<p>Семь дней полного Pro: утро с метками, сводка после занятия и разбор словами без недельного предела — всё, что описано на странице. Подключи часы; на Garmin отметь <b>Historical Data</b>, чтобы прошлые тренировки приехали сразу.</p>',
   "start": "site_telegram",
-  "back_extra": ' · <a href="/ai-trener-po-begu">ИИ-тренер по бегу</a> · <a href="/onlajn-trener">Онлайн-тренер</a> · <a href="/dnevnik-trenirovok">Дневник тренировок</a>',
+  "back_extra": ' · <a href="/ai-trener-po-begu">ИИ-тренер по бегу</a> · <a href="/onlajn-trener">Онлайн-тренер</a> · <a href="/dnevnik-trenirovok">Дневник тренировок</a> · <a href="/how/trener">Тренерам: как вести своих</a>',
 }
