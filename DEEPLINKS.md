@@ -67,6 +67,9 @@ site_en_<раздел>[_<место>]     — её английский двой
 | `beg-s-nulya.html` | `site_beg_start` |
 | `podgotovka-k-polumarafonu.html` | `site_half` |
 | `sportivnye-chasy.html` | `site_watches` |
+| `chasy-kakie-dannye-otdayut.html` | `site_chasy_dannye` |
+| `apple-watch-dlya-bega.html` | `site_apple_watch_beg` |
+| `puls-zapyastie-ili-nagrudnyj.html` | `site_puls_datchik` |
 | `garmin-connect.html` | `site_garmin_connect` |
 | `trenirovki-po-pulsu.html` | `site_hr_training` |
 | `trenirovki-po-plavaniyu.html` | `site_swim` |
