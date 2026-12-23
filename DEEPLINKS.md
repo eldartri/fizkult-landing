@@ -73,6 +73,9 @@ site_en_<раздел>[_<место>]     — её английский двой
 | `odna-probezhka-raznye-chisla.html` | `site_odna_probezhka` |
 | `variabelnost-pulsa.html` | `site_hrv` |
 | `chasy-stress.html` | `site_chasy_stress` |
+| `puls-pokoya.html` | `site_puls_pokoya` |
+| `kalorii-na-trenirovke.html` | `site_kalorii` |
+| `porog-laktata.html` | `site_porog_laktata` |
 | `polya-trenirovki-v-chasah.html` | `site_polya_trenirovki` |
 | `apple-watch-dlya-bega.html` | `site_apple_watch_beg` |
 | `puls-zapyastie-ili-nagrudnyj.html` | `site_puls_datchik` |
