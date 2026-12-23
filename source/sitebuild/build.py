@@ -30,7 +30,18 @@ def render(p: dict) -> str:
     slug = p["slug"]
     url = f"{SITE}/{slug}"
     faq = p["faq"]
-    date = p.get("date", "2026-12-21")
+    # 🔴 Дата публикации ОБЯЗАТЕЛЬНА у каждой страницы. До 23.12.2026 здесь стоял
+    # дефолт "2026-12-21", и все 28 страниц объявляли роботам и ИИ-агентам одну и
+    # ту же дату публикации — включая выпущенные 22-го и 23-го. Свежесть для поиска
+    # сигнал, и он врал. Дефолта больше нет: забыл дату — сборка падает.
+    # `modified` необязателен; без него дата правки равна дате публикации.
+    if "date" not in p:
+        raise SystemExit(
+            f"{slug}: нет ключа 'date' (дата публикации, ГГГГ-ММ-ДД). "
+            "Правишь выпущенную страницу — обнови и 'modified'."
+        )
+    date = p["date"]
+    modified = p.get("modified", date)
 
     faq_html = "\n".join(
         f"  <p><b>{html.escape(q)}</b><br>{html.escape(a)}</p>" for q, a in faq)
@@ -47,16 +58,37 @@ def render(p: dict) -> str:
              "description": p["desc"],
              "inLanguage": "ru",
              "datePublished": date,
-             "dateModified": date,
+             "dateModified": modified,
              "mainEntityOfPage": url,
+             "url": url,
              "image": f"{SITE}/assets/og/og-share-v2.png",
-             "author": {"@type": "Organization", "name": "Физкульт", "url": f"{SITE}/"},
-             "publisher": {"@type": "Organization", "name": "Физкульт", "url": f"{SITE}/"},
-             "about": p["about"]},
+             "author": {"@id": f"{SITE}/#org"},
+             "publisher": {"@id": f"{SITE}/#org"},
+             "isPartOf": {"@id": f"{SITE}/#website"},
+             "about": p["about"],
+             "keywords": ", ".join(p["about"])},
             {"@type": "FAQPage",
              "mainEntity": [
                  {"@type": "Question", "name": q,
                   "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
+            # Хлебные крошки: поиск рисует ими путь под ссылкой вместо голого
+            # адреса, а ИИ-агенту они говорят, частью чего является страница.
+            {"@type": "BreadcrumbList",
+             "itemListElement": [
+                 {"@type": "ListItem", "position": 1, "name": "Физкульт",
+                  "item": f"{SITE}/"},
+                 {"@type": "ListItem", "position": 2, "name": p["h1"]},
+             ]},
+            {"@type": "Organization", "@id": f"{SITE}/#org",
+             "name": "Физкульт", "alternateName": "FIZKULT.AI", "url": f"{SITE}/",
+             "logo": {"@type": "ImageObject",
+                      "url": f"{SITE}/assets/favicon/favicon-32.png",
+                      "width": 32, "height": 32},
+             "email": "hello@fizkult.ai",
+             "sameAs": ["https://t.me/fizkult_ai_bot"]},
+            {"@type": "WebSite", "@id": f"{SITE}/#website",
+             "name": "Физкульт", "url": f"{SITE}/", "inLanguage": "ru",
+             "publisher": {"@id": f"{SITE}/#org"}},
         ],
     }
 
@@ -104,7 +136,10 @@ def render(p: dict) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{p["title"]}</title>
 <meta name="description" content="{p["desc"]}">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <link rel="canonical" href="{url}">
+<meta property="article:published_time" content="{date}">
+<meta property="article:modified_time" content="{modified}">
 <link rel="icon" href="/assets/favicon/favicon-32.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Физкульт">
