@@ -14,6 +14,9 @@
 # файл отдаётся из кеша Cloudflare (до четырёх часов) в том виде, в каком
 # лежал до этой правки, — заголовка не будет, хотя всё работает.
 
+/son-i-trenirovki.pdf
+  Link: <https://fizkult.ai/son-i-trenirovki>; rel="canonical"
+
 /garmin/training-effect.pdf
   Link: <https://fizkult.ai/garmin/training-effect>; rel="canonical"
 

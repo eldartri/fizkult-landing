@@ -112,6 +112,7 @@ SITEMAP_FILES = {
     "https://fizkult.ai/podgotovka-k-polumarafonu": "podgotovka-k-polumarafonu.html",
     "https://fizkult.ai/sportivnye-chasy": "sportivnye-chasy.html",
     "https://fizkult.ai/chasy-kakie-dannye-otdayut": "chasy-kakie-dannye-otdayut.html",
+    "https://fizkult.ai/son-i-trenirovki": "son-i-trenirovki.html",
     "https://fizkult.ai/chto-chasy-znayut-o-sne": "chto-chasy-znayut-o-sne.html",
     "https://fizkult.ai/tochnost-gps-v-chasah": "tochnost-gps-v-chasah.html",
     "https://fizkult.ai/odna-probezhka-raznye-chisla": "odna-probezhka-raznye-chisla.html",
@@ -471,7 +472,13 @@ def main() -> int:
     # заголовок ответа. Если тот же текст лежит ещё и страницей, без этой
     # строки две версии одного разбора конкурируют в выдаче друг с другом.
     headers = (ROOT / "_headers").read_text(encoding="utf-8")
-    for pdf in sorted(ROOT.glob("garmin/*.pdf")):
+    # 24.12.2026 маска расширена с `garmin/*.pdf` до всех PDF репозитория:
+    # английские разборы `en/garmin/*.pdf` не проверялись ни разу, а гайд
+    # «Сон и тренировки» лежит файлом в корне. Правило одно для всех: PDF
+    # рядом со страницей того же текста обязан нести заголовок на неё.
+    for pdf in sorted(ROOT.rglob("*.pdf")):
+        if ".git" in pdf.parts:
+            continue
         addr = "/" + str(pdf.relative_to(ROOT))
         block = re.search(rf"^{re.escape(addr)}$(.*?)(?=^\S|\Z)", headers, re.M | re.S)
         if not block or "rel=\"canonical\"" not in block.group(1):
