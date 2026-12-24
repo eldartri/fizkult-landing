@@ -166,6 +166,10 @@ PUBLIC_FILES=(
   "garmin/chest-strap.pdf application/pdf"
   "garmin/index-sleep-monitor-and-scales text/html https://fizkult.ai/garmin/index-sleep-monitor-and-scales"
   "garmin/index-sleep-monitor-and-scales.pdf application/pdf"
+  # Гайд «Сон и тренировки» (24.12) — не разбор серии, а отдельное издание,
+  # но пара та же: страница и файл с тем же текстом.
+  "son-i-trenirovki text/html https://fizkult.ai/son-i-trenirovki"
+  "son-i-trenirovki.pdf application/pdf"
   # Английская половина серии. Догоняет русскую (заказ владельца 21.11.2026
   # — обе половины за две недели) — выпустил близнец, допиши сюда обе строки,
   # страницу и PDF. Английские PDF появились 22.11.2026: пак собирается прямо
