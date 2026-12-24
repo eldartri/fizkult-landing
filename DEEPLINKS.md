@@ -74,6 +74,9 @@ site_en_<раздел>[_<место>]     — её английский двой
 | `variabelnost-pulsa.html` | `site_hrv` |
 | `chasy-stress.html` | `site_chasy_stress` |
 | `puls-pokoya.html` | `site_puls_pokoya` |
+| `gotovnost-k-trenirovke.html` | `site_gotovnost` |
+| `dreif-pulsa.html` | `site_dreif` |
+| `maksimalnyj-puls.html` | `site_hrmax` |
 | `kalorii-na-trenirovke.html` | `site_kalorii` |
 | `porog-laktata.html` | `site_porog_laktata` |
 | `polya-trenirovki-v-chasah.html` | `site_polya_trenirovki` |
