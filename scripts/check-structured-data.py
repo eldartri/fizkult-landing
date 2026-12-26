@@ -88,6 +88,9 @@ FAQ_PAGES = [
     "kak-sostavit-plan-trenirovok.html",
     "trenirovki-zimoj.html",
     "vosstanovlenie-posle-trenirovki.html",
+    "dlinnaya-probezhka.html",
+    "intervalnye-trenirovki-beg.html",
+    "tempovyj-beg.html",
     "zwift.html",
 ] + sorted(
     str(p.relative_to(ROOT))
@@ -149,6 +152,9 @@ SITEMAP_FILES = {
     "https://fizkult.ai/trenirovki-zimoj": "trenirovki-zimoj.html",
     "https://fizkult.ai/vosstanovlenie-posle-trenirovki": "vosstanovlenie-posle-trenirovki.html",
     "https://fizkult.ai/zwift": "zwift.html",
+    "https://fizkult.ai/dlinnaya-probezhka": "dlinnaya-probezhka.html",
+    "https://fizkult.ai/intervalnye-trenirovki-beg": "intervalnye-trenirovki-beg.html",
+    "https://fizkult.ai/tempovyj-beg": "tempovyj-beg.html",
     "https://fizkult.ai/oferta": "oferta.html",
     "https://fizkult.ai/privacy": "privacy.html",
     "https://fizkult.ai/en/": "en/index.html",
