@@ -56,6 +56,12 @@ ARTICLE_PAIRS = [
     # ссылки свои, а оформление и языковая обвязка общие.
     ("calc/index.html", "en/calc/index.html", "/en/calc/", "/calc/"),
     (
+        "garmin/green-light-hrv.html",
+        "en/garmin/green-light-hrv.html",
+        "/en/garmin/green-light-hrv",
+        "/garmin/green-light-hrv",
+    ),
+    (
         "garmin/body-battery.html",
         "en/garmin/body-battery.html",
         "/en/garmin/body-battery",

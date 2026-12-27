@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The green light in a Garmin watch: overnight, the device measures the pulse wave, not the heartbeat</title>
+<meta name="description" content="Garmin says it plainly: technically the watch looks at pulse rate variability, which reflects heart rate variability &quot;in the context of this analysis&quot;. What that means for the overnight number, how the overnight measurement works (the whole sleep period, five-minute windows), how far optics diverge from ECG in the published Elevate v4 comparison, and what follows for training.">
+<link rel="canonical" href="https://fizkult.ai/en/garmin/green-light-hrv">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/green-light-hrv">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/green-light-hrv">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/green-light-hrv">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fizkult">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="The green light in a Garmin watch: overnight, the device measures the pulse wave, not the heartbeat">
+<meta property="og:description" content="Reflected green light gives pulse wave intervals, not the electrical activity of the heart. Garmin names this distinction itself. What follows from it for the overnight number and for your conclusions about training load.">
+<meta property="og:url" content="https://fizkult.ai/en/garmin/green-light-hrv">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fizkult — a personal coach in Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The green light in a Garmin watch: overnight, the device measures the pulse wave, not the heartbeat">
+<meta name="twitter:description" content="The watch counts pulse wave intervals, not heartbeats. The difference is in the name — and in which conclusions it can bear.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .dl { display:inline-flex; align-items:center; gap:10px; margin:0 0 32px; padding:12px 18px;
+    background:var(--panel); border:1.5px solid var(--line); text-decoration:none; color:var(--ink);
+    font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; font-weight:500; }
+  .dl:hover { background:var(--ink); color:var(--bg); }
+  .dl span { color:var(--muted); }
+  .dl:hover span { color:var(--bg); }
+  .tcap { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    text-transform:uppercase; margin:28px 0 8px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:440px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  blockquote { margin:24px 0; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); }
+  blockquote p { margin:0 0 10px; font-size:16px; }
+  blockquote cite { font-style:normal; font-family:"Geist Mono",monospace; font-size:11px;
+    letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .src li { margin-bottom:10px; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "The green light in a Garmin watch: overnight, the device measures the pulse wave, not the heartbeat",
+      "description": "The optical sensor on the back of the watch shines green light through the skin and catches a reflection that changes with the pulsing of blood flow. From that reflection the watch takes pulse wave intervals and estimates variability from them — Garmin names this distinction itself. How the overnight measurement works, how far optics diverge from ECG in the published comparison of the Elevate v4 sensor, where the limit of applicability runs by the authors' own conclusion, and which conclusions the overnight number holds up.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "mainEntityOfPage": "https://fizkult.ai/en/garmin/green-light-hrv",
+      "image": "https://fizkult.ai/assets/og/og-share-en-v2.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Fizkult",
+        "url": "https://fizkult.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Fizkult",
+        "url": "https://fizkult.ai/"
+      },
+      "about": [
+        "Pulse rate variability",
+        "Optical sensor",
+        "Photoplethysmography",
+        "Garmin Elevate",
+        "Overnight measurement"
+      ],
+      "citation": [
+        "Garmin Technology. Health Science: Heart Rate Monitoring",
+        "Garmin Technology. Health Science: HRV Status",
+        "Maeda Y, Sekine M, Tamura T. The advantages of wearable green reflected photoplethysmography. Journal of Medical Systems, 2011",
+        "Casanova-Lizón A, Sarabia JM, Aracil-Marco A, Martínez-García M, Moya-Ramón M, Manresa-Rocamora A. Pulse vs. R-R Interval: Validity and Reliability of the Garmin Elevate v4 Sensor for Ultra-Short HR and HRV Monitoring in Healthy Adults. Sensors, 2026"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Fizkult",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Garmin metric explainers",
+          "item": "https://fizkult.ai/en/garmin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "The green light and overnight heart rate variability",
+          "item": "https://fizkult.ai/en/garmin/green-light-hrv"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does the watch measure heart rate variability, or something else?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Technically something else, and Garmin says so itself: \"technically your device is looking at pulse rate variability which effectively reflects heart rate variability in the context of this analysis and usage scenario\". The difference is the source of the signal. A chest strap, by Garmin's description, measures the electrical signals that fire in the heart as it beats. The optics measure not electricity but its mechanical consequence — the wave of blood that has reached the wrist. The travel time of that wave from the heart to the arm is not constant, and this gap adds to the spread of the intervals a spread of its own that was never there in the heart."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why green light, and not red or infrared?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Garmin describes the mechanism but, on the pages we checked, does not explain the choice of wavelength. Here is what the literature says. In a 2011 paper by Maeda, Sekine and Tamura, a 525 nm green LED was compared with an 880 nm infrared one on the wrist: with green, pulse correlated strongly with ECG intervals across different environmental conditions, while with infrared the link weakened in the cold, when peripheral blood flow drops. That is an explanation from photoplethysmography research, not a statement by Garmin, and it speaks to why green is convenient on the wrist, not to what the manufacturer was guided by."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How closely does wrist HRV match an ECG?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "By one published comparison we found: heart rate matches almost perfectly, the variability measure diverges noticeably. In a 2026 paper the Elevate v4 sensor in the Forerunner 955 was tested against a laboratory ECG in 23 healthy adults, in short recordings lying down and seated with controlled breathing. For heart rate the authors report a near-perfect linear association (r of at least 0.94) and substantial agreement with the ECG — these are two different properties, and a correlation on its own does not mean the values coincide. The variability measure rMSSD showed limited agreement and significant proportional bias: converted to relative error, the limits of agreement in isolated cases reached from −43% to +52% supine and from −41% to +118% seated. The authors' conclusion: the sensor is reliable for basic heart rate tracking and for within-person HRV trends, but it lacks the absolute accuracy to replace ECG for assessing resting autonomic regulation. These are short recordings at rest, not a night; we found no comparisons of overnight measurements with ECG."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "If the watch diverges from ECG that much, why look at this number at all?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because the authors of the laboratory comparison consider the sensor reliable for HRV trends within one person and, at the same time, unfit for absolute assessment in place of an ECG. Garmin adds a caveat of its own: \"Because HRV is a statistical measure, differences in the timing and duration of the measurement affect the results. This makes it a challenge to make apples-to-apple comparisons between HRV measurements produced with alternative protocols and different devices\". None of this means your personal overnight trend is free of error: part of the divergence depends on measurement conditions and changes from night to night, and the sensor's repeatability was tested within a single short recording at rest, not from night to night. What follows is more modest: the watch serves the question \"more or less than usual for me\", and does not serve the question \"how many milliseconds do I have\"."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is HRV measured at night?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Garmin itself names the advantage of the overnight protocol — the whole sleep period and five-minute windows; the reasoning below is ours. The first reason is comparability: HRV shifts with posture, talking, coffee and how you happen to be breathing that minute, so a reading at a random moment of the day describes the moment, not the person. At night there are fewer such sources of spread, but not all of them vanish — posture, breathing and sleep stages change through the night, and there are movements and brief awakenings. Garmin computes HRV continuously during sleep, averages it over the whole sleep period and additionally shows a chart based on five-minute windows, calling this an advantage over methods that measure only part of the night, specific sleep stages, or require a test at a specific time. The second reason is signal quality: the main enemy of optics is arm movement, and sleep has the least of it in 24 hours. A daytime HRV value, meanwhile, is not the same measurement at another time but a different measurement, and it is not compared with the overnight baseline."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why are there gaps in the overnight HRV chart?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Garmin writes about gaps in overnight HRV data and names the cause in general terms: \"These gaps can result from poor sensor readings\". The optics need steady contact with the skin, and in practice they are hindered by a loose strap, the watch sitting on the wrist bone, an arm tucked under the pillow or under the body. These causes are practical ones, not an exhaustive list from Garmin. What happens to the status and your personal range when many nights are missed, the Garmin materials we checked do not describe."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I compare my HRV number with someone else's?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is little point, for two reasons. The first is physiology: Garmin writes that HRV values vary widely with gender, age and fitness level, and calls your personal history the most meaningful frame of reference for interpreting this data. The second is technique: by Garmin's own words, differences in the timing and duration of the measurement affect the result, which makes it hard to compare numbers obtained with different protocols and on different devices. So there is one honest comparison: your number today against your own usual."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Explainers · Garmin metrics</div>
+    <div class="ends">
+      <a class="home" href="/" aria-label="Home">FIZKULT.AI</a>
+      <a class="lang" href="/garmin/green-light-hrv" hreflang="ru" lang="ru" aria-label="Переключиться на русский">RU</a>
+    </div>
+  </div>
+
+  <h1>The green light in a Garmin watch: overnight, the device measures the pulse wave, not the heartbeat</h1>
+
+  <p class="lead">This is written on Garmin's own site, in plain words: technically the device looks at pulse rate variability, which reflects heart rate variability "in the context of this analysis". In the lab, the gap between the HRV figure from the watch and the same figure from an ECG, in short recordings at rest, in isolated cases reached −43…+52% lying down and −41…+118% seated. This explainer is about where that gap comes from, and which conclusions the overnight number still holds up after it — and which it does not. <b>If you need not the sensor but the status itself</b> — the four categories, why "unbalanced" can point upward, three different waiting periods — that is <a href="/en/garmin/hrv-status">the neighbouring explainer on HRV status</a>. This one is about the measurement.</p>
+
+  <h2>What Garmin says about its sensor</h2>
+
+  <blockquote>
+    <p>"an optical (PPG) sensor built into the back of the device"</p>
+    <p>"It detects your heart rate by shining a green light through your skin, which is reflected by the red cells in your skin's blood vessels"</p>
+    <p>"A heart rate strap measures the electrical signals that fire in your heart as it beats"</p>
+    <cite>Garmin Technology, Health Science: Heart Rate Monitoring</cite>
+  </blockquote>
+
+  <p>And one sentence from the page about the metric itself — the whole explainer rests on it:</p>
+
+  <blockquote>
+    <p>"technically your device is looking at pulse rate variability which effectively reflects heart rate variability in the context of this analysis and usage scenario"</p>
+    <cite>Garmin Technology, Health Science: HRV Status</cite>
+  </blockquote>
+
+  <p>The manufacturer has separated two quantities and spelled out the limits within which it treats one as a reflection of the other. Next: how large the gap between them is and where it starts to get in the way.</p>
+
+  <h2>The watch measures the wave, not the beat</h2>
+
+  <p>Picture two points along the path of a single heartbeat.</p>
+
+  <p>At the first point is the electrical impulse that triggers the contraction. A chest strap catches it: by Garmin's description, the strap measures exactly the electrical signals. The interval between two such impulses is the R-R interval, the very thing HRV is classically computed from.</p>
+
+  <p>At the second point is the wave of blood that has reached the wrist. The optics catch it: with each pulse wave the amount of blood under the sensor changes, and the reflection of green light changes with it. The interval between two waves is the pulse interval. It is close to the R-R interval but not equal to it: the travel time of the wave from the heart to the wrist is itself not constant — vascular tone, blood pressure, temperature and the position of the arm all change it. This gap adds to the spread of the intervals a spread of its own that was never there in the heart. <span class="note">(The link between the amount of blood and the amount of reflected light is the general description of photoplethysmography, not a Garmin quote: Garmin says only that the reflection changes.)</span></p>
+
+  <p>Hence the manufacturer's careful wording: not "we measure heart rate variability" but "we look at pulse rate variability, which reflects it in the context of this analysis". What the phrase "in the context of this analysis" covers is not spelled out in Garmin's text. We read it this way: it outlines which conclusions the device undertakes to serve and which it does not.</p>
+
+  <p>The same passage answers where HRV comes from at all. Garmin puts it briefly: "Your heart doesn't beat regularly like a metronome". The autonomic nervous system governs the intervals, and the size of the differences is used to judge its state indirectly.</p>
+
+  <h2>Why green</h2>
+
+  <p>A pulse oximeter at the clinic uses red light; a watch that measures blood oxygen uses red together with infrared. Here it is green.</p>
+
+  <p><b>Garmin describes the mechanism, but on the pages we checked does not explain the choice of wavelength.</b> There is an explanation in the literature — and it speaks to why green is convenient, not to what the manufacturer was guided by.</p>
+
+  <p>In 2011 Maeda, Sekine and Tamura published a direct comparison: a 525 nm green LED against an 880 nm infrared one, both on the wrist, both against a reference ECG, in different environmental conditions. Pulse captured with green light correlated strongly with ECG intervals in all conditions. With infrared the link weakened in the cold, when peripheral blood flow drops. The explanation accepted in the field: green light is absorbed more strongly by hemoglobin and penetrates less deeply into tissue, so it carries more information about the superficial vessels right under the sensor and less that is extraneous.</p>
+
+  <p>The practical takeaway is not about weather but about contact: <b>the optics need steady skin contact and blood flow right under the sensor</b> — green, by the same paper, held up in the cold too. What to do about it is in the section "What to check tonight".</p>
+
+  <h2>How far it agrees with ECG</h2>
+
+  <p>In 2026 a comparison was published of the Garmin Elevate v4 sensor — the sensor generation in the Forerunner 955 — against a laboratory ECG system. Twenty-three healthy adults took part; the recordings were short, at rest, lying down and seated, with controlled breathing. The result split in two.</p>
+
+  <div class="scroll">
+  <table>
+    <thead><tr><th>What was compared</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>Heart rate</td><td class="num">r ≥ 0.94, substantial agreement with ECG</td></tr>
+      <tr><td>HRV (rMSSD), supine</td><td class="num">limits of agreement from −43% to +52%</td></tr>
+      <tr><td>HRV (rMSSD), seated</td><td class="num">from −41% to +118%</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Casanova-Lizón et al., Sensors, 2026. The percentages are limits of agreement converted to relative error, and the authors specify that such divergences occurred in isolated cases, not in every measurement.</p>
+
+  <p>The two rows of the table say different things, and they are easy to confuse. <b>A correlation coefficient shows that two devices change together, but on its own does not mean their numbers coincide</b> — which is why for heart rate the authors name both: a near-perfect linear association and substantial agreement with the ECG. For HRV the agreement is already limited, with a bias that grows together with the magnitude.</p>
+
+  <p>Separately, the authors note that the sensor's own repeatability was good to excellent: the device reproduces its own result better than it matches someone else's. An important caveat: the repeatability here is <b>within-session</b> — repeats inside one and the same short recording, at rest, with controlled breathing. About reproducibility from night to night the paper says nothing: the overnight protocol was not tested in it.</p>
+
+  <h2>What follows for your number</h2>
+
+  <p>The authors word their final conclusion like this: Elevate v4 is reliable for basic heart rate tracking and for within-person HRV trends, but it lacks the absolute accuracy to replace ECG for assessing resting autonomic regulation. That is, the line runs not between "trust" and "do not trust" but between two different questions: "how many milliseconds do I have" and "more or less than usual for me".</p>
+
+  <p>Garmin adds a caveat of its own:</p>
+
+  <blockquote>
+    <p>"Because HRV is a statistical measure, differences in the timing and duration of the measurement affect the results. This makes it a challenge to make apples-to-apple comparisons between HRV measurements produced with alternative protocols and different devices"</p>
+    <cite>Garmin Technology, Health Science: HRV Status</cite>
+  </blockquote>
+
+  <p><b>What does not follow.</b> It does not follow that the divergence from ECG has no effect on your own trend. Measurement error need not be the same every night: part of it depends on conditions — sensor contact, arm position, the level of HRV itself — and so it adds to the comparison of you with yourself too. Nor does it follow that the overnight number is correct in the absolute sense: we found no overnight comparisons of this sensor with ECG, and the percentages in the table come from short recordings at rest and do not transfer directly to the night.</p>
+
+  <p><b>What does follow.</b> Something modest and workable: a trend within one person is the use the authors directly call reliable, while an absolute value is the one they directly decline to equate with the laboratory one. That is why the rest of the explainer is only about change over time, and why a single night decides nothing.</p>
+
+  <h2>Why at night</h2>
+
+  <p><b>Comparability.</b> HRV changes with posture, talking, coffee, climbing stairs, even with how you happen to be breathing that minute. A reading at a random moment of the day describes not you but the moment. At night there are fewer such sources of spread: no exertion, no coffee, no conversations. But not all of them vanish — posture, breathing and sleep stages change through the night, and there are movements and brief awakenings. So a single minute of the night would settle little — and Garmin indeed takes not a minute but the average over the whole sleep period; that it does so for exactly this reason, it does not say.</p>
+
+  <p><b>Volume and a constant protocol.</b> Garmin computes HRV continuously during sleep, shows the average over the entire sleep period and a chart based on five-minute windows — and directly calls this an advantage over methods that measure only part of the night, specific sleep stages, or require a test at a specific time of day.</p>
+
+  <p><b>Signal quality.</b> The main enemy of optics is arm movement, and sleep has the least of it in 24 hours. On resting heart rate Garmin advises directly: "Consider sleeping with your watch for the most accurate measurements of your RHR". The recommendation is worded about resting heart rate; by implication it extends to overnight HRV, but Garmin does not say so in a separate sentence about it.</p>
+
+  <p>A side effect worth knowing: daytime HRV is <b>a different measurement</b>, not the same one at another time. A daytime number cannot be compared with an overnight baseline; nothing follows from such a comparison.</p>
+
+  <h2>What to check tonight</h2>
+
+  <p>If the overnight HRV chart has holes, Garmin names the cause in general terms: "These gaps can result from poor sensor readings". What exactly spoils the readings, the manufacturer does not give as a list; below are practical causes, most of which can be checked in a minute before bed.</p>
+
+  <ol>
+    <li><b>Tighten the strap for the night.</b> If the watch slides around the arm, a gap opens between sensor and skin, and the signal is lost for those minutes.</li>
+    <li><b>Move the watch above the wrist bone,</b> onto a flat stretch of the arm — contact is steadier there.</li>
+    <li><b>Look at which arm you sleep on.</b> An arm tucked under the pillow or under the body means pinched blood flow and a weak wave.</li>
+    <li><b>Mind the skin under the sensor.</b> A tattoo and dry skin change the reflection, and so the signal; this is our own practical observation, and Garmin does not confirm it in a list of causes.</li>
+  </ol>
+
+  <p><b>You check it in the morning:</b> open the overnight HRV chart and see whether there are fewer holes. If over several nights there are noticeably fewer gaps, contact has improved. This gives no guarantee: visible holes are not a measure of the quality of every minute of the recording, and poor contact can spoil the signal without leaving a break. But the order of action is this: first check the strap, then draw conclusions about physiology.</p>
+
+  <p class="note">What happens to the status and the personal range if many nights are missed is not described in the Garmin materials we checked.</p>
+
+  <h2>Why three weeks</h2>
+
+  <p>The overnight number means nothing by itself: whether 48 ms is a lot or a little depends first of all on what you usually have. Garmin writes that values vary widely with gender, age and fitness, and puts the conclusion this way: your own history is the most meaningful frame of reference for interpreting this data. Hence the period: wear the device at night for about three weeks before the status becomes fully active; a few months of data strengthen the baseline.</p>
+
+  <p><b>It is the status that waits three weeks, not the number.</b> By our observation, the overnight value itself and the overnight chart are visible earlier — what waits is the comparison with your personal range. The explanation here is ours: if the absolute value diverges from the laboratory reference and other people's numbers are not comparable, only one anchor remains — your own history, and it has to be accumulated.</p>
+
+  <h2>What to do about it</h2>
+
+  <ol>
+    <li><b>Read the change, not the number itself.</b> That is where both our reading of Garmin's caveat and the conclusion of the laboratory comparison's authors lead.</li>
+    <li><b>Do not treat one night as a signal.</b> Garmin puts it itself: trends are usually more informative than a single reading.</li>
+    <li><b>A drop after hard work happens.</b> In a controlled measurement of amateur runners after a maximal 3,000 m test, overnight HRV measures fell most systematically in the first four hours of sleep and across the night as a whole. How common this reaction is in general cannot be said from one paper. The time to return cannot be named in advance: a review of post-exercise recovery showed that the return unfolds over time and can go above the starting level.</li>
+    <li><b>Do not rush to blame training.</b> Among the reasons a number drops below your personal range, Garmin names: training too hard, a lack of quality sleep, stress, a change in physical activity, not meeting nutritional needs, and "a cocktail or two" — alcohol the night before. A single number does not separate them.</li>
+  </ol>
+
+  <p><b>And the conclusion this was all read for.</b> If the overnight number has been below your usual for a third day running and something else is there beside it — shorter sleep, higher resting heart rate, heavy legs — accumulated fatigue is one explanation, and in a training context it is reasonable to start with it. But it is not the only one: the same picture comes from short sleep, stress, alcohol, an incipient infection and causes outside training altogether — a single number does not separate them, and the drop cannot be attributed to fatigue as an established fact. The order of action: first check sensor contact from the list above, then take the intensity down for a few days, keeping the volume, and see whether the number returns. If within a couple of weeks it has not returned, or something else has been added — weight, mood, a lingering cold — see a doctor: training is not the only thing that does this.</p>
+
+  <p><b>You do not always have to wait those two weeks.</b> The period above is for the case where only the number worries you and it is ordinary tiredness. Pain or heaviness in the chest, skipped beats and a strong pounding heart, shortness of breath at rest, fainting, fever, sudden unexplained weakness are reasons to see a doctor at once, regardless of what the watch shows and without waiting for any deadlines.</p>
+
+  <p class="note">This is a coach's read, not a medical one. Garmin itself advises looking wider than a single measure — at sleep and how you feel; a systematic review of HRV and training tolerance says outright that additional measures may be required. If you are not recovering, see a doctor.</p>
+
+  <h2>What Fizkult does with it</h2>
+
+  <p>The device prints a number and a range, but which cause is yours cannot be seen from one number. It is easier to look for when you read HRV not on its own but next to everything else that happened in those 24 hours. That is what we do.</p>
+
+  <ul>
+    <li><b>The number arrives with a yardstick.</b> The line in the morning note looks like this — the figures are made up: "Heart rate variability: 59 ms overnight (usually 61 — over 23 days) — how far your nervous system has recovered". While overnight readings are still few, a count is printed instead of the yardstick: "no usual yet: counted from overnight readings, 9 of the 21 needed". We need 21 nights to start comparing; the personal norm becomes stable by 28. These are our numbers, not Garmin's.</li>
+    <li><b>A daytime reading is not compared with the overnight norm.</b> If a daytime value arrives, the note says exactly that: "not comparing with your usual: the usual is counted from overnight readings". The reason is the same as in the section "Why at night".</li>
+    <li><b>The deviation is counted as a share of your norm,</b> and the norm is counted from your own overnight readings on the same device. A drop of 5% from usual is marked as noticeable, 15% as strong. The thresholds are counted from your own norm: you are compared with you, not with a reference. The mark describes this night; the decision is made over several. A value above the norm is never treated as an alarm.</li>
+    <li><b>We do not wake you with an alarm over HRV.</b> A separate message outside the morning note, on a shift in the norm, goes out only in the direction of "got better". A drop we show with a mark in the morning note: scaring a person with a number in which sleep, stress and load have not yet separated is poor coaching. (For other reasons — for example, if weekly load has sharply outrun your usual — the product writes on its own.)</li>
+    <li><b>HRV arrives in a common row.</b> In the morning note it sits next to sleep, resting heart rate and the week's workouts. Under the note is an "AI breakdown" button: it brings a breakdown in words as a second message. The button is available in the first-week intro period and on paid plans.</li>
+  </ul>
+
+  <h2>Frequently asked questions</h2>
+
+  <p><b>Does the watch measure heart rate variability, or something else?</b><br>
+  Technically something else, and Garmin says so itself: "technically your device is looking at pulse rate variability which effectively reflects heart rate variability in the context of this analysis and usage scenario". The difference is the source of the signal. A chest strap, by Garmin's description, measures the electrical signals that fire in the heart as it beats. The optics measure not electricity but its mechanical consequence — the wave of blood that has reached the wrist. The travel time of that wave from the heart to the arm is not constant, and this gap adds to the spread of the intervals a spread of its own that was never there in the heart.</p>
+
+  <p><b>Why green light, and not red or infrared?</b><br>
+  Garmin describes the mechanism but, on the pages we checked, does not explain the choice of wavelength. Here is what the literature says. In a 2011 paper by Maeda, Sekine and Tamura, a 525 nm green LED was compared with an 880 nm infrared one on the wrist: with green, pulse correlated strongly with ECG intervals across different environmental conditions, while with infrared the link weakened in the cold, when peripheral blood flow drops. That is an explanation from photoplethysmography research, not a statement by Garmin, and it speaks to why green is convenient on the wrist, not to what the manufacturer was guided by.</p>
+
+  <p><b>How closely does wrist HRV match an ECG?</b><br>
+  By one published comparison we found: heart rate matches almost perfectly, the variability measure diverges noticeably. In a 2026 paper the Elevate v4 sensor in the Forerunner 955 was tested against a laboratory ECG in 23 healthy adults, in short recordings lying down and seated with controlled breathing. For heart rate the authors report a near-perfect linear association (r of at least 0.94) and substantial agreement with the ECG — these are two different properties, and a correlation on its own does not mean the values coincide. The variability measure rMSSD showed limited agreement and significant proportional bias: converted to relative error, the limits of agreement in isolated cases reached from −43% to +52% supine and from −41% to +118% seated. The authors' conclusion: the sensor is reliable for basic heart rate tracking and for within-person HRV trends, but it lacks the absolute accuracy to replace ECG for assessing resting autonomic regulation. These are short recordings at rest, not a night; we found no comparisons of overnight measurements with ECG.</p>
+
+  <p><b>If the watch diverges from ECG that much, why look at this number at all?</b><br>
+  Because the authors of the laboratory comparison consider the sensor reliable for HRV trends within one person and, at the same time, unfit for absolute assessment in place of an ECG. Garmin adds a caveat of its own: "Because HRV is a statistical measure, differences in the timing and duration of the measurement affect the results. This makes it a challenge to make apples-to-apple comparisons between HRV measurements produced with alternative protocols and different devices". None of this means your personal overnight trend is free of error: part of the divergence depends on measurement conditions and changes from night to night, and the sensor's repeatability was tested within a single short recording at rest, not from night to night. What follows is more modest: the watch serves the question "more or less than usual for me", and does not serve the question "how many milliseconds do I have".</p>
+
+  <p><b>Why is HRV measured at night?</b><br>
+  Garmin itself names the advantage of the overnight protocol — the whole sleep period and five-minute windows; the reasoning below is ours. The first reason is comparability: HRV shifts with posture, talking, coffee and how you happen to be breathing that minute, so a reading at a random moment of the day describes the moment, not the person. At night there are fewer such sources of spread, but not all of them vanish — posture, breathing and sleep stages change through the night, and there are movements and brief awakenings. Garmin computes HRV continuously during sleep, averages it over the whole sleep period and additionally shows a chart based on five-minute windows, calling this an advantage over methods that measure only part of the night, specific sleep stages, or require a test at a specific time. The second reason is signal quality: the main enemy of optics is arm movement, and sleep has the least of it in 24 hours. A daytime HRV value, meanwhile, is not the same measurement at another time but a different measurement, and it is not compared with the overnight baseline.</p>
+
+  <p><b>Why are there gaps in the overnight HRV chart?</b><br>
+  Garmin writes about gaps in overnight HRV data and names the cause in general terms: "These gaps can result from poor sensor readings". The optics need steady contact with the skin, and in practice they are hindered by a loose strap, the watch sitting on the wrist bone, an arm tucked under the pillow or under the body. These causes are practical ones, not an exhaustive list from Garmin. What happens to the status and your personal range when many nights are missed, the Garmin materials we checked do not describe.</p>
+
+  <p><b>Can I compare my HRV number with someone else's?</b><br>
+  There is little point, for two reasons. The first is physiology: Garmin writes that HRV values vary widely with gender, age and fitness level, and calls your personal history the most meaningful frame of reference for interpreting this data. The second is technique: by Garmin's own words, differences in the timing and duration of the measurement affect the result, which makes it hard to compare numbers obtained with different protocols and on different devices. So there is one honest comparison: your number today against your own usual.</p>
+
+  <h2>In short</h2>
+
+  <ul>
+    <li>The optical sensor shines green light through the skin and catches a reflection that changes with the pulsing of blood flow; the rhythm is reconstructed from these oscillations.</li>
+    <li>Green on the wrist, by the work of Maeda and co-authors, is steadier than infrared. What Garmin was guided by, it does not publish.</li>
+    <li>The watch counts pulse wave intervals, not heartbeats — Garmin states this directly.</li>
+    <li>Laboratory comparison at rest: for pulse, a near-perfect association and substantial agreement with ECG; for HRV, limited agreement.</li>
+    <li>The authors' conclusion: the sensor is reliable for trends within one person and does not replace ECG for absolute assessment. A guarantee that there is no error in your personal overnight trend does not follow from this — the overnight protocol was not tested there.</li>
+    <li>Night was chosen for comparability and volume: the whole sleep period, five-minute windows. There are fewer sources of spread at night, but they exist. A daytime measurement is a different quantity.</li>
+    <li>Gaps are worth checking with the strap and the watch position; their absence from the chart does not guarantee the quality of the recording.</li>
+    <li>Three weeks are needed by the status, not by the number: your personal history is the only anchor when other people's numbers are not comparable.</li>
+  </ul>
+
+  <h2>Where the line runs</h2>
+
+  <ul>
+    <li><b>The ECG comparison numbers were obtained not at night, and on a small sample.</b> 23 healthy adults, short recordings at rest supine and seated with controlled breathing, one sensor — Elevate v4 in the Forerunner 955. Other sensor generations and other watch models are not covered by that paper. We found no comparisons of overnight measurements with ECG and do not carry the percentages over to the night.</li>
+    <li><b>The conclusion about trends within a person is the authors' conclusion, not proof of the accuracy of our overnight number.</b> The sensor's repeatability in that paper was tested within one short recording, not from night to night. Measurement error need not be constant: part of it depends on sensor contact, arm position and the level of HRV itself, which means it adds to the comparison of a person with themselves too. We read this conclusion as a limit of applicability, not as a guarantee.</li>
+    <li><b>The Maeda et al. paper is not about Garmin and not about HRV.</b> It compared green and infrared light on the wrist by how well the pulse matched the ECG, not by the rMSSD measure, and it does not explain the manufacturer's choice — only the properties of the wavelength.</li>
+    <li><b>Why green, why at night, why three weeks, what to check about sensor contact — these are our explanations,</b> assembled from the literature and from practice. Garmin calls the overnight protocol an advantage, but does not state the reasons we go through. Garmin's statements are given in the text as quotations; the rest is marked.</li>
+    <li><b>Which exact measure of variability the device computes is not published.</b> RMSSD is described on Garmin's science page as a standard statistical measure of HRV, but there is no statement there that the watch computes exactly that. Garmin does name the window length inside the night — five minutes.</li>
+    <li><b>What happens with missed nights</b> is not described in the Garmin materials we checked.</li>
+    <li><b>Studies of response to load are not a description of how the device works.</b> Papers on overnight HRV decline after a maximal test and on recovery were conducted under the authors' own protocols and have no bearing on Garmin's algorithm.</li>
+    <li><b>Some Garmin reference pages return the site shell when opened directly.</b> Where a quotation was checked against indexed text, this is marked in the sources.</li>
+    <li><b>Our numbers — 21 nights, 28, 5% and 15% — are Fizkult's thresholds,</b> not properties of the device.</li>
+    <li><b>The live breakdown in words</b> is described as intent: the function runs, but we have not yet checked the content of its answers on a broad sample of users.</li>
+  </ul>
+
+  <a class="dl" href="/en/garmin/green-light-hrv.pdf">Download as PDF <span>· 15 pages</span></a>
+
+  <h2>Sources</h2>
+
+  <ol class="src">
+    <li>Garmin Technology, Health Science: Heart Rate Monitoring (opened directly, checked 27 December 2026). Sensor: "an optical (PPG) sensor built into the back of the device". Mechanism: "It detects your heart rate by shining a green light through your skin, which is reflected by the red cells in your skin's blood vessels". Strap: "A heart rate strap measures the electrical signals that fire in your heart as it beats". Irregular rhythm: "Your heart doesn't beat regularly like a metronome". Resting heart rate and sleep: "Garmin wearables typically measure RHR while you are asleep, usually not long before you wake up. Consider sleeping with your watch for the most accurate measurements of your RHR". <a href="https://www.garmin.com/en-US/garmin-technology/health-science/heart-rate-monitoring/" rel="nofollow noopener" target="_blank">garmin.com</a></li>
+    <li>Garmin Technology, Health Science: HRV Status (opened directly, checked 27 December 2026). Nature of the signal: "technically your device is looking at pulse rate variability which effectively reflects heart rate variability in the context of this analysis and usage scenario". Overnight protocol: "Compatible Garmin devices calculate HRV continuously while you are sleeping… your average HRV calculated using data from the entire sleep period… a chart that shows how your HRV changed while you were asleep based on analysis of 5-minute time windows. This offers a significant advantage compared to other methods that measure HRV during only part of the night, during specific sleep stages, or involve testing at specific times of the day". Comparability: "Because HRV is a statistical measure, differences in the timing and duration of the measurement affect the results. This makes it a challenge to make apples-to-apple comparisons between HRV measurements produced with alternative protocols and different devices". Personal norm: "Your own personal history, then, is the single-most meaningful frame of reference for interpreting HRV data… around three weeks before HRV status becomes fully active… the analysis can utilize a few months of data to strengthen and validate your baseline range". RMSSD: "RMSSD is a standard statistical measure of HRV" — without a statement that the device computes exactly that. <a href="https://www.garmin.com/en-US/garmin-technology/health-science/hrv-status/" rel="nofollow noopener" target="_blank">garmin.com</a></li>
+    <li>Maeda Y, Sekine M, Tamura T. "The advantages of wearable green reflected photoplethysmography". Journal of Medical Systems, 2011, vol. 35, doi 10.1007/s10916-010-9506-z. A comparison of a 525 nm green LED and an 880 nm infrared one on the wrist against ECG in different environmental conditions: with the green signal, pulse correlated strongly with the R-R interval in all conditions; with infrared, the correlation weakened in the cold. <a href="https://pubmed.ncbi.nlm.nih.gov/20703690/" rel="nofollow noopener" target="_blank">pubmed.ncbi.nlm.nih.gov/20703690</a></li>
+    <li>Casanova-Lizón A, Sarabia JM, Aracil-Marco A, Martínez-García M, Moya-Ramón M, Manresa-Rocamora A. "Pulse vs. R-R Interval: Validity and Reliability of the Garmin Elevate v4 Sensor for Ultra-Short HR and HRV Monitoring in Healthy Adults". Sensors (Basel), 2026, vol. 26, doi 10.3390/s26206549, open access. 23 healthy adults, Forerunner 955 against a laboratory Biopac ECG, short recordings supine and seated with controlled breathing. Heart rate: "near-perfect linear association (r ≥ 0.94) and substantial concordance with the ECG". HRV: "good-to-excellent intrasession test-retest reliability", but "its agreement with ECG-derived rMSSD was limited, showing significant proportional bias and wide limits of agreement"; the percentages — "back-transformed limits of agreement… ranging from −43% to +52% in the supine position and from −41% to +118% in the seated position in isolated individual cases". The authors' conclusion: "highly reliable for basic HR tracking and within-subject PRV trends, but it lacks the absolute accuracy required to replace reference ECG-derived HRV for individual resting autonomic evaluation". The overnight protocol was not tested in the paper. <a href="https://pubmed.ncbi.nlm.nih.gov/42944412/" rel="nofollow noopener" target="_blank">pubmed.ncbi.nlm.nih.gov/42944412</a></li>
+    <li>Garmin, Advanced Sleep Monitoring, support article (quotations from indexed text, direct opening returns a refusal; checked 27 December 2026): "Overnight gaps in HRV data", "These gaps can result from poor sensor readings". <a href="https://support.garmin.com/en-AU/marine/faq/mBRMf4ks7XAQ03qtsbI8J6/" rel="nofollow noopener" target="_blank">support.garmin.com</a></li>
+    <li>Garmin Forerunner 265 owner's manual, HRV Status section (checked 27 December 2026). Spread between people: "HRV values can vary widely based on gender, age, and fitness level." <a href="https://www8.garmin.com/manuals/webhelp/GUID-F41EAFB3-6CC9-42DE-9C6C-9E358DBB0671/EN-US/GUID-9282196F-D969-404D-B678-F48A13D8D0CB.html" rel="nofollow noopener" target="_blank">garmin.com</a></li>
+    <li>Garmin blog, "Understanding the HRV Status on Your Garmin Smartwatch" (opened directly, checked 27 December 2026). Six reasons for a drop: "An HRV status below your baseline range can also be attributed to training too hard, but it might also be a lack of quality sleep, stress, a change in physical activity, not meeting nutritional needs, or a cocktail or two". Three weeks and the seven-day average: "After three weeks, you'll be able to compare your 7-day average to your baseline". <a href="https://www.garmin.com/en-US/blog/fitness/understanding-the-hrv-status-on-your-garmin-smartwatch/" rel="nofollow noopener" target="_blank">garmin.com</a></li>
+    <li>Garmin blog, general article on heart rate variability (checked 27 December 2026). Regulation: "regulated by the autonomic nervous system". What to consider on a drop: "consider your sleep, Body Battery, Training Readiness and how you feel". Trends against a single reading: "trends are usually more informative than a single reading". <a href="https://www.garmin.com/en-SG/blog/general/heart-rate-variability-hrv/" rel="nofollow noopener" target="_blank">garmin.com</a></li>
+    <li>A controlled measurement of overnight HRV in amateur runners after a maximal 3,000 m test (authors' abstract, PubMed 35894977): "Demanding maximal exercise increases HR and decreases HRV most systematically in 4H and FULL segments." Opening it directly returned a browser check screen; the indexed text of the abstract was used. <a href="https://pubmed.ncbi.nlm.nih.gov/35894977/" rel="nofollow noopener" target="_blank">pubmed.ncbi.nlm.nih.gov/35894977</a></li>
+    <li>Michael S. et al., review of HRV recovery after exercise, Frontiers in Physiology, 2017: "HRV measures demonstrate a time-dependent recovery", "above pre-exercise levels". <a href="https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2017.00301/full" rel="nofollow noopener" target="_blank">frontiersin.org</a></li>
+    <li>Bellenger C.R. et al., systematic review of HRV and training tolerance (PubMed 26888648): "additional measures of training tolerance may be required". <a href="https://pubmed.ncbi.nlm.nih.gov/26888648/" rel="nofollow noopener" target="_blank">pubmed.ncbi.nlm.nih.gov/26888648</a></li>
+    <li>Our explainer on HRV status: <a href="/en/garmin/hrv-status">fizkult.ai/en/garmin/hrv-status</a> — the four categories word for word, why "unbalanced" can point upward, three different waiting periods.</li>
+    <li>Our explainer on the chest strap: <a href="/en/garmin/chest-strap">fizkult.ai/en/garmin/chest-strap</a> — what a strap can do that the wrist cannot. And <a href="/en/garmin/pulse-ox">the pulse oximetry explainer</a> — on red and infrared light in the same watch.</li>
+  </ol>
+
+  <p class="note">Part of the "Garmin metrics" series, written from primary sources. Published wording is cited to the Garmin manual, support and science pages; our own explanations and guesses are marked. Fizkult is not affiliated with Garmin or Firstbeat; Garmin™, Garmin Elevate™ and Firstbeat Analytics™ are marks belonging to their owners.</p>
+
+  <div class="cta">
+    <div class="kicker">Connect Garmin to fizkult.ai</div>
+    <h2>The number has dropped below your range. The watch does not name the cause</h2>
+    <p>Hard training, short sleep, stress, a change of activity, nutrition, yesterday's glass. The watch shows that you have left the range; which cause is yours, it does not name. We read HRV next to sleep, resting heart rate and the week's load — it is easier to look for the cause that way.</p>
+    <p>Every morning Fizkult sends a note to Telegram: sleep, recovery, the week's workouts, yesterday — and HRV in the same row with them, with your personal norm beside it as soon as it has accumulated. Under the note is an "AI breakdown" button: it brings a breakdown in words as a second message — what matters most in these numbers and what to do about it today.</p>
+    <p>You connect the watch once; on Garmin's permission screen tick the separate Historical Data box — with it the history from before the day you connected comes along too; if there are enough overnight readings in it, the norm forms sooner. The first week is free, with full access.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_garmin_green_light_en">Connect your watch in Telegram →</a>
+    <p class="note" style="margin-bottom:0">This is a coach's read, not a medical one. If you are not recovering, see a doctor.</p>
+  </div>
+
+  <a class="back" href="/en/garmin/">← All Garmin metric explainers</a>
+  <a class="back" href="/" style="margin-left:18px">Home</a>
+</div>
+</body>
+</html>

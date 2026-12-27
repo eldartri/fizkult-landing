@@ -432,6 +432,15 @@
     английского адреса, как у соседей выше.
   -->
   <url>
+    <loc>https://fizkult.ai/garmin/green-light-hrv</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/green-light-hrv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/green-light-hrv"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/green-light-hrv"/>
+  </url>
+  <url>
     <loc>https://fizkult.ai/garmin/hrv-status</loc>
     <lastmod>2026-11-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -441,6 +450,15 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/hrv-status"/>
   </url>
 
+  <url>
+    <loc>https://fizkult.ai/en/garmin/green-light-hrv</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/green-light-hrv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fizkult.ai/en/garmin/green-light-hrv"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fizkult.ai/garmin/green-light-hrv"/>
+  </url>
   <url>
     <loc>https://fizkult.ai/en/garmin/hrv-status</loc>
     <lastmod>2026-11-22</lastmod>
