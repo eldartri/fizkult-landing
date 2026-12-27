@@ -95,6 +95,7 @@ FAQ_PAGES = [
     "vosstanovitelnyj-beg.html",
     "beg-v-zharu.html",
     "razminka-i-zaminka.html",
+    "ftp-test.html",
     "zwift.html",
 ] + sorted(
     str(p.relative_to(ROOT))
@@ -163,6 +164,7 @@ SITEMAP_FILES = {
     "https://fizkult.ai/vosstanovitelnyj-beg": "vosstanovitelnyj-beg.html",
     "https://fizkult.ai/beg-v-zharu": "beg-v-zharu.html",
     "https://fizkult.ai/razminka-i-zaminka": "razminka-i-zaminka.html",
+    "https://fizkult.ai/ftp-test": "ftp-test.html",
     "https://fizkult.ai/oferta": "oferta.html",
     "https://fizkult.ai/privacy": "privacy.html",
     "https://fizkult.ai/en/": "en/index.html",
