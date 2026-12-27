@@ -91,6 +91,8 @@ FAQ_PAGES = [
     "dlinnaya-probezhka.html",
     "intervalnye-trenirovki-beg.html",
     "tempovyj-beg.html",
+    "kadens-v-bege.html",
+    "vosstanovitelnyj-beg.html",
     "zwift.html",
 ] + sorted(
     str(p.relative_to(ROOT))
@@ -155,6 +157,8 @@ SITEMAP_FILES = {
     "https://fizkult.ai/dlinnaya-probezhka": "dlinnaya-probezhka.html",
     "https://fizkult.ai/intervalnye-trenirovki-beg": "intervalnye-trenirovki-beg.html",
     "https://fizkult.ai/tempovyj-beg": "tempovyj-beg.html",
+    "https://fizkult.ai/kadens-v-bege": "kadens-v-bege.html",
+    "https://fizkult.ai/vosstanovitelnyj-beg": "vosstanovitelnyj-beg.html",
     "https://fizkult.ai/oferta": "oferta.html",
     "https://fizkult.ai/privacy": "privacy.html",
     "https://fizkult.ai/en/": "en/index.html",
