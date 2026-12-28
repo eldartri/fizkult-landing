@@ -100,6 +100,7 @@ FAQ_PAGES = [
     "pervyj-triatlon.html",
     "brik-trenirovki.html",
     "zwift.html",
+    "zwift-vatty-i-stanok.html",
 ] + sorted(
     str(p.relative_to(ROOT))
     for d in ("garmin", "en/garmin", "calc", "en/calc", "how")
@@ -160,6 +161,7 @@ SITEMAP_FILES = {
     "https://fizkult.ai/trenirovki-zimoj": "trenirovki-zimoj.html",
     "https://fizkult.ai/vosstanovlenie-posle-trenirovki": "vosstanovlenie-posle-trenirovki.html",
     "https://fizkult.ai/zwift": "zwift.html",
+    "https://fizkult.ai/zwift-vatty-i-stanok": "zwift-vatty-i-stanok.html",
     "https://fizkult.ai/dlinnaya-probezhka": "dlinnaya-probezhka.html",
     "https://fizkult.ai/intervalnye-trenirovki-beg": "intervalnye-trenirovki-beg.html",
     "https://fizkult.ai/tempovyj-beg": "tempovyj-beg.html",
