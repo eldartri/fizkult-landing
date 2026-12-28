@@ -98,6 +98,7 @@ FAQ_PAGES = [
     "ftp-test.html",
     "dlinnaya-velopoezdka.html",
     "pervyj-triatlon.html",
+    "brik-trenirovki.html",
     "zwift.html",
 ] + sorted(
     str(p.relative_to(ROOT))
@@ -169,6 +170,7 @@ SITEMAP_FILES = {
     "https://fizkult.ai/ftp-test": "ftp-test.html",
     "https://fizkult.ai/dlinnaya-velopoezdka": "dlinnaya-velopoezdka.html",
     "https://fizkult.ai/pervyj-triatlon": "pervyj-triatlon.html",
+    "https://fizkult.ai/brik-trenirovki": "brik-trenirovki.html",
     "https://fizkult.ai/oferta": "oferta.html",
     "https://fizkult.ai/privacy": "privacy.html",
     "https://fizkult.ai/en/": "en/index.html",
