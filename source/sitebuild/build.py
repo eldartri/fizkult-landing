@@ -22,6 +22,12 @@ import runpy
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# Запуск идёт с `-I`, а он убирает каталог скрипта из путей импорта —
+# соседний модуль надо подать явно, иначе `import inline_cta` не найдётся.
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import inline_cta  # noqa: E402
+
 CSS = io.open(os.path.join(HERE, "_css.txt"), encoding="utf-8").read()
 SITE = "https://fizkult.ai"
 
@@ -92,6 +98,22 @@ def render(p: dict) -> str:
         ],
     }
 
+    # Нижний блок призыва и врезки внутри статьи берут одни и те же три
+    # значения — чтобы подпись кнопки и `?start=` не могли разойтись между
+    # низом страницы и её серединой.
+    cta_kicker = p.get("cta_kicker", "Семь дней полного Pro")
+    cta_btn = p.get("cta_btn", "Открыть бота в Telegram →")
+    cta_url = p.get("cta_url", f'https://t.me/fizkult_ai_bot?start={p["start"]}')
+
+    # Кнопка внутри статьи: до нижнего блока на длинной странице доходят
+    # немногие. Правило места — `inline_cta.py`; короткая страница (меньше
+    # шести `h2` в теле) остаётся без врезок сама. Отключить на отдельной
+    # странице: `"inline_cta": False` в её PAGE.
+    article = p["body"]
+    if p.get("inline_cta", True):
+        article, _ = inline_cta.apply(
+            article, kicker=cta_kicker, label=cta_btn, href=cta_url)
+
     body = f"""<div class="wrap">
   <div class="topbar">
     <div class="kicker">{p["kicker"]}</div>
@@ -108,7 +130,7 @@ def render(p: dict) -> str:
     </ul>
   </div>
 
-{p["body"]}
+{article}
 
   <span id="faq"></span>
   <h2>Частые вопросы</h2>
@@ -120,10 +142,10 @@ def render(p: dict) -> str:
   <p class="src">{p["sources"]}</p>
 
   <div class="cta">
-    <div class="kicker">{p.get("cta_kicker", "Семь дней полного Pro")}</div>
+    <div class="kicker">{cta_kicker}</div>
     <h2>{p["cta_h2"]}</h2>
     {p["cta_body"]}
-    <a class="btn" href="{p.get("cta_url", f'https://t.me/fizkult_ai_bot?start={p["start"]}')}">{p.get("cta_btn", "Открыть бота в Telegram →")}</a>
+    <a class="btn" href="{cta_url}">{cta_btn}</a>
   </div>
 
   <p class="back"><a href="/">← На главную</a>{p.get("back_extra", "")}</p>

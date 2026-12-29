@@ -257,6 +257,12 @@
   <p>Результат теста был <b>решением</b>, а не записью. Ты видел число и говорил, берёшь его или нет. Это ровно та развилка, которой больше всего не хватает после плохого заплыва: тест состоялся, но ты знаешь, что на второй сотне тебя подрезали на дорожке.</p>
   <p>Мы не утверждаем, что экран «Принять или Отклонить» исчез из часов. Мы утверждаем только то, что проверили: ни одно из четырнадцати нынешних руководств его не описывает. Что происходит с числом после финиша, нынешняя документация не объясняет вообще.</p>
 
+  <!-- fk-inline-cta -->
+  <div class="inline-cta" style="margin:40px 0;padding:18px 20px;background:var(--ink);color:var(--bg);">
+    <div class="kicker" style="color:#E8A79F;">Подключи Garmin к fizkult.ai</div>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_garmin_critical_swim_speed" style="display:inline-block;margin-top:10px;padding:12px 20px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;letter-spacing:.02em;">Подключить часы в Telegram →</a>
+  </div>
+  <!-- /fk-inline-cta -->
   <h2>Страница правки опубликована ровно там, где старое меню</h2>
   <p>У части моделей в руководстве есть отдельная страница — «Редактирование показателя критической скорости плавания». Текст её тоже короткий:</p>
   <blockquote><p>Вы можете вручную изменить или ввести новый показатель КСП.</p><cite>Garmin, Forerunner 965, «Редактирование показателя критической скорости плавания», v11 · английская редакция: «You can manually edit or enter a new time for your CSS value.» <a href="#source-4">[4]</a></cite></blockquote>
@@ -294,6 +300,12 @@
   <p>На числах: 200 метров за 2:45 — это 165 секунд, 400 за 5:55 — 355 секунд. CS = (400 − 200) / (355 − 165) = 200 / 190 ≈ 1,053 м/с, то есть 1:35 на сотню. D′ = 200 − 1,053 × 165 ≈ 26 метров.</p>
   <p>Мы приводим формулу не для того, чтобы перепроверять часы: чем считает Garmin, он не публикует, и совпадения мы не обещаем. Она нужна для другого — чтобы добавить третий отрезок и пересчитать число самому. Через три точки одна прямая уже не проходит, поэтому её проводят методом наименьших квадратов: в любой таблице это функции НАКЛОН (она даст CS) и ОТРЕЗОК (она даст D′) от столбцов с дистанциями и временами. Зато у такой прямой впервые появляется остаток — видно, насколько плохо она легла. Ниже видно, во что обходится отказ от третьей точки.</p>
 
+  <!-- fk-inline-cta -->
+  <div class="inline-cta" style="margin:40px 0;padding:18px 20px;background:var(--ink);color:var(--bg);">
+    <div class="kicker" style="color:#E8A79F;">Подключи Garmin к fizkult.ai</div>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_garmin_critical_swim_speed" style="display:inline-block;margin-top:10px;padding:12px 20px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;letter-spacing:.02em;">Подключить часы в Telegram →</a>
+  </div>
+  <!-- /fk-inline-cta -->
   <h2>Что пара коротких отрезков делает с числом</h2>
   <p>Делает его больше, чем следовало бы. Это не предположение, а установленное направление ошибки:</p>
   <blockquote><p>With regard to validity, the 200-m and 400-m combination leads to higher CS estimates than if longer trials were inserted in the distance-time model. This is in part because of the relatively short trial duration, but also because in swimming, the non-linear relationship between energy cost and swimming speed affects the linearity of the distance-time relationship.</p><p class="note">Перевод Физкульта: «С точки зрения валидности комбинация 200 и 400 метров даёт более высокие оценки критической скорости, чем если бы в модель „дистанция — время“ были добавлены более длинные попытки. Отчасти из-за относительно малой длительности попыток, но также потому, что в плавании нелинейная связь между энергетической стоимостью и скоростью влияет на линейность отношения дистанции ко времени».</p><cite>Scott B. E., Burden R., Dekerle J. Journal of Human Kinetics, 2024 <a href="#source-6">[6]</a></cite></blockquote>
