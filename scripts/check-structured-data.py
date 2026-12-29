@@ -47,6 +47,7 @@ LDJSON = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
 # каталоге разборов, поэтому автосбором ниже не ловится, и её FAQ остался бы
 # несверенным — ровно та дыра, которую закрывали 21.11.
 FAQ_PAGES = [
+    "fizkult-dlya-trenera.html",
     "en/apple-watch-vo2-max.html",
     "en/apple-watch-training-load.html",
     "en/apple-watch-vitals.html",
@@ -196,6 +197,7 @@ PRICE_PAGES = ["tarify.html", "en/pricing.html"]
 # `/tarify.html` на `/tarify`, поэтому в карте стоит адрес без расширения,
 # а на диске лежит файл с ним.
 SITEMAP_FILES = {
+    "https://fizkult.ai/fizkult-dlya-trenera": "fizkult-dlya-trenera.html",
     "https://fizkult.ai/en/apple-watch-vo2-max": "en/apple-watch-vo2-max.html",
     "https://fizkult.ai/en/apple-watch-training-load": "en/apple-watch-training-load.html",
     "https://fizkult.ai/en/apple-watch-vitals": "en/apple-watch-vitals.html",
