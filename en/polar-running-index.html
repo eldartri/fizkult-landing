@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Running Index: one number for three separate things</title>
+<meta name="description" content="What Polar's Running Index estimates, which inputs are typed rather than measured, when a run counts, why the value jumps, and what the validation studies showed.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://fizkult.ai/en/polar-running-index">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/polar-running-index">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/polar-running-index">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/polar-running-index">
+<meta property="article:published_time" content="2026-12-29">
+<meta property="article:modified_time" content="2026-12-29">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FIZKULT.AI">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:title" content="Running Index: one number for three separate things">
+<meta property="og:description" content="One number for aerobic capacity, body weight and running economy. Polar calls the merge a simplification itself.">
+<meta property="og:url" content="https://fizkult.ai/en/polar-running-index">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FIZKULT.AI — a personal coach in Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Running Index: one number for three separate things">
+<meta name="twitter:description" content="One number for aerobic capacity, body weight and running economy. Polar calls the merge a simplification itself.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover { background:var(--ink); color:var(--bg); }
+  /* Переключатель языка. Правила сняты с выпущенных разборов Garmin, чтобы
+     обе половины сайта выглядели одинаково; у пары ru/en блок <style>
+     сверяется побайтно, а он здесь общий — разойтись не может. */
+  .ends { display:flex; align-items:center; gap:8px; }
+  .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  h3 { font-size:17px; font-weight:800; margin:30px 0 8px; letter-spacing:-.01em; }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:560px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+  .box { margin:14px 0 26px; padding:14px 18px; background:var(--panel); border:1.5px solid var(--line); border-left:6px solid var(--accent); }
+  .box p { font-size:15px; margin:0 0 7px; }
+  .box p:last-child { margin-bottom:0; }
+  .box .lbl { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .mono { font-family:"Geist Mono",monospace; font-size:14px; line-height:1.9; }
+  .msg { margin:14px 0 10px; padding:16px 18px; background:var(--panel); border:1.5px solid var(--line); }
+  .msg p { font-size:15px; margin:0 0 10px; }
+  .msg p:last-child { margin-bottom:0; }
+  .answer { margin:0 0 20px; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); border-top:6px solid var(--ink); }
+  .answer p { margin:0 0 10px; font-size:16px; }
+  .answer p:last-child { margin-bottom:0; }
+  .router { margin:0 0 28px; padding:18px 20px; background:var(--ink); color:var(--bg); }
+  .router h3 { margin:0 0 10px; font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; color:#E8A79F; font-weight:500; }
+  .router ul { margin:0; padding-left:20px; }
+  .router li { font-size:15px; margin-bottom:7px; }
+  .router a { color:#F2A79F; }
+  .faq p { margin-bottom:16px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Running Index: one number for three separate things",
+      "description": "What Polar's Running Index estimates, which inputs are typed rather than measured, when a run counts, why the value jumps, and what the validation studies showed.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "mainEntityOfPage": "https://fizkult.ai/en/polar-running-index",
+      "url": "https://fizkult.ai/en/polar-running-index",
+      "image": "https://fizkult.ai/assets/og/og-share-v2.png",
+      "author": {
+        "@id": "https://fizkult.ai/#org"
+      },
+      "publisher": {
+        "@id": "https://fizkult.ai/#org"
+      },
+      "isPartOf": {
+        "@id": "https://fizkult.ai/#website"
+      },
+      "about": [
+        "Polar",
+        "Running Index",
+        "VO2max"
+      ],
+      "keywords": "Polar, Running Index, VO2max"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why did my run not produce a Running Index?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check four conditions in order: heart rate recorded, GPS or a stride sensor in use, pace no slower than 6 km/h, and duration of at least 12 minutes. The fifth common cause is the sport profile: Running Index is only calculated in running-type profiles, so choosing something like outdoor exercise and then running will produce nothing. If you use a stride sensor, Polar also requires it to be calibrated."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Running Index my VO2max?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is an estimate of it, and the white paper says so in those words: the estimation of your maximal oxygen uptake expressed in ml per kg per minute. It is not a measurement — direct measurement needs a gas analyser and a graded test to exhaustion. Polar adds that describing running performance with one number is a simplification, because performance is set by VO2max, anaerobic threshold and running economy, and those cannot be separated without laboratory instruments."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "The number swings by five points between runs. Is that normal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, and Polar lists the causes itself: heat, altitude, air resistance, terrain, running surface, clothing, shoes, stride sensor calibration, training status, mood and dehydration. The white paper adds that the most repeatable results come from runs longer than thirty minutes at a steady pace. Keep one control run — same loop, same time of day, even aerobic pace — and read your series from that."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "I lost three kilograms. Will my Running Index go up?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not by itself. Polar states that the body weight stored in Physical Settings has no influence on Running Index, because the value is determined while you run. It will rise if you now run faster at the same submaximal heart rate, which is plausible after losing weight — but it happens on the run, not in the settings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How important is setting maximum heart rate correctly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Critical. Maximum and resting heart rate are not measured on the run; they come from your profile in Flow and enter the calculation alongside the measured heart rate. Polar repeats the requirement in both the support page and the white paper: set them as accurately as possible. An error there shifts your entire series at once, and the series will not show you that it happened."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I trust the predicted 10K time?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "As a guideline yes, as a schedule no, and that is Polar's own verdict. The Limitations section says race time estimates are based on the general relation between distance and sustainable speed, and that sustainable speed depends on things the index cannot contain — tapering, sleep, nutrition, course, weather and the ability to resist fatigue. Polar's conclusion: good guidelines rather than accurate predictions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does running uphill lower the number?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because at a given pace uphill running is physiologically more stressful, so heart rate is higher, and a method built on the heart-rate-to-speed relationship reads that as worse performance. If your watch has a barometric altitude sensor the slopes are compensated. Without one the index is still calculated, but a hilly route reads low and a net-downhill route reads high."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Polar read the long-term trend?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "With a weighted average over four weeks, emphasising the last two. In the Flow web service Running Index report each run is a grey dot and the blue line is the moving average, and Polar explicitly advises focusing on the direction of the line rather than individual dots."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where do the fitness class numbers come from?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They are aerobic fitness norms by sex and age — seven classes from Very low to Elite, across nine age bands from 20–24 to 60–65. Polar names the source on the page: a study by Shvartz and Reibold from 1990, built on laboratory-measured VO2max values collected from adults in the USA, Canada and seven European countries. Polar uses the same table for its Fitness Test."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should Running Index and the Polar Fitness Test agree?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They are on the same scale, so comparing them is legitimate, but expecting agreement is not. They are two different ways of guessing one quantity: one from heart rate and speed while running, the other from resting heart rate, its variability and what you declared about yourself in the profile. They miss differently and in different directions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will my Running Index reach Fizkult?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is in neither of Polar Flow's export lists, for Apple Health or for Health Connect, and the name does not exist in our product code at all. What crosses are sessions, heart rate and distance — and on Android also the VO2 max value from Polar's physical settings. We have a line for a VO2max estimate on the My data screen, labelled as an estimate by the watch's model. We have not verified the Polar to Health Connect route with a live run, and will not present it as verified."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What will I get after a run instead?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An automatic summary with numbers, and in it three things Running Index merges into one: the pace drop-off between halves, the decoupling of heart rate against output, and economy in metres per minute per heartbeat. Decoupling is computed only on steady aerobic work, so an interval session will not show it. The summary comes on the trial week, Basic and Pro; the words on request are capped at three workouts a week on Basic and uncapped on Pro."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "FIZKULT.AI",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Running Index: one number for three separate things"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://fizkult.ai/#org",
+      "name": "FIZKULT.AI",
+      "alternateName": "FIZKULT.AI",
+      "url": "https://fizkult.ai/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://fizkult.ai/assets/favicon/favicon-32.png",
+        "width": 32,
+        "height": 32
+      },
+      "email": "hello@fizkult.ai",
+      "sameAs": [
+        "https://t.me/fizkult_ai_bot"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://fizkult.ai/#website",
+      "name": "FIZKULT.AI",
+      "url": "https://fizkult.ai/",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://fizkult.ai/#org"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">FIZKULT.AI · Other people's metrics</div>
+    <div class="ends">
+      <a class="lang" href="/polar-running-index" hreflang="ru" lang="ru" aria-label="Переключиться на русский">RU</a>
+      <a class="home" href="/" aria-label="Home">FIZKULT.AI</a>
+    </div>
+  </div>
+
+  <h1>Running Index: one number for three separate things</h1>
+  <p class="lead">Running Index turns up after nearly every run without a test, which makes it either a free lab result or a number out of thin air, depending on who you ask. Both readings miss. Polar is unusually clear about what it built: Running Index is <b>an estimate of VO2max in ml·kg⁻¹·min⁻¹</b>, derived from the relationship between heart rate and speed — and, in its own Limitations section, <b>a simplification</b>, because running performance is actually set by three things the number cannot separate. This page follows that admission through: what the three are, which inputs you typed rather than measured, when a run counts, and what the validation studies actually showed.</p>
+
+  <div class="router">
+    <h3>What is where</h3>
+    <ul>
+    <li><a href="#short"><b>The short version</b></a> — what the number is and how to read it.</li>
+    <li><a href="#what"><b>What Polar says it is</b></a> — two wordings, one scale, three ingredients.</li>
+    <li><a href="#inputs"><b>Three inputs, two of them typed</b></a> — and the one setting that changes nothing.</li>
+    <li><a href="#counts"><b>When a run counts</b></a> — 12 minutes, 6 km/h, and two traffic lights.</li>
+    <li><a href="#moves"><b>Why the number moves</b></a> — and the half hour that makes it repeatable.</li>
+    <li><a href="#validation"><b>What the validation showed</b></a> — three studies, old algorithm, no formula.</li>
+    <li><a href="#class"><b>Your class and the 1990 table</b></a> — a position in a distribution, not a verdict.</li>
+    <li><a href="#us"><b>What we compute on the same run</b></a> — three lines instead of one number.</li>
+    </ul>
+  </div>
+
+  <h2 id="short">The short version</h2>
+  <div class="answer">
+    <p><b>Running Index is an estimate of VO2max, and Polar says exactly that.</b> From the white paper: "Running Index is the estimation of your maximal oxygen uptake (VO2max) expressed as ml kg-1 min-1." The method is old and sound: at submaximal speeds the relationship between heart rate and oxygen uptake is essentially linear, so if your resting and maximum heart rates are known, maximal aerobic performance can be estimated from heart rate and speed on an ordinary run.</p>
+    <p><b>Two of the three inputs are not measurements.</b> Heart rate and speed come off the run. Maximum and resting heart rate come out of your Physical Settings in Flow, and Polar repeats the warning in both documents: "it's crucial that these numbers are set as correctly as possible." Body weight, by contrast, has no influence at all — the number is determined while you run.</p>
+    <p><b>A single value says little; the line says more.</b> Polar's long-term analysis uses "a weighted average of four weeks, with emphasis on the last two weeks", draws every run as a grey dot and the trend as a blue line, and tells you which to read: "this is what you should focus on when analyzing your progress — whether the trend on the graph is pointing up or down."</p>
+  </div>
+
+  <h2 id="what">What Polar says it is</h2>
+  <p>Start with what the quantity is declared to be, because the two Polar documents phrase it differently and the difference is not cosmetic.</p>
+  <p><b>The white paper is blunt.</b> Running performance, it says, "is mainly influenced by your aerobic capacity, your body weight and, to a lesser extent, your running economy", where running economy is defined numerically — how much oxygen you need to cover a given distance, "The typical value for humans is 0.2 ml of oxygen per meter per kg of body weight", and lower is better. Running Index "combines the aforementioned factors into one number". Then, in the technology section, the flat definition: an estimate of VO2max in ml·kg⁻¹·min⁻¹.</p>
+  <p><b>The support page is softer.</b> There, Running Index "factors together maximal oxygen uptake (VO2max) and running economy and it's a good predictor of race performance in endurance running".</p>
+  <p><b>The two are compatible but they set your expectations differently,</b> and the Limitations section settles it honestly: "Running Index estimates your running performance with one number, that is VO2max. This is a simplification of reality. Running performance is determined by VO2max, anaerobic threshold and running economy. However, it's impossible to analyze the influence of these factors independently without access to laboratory-grade instruments, such as oxygen gas analyzer." Polar then adds the consolation, which is also true: training is likely to improve all three, and your Running Index with them.</p>
+  <p><i>Our read:</i> a rising Running Index does not necessarily mean a bigger engine. It can mean the same speed now costs fewer beats — that is economy, not capacity. For the number the distinction does not exist. For your training it is the difference between needing more aerobic volume and needing more running-specific work.</p>
+
+  <h2 id="inputs">Three inputs, two of them typed</h2>
+  <p>It helps to see which inputs are measured and which are assigned.</p>
+  <div class="scroll">
+  <table>
+    <tr><th>Input</th><th>Where it comes from</th><th>What happens if it is wrong</th></tr>
+    <tr>
+      <td><b>Heart rate on the run</b></td>
+      <td>Measured during the session.</td>
+      <td>The main input. The whole method rests on the near-linear relationship between heart rate and oxygen uptake at submaximal speeds.</td>
+    </tr>
+    <tr>
+      <td><b>Speed</b></td>
+      <td>GPS or a stride sensor.</td>
+      <td>Polar gives a measured example: Running Index "may be underestimated if measured indoors with uncalibrated foot pod acting as a speed sensor (RI = 50 ± 8 vs. VO2max = 55 ± 7 ml kg-1 min-1)".</td>
+    </tr>
+    <tr>
+      <td><b>Maximum and resting heart rate</b></td>
+      <td>Physical Settings in the Flow web service. Not measured on the run — typed into your profile.</td>
+      <td>Polar states the requirement twice, in the support page and in the white paper: these values must be set as accurately as possible. An error here shifts your whole series at once, and the series itself will not reveal it.</td>
+    </tr>
+  </table>
+  </div>
+  <p><b>A fourth, optional input: altitude.</b> If the watch has a barometric altitude sensor, that data is used and the effect of slopes is compensated. Polar's reasoning: "At a given pace, running uphill is physiologically more stressful than running on a level surface, and running downhill is physiologically less stressful." Without a barometer the index is still calculated, but hilly routes will read low and net-downhill routes high.</p>
+  <p><b>The setting that changes nothing: your weight.</b> This catches people out, so it is worth quoting. "RI is determined whilst you run, therefore, your body weight that is stored in Physical Settings in the Polar Flow service has no influence on RI. To induce change in RI, a change in heart rate or speed is usually required." Lose three kilograms and the number does not move on its own. It moves when the lighter you runs faster at the same submaximal heart rate — which happens on the road, not in the settings menu.</p>
+  <p><b>And where it will not appear at all: the wrong sport profile.</b> Running Index is only available in running sport profiles. Polar's example: "if you select outdoor exercise and run, Running Index will not be calculated."</p>
+
+  <!-- fk-inline-cta -->
+  <div class="inline-cta" style="margin:40px 0;padding:18px 20px;background:var(--ink);color:var(--bg);">
+    <div class="kicker" style="color:#E8A79F;">Seven days of full Pro</div>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_polar_running_index" style="display:inline-block;margin-top:10px;padding:12px 20px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;letter-spacing:.02em;">Open the bot in Telegram →</a>
+  </div>
+  <!-- /fk-inline-cta -->
+  <h2 id="counts">When a run counts</h2>
+  <p>Polar states the conditions identically across every watch that supports the feature, from M400 and M430 through Pacer, Vantage, Grit X and Street X:</p>
+  <ul>
+    <li>heart rate is recorded;</li>
+    <li>GPS is on, or a stride sensor is in use (and if it is, it must be calibrated);</li>
+    <li>pace is 6 km/h (3.7 mph) or faster;</li>
+    <li>duration is at least 12 minutes;</li>
+    <li>the sport profile is a running type — Running, Road Running, Trail Running and so on.</li>
+  </ul>
+  <p><b>Calculation begins when you press start, and it tolerates real life.</b> "During a session, you may stop twice, for example at traffic lights, without interrupting the calculation." The white paper puts the same thing differently: the algorithm "intelligently filters out small interruptions — meaning that tightening your shoelaces or stopping to sightsee won't mess up your RI calculation", and it can also handle the loss of satellite signal in a tunnel.</p>
+  <p><b>The 6 km/h floor exists for the method, not for strictness.</b> At walking pace and very slow running, the speed-to-heart-rate relationship the estimate is built on stops behaving. Twelve minutes is the minimum for heart rate to settle. Polar is explicit that you do not need to go anywhere near maximal: "This doesn't mean you have to reach your maximum during a run - quite the contrary. It's enough that your speed exceeds 6 km/h and duration exceeds 12 minutes."</p>
+  <p><b>But the advice about repeatability sits separately from the conditions, and it is the more useful of the two.</b> From the Limitations section: "Although RI algorithm can filter out small stops and irregularities, the most repeatable results are achieved during longer runs (&gt; 30 min) and at a steady pace." <i>Our read:</i> twelve minutes is the threshold at which a number appears; half an hour at an even pace is the condition under which it deserves belief. Most complaints about scatter live in the gap between those two figures.</p>
+
+  <h2 id="moves">Why the number moves</h2>
+  <p>The standard grievance: 54 yesterday, 49 today, same training. Polar lists the causes itself and sorts them into three groups.</p>
+  <div class="scroll">
+  <table>
+    <tr><th>Group</th><th>What Polar puts in it</th></tr>
+    <tr><td>Environmental</td><td>heat, altitude, air resistance, terrain, running surface</td></tr>
+    <tr><td>External</td><td>clothing, shoes, calibration of a stride sensor</td></tr>
+    <tr><td>Internal</td><td>training status, mood, dehydration</td></tr>
+  </table>
+  </div>
+  <p>The white paper puts the same point in its abstract, with a worked case: running on difficult terrain gives a lower Running Index than gravel or road, "This is because extra work is needed to avoid obstacles and correct your balance, inevitably increasing your heart rate at any given speed." And then the sentence that should be printed on the screen: "Running Index should be interpreted as an estimate of your running performance under the current conditions."</p>
+  <p><b>Which suggests a procedure the help does not spell out but its own logic demands.</b> Keep one control run: the same loop, the same distance, a similar time of day, an even aerobic pace, at least 30 minutes. Compare that run with itself. Let every other run produce its number too — a cloud of dots is fine — but make decisions about form from the control run and the trend line.</p>
+  <p><b>About the race time predictions, take them the way their author asks.</b> From the Limitations: estimates are "based on the general relation between distance and average speed that can be sustained over that distance", and sustainable speed is affected by much that cannot be deduced from the index — reduced training load before the race, proper sleeping and eating, course and weather, and "The ability to resist fatigue is the final piece". The verdict Polar gives itself: "race time estimates should be regarded as good guidelines rather than accurate predictions." The support page says it more warmly: you can predict reliably, but do not forget preparation, conditions and determination, "we are all human after all".</p>
+
+  <h2 id="validation">What the validation actually showed</h2>
+  <p>This is the part of any third-party metric worth reading first, and Polar writes it more candidly than most.</p>
+  <p><b>First: the studies tested an older algorithm.</b> "Running Index was first introduced in 2005 and later updated in 2013. As a result, validation studies cited here have been conducted with the 1st algorithm version instead of the latest one." Three studies follow.</p>
+  <ul>
+    <li><b>2005, N = 13, twelve-week follow-up.</b> Running Index at 60 % and 75 % workload levels was similar to treadmill-determined VO2max, with correlations of r = 0.85, 0.66 and 0.67 at the three time points at 60 % workload, and r = 0.85, 0.86 and 0.83 at 75 %.</li>
+    <li><b>Second study, N = 12.</b> Running Index "correlated strongly with treadmill derived VO2max (r = 0.85–0.90)".</li>
+    <li><b>Third study, N = 47.</b> The indoor foot-pod underestimate quoted above, with r = 0.60 against VO2max and r = 0.71 against a 12-minute time trial, both p &lt; 0.001.</li>
+  </ul>
+  <p><i>Our read:</i> thirteen, twelve and forty-seven people is not many, and they tested a version you are not using. That does not make the metric bad. It means nobody can put a number on its accuracy for you — and Polar, to its credit, never does.</p>
+  <p><b>Second: the formula is not published.</b> Not in the support page, not in the white paper. You get the physiology, the conditions, the validation of an older version and a patent list — US2007082789 and EP1795128 — and no equation. The size of the gap between Running Index and a laboratory measurement for any individual is not published either; only correlations in small samples. So there is no correction factor, no "subtract three", and anyone quoting one invented it.</p>
+  <p><b>Third, and this is about reading a label.</b> Running Index is a product name, not a physical quantity, and Polar protects it with those patents. "Running Index 54" is a statement by Polar, computed with its formula on its inputs. It is not "a VO2max of 54" measured in you. Neither Running Index nor Polar's resting Fitness Test measures oxygen uptake at all — direct measurement needs a gas analyser and a graded test to exhaustion, which Polar describes itself when explaining what VO2max is.</p>
+
+  <!-- fk-inline-cta -->
+  <div class="inline-cta" style="margin:40px 0;padding:18px 20px;background:var(--ink);color:var(--bg);">
+    <div class="kicker" style="color:#E8A79F;">Seven days of full Pro</div>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_polar_running_index" style="display:inline-block;margin-top:10px;padding:12px 20px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;letter-spacing:.02em;">Open the bot in Telegram →</a>
+  </div>
+  <!-- /fk-inline-cta -->
+  <h2 id="class">Your class, and the 1990 table behind it</h2>
+  <p>Beside your number Polar shows a fitness class: seven classes from Very low to Elite, across nine age bands from 20–24 to 60–65, separately for men and women. Where those numbers come from is stated on the page: "The classification is based on a study by Shvartz &amp; Reibold (1990). Laboratory measured VO2max values have been collected from adults in USA, Canada and 7 European countries."</p>
+  <p>So your class is your position inside laboratory VO2max measurements taken from other people, published thirty-five years ago. Polar uses the identical table for its Fitness Test, which is why the two can legitimately be compared with each other — they are on the same scale.</p>
+  <p><i>Our read:</i> this is not a complaint. There is no better freely available normalisation by sex and age, and naming the source is more than most manufacturers do. But a class is a position in a distribution, not a verdict on you. Landing in "Good" says nothing about whether your marathon build is going to plan, and moving up a class at a birthday boundary is an artefact of the table rather than an event in your training.</p>
+  <p><b>One more thing neither procedure does.</b> Running Index and the Fitness Test are two different ways of guessing the same quantity, and they miss differently and in different directions. Running Index depends on how you ran today and in what conditions; the Fitness Test depends on how still you lay and what you declared about yourself in the profile. Comparing them is legitimate. Expecting them to agree is not.</p>
+
+  <h2 id="us">What we compute on the same run</h2>
+  <p><b>The door, named honestly.</b> Fizkult has a direct connection to Polar, and it is gated. The slug <span class="mono">polar</span> sits among the devices the "Watch and data" screen knows how to open, in the subset that does not open for everyone: one function answers for the pair of person and device, saying yes to everybody for open-list devices and only to named Telegram ids for gated ones, with an empty list admitting nobody — the product owner included. The button is not drawn at all when the answer is no, because the same answer governs rendering and tap. Opening the device to everyone is a recorded decision moving it out of the gated group, not a request you can file, and whether your own button exists is something you see inside the bot. Garmin, Zwift, Google Health and Apple HealthKit are open to everyone today.</p>
+  <p><b>Running Index itself does not cross any bridge.</b> It appears in neither of Polar Flow's export lists — not to Apple Health, not to Health Connect — and the name does not exist anywhere in our product's source tree, checked by searching the whole repository on the current branch. Proprietary indices do not travel over general health channels; sessions, heart rate and distance do.</p>
+  <p><b>One relative does cross, on Android, and we have a line for it.</b> Polar's Health Connect export list includes "VO2 max: physical settings". On our side a VO2max estimate is a regular intake field with a sanity bound of 20–90 ml/kg/min, and the "My data" screen — command <span class="mono">/data</span>, a top-level menu entry labelled "My data" — prints it with the provenance attached rather than as a fact about you:</p>
+  <div class="msg">
+    <p>VO₂max: 54.0 ml/kg/min (last estimate 12 December, three weeks ago) — an endurance estimate by the watch's model; there's no such thing as a direct VO₂max sensor</p>
+  </div>
+  <p class="note">The product's own line, with example values in place of the placeholders. If nothing has ever arrived, the line says so instead: "VO₂max: none — your watch has never sent this estimate." A caveat we owe you: that the route Polar Flow → Health Connect → Google Health → Fizkult works end to end for a live person is something we have not measured. Polar documents its own first step; our runs along that route have not been done.</p>
+  <p><b>Now the part that actually differs, and it is a difference of design rather than arithmetic.</b> Running Index answers one question — how fast are you, in general — by merging three things Polar itself names separately. On the same run we print those kinds of thing as separate lines, each with its own coverage caveat, under a heading that says where the numbers came from:</p>
+  <div class="msg">
+    <p>What the second-by-second recording shows:<br>pace: 3.1% drop-off in the second half<br>heart rate vs output: 4.6% decoupling into the second half (heart rate was recorded 98% of the time)<br>economy: 11.4 m/min per heartbeat</p>
+  </div>
+  <p class="note">The product's own English lines, with example values. The set depends on what was in the recording, and the coverage note is attached to every line that stands on a computed quantity, not to one of them.</p>
+  <ul>
+    <li><b>Pace drop-off by halves</b> — did you fade, and by how much. This is the plainest of the three and needs nothing but a steady recording.</li>
+    <li><b>Heart rate against output</b> — the closest relative of Running Index, and the clearest contrast with it. Running Index compares today's run with all your previous ones: one number per session, a trend over four weeks. Decoupling looks <i>inside</i> one run: same speed in the second half, higher heart rate, so the second half cost more than the first. The first catches form; the second catches the price of this particular day — the heat, the short night, the airless gym. It is computed only for running and cycling, and only when the session qualifies as steady aerobic work, so it will not appear on an interval session.</li>
+    <li><b>Economy</b> — in metres per minute per heartbeat for running, from grade-adjusted pace divided by heart rate, and in watts per heartbeat for cycling. Same idea as Polar's own heart-rate-to-power ratio from its Training Load Pro white paper, with the units inverted so that higher is better.</li>
+  </ul>
+  <p><b>And the load, on the same recording, with a published formula.</b> Edwards TRIMP: minutes in each of six heart-rate buckets multiplied by weights from zero to five. No heart rate, no number — and that is not a zero: an empty cell means there was no heart-rate source, never an easy session. Daily totals are then smoothed over 42 and 7 days, and the difference is what we call load balance (freshness, in the usual vocabulary); it enters the morning readiness score with a weight of 0.20.</p>
+  <p><b>And three things we deliberately do not do.</b> We do not compute an endurance index of our own, and we do not present someone else's VO2max estimate as ours — the line on screen says whose model it is. We do not print race time predictions from a single index, because too much of what decides a race is not in that number, as Polar's own Limitations section lists. What we do instead is check what you actually ran against what your plan asked for, and say it in words.</p>
+  <p>Who sees what: seven days of full Pro, then Light at 299 ₽, Basic at 499 ₽ or Pro at 999 ₽ for 30 days. The automatic numeric summary after a supported workout belongs to the trial week, Basic and Pro; the words on request are capped at three workouts a week on Basic and uncapped on Pro. Light buys the Morning room only. Details on the <a href="/en/pricing">pricing page</a>, and the same questions asked of another manufacturer on <a href="/en/garmin/vo2max">Garmin VO2max</a> and <a href="/en/garmin/running-economy">running economy</a>.</p>
+
+
+  <span id="faq"></span>
+  <h2>Frequently asked questions</h2>
+  <div class="faq">
+  <p><b>Why did my run not produce a Running Index?</b><br>Check four conditions in order: heart rate recorded, GPS or a stride sensor in use, pace no slower than 6 km/h, and duration of at least 12 minutes. The fifth common cause is the sport profile: Running Index is only calculated in running-type profiles, so choosing something like outdoor exercise and then running will produce nothing. If you use a stride sensor, Polar also requires it to be calibrated.</p>
+  <p><b>Is Running Index my VO2max?</b><br>It is an estimate of it, and the white paper says so in those words: the estimation of your maximal oxygen uptake expressed in ml per kg per minute. It is not a measurement — direct measurement needs a gas analyser and a graded test to exhaustion. Polar adds that describing running performance with one number is a simplification, because performance is set by VO2max, anaerobic threshold and running economy, and those cannot be separated without laboratory instruments.</p>
+  <p><b>The number swings by five points between runs. Is that normal?</b><br>Yes, and Polar lists the causes itself: heat, altitude, air resistance, terrain, running surface, clothing, shoes, stride sensor calibration, training status, mood and dehydration. The white paper adds that the most repeatable results come from runs longer than thirty minutes at a steady pace. Keep one control run — same loop, same time of day, even aerobic pace — and read your series from that.</p>
+  <p><b>I lost three kilograms. Will my Running Index go up?</b><br>Not by itself. Polar states that the body weight stored in Physical Settings has no influence on Running Index, because the value is determined while you run. It will rise if you now run faster at the same submaximal heart rate, which is plausible after losing weight — but it happens on the run, not in the settings.</p>
+  <p><b>How important is setting maximum heart rate correctly?</b><br>Critical. Maximum and resting heart rate are not measured on the run; they come from your profile in Flow and enter the calculation alongside the measured heart rate. Polar repeats the requirement in both the support page and the white paper: set them as accurately as possible. An error there shifts your entire series at once, and the series will not show you that it happened.</p>
+  <p><b>Can I trust the predicted 10K time?</b><br>As a guideline yes, as a schedule no, and that is Polar&#x27;s own verdict. The Limitations section says race time estimates are based on the general relation between distance and sustainable speed, and that sustainable speed depends on things the index cannot contain — tapering, sleep, nutrition, course, weather and the ability to resist fatigue. Polar&#x27;s conclusion: good guidelines rather than accurate predictions.</p>
+  <p><b>Why does running uphill lower the number?</b><br>Because at a given pace uphill running is physiologically more stressful, so heart rate is higher, and a method built on the heart-rate-to-speed relationship reads that as worse performance. If your watch has a barometric altitude sensor the slopes are compensated. Without one the index is still calculated, but a hilly route reads low and a net-downhill route reads high.</p>
+  <p><b>How does Polar read the long-term trend?</b><br>With a weighted average over four weeks, emphasising the last two. In the Flow web service Running Index report each run is a grey dot and the blue line is the moving average, and Polar explicitly advises focusing on the direction of the line rather than individual dots.</p>
+  <p><b>Where do the fitness class numbers come from?</b><br>They are aerobic fitness norms by sex and age — seven classes from Very low to Elite, across nine age bands from 20–24 to 60–65. Polar names the source on the page: a study by Shvartz and Reibold from 1990, built on laboratory-measured VO2max values collected from adults in the USA, Canada and seven European countries. Polar uses the same table for its Fitness Test.</p>
+  <p><b>Should Running Index and the Polar Fitness Test agree?</b><br>They are on the same scale, so comparing them is legitimate, but expecting agreement is not. They are two different ways of guessing one quantity: one from heart rate and speed while running, the other from resting heart rate, its variability and what you declared about yourself in the profile. They miss differently and in different directions.</p>
+  <p><b>Will my Running Index reach Fizkult?</b><br>No. It is in neither of Polar Flow&#x27;s export lists, for Apple Health or for Health Connect, and the name does not exist in our product code at all. What crosses are sessions, heart rate and distance — and on Android also the VO2 max value from Polar&#x27;s physical settings. We have a line for a VO2max estimate on the My data screen, labelled as an estimate by the watch&#x27;s model. We have not verified the Polar to Health Connect route with a live run, and will not present it as verified.</p>
+  <p><b>What will I get after a run instead?</b><br>An automatic summary with numbers, and in it three things Running Index merges into one: the pace drop-off between halves, the decoupling of heart rate against output, and economy in metres per minute per heartbeat. Decoupling is computed only on steady aerobic work, so an interval session will not show it. The summary comes on the trial week, Basic and Pro; the words on request are capped at three workouts a week on Basic and uncapped on Pro.</p>
+  </div>
+
+  <h2 id="sources">Where this comes from</h2>
+  <p class="src">Everything said here about Polar comes from Polar's own English documents, each opened and read in full on <b>29 December 2026</b>. A note on how they were checked: <span class="mono">support.polar.com</span> and <span class="mono">polar.com</span> answer 200 to any address, including invented ones — control requests to <span class="mono">/en/zzz-ne-sushchestvuet-proverka-control</span> and <span class="mono">/img/static/whitepapers/pdf/zzz-does-not-exist-control.pdf</span> both returned 200 with a page titled "Page not found 404" — so the sources are confirmed by title and body, and the white paper additionally by content type, not by status code. <b>"The what and how of Running Index"</b> (<a href="https://support.polar.com/en/support/tips/Running_Index_feature">support.polar.com/en/support/tips/Running_Index_feature</a>) — the definition and the heart-rate-and-speed basis, the 12-minute and 6 km/h conditions, the two permitted stops, the requirement to set maximum and resting heart rate accurately, the four-week weighted average emphasising the last two weeks, the three groups of day-to-day variation, the fitness class tables for men and women with the Shvartz and Reibold 1990 attribution, the description of the Flow report with grey dots and the blue trend line, the terrain compensation and its dependence on a barometer, the per-model condition lists, and the race prediction caveat. <b>White paper "Polar Running Index"</b> (<a href="https://www.polar.com/img/static/whitepapers/pdf/polar-running-index-white-paper.pdf">polar.com/img/static/whitepapers/pdf/polar-running-index-white-paper.pdf</a>, dated 4 April 2021, 4 pages) — the flat definition of Running Index as a VO2max estimate in ml·kg⁻¹·min⁻¹, aerobic capacity, body weight and running economy with the typical value of 0.2 ml of oxygen per metre per kilogram, the statement that stored body weight has no influence, the restriction to running sport profiles, the filtering of small interruptions and tunnel signal loss, the 2005 introduction and 2013 update with the explicit note that validation used the first algorithm version, all three validation studies with sample sizes 13, 12 and 47 and their correlation coefficients, the indoor foot-pod underestimate of 50 ± 8 against 55 ± 7, the Limitations section on the one-number simplification and on race time estimates, the advice about runs longer than 30 minutes at a steady pace, and the patent numbers. <b>"Connecting Polar Flow with Apple Health"</b> (<a href="https://support.polar.com/en/support/connecting_polar_flow_with_apple_health">support.polar.com/en/support/connecting_polar_flow_with_apple_health</a>) and <b>"Connecting Polar Flow app to Health Connect"</b> (<a href="https://support.polar.com/en/flow-app-health-connect">support.polar.com/en/flow-app-health-connect</a>) — both export lists, the presence of "VO2 max: physical settings" in the Health Connect list, and the absence of Running Index from both. <b>"The what and how of Polar Fitness test"</b> (<a href="https://support.polar.com/en/the-what-and-how-of-polar-fitness-test">support.polar.com/en/the-what-and-how-of-polar-fitness-test</a>) — the inputs of the resting test and the identical class table. Conclusions of our own are marked "our read": that a rising index can be economy rather than capacity, the gap between the 12-minute threshold and the 30-minute condition for belief, the control-run procedure, and the reading of a class as a position in a distribution. What is absent here because Polar does not publish it: the Running Index formula itself, and the size of its disagreement with a laboratory measurement for an individual — which is why no correction factor exists. Everything said about Fizkult was <b>verified against the product code on 29 December 2026</b>, on branch <span class="mono">origin/main</span> at <span class="mono">c9b03487c</span>: Polar's membership of the gated device group and the allow-list rule over Telegram ids, the empty list as a closed door, the same decision hiding the button, the open status of Garmin, Zwift, Google Health and Apple HealthKit, the VO2max intake field and its 20–90 ml/kg/min sanity bound, the three My data lines for that estimate quoted from the English locale, the /data command as a top-level menu entry, the printed English lines of the stream facts block with their coverage caveats, the restriction of decoupling to running and cycling and to sessions assessed as steady aerobic work, the running economy formula of grade-adjusted pace times sixty divided by heart rate and the cycling formula of normalised power divided by heart rate, the Edwards formula and the six bucket weights, the rule that no heart rate means no number rather than a zero, the 42-day and 7-day smoothing constants, the 0.20 weight of load balance in the readiness score, the comparison of the recorded session against the plan, and the plan rights behind the automatic summary and the breakdown on request. The absence of the name Running Index from the product code was verified by an exhaustive search of the whole repository tree on the same branch. That the route Polar Flow → Health Connect → Google Health → Fizkult has not been measured end to end with a live connection is recorded in the same repository's source map. Prices and plan contents are from our own <a href="/en/pricing">pricing page</a> on the same date. <span class="note">Fizkult is an independent service. Polar, Garmin, Apple and Google are the marks of their owners; we are neither affiliated with them nor endorsed by them.</span></p>
+
+  <div class="cta">
+    <div class="kicker">Seven days of full Pro</div>
+    <h2>One number per run is fine. Three that you can act on separately is better.</h2>
+    <p>Seven days of full Pro. We do not compute an endurance index of our own, and we do not pass off someone else's VO2max estimate as ours — it arrives with its provenance attached. What arrives after a run is what a single index cannot give you: the pace drop-off between halves, the decoupling of heart rate against output, economy in metres per minute per heartbeat, and a check of what you ran against what the plan asked for. In the morning, readiness as a number and as words, with load balance weighing 0.20 inside it.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_polar_running_index">Open the bot in Telegram →</a>
+  </div>
+
+  <p class="back"><a href="/">← Home</a> &middot; <a href="/en/polar-fitness-test">Polar Fitness Test and OwnIndex</a> &middot; <a href="/en/polar-nightly-recharge">Polar Nightly Recharge</a> &middot; <a href="/en/polar-orthostatic-test">Polar Orthostatic Test and Recovery Pro</a> &middot; <a href="/en/polar-sleep-score">Polar sleep score</a> · <a href="/en/pricing">Pricing</a> · <a href="/en/garmin/vo2max">Garmin VO2max</a></p>
+</div>
+</body>
+</html>

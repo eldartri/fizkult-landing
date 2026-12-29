@@ -55,7 +55,11 @@ CHROME = {
     },
     "en": {
         "router_h3": "What is where",
-        "faq_h2": "Common questions",
+        # Заголовок читает сторож разметки (`check-structured-data.py::
+        # visible_faq_article`) и сорок три уже выпущенные английские
+        # страницы. Своя формулировка здесь означает молчаливый ноль
+        # вопросов в сверке — поймано 29.12.2026 на пачке из 29 страниц.
+        "faq_h2": "Frequently asked questions",
         "sources_h2": "Where this comes from",
         "back": "← Home",
         "cta_kicker": "Seven days of full Pro",

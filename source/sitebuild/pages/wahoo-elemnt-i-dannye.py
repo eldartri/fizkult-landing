@@ -1,5 +1,6 @@
 PAGE = {
   "slug": "wahoo-elemnt-i-dannye",
+  "alt": "wahoo-elemnt-data",
   "date": "2026-12-29",
   "modified": "2026-12-29",
   "title": "Wahoo ELEMNT: что остаётся в экосистеме",

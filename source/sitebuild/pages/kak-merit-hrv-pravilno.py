@@ -1,5 +1,6 @@
 PAGE = {
   "slug": "kak-merit-hrv-pravilno",
+  "alt": "hrv-measurement-protocol",
   "date": "2026-12-29",
   "modified": "2026-12-29",
   "title": "Как мерить вариабельность, чтобы числа были сравнимы: окно, поза, дыхание, длина записи",

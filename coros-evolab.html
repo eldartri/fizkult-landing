@@ -7,12 +7,16 @@
 <meta name="description" content="Что входит в EvoLab, на чём он стоит и чем подход COROS отличается от подхода Garmin. Training Load по TRIMP, окна 7 и 42 дня, пороги открытия беговых величин, пять зон Intensity Trend — и то, чего COROS прямо не обещает.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <link rel="canonical" href="https://fizkult.ai/coros-evolab">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/coros-evolab">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/coros-evolab">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/coros-evolab">
 <meta property="article:published_time" content="2026-12-29">
 <meta property="article:modified_time" content="2026-12-29">
 <link rel="icon" href="/assets/favicon/favicon-32.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Физкульт">
 <meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="EvoLab: как устроена система оценок COROS">
 <meta property="og:description" content="COROS считает нагрузку по пульсу и времени и публикует свои окна цифрами. Garmin считает по кислородному долгу и окна в руководстве не называет. Величины похожи названиями — считаются они по-разному.">
 <meta property="og:url" content="https://fizkult.ai/coros-evolab">
@@ -271,7 +275,10 @@
 <div class="wrap">
   <div class="topbar">
     <div class="kicker">Физкульт · COROS и EvoLab</div>
-    <a class="home" href="/">FIZKULT.AI</a>
+    <div class="ends">
+      <a class="lang" href="/en/coros-evolab" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+      <a class="home" href="/" aria-label="На главную">FIZKULT.AI</a>
+    </div>
   </div>
 
   <h1>EvoLab: как устроена система оценок COROS</h1>
@@ -420,7 +427,7 @@
     <tr>
       <td><b>Ежедневное число состояния</b></td>
       <td>Recovery. В описании собирается из Base Fitness, нагрузки и остатка энергии после последнего занятия.</td>
-      <td>Training Readiness. Руководство перечисляет шесть слагаемых: оценка сна за прошлую ночь, время восстановления, статус вариабельности пульса, острая нагрузка, история сна за три ночи и история стресса за три дня.</td>
+      <td>Training Readiness. Руководство перечисляет шесть слагаемых: оценка сна за прошлую ночь, время восстановления, статус вариабельности пульса, острая нагрузка, история сна за три ночи и история стресса за три дня. Состав зависит от модели: руководство fēnix 8 к этим шести добавляет седьмое — историю погружений за сутки, и там же сказано, что после погружения глубже 4,6 метра дольше трёх минут готовность не считается сутки вовсе (сверено 29.12.2026).</td>
     </tr>
     <tr>
       <td><b>Поправка на жару</b></td>
@@ -492,7 +499,7 @@
     </tr>
     <tr>
       <td><b>Файлом FIT</b></td>
-      <td>COROS даёт выгрузить тренировку файлом. У нас есть команда <span class="mono">/fit</span> и приём присланного в чат файла: читатель разбирает стандартную запись и берёт из неё отметки кругов и семь каналов — время, пульс, каденс, скорость, расстояние, высоту и мощность.</td>
+      <td>COROS даёт выгрузить тренировку файлом. У нас есть команда <span class="mono">/fit</span> и приём присланного в чат файла. Что именно оттуда читается: сводка одной завершённой сессии — вид спорта, начало и конец, дистанция, время в движении, средний и максимальный пульс, набор высоты. Кругов и посекундных каналов этот путь не берёт: их разбирает другой читатель, тот, которому файл приходит от провайдера.</td>
       <td>Самые узкие ворота из трёх. Импорт открыт поимённым списком участников: не в списке — команда честно отвечает, что путь пока закрыт. Плюс нужно действующее согласие на обработку данных, плюс потолок размера файла 5 МБ.</td>
     </tr>
   </table>

@@ -1,5 +1,6 @@
 PAGE = {
   "slug": "coros-running-fitness",
+  "alt": "coros-running-fitness-vo2max",
   "date": "2026-12-29",
   "modified": "2026-12-29",
   "title": "Running Fitness и оценка МПК у COROS: как снимаются и чем отличаются от лаборатории",

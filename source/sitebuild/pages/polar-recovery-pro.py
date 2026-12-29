@@ -1,5 +1,6 @@
 PAGE = {
   "slug": "polar-recovery-pro",
+  "alt": "polar-orthostatic-test",
   "date": "2026-12-29",
   "modified": "2026-12-29",
   "title": "Recovery Pro и ортостатическая проба",

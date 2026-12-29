@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RMSSD vs SDNN: why your Apple Watch, your WHOOP and your ring will never agree</title>
+<meta name="description" content="Apple publishes SDNN. WHOOP publishes RMSSD. Garmin and Oura publish neither. Those are different statistics over different windows on different scales against different baselines — four decisions a vendor made for you, each one multiplying the last. What each metric asks, why the field settled on RMSSD, where the natural logarithm and the ×20 came from, and what is actually comparable.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://fizkult.ai/en/rmssd-vs-sdnn">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/rmssd-i-drugie-metriki-hrv">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/rmssd-vs-sdnn">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/rmssd-i-drugie-metriki-hrv">
+<meta property="article:published_time" content="2026-12-29">
+<meta property="article:modified_time" content="2026-12-29">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FIZKULT.AI">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:title" content="RMSSD vs SDNN: why your Apple Watch, your WHOOP and your ring will never agree">
+<meta property="og:description" content="One heart, one night, three apps, three numbers — and all three correct. The disagreement is built in at four separate points, and none of them is a bug.">
+<meta property="og:url" content="https://fizkult.ai/en/rmssd-vs-sdnn">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FIZKULT.AI — a personal coach in Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RMSSD vs SDNN: why your Apple Watch, your WHOOP and your ring will never agree">
+<meta name="twitter:description" content="One heart, one night, three apps, three numbers — and all three correct. The disagreement is built in at four separate points, and none of them is a bug.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover { background:var(--ink); color:var(--bg); }
+  /* Переключатель языка. Правила сняты с выпущенных разборов Garmin, чтобы
+     обе половины сайта выглядели одинаково; у пары ru/en блок <style>
+     сверяется побайтно, а он здесь общий — разойтись не может. */
+  .ends { display:flex; align-items:center; gap:8px; }
+  .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  h3 { font-size:17px; font-weight:800; margin:30px 0 8px; letter-spacing:-.01em; }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:560px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+  .box { margin:14px 0 26px; padding:14px 18px; background:var(--panel); border:1.5px solid var(--line); border-left:6px solid var(--accent); }
+  .box p { font-size:15px; margin:0 0 7px; }
+  .box p:last-child { margin-bottom:0; }
+  .box .lbl { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .mono { font-family:"Geist Mono",monospace; font-size:14px; line-height:1.9; }
+  .msg { margin:14px 0 10px; padding:16px 18px; background:var(--panel); border:1.5px solid var(--line); }
+  .msg p { font-size:15px; margin:0 0 10px; }
+  .msg p:last-child { margin-bottom:0; }
+  .answer { margin:0 0 20px; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); border-top:6px solid var(--ink); }
+  .answer p { margin:0 0 10px; font-size:16px; }
+  .answer p:last-child { margin-bottom:0; }
+  .router { margin:0 0 28px; padding:18px 20px; background:var(--ink); color:var(--bg); }
+  .router h3 { margin:0 0 10px; font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; color:#E8A79F; font-weight:500; }
+  .router ul { margin:0; padding-left:20px; }
+  .router li { font-size:15px; margin-bottom:7px; }
+  .router a { color:#F2A79F; }
+  .faq p { margin-bottom:16px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "RMSSD vs SDNN: why your Apple Watch, your WHOOP and your ring will never agree",
+      "description": "Apple publishes SDNN. WHOOP publishes RMSSD. Garmin and Oura publish neither. Those are different statistics over different windows on different scales against different baselines — four decisions a vendor made for you, each one multiplying the last. What each metric asks, why the field settled on RMSSD, where the natural logarithm and the ×20 came from, and what is actually comparable.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "mainEntityOfPage": "https://fizkult.ai/en/rmssd-vs-sdnn",
+      "url": "https://fizkult.ai/en/rmssd-vs-sdnn",
+      "image": "https://fizkult.ai/assets/og/og-share-v2.png",
+      "author": {
+        "@id": "https://fizkult.ai/#org"
+      },
+      "publisher": {
+        "@id": "https://fizkult.ai/#org"
+      },
+      "isPartOf": {
+        "@id": "https://fizkult.ai/#website"
+      },
+      "about": [
+        "RMSSD",
+        "SDNN",
+        "Heart rate variability metrics"
+      ],
+      "keywords": "RMSSD, SDNN, Heart rate variability metrics"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between RMSSD and SDNN?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Subject, not accuracy. SDNN is the standard deviation of all the intervals, fed by both branches of the autonomic nervous system, and it grows substantially with recording length. RMSSD is computed from the differences between adjacent intervals and is the primary time-domain measure of vagally mediated change; slow drift in the rhythm barely touches it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is 24-hour SDNN around 150 and short-term SDNN around 50?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Recording length. In 2,079 adults aged 25 to 41, 24-hour SDNN was 160 ± 40 ms in men and 147 ± 36 in women; pooled across 44 short-term studies and 21,438 adults it was 50 ± 16 ms. One metric on two windows, and the review that collects both states that comparing values from epochs of different length is inappropriate. The effect is far weaker for RMSSD: in one comparison across 3,387 adults, lengthening the recording raised mean RMSSD by 1.32 ms and mean SDNN by 9.94 ms."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is pNN50 and why has it almost disappeared?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The percentage of adjacent interval pairs differing by more than 50 milliseconds. It correlates closely with RMSSD and with high-frequency power, but RMSSD typically gives a better assessment of the same respiratory arrhythmia and most researchers prefer it. We would add one thing: a threshold metric has a floor, because at low variability almost no pairs exceed 50 ms and the number sticks at zero."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does nobody in sport use frequency-domain measures?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They need conditions a home measurement cannot supply. The high-frequency band of 0.15 to 0.40 Hz corresponds to breathing 9 to 24 times a minute, and outside that range the measure may no longer reflect vagal tone. Day-to-day variation in the LF/HF ratio is about 82 per cent against roughly 12 for rMSSD, and the author of the standard monitoring review states that he discourages practitioners from using spectral indices in the field."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why take the natural logarithm of RMSSD?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because the raw values are skewed and fail a normality test — that is exactly how the authors who apply it explain it. After the log the distribution is closer to symmetric and ordinary statistics work again. There is a second property too: a difference of logarithms is a ratio of the original numbers, so the same percentage shift produces the same change for people at very different levels."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where does multiplying by twenty come from?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is formatting, not physiology. Describing the ithlete app, the published account says the LnRMSSD value is multiplied by twenty by the application to fit an approximate 100-point scale for simplified interpretation. By that same formula 20 ms becomes 59.9 points, 42 ms becomes 74.8 and 80 ms becomes 87.6."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do two apps give me different numbers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because the divergence accumulates in four places at once: a different metric, a different recording window, a different rescaling and a different baseline. None of the four decisions is a mistake. Comparability exists only inside one chain, and only while that chain is unchanged."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which metric does Apple Watch use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Apple states it in the HealthKit documentation: while there are multiple ways of computing HRV, HealthKit uses SDNN, the standard deviation of the inter-beat intervals between normal heartbeats, typically in milliseconds. That is a different metric from RMSSD and does not map onto it directly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which metric do WHOOP and Polar use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both name it, and both say RMSSD — which still does not make them comparable. WHOOP's API field is hrv_rmssd_milli, defined as the root mean square of successive differences in milliseconds, tied to a single sleep, alongside a user_calibrating flag for when there is not yet enough data. Polar measures RMSSD over roughly the first four hours of sleep, then folds heart rate, variability and breathing rate into one ANS charge from −10 to +10 against your usual level over the past 28 days — and states that heart rate has the biggest influence on that score and breathing rate the smallest. Same statistic, different window, different scale."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which metric do Garmin and Oura use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Neither names it. Garmin's manual says the watch analyses wrist heart rate readings while you are sleeping, and that the status compares your seven-day average against your baseline range after three weeks of consistent sleep data. Oura's API documents a sleep field called average_hrv, described only as average heart rate variability during sleep."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What number does FIZKULT.AI take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The nocturnal aggregate the data provider sends; in the product's own data inventory it is described as nightly RMSSD in milliseconds, with a caveat that it will not match the figure in the manufacturer's app, which is usually a weekly average. If the provider sent no nocturnal mean, the product averages the series points inside your sleep session. A daytime reading never enters the nocturnal series. Milliseconds are printed — no logarithm and no conversion to points."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I diagnose myself from this number?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. This is a coach's reading, not a medical one: variability moves with training load, with short sleep, with an illness starting, and one number cannot separate those causes. If it stays away from your usual for a long time, or something else has joined it — sleep, weight, mood, an irregular pulse — see a doctor."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "FIZKULT.AI",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "RMSSD, SDNN and the rest: what is behind the letters"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://fizkult.ai/#org",
+      "name": "FIZKULT.AI",
+      "alternateName": "FIZKULT.AI",
+      "url": "https://fizkult.ai/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://fizkult.ai/assets/favicon/favicon-32.png",
+        "width": 32,
+        "height": 32
+      },
+      "email": "hello@fizkult.ai",
+      "sameAs": [
+        "https://t.me/fizkult_ai_bot"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://fizkult.ai/#website",
+      "name": "FIZKULT.AI",
+      "url": "https://fizkult.ai/",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://fizkult.ai/#org"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">FIZKULT.AI · HRV metrics</div>
+    <div class="ends">
+      <a class="lang" href="/rmssd-i-drugie-metriki-hrv" hreflang="ru" lang="ru" aria-label="Переключиться на русский">RU</a>
+      <a class="home" href="/" aria-label="Home">FIZKULT.AI</a>
+    </div>
+  </div>
+
+  <h1>RMSSD, SDNN and the rest: what is behind the letters</h1>
+  <p class="lead">No device measures “heart rate variability.” It measures the lengths of the intervals between beats, and from one such series you can compute a dozen different statistics that differ by a factor of three while all being correct. That is why the number in one app does not transfer to another — not because somebody is wrong, but because they are different quantities, over different windows, on different scales, against different baselines. Four decisions, each multiplying the previous one. Below: what each statistic actually asks, what the five major vendors say they compute, and which comparison is the only one that survives. How to keep your own series comparable to itself is the companion piece on the <a href="/en/hrv-measurement-protocol">measurement protocol</a>.</p>
+
+  <div class="router">
+    <h3>What is where</h3>
+    <ul>
+    <li><a href="#short"><b>The short version</b></a> — five findings.</li>
+    <li><a href="#vendors"><b>What the vendors actually publish</b></a> — in their own words, with the gaps named.</li>
+    <li><a href="#time-domain"><b>The time-domain family</b></a> — SDNN, SDRR, SDANN, RMSSD, pNN50.</li>
+    <li><a href="#length-effect"><b>Why one metric moves and the other does not</b></a> — the same letters, two very different numbers.</li>
+    <li><a href="#frequency"><b>Frequency-domain measures</b></a> — why the field put them down.</li>
+    <li><a href="#log-and-20"><b>The logarithm and the ×20</b></a> — where a 100-point HRV scale comes from.</li>
+    <li><a href="#four-places"><b>The four places the chain breaks</b></a> — measure, window, rescaling, baseline.</li>
+    <li><a href="#fizkult"><b>Our own chain, link by link</b></a> — what we take, what we print, behind which gates.</li>
+    <li><a href="#today"><b>What to do with this</b></a> — how to read your number and somebody else’s.</li>
+    </ul>
+  </div>
+
+  <h2 id="short">The short version</h2>
+  <div class="answer">
+    <p><b>Variability is a family, not a number.</b> From one series of intervals you can compute time-domain measures (SDNN, SDRR, SDANN, RMSSD, pNN50) and frequency-domain ones (ultra-low through high bands). They answer different questions, and “my HRV” without naming the metric is an unfinished sentence.</p>
+    <p><b>SDNN and RMSSD differ in subject, not in accuracy.</b> SDNN is the spread of all the intervals, fed by both branches of the autonomic nervous system and strongly dependent on how long you recorded. RMSSD looks at the difference between neighbouring beats and is, in the words of the standard review, “the primary time-domain measure used to estimate the vagally mediated changes reflected in HRV.”</p>
+    <p><b>The same letters give wildly different numbers on different windows.</b> Twenty-four-hour SDNN in 2,079 healthy adults aged 25–41 came out at 160 ± 40 ms for men and 147 ± 36 for women. Short-term SDNN across 21,438 adults came out at 50 ± 16 ms. Same statistic, three times the number, and the review that collects both says comparing them is inappropriate.</p>
+    <p><b>The logarithm and the multiplication by twenty are presentation, not physiology.</b> The natural log is applied because raw RMSSD fails a normality test — the authors of the study that does it say so in as many words. The ×20 is applied “by the application to fit an approximate 100-point scale for simplified interpretation.” Neither changes what was measured.</p>
+    <p><b>Hence the incompatibility of scales is mechanical, not unfortunate.</b> Apple’s HealthKit stores SDNN. WHOOP’s API returns RMSSD in milliseconds for one sleep. Polar computes RMSSD over roughly the first four hours of sleep and then compresses it, along with heart rate and breathing rate, into an index from −10 to +10. Garmin and Oura describe the window but never name the statistic. Five answers to “what is my number,” and all five are right.</p>
+  </div>
+
+  <h2 id="vendors">What the vendors actually publish</h2>
+  <p>Start here rather than with the textbook, because this is where the argument you are actually having begins. Each of these comes from documentation anyone can open, and the differences between them are not about quality.</p>
+  <div class="scroll">
+  <table>
+    <tr><th>Vendor</th><th>Statistic, in their words</th><th>Window and scale</th></tr>
+    <tr>
+      <td><b>Apple</b></td>
+      <td>Named, and with the caveat built in: “While there are multiple ways of computing HRV, HealthKit uses SDNN heart rate variability, which uses the standard deviation of the inter-beat (RR) intervals between normal heartbeats (typically measured in milliseconds).”</td>
+      <td>Milliseconds, raw. Samples are recorded automatically; the documentation does not state a fixed window or schedule.</td>
+    </tr>
+    <tr>
+      <td><b>WHOOP</b></td>
+      <td>Named in the API specification: <span class="mono">hrv_rmssd_milli</span> is “The user’s Heart Rate Variability measured using Root Mean Square of Successive Differences (RMSSD), in milliseconds.”</td>
+      <td>Milliseconds, tied to one sleep through <span class="mono">sleep_id</span>. The recovery score built on top of it is a 0–100 percentage, which the spec describes as a measure of the body’s return to baseline.</td>
+    </tr>
+    <tr>
+      <td><b>Polar</b></td>
+      <td>Named: beat-to-beat data from the wrist is converted into “heart rate, heart rate variability (RMSSD) and breathing rate.”</td>
+      <td>Roughly the first four hours of sleep, then compressed with the other two into one ANS charge on a −10 to +10 scale against your usual level from the past 28 days. Polar also states that “Heart rate has the biggest influence when forming the score and breathing rate the smallest.”</td>
+    </tr>
+    <tr>
+      <td><b>Garmin</b></td>
+      <td>Not named. The manual says the watch “analyzes your wrist heart rate readings while you are sleeping to determine your heart rate variability (HRV).”</td>
+      <td>Milliseconds in the app; the status is a category, derived from “your seven-day average HRV” against “your baseline range,” after three weeks of consistent sleep data.</td>
+    </tr>
+    <tr>
+      <td><b>Oura</b></td>
+      <td>Not named. The v2 API documents a sleep field <span class="mono">average_hrv</span> as “Average heart rate variability during sleep.”</td>
+      <td>Milliseconds for that field, plus an <span class="mono">hrv</span> sample object that carries its own sampling <span class="mono">interval</span> in seconds. Readiness exposes a separate <span class="mono">hrv_balance</span> contributor on a 1–100 scale.</td>
+    </tr>
+  </table>
+  </div>
+  <p><i>Our reading, which none of them states:</i> the split is not between honest and evasive vendors. Naming the statistic is a commitment to a literature; declining to name it is a quiet statement that the number is only ever meant to be read against your own history. The trouble starts when a user who owns two of these assumes that, because both say “HRV” and both say “ms,” the two are the same measurement. Below is exactly how far apart they can be.</p>
+
+  <h2 id="time-domain">The time-domain family: several questions, one series</h2>
+  <p>What is actually being measured first. The device produces a sequence of intervals between normal sinus beats — NN intervals, “normal to normal,” as distinct from raw RR intervals, which include ectopic beats. Statistics are then computed from that sequence.</p>
+  <div class="scroll">
+  <table>
+    <tr><th>Metric</th><th>What is computed</th><th>What it asks</th></tr>
+    <tr>
+      <td><b>SDNN</b></td>
+      <td>Standard deviation of all NN intervals, in milliseconds.</td>
+      <td>How much the rhythm wanders overall. In short resting recordings that is mostly respiratory sinus arrhythmia; over 24 hours slower rhythms contribute heavily. Both branches of the nervous system feed it.</td>
+    </tr>
+    <tr>
+      <td><b>SDRR</b></td>
+      <td>The same, but over every interval including the abnormal ones.</td>
+      <td>Differs from SDNN precisely in that ectopic beats and noise get in and masquerade as variability.</td>
+    </tr>
+    <tr>
+      <td><b>SDANN</b></td>
+      <td>Standard deviation of the mean NN values of each five-minute segment of a 24-hour recording.</td>
+      <td>How much the level of the rhythm drifts between five-minute blocks. Not a substitute for SDNN: it is computed over segment means rather than the whole series.</td>
+    </tr>
+    <tr>
+      <td><b>RMSSD</b></td>
+      <td>Root mean square of the successive differences between adjacent intervals.</td>
+      <td>How much the rhythm changes from one beat to the next. It is identical to the non-linear metric SD1, and it is the primary time-domain estimate of vagally mediated change.</td>
+    </tr>
+    <tr>
+      <td><b>pNN50</b></td>
+      <td>Percentage of adjacent interval pairs differing by more than 50 ms.</td>
+      <td>The same question as RMSSD, asked through a threshold. Closely correlated with parasympathetic activity, with RMSSD, and with high-frequency power.</td>
+    </tr>
+  </table>
+  </div>
+  <p><b>The important division inside that table is not accuracy but exposure to drift.</b> SDNN measures spread around one overall mean, so the longer you record, the more slow waves are included and the larger it gets. RMSSD and pNN50 only look at adjacent pairs; as the review puts it, because “their computation depends on NN interval differences, they primarily index HF HR oscillations, are largely unaffected by trends in an extended time series, and are strongly correlated.”</p>
+  <p><b>What happened to pNN50.</b> It survives in textbooks and has largely left practice, and two independent sources give the same reason in nearly the same words: RMSSD “typically provides a better assessment” of respiratory sinus arrhythmia and “most researchers prefer it to the pNN50.” <i>Our addition, which is not in either source:</i> a threshold metric has a built-in floor. In someone with low variability there may be almost no adjacent pairs differing by more than 50 ms, and pNN50 will bottom out at zero long before RMSSD does. A floor at zero is a poor property in a quantity you are watching for change.</p>
+
+  <!-- fk-inline-cta -->
+  <div class="inline-cta" style="margin:40px 0;padding:18px 20px;background:var(--ink);color:var(--bg);">
+    <div class="kicker" style="color:#E8A79F;">Seven days of full Pro</div>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_rmssd_vs_sdnn" style="display:inline-block;margin-top:10px;padding:12px 20px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;letter-spacing:.02em;">Open the bot in Telegram →</a>
+  </div>
+  <!-- /fk-inline-cta -->
+  <h2 id="length-effect">The same letters, two very different numbers</h2>
+  <p>Here is the number everyone should see once. Munoz and colleagues compared ultra-short recordings against a 240–300 second reference in 3,387 adults, and reported how the <i>mean</i> moved as the window lengthened. For RMSSD the mean went from 28.16 ms (averaged 10-second segments) to 29.48 ms for the full recording. For SDNN it went from 25.87 ms to 35.81 ms.</p>
+  <div class="box">
+    <p class="lbl">Change in the mean from averaged 10 s segments to a 240–300 s recording, same 3,387 people</p>
+    <p class="mono">RMSSD +1.32 ms (under 5 %) · SDNN +9.94 ms (about 38 %)</p>
+    <p class="note">The percentages and the comparison between the two are our arithmetic from the published means. The authors’ own conclusion was that recordings longer than 120 s are unnecessary for either metric — agreement at 120 s reached r = 0.986 for RMSSD and r = 0.956 for SDNN.</p>
+  </div>
+  <p>Scale that up and you get the headline figures. Twenty-four-hour SDNN measured in 2,079 adults aged 25–41 was 160 ± 40 ms in men and 147 ± 36 ms in women. Short-term SDNN pooled across 44 studies and 21,438 adults was 50 ± 16 ms. That is one statistic and a threefold gap, and the gap belongs entirely to recording length. The review states the rule plainly: “it is inappropriate to compare metrics like SDNN when they are calculated from epochs of different length,” and 24-hour, short-term and ultra-short-term normative values “are not interchangeable.”</p>
+  <p>Two practical consequences follow. First, if your device does not publish its window, a published SDNN norm tells you nothing about your SDNN. Second — and this is the part that surprises people — RMSSD is far more portable across windows than SDNN is, which is one of several reasons the sports field converged on it. The same pooled analysis puts short-term RMSSD at 42 ± 15 ms with individual study means spanning 19 to 75 ms, which is also the honest answer to “is 45 good”: the published healthy range is nearly four-fold wide.</p>
+  <p><b>Why RMSSD won the field, in four stated properties.</b> It barely moves with breathing — one review calls the sensitivity of rMSSD to breathing patterns “very low,” another notes it “has been shown to be less affected by respiratory rate” than high-frequency power. It accumulates fast: recordings beyond 120 s add nothing, and even a single 10-second ECG yields a valid value. It resists drift, because adjacent pairs do not know what happened ten minutes ago. And it is transparent — the same review observes that “since rMSSD can be calculated with an Excel spreadsheet, it doesn’t require any sophisticated software package and is therefore accessible to anyone.” <i>Our gloss:</i> a quantity the user can recompute is checkable; a proprietary score is not.</p>
+  <p>There is a fifth property, less convenient: RMSSD in milliseconds varies enormously between individuals and its distribution is skewed. That is where the logarithm comes from.</p>
+
+  <h2 id="frequency">Frequency-domain measures and why the field put them down</h2>
+  <p>The second way to look at the same series is to decompose it into waves of different length. The bands have been standardised since 1996; what matters practically is the minimum recording each one needs before it means anything.</p>
+  <div class="scroll">
+  <table>
+    <tr><th>Band</th><th>Range</th><th>Minimum recommended period</th></tr>
+    <tr><td><b>Ultra-low frequency</b></td><td>≤ 0.003 Hz</td><td>24 hours</td></tr>
+    <tr><td><b>Very low frequency</b></td><td>0.0033–0.04 Hz</td><td>5 minutes, 24 hours preferred</td></tr>
+    <tr><td><b>Low frequency</b></td><td>0.04–0.15 Hz</td><td>2 minutes</td></tr>
+    <tr><td><b>High frequency</b></td><td>0.15–0.40 Hz</td><td>1 minute</td></tr>
+  </table>
+  </div>
+  <p>The high-frequency band is the respiratory band: 0.15–0.40 Hz converts to 9 to 24 breathing cycles a minute. Which is why the methodological guidance says that “any respiratory rate below or above this interval HF may not accurately depict vagal tone anymore.” Someone doing a slow-breathing practice at six breaths a minute has stepped outside the range in which the metric is defined — a point developed further on the <a href="/en/hrv-measurement-protocol">protocol page</a>.</p>
+  <p><b>The second problem is scatter.</b> In the same pooled norms across 21,438 adults, short-term high-frequency power came out at 657 ms² with a standard deviation of 777, and the LF/HF ratio at 2.8 with a standard deviation of 2.6. A standard deviation larger than the mean means an individual reading tells you almost nothing about where that individual sits relative to anyone else.</p>
+  <p>For day-to-day monitoring of one athlete this is confirmed directly. Buchheit’s review puts the day-to-day figures side by side: a coefficient of variation of about 12 % for rMSSD against about 82 % for the LF/HF ratio, and then states the practical verdict without hedging: “I discourage practitioners using spectral indices in the field.” The methodological guidance rejects the ratio for a different reason — the relationship between low-frequency power and sympathetic activation is loose, so “there is now a consensus to say that the precise physiological underpinning is unclear, thus lowering its predictive value,” with a recommendation to use indices with a clear physiological basis instead.</p>
+  <p><i>Our conclusion:</i> frequency analysis is not worse. It requires a stationary recording of sufficient length, controlled breathing and stillness — and the very conditions that make it valid are the conditions a daily home measurement cannot supply.</p>
+
+  <h2 id="log-and-20">The natural logarithm, and where “multiply by twenty” came from</h2>
+  <p><b>The logarithm first.</b> The reason is statistical and is stated outright by the people who apply it. In Esco and Flatt’s study of collegiate athletes: “Data normality was evaluated with a Shapiro-Wilk test, which determined that the assumption of normality was violated for the absolute RMSSD (p &lt; 0.05). Therefore, natural log (ln) transformations were applied (lnRMSSD). Due to the skewed absolute values and the preference of log-transformed HRV measures for athletic monitoring, only lnRMSSD values were analyzed.” A skewed distribution is poorly described by a mean and a standard deviation: one unusually high night pulls the mean up harder than one unusually low night pulls it down. After the log it is closer to symmetric, and ordinary statistics work again.</p>
+  <p>The logarithm has a second property that gets discussed less. <i>This is our arithmetic, not a quotation:</i> a difference of logarithms is a ratio of the original numbers. A 10 % drop in RMSSD produces the same change in the logged value for someone whose usual is 25 ms and someone whose usual is 80 ms. In milliseconds that same drop is 2.5 ms against 8 ms, and a single threshold of “minus 5 ms” would be invisible to one of them and would nag the other every other day.</p>
+  <p><b>Now the twenty.</b> It is neither physiology nor statistics but formatting, and the source says so. Describing a commercial tool — the ithlete smartphone app with a pulse-wave finger sensor — Flatt, Esco and Nakamura write: “The LnRMSSD value is multiplied by twenty by the application to fit an approximate 100-point scale for simplified interpretation.” That is the entire origin of the familiar 0–100 HRV score in that family of apps.</p>
+  <p>What it does to the number is easy to work out for yourself:</p>
+  <div class="box">
+    <p class="lbl">RMSSD in milliseconds → Ln RMSSD × 20</p>
+    <p class="mono">20 ms → 59.9 · 30 ms → 68.0 · 42 ms → 74.8 · 60 ms → 81.9 · 80 ms → 87.6</p>
+    <p class="note">Our own recomputation using the published formula. A fourfold spread in the underlying values is compressed into a corridor of roughly 60 to 88 points.</p>
+  </div>
+  <p>Two consequences worth holding if you read such a scale. It is compressed, so visually equal steps near the top and the bottom mean very different things in milliseconds. And zero is unreachable while “100” corresponds to an RMSSD of about 148 ms — so the intuition that a hundred is the maximum and fifty is the middle does not apply at all. The only thing such a figure can be compared with is its own yesterday.</p>
+
+  <!-- fk-inline-cta -->
+  <div class="inline-cta" style="margin:40px 0;padding:18px 20px;background:var(--ink);color:var(--bg);">
+    <div class="kicker" style="color:#E8A79F;">Seven days of full Pro</div>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_rmssd_vs_sdnn" style="display:inline-block;margin-top:10px;padding:12px 20px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;letter-spacing:.02em;">Open the bot in Telegram →</a>
+  </div>
+  <!-- /fk-inline-cta -->
+  <h2 id="four-places">The four places the chain breaks</h2>
+  <p>Now assemble the mechanism. Disagreement between two apps does not accumulate in one place but in four, and each multiplies the one before it.</p>
+  <div class="scroll">
+  <table>
+    <tr><th>Where it diverges</th><th>What it looks like in practice</th><th>What it costs</th></tr>
+    <tr>
+      <td><b>1. The metric itself</b></td>
+      <td>Apple stores SDNN. WHOOP returns RMSSD. Polar computes RMSSD. Garmin and Oura do not say.</td>
+      <td>These are different quantities, not different implementations of one. SDNN and RMSSD from the same person on the same night give different milliseconds by construction — and the published short-term norms, 50 ± 16 against 42 ± 15 ms, are not even centred on the same value.</td>
+    </tr>
+    <tr>
+      <td><b>2. The window</b></td>
+      <td>Polar takes roughly the first four hours of sleep and explains why. Garmin analyses readings “while you are sleeping.” Morning apps record one minute or five, lying down.</td>
+      <td>Window length and position shift the number systematically. In one study of young athletes, RMSSD at the start of the night averaged 60 ms and at the end 75 ms — on one device, within one night.</td>
+    </tr>
+    <tr>
+      <td><b>3. Rescaling</b></td>
+      <td>Some print milliseconds. Some print the natural logarithm multiplied by twenty for a 100-point look. Polar compresses heart rate, variability and breathing rate into one ANS charge from −10 to +10.</td>
+      <td>Rescaling is one-way. Milliseconds cannot be recovered from a −10 to +10 index, and there is nothing in it to compare with someone else’s milliseconds. Polar is explicit that heart rate, not variability, has the biggest influence on that index — so it is not even mostly an HRV number.</td>
+    </tr>
+    <tr>
+      <td><b>4. The baseline</b></td>
+      <td>Polar compares the night against your usual level over the past 28 days and needs three nights to establish it. Garmin shows a status only after three weeks of consistent sleep data and compares a seven-day average against your range. WHOOP exposes a <span class="mono">user_calibrating</span> flag instead.</td>
+      <td>Even with the same metric and the same window, “green” means different things in two systems: different averaging windows and different widths of normal.</td>
+    </tr>
+  </table>
+  </div>
+  <p><b>So “42 in one app and 75 in another” is not a question about who is right.</b> It is four independent engineering decisions, none of them mistaken. <i>Our conclusion:</i> comparability exists only inside one chain of metric → window → rescaling → baseline. While the chain is unchanged, your series reads. The moment any of the four links changes, your old sense of normal no longer applies to the new numbers — and that includes a firmware update that touches one of them.</p>
+  <p>The same reasoning answers the question about lookup tables. Searching for “normal RMSSD for my age” is futile not only because of individual spread but because any norm table was collected down its own chain, which almost certainly is not yours. The honest version of that table is the one quoted above: 42 ± 15 ms with study means from 19 to 75.</p>
+
+  <h2 id="fizkult">Our own chain, link by link</h2>
+  <p>FIZKULT.AI is a coach in Telegram; it connects to Garmin, Zwift, Google Health and Apple Watch (on iPhone via Vital Connect). It writes in English — the bot takes its language from your Telegram setting on first contact, and <span class="mono">/language</span> changes it. Our chain has the same four links as everyone else’s, and naming all four is more honest than promising accuracy.</p>
+  <p><b>The metric.</b> The product does not compute RMSSD from intervals itself — it takes the nightly aggregate the data provider sends. In the product’s own data inventory that value is described as nightly RMSSD in milliseconds, with an explicit caveat attached: our number will not equal what you see in the manufacturer’s app, because the app usually shows a weekly average. Garmin’s own manual confirms the mechanism from the other side — its status is built on “your seven-day average HRV.” The unit label arrives with the raw series and is stored next to it; the day-level value records the provider, the channel and the time of recording, but not the name of the statistic, because providers do not always supply one. <i>Which means the honest statement is conditional:</i> where the provider labels its nightly aggregate as RMSSD, that is what we hold; where it does not, we hold the provider’s nightly aggregate and say so rather than inventing a name for it.</p>
+  <p><b>The window.</b> If the provider sent its own nocturnal mean, that is taken as the primary source. If not, the product averages the series points that fall inside <i>your</i> sleep session, rather than inside a developer-invented window running from midnight to noon. That the window is the right one was checked by agreement: across twelve days where both sources arrived, the two numbers differed by less than a millisecond. A daytime reading never enters the nocturnal series — the channel is recorded as a separate field on every value, and the personal baseline reads only the nocturnal one.</p>
+  <p><b>The rescaling.</b> There is none; milliseconds are printed. The product does not take a logarithm, and that is deliberate. <i>Our reasoning rather than a quotation from any source:</i> the logarithm earns its place where the baseline is a mean and a standard deviation, which a skewed distribution distorts. Our “usual” is a median, and the spread is a median absolute deviation multiplied by 1.4826 — a median is not moved by skew, so there is nothing to fix by moving into a different scale. The thresholds, meanwhile, are set as a fraction of the baseline rather than in milliseconds, so the useful property of the logarithm — one threshold that fits every level — is preserved without it.</p>
+  <p><b>The baseline.</b> The median of a 60-day lagged window; today is not inside its own “usual.” It is computed over nights that have data, with no zero-filling for missed nights. The personal variability baseline starts counting at 21 nights with data and becomes full at 28 — below the first threshold no comparison is made at all, though the raw number can still be shown, and between the two the comparison is hedged rather than stated as fact.</p>
+  <div class="box">
+    <p class="lbl">What the person sees next to the number</p>
+    <p class="mono">“Heart rate variability: … ms overnight · usually … — baseline over … nights” — the My Data screen</p>
+    <p class="mono">“Heart rate variability: … ms on average over the day (…) — this isn’t overnight variability but a different reading: it includes workouts and the day’s load”</p>
+    <p class="mono">“Variability through the day: … readings, from … to …, … ms on average”</p>
+    <p class="note">Lines quoted from the product’s own English strings. The daytime line explains for itself that it is a different reading; it never carries a baseline.</p>
+  </div>
+  <p><b>How it looks in the morning letter.</b> The number sits under the recovery heading with a coloured mark and the personal baseline beside it; yellow from 5 % below the baseline, red from 15 %, and downward only — above your usual the product does not raise anything. A white circle is the honest refusal to compare: no baseline yet, or today’s reading came off the wrong channel. The legend is printed in the letter itself: <i>Compared with your usual: 🟢 fine · 🟡 worth a look · 🔴 clearly worse than usual · ⚪ not comparing today</i>. Variability is the heaviest single term in the morning readiness score — weight 0.30, ahead of load balance and stress at 0.20 each and resting heart rate and sleep duration at 0.15 — and with fewer than two terms available there is no score at all.</p>
+  <p><b>The gates.</b> The morning letter arrives in its own room: the window opens at 05:30 local time, one letter per calendar day, and nothing is sent after 18:00. The first seven days are full Pro. After that, Light at 299 ₽ for 30 days buys that room and not the judgements — the numbers arrive, the personal baseline, the coloured mark and the coach’s words do not. Basic at 499 ₽ and Pro at 999 ₽ include judgements. The My Data screen stays open on every plan, and this is the easy place to be misled: the numbers are all there on Light, but the baselines are stripped out of that screen entirely, so “everyone sees the number” is true and “everyone sees the usual beside it” is not. The weekly review, which is where the weekly average variability is printed, is a Pro room. A separate proactive message about low overnight variability requires four things at once: readiness in the red, both a reading today and a baseline, a non-green mark, and the coach chat room — which Light does not include.</p>
+  <p><b>The boundaries, so there is no surprise.</b> The product does not compute or print frequency-domain measures — not low-frequency power, not high-frequency power, not their ratio (checked by a full search of the product’s texts and sources on 29 December 2026). It does not output SDNN or pNN50 either. You get one nocturnal value in milliseconds, and what gives it value is not the name of the statistic but that your own “usual” and the number of nights behind it stand beside it every time. Values outside 0–300 ms are refused at intake.</p>
+
+  <h2 id="today">What to do with this</h2>
+  <ul>
+    <li><b>Find out which statistic your device prints.</b> Start with the manufacturer’s documentation and look for the letters: RMSSD, SDNN. Didn’t find them? Then the manufacturer does not name it, and that is information in itself — a number like that cannot be compared with anyone else’s, even approximately</li>
+    <li><b>Find out the window.</b> “During sleep,” “the first hours of sleep,” “over the day,” “two minutes on request” are four different quantities. The window moves the number more than most of the states you are looking for</li>
+    <li><b>Check whether it is milliseconds at all.</b> If the scale looks like 0 to 100, or −10 to +10, you are holding a rescaled figure. It is good for comparison with yourself and for nothing else</li>
+    <li><b>Do not look for yourself in norm tables.</b> Even a correct table was collected down its own chain of metric, window, rescaling and baseline. Yours is almost certainly different — and the published short-term RMSSD range alone runs from 19 to 75 ms</li>
+    <li><b>Keep one chain.</b> Changed device, app or protocol and the series is over. Start again and draw no conclusions for the first few weeks; how to build a series that does not fall apart is on the <a href="/en/hrv-measurement-protocol">protocol page</a></li>
+    <li><b>Look at ratios, not differences.</b> “Ten per cent below my usual” is comparable; “five milliseconds down” is not. For someone whose usual is 25 ms and someone whose usual is 80, those are different events</li>
+  </ul>
+  <p>And the point of all this arithmetic. The letters and the scales do not exist so you can pick the best one. They exist so you can tell when your number has stopped being comparable with itself — which is the only comparison that ever meant anything.</p>
+
+  <span id="faq"></span>
+  <h2>Frequently asked questions</h2>
+  <div class="faq">
+  <p><b>What is the difference between RMSSD and SDNN?</b><br>Subject, not accuracy. SDNN is the standard deviation of all the intervals, fed by both branches of the autonomic nervous system, and it grows substantially with recording length. RMSSD is computed from the differences between adjacent intervals and is the primary time-domain measure of vagally mediated change; slow drift in the rhythm barely touches it.</p>
+  <p><b>Why is 24-hour SDNN around 150 and short-term SDNN around 50?</b><br>Recording length. In 2,079 adults aged 25 to 41, 24-hour SDNN was 160 ± 40 ms in men and 147 ± 36 in women; pooled across 44 short-term studies and 21,438 adults it was 50 ± 16 ms. One metric on two windows, and the review that collects both states that comparing values from epochs of different length is inappropriate. The effect is far weaker for RMSSD: in one comparison across 3,387 adults, lengthening the recording raised mean RMSSD by 1.32 ms and mean SDNN by 9.94 ms.</p>
+  <p><b>What is pNN50 and why has it almost disappeared?</b><br>The percentage of adjacent interval pairs differing by more than 50 milliseconds. It correlates closely with RMSSD and with high-frequency power, but RMSSD typically gives a better assessment of the same respiratory arrhythmia and most researchers prefer it. We would add one thing: a threshold metric has a floor, because at low variability almost no pairs exceed 50 ms and the number sticks at zero.</p>
+  <p><b>Why does nobody in sport use frequency-domain measures?</b><br>They need conditions a home measurement cannot supply. The high-frequency band of 0.15 to 0.40 Hz corresponds to breathing 9 to 24 times a minute, and outside that range the measure may no longer reflect vagal tone. Day-to-day variation in the LF/HF ratio is about 82 per cent against roughly 12 for rMSSD, and the author of the standard monitoring review states that he discourages practitioners from using spectral indices in the field.</p>
+  <p><b>Why take the natural logarithm of RMSSD?</b><br>Because the raw values are skewed and fail a normality test — that is exactly how the authors who apply it explain it. After the log the distribution is closer to symmetric and ordinary statistics work again. There is a second property too: a difference of logarithms is a ratio of the original numbers, so the same percentage shift produces the same change for people at very different levels.</p>
+  <p><b>Where does multiplying by twenty come from?</b><br>It is formatting, not physiology. Describing the ithlete app, the published account says the LnRMSSD value is multiplied by twenty by the application to fit an approximate 100-point scale for simplified interpretation. By that same formula 20 ms becomes 59.9 points, 42 ms becomes 74.8 and 80 ms becomes 87.6.</p>
+  <p><b>Why do two apps give me different numbers?</b><br>Because the divergence accumulates in four places at once: a different metric, a different recording window, a different rescaling and a different baseline. None of the four decisions is a mistake. Comparability exists only inside one chain, and only while that chain is unchanged.</p>
+  <p><b>Which metric does Apple Watch use?</b><br>Apple states it in the HealthKit documentation: while there are multiple ways of computing HRV, HealthKit uses SDNN, the standard deviation of the inter-beat intervals between normal heartbeats, typically in milliseconds. That is a different metric from RMSSD and does not map onto it directly.</p>
+  <p><b>Which metric do WHOOP and Polar use?</b><br>Both name it, and both say RMSSD — which still does not make them comparable. WHOOP&#x27;s API field is hrv_rmssd_milli, defined as the root mean square of successive differences in milliseconds, tied to a single sleep, alongside a user_calibrating flag for when there is not yet enough data. Polar measures RMSSD over roughly the first four hours of sleep, then folds heart rate, variability and breathing rate into one ANS charge from −10 to +10 against your usual level over the past 28 days — and states that heart rate has the biggest influence on that score and breathing rate the smallest. Same statistic, different window, different scale.</p>
+  <p><b>Which metric do Garmin and Oura use?</b><br>Neither names it. Garmin&#x27;s manual says the watch analyses wrist heart rate readings while you are sleeping, and that the status compares your seven-day average against your baseline range after three weeks of consistent sleep data. Oura&#x27;s API documents a sleep field called average_hrv, described only as average heart rate variability during sleep.</p>
+  <p><b>What number does FIZKULT.AI take?</b><br>The nocturnal aggregate the data provider sends; in the product&#x27;s own data inventory it is described as nightly RMSSD in milliseconds, with a caveat that it will not match the figure in the manufacturer&#x27;s app, which is usually a weekly average. If the provider sent no nocturnal mean, the product averages the series points inside your sleep session. A daytime reading never enters the nocturnal series. Milliseconds are printed — no logarithm and no conversion to points.</p>
+  <p><b>Can I diagnose myself from this number?</b><br>No. This is a coach&#x27;s reading, not a medical one: variability moves with training load, with short sleep, with an illness starting, and one number cannot separate those causes. If it stays away from your usual for a long time, or something else has joined it — sleep, weight, mood, an irregular pulse — see a doctor.</p>
+  </div>
+
+  <h2 id="sources">Where this comes from</h2>
+  <p class="src">Every number comes from the works and documentation listed below, and every address was opened on 29 December 2026. What is marked in the text as ours is ours: the argument about the built-in floor of a threshold metric, the explanation of why frequency analysis fails specifically at home, the reading of the four divergence points as one chain, the percentage comparison of the SDNN and RMSSD length effects, the recomputation of the Ln RMSSD × 20 scale, and the reasoning for why a logarithm is unnecessary under a median baseline. <b>Metrics and norms.</b> Shaffer F., Ginsberg J.P., “An Overview of Heart Rate Variability Metrics and Norms,” <i>Frontiers in Public Health</i>, 2017, 5: 258 — <a href="https://doi.org/10.3389/fpubh.2017.00258">doi.org/10.3389/fpubh.2017.00258</a>, full text read through Europe PMC (PMC5624990): definitions of SDNN, SDRR, SDANN, RMSSD and pNN50; RMSSD as the primary time-domain measure of vagally mediated change and identical to SD1; NN50, pNN50 and RMSSD “largely unaffected by trends in an extended time series”; RMSSD preferred to pNN50; band boundaries and minimum recording periods (ULF 24 h, VLF 5 min with 24 h preferred, LF 2 min, HF 1 min); 24-hour SDNN of 160 ± 40 and 147 ± 36 ms in 2,079 adults aged 25–41 (Aeschbacher et al.); short-term norms pooled by Nunan et al. across 21,438 adults — SDNN 50 ± 16, RMSSD 42 ± 15 with study means 19–75, HF power 657 ± 777, LF/HF 2.8 ± 2.6; the ban on comparing SDNN across epochs of different length. Task Force of the European Society of Cardiology and the North American Society of Pacing and Electrophysiology, “Heart rate variability: standards of measurement, physiological interpretation and clinical use,” <i>Circulation</i>, 1996, 93(5): 1043–1065 — <a href="https://doi.org/10.1161/01.CIR.93.5.1043">doi.org/10.1161/01.CIR.93.5.1043</a> (the consensus that fixed the nomenclature and the frequency bands; the publisher refuses robots, so the record was confirmed by content negotiation through doi.org, which returned the matching title, journal, year and pages). <b>Choice of metric and method.</b> Laborde S., Mosley E., Thayer J.F., “Heart Rate Variability and Cardiac Vagal Tone in Psychophysiological Research — Recommendations for Experiment Planning, Data Analysis, and Data Reporting,” <i>Frontiers in Psychology</i>, 2017, 8: 213 — <a href="https://doi.org/10.3389/fpsyg.2017.00213">doi.org/10.3389/fpsyg.2017.00213</a>, full text PMC5316555 (RMSSD preferred to pNN50; RMSSD less affected by respiratory rate than HF power; HF defined for 9–24 cycles per minute; the LF/HF ratio criticised, with “the precise physiological underpinning is unclear, thus lowering its predictive value”; the 120 s ceiling for RMSSD and the mention of a valid value from a single 10 s recording). Buchheit M., “Monitoring training status with HR measures: do all roads lead to Rome?”, <i>Frontiers in Physiology</i>, 2014, 5: 73 — <a href="https://doi.org/10.3389/fphys.2014.00073">doi.org/10.3389/fphys.2014.00073</a>, full text PMC3936188 (very low sensitivity of rMSSD to breathing patterns; calculable in a spreadsheet; coefficient of variation ≈12 % for rMSSD against ≈82 % for LF/HF; “I discourage practitioners using spectral indices in the field”). Munoz M.L. et al., “Validity of (Ultra-)Short Recordings for Heart Rate Variability Measurements,” <i>PLOS ONE</i>, 2015, 10(9): e0138921 — <a href="https://doi.org/10.1371/journal.pone.0138921">doi.org/10.1371/journal.pone.0138921</a>, full text PMC4586373 (3,387 adults; mean RMSSD 28.16 → 29.48 ms and mean SDNN 25.87 → 35.81 ms with recording length; agreement at 120 s of r = 0.986 for RMSSD and r = 0.956 for SDNN; recordings longer than 120 s unnecessary). <b>Logarithm and scale.</b> Esco M.R., Flatt A.A., “Ultra-Short-Term Heart Rate Variability Indexes at Rest and Post-Exercise in Athletes,” <i>Journal of Sports Science and Medicine</i>, 2014, 13(3): 535–541 — <a href="https://www.jssm.org/jssm-13-535.xml-Fulltext">jssm.org/jssm-13-535</a> (the Shapiro-Wilk test, the violated normality assumption for absolute RMSSD and the natural log applied in response, quoted verbatim). Flatt A.A., Esco M.R., Nakamura F.Y., “Association between Subjective Indicators of Recovery Status and Heart Rate Variability among Division-1 Sprint-Swimmers,” <i>Sports</i>, 2018, 6(3): 93 — <a href="https://doi.org/10.3390/sports6030093">doi.org/10.3390/sports6030093</a>, full text PMC6162498 (the LnRMSSD value multiplied by twenty by the application to fit an approximate 100-point scale; the tool is named in the paper as ithlete with a pulse-wave finger sensor). <b>Within-night spread.</b> Mishica C. et al., “Evaluation of nocturnal vs. morning measures of heart rate indices in young athletes,” <i>PLoS ONE</i>, 2022, 17(1): e0262333 — <a href="https://doi.org/10.1371/journal.pone.0262333">doi.org/10.1371/journal.pone.0262333</a>, full text PMC8730395 (RMSSD of 60 ± 20 ms at the start of the night against 75 ± 26 ms at its end, in eleven young endurance athletes). <b>Manufacturer documentation.</b> <a href="https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/heartratevariabilitysdnn">Apple: heartRateVariabilitySDNN</a> (HealthKit uses SDNN, the standard deviation of inter-beat intervals between normal heartbeats, typically in milliseconds; samples recorded automatically on Apple Watch — read through the documentation JSON the page itself loads, since the HTML renders in the browser). <a href="https://developer.whoop.com/api/">WHOOP API documentation</a> and its specification at <span class="mono">api.prod.whoop.com/developer/doc/openapi.json</span> (hrv_rmssd_milli defined as RMSSD in milliseconds; recovery tied to a sleep_id; recovery_score as a 0–100 measure of return to baseline; user_calibrating). <a href="https://support.polar.com/en/nightly-recharge-recovery-measurement">Polar: Nightly Recharge</a> (variability measured as RMSSD; roughly the first four hours of sleep; ANS charge from −10 to +10 against the past 28 days; three nights to establish the usual level; heart rate the biggest influence on the score, breathing rate the smallest). <a href="https://www8.garmin.com/manuals/webhelp/GUID-607F08F6-33FC-40BF-9727-84E54043D82D/EN-US/GUID-9282196F-D969-404D-B678-F48A13D8D0CB.html">Garmin Forerunner 165 owner’s manual: Heart Rate Variability Status</a> (wrist heart rate readings analysed during sleep; seven-day average against baseline range; three weeks of consistent sleep data; no statistic named on the page). <a href="https://cloud.ouraring.com/v2/docs">Oura API v2 documentation</a>, specification at <span class="mono">cloud.ouraring.com/v2/static/json/openapi-1.44.json</span> (average_hrv described as average heart rate variability during sleep, with no statistic named; hrv samples carrying their own interval in seconds; the hrv_balance readiness contributor on a 1–100 scale). The Polar support page answers with code 200 for a deliberately invented path as well, so it is confirmed by its content and not by its status code: the whole Nightly Recharge text was read. Every other address above was checked with a control request to a non-existent path on the same host, and each returned 404. <b>About FIZKULT.AI itself</b>, everything was verified against the product code on 29 December 2026 on branch <span class="mono">origin/main</span> at <span class="mono">c9b03487c</span>: the value described as nightly RMSSD and the caveat that it will not match the manufacturer app’s weekly average (<span class="mono">docs/data/DATA_INVENTORY.md</span>, <span class="mono">docs/STATUS.md</span>), the unit label stored beside the raw series and the composition of the day-level provenance record (<span class="mono">ingest/timeseries.py</span>, <span class="mono">ingest/writers.py</span>), the window taken from the sleep session and the agreement of twelve pairs of values (<span class="mono">ingest/night_hrv.py</span>), the channel filter for the baseline (<span class="mono">state/trend.py</span>), median and robust spread through the 1.4826 multiplier (<span class="mono">state/robust_stats.py</span>), the 60-day lagged window and maturity thresholds of 21 and 28 nights (<span class="mono">state/trend.py</span>), mark thresholds of 5 % and 15 % downwards only and the legend text (<span class="mono">morning_marks.py</span>, <span class="mono">locales/en.yaml</span>), the weight of 0.30 in the readiness score and the two-component minimum (<span class="mono">metrics/readiness.py</span>), the My Data lines (<span class="mono">locales/en.yaml</span>, section <span class="mono">my_data</span>), the removal of baselines from that screen without judgements (<span class="mono">my_data_content.py</span>), the 0–300 ms intake bounds (<span class="mono">ingest/sanity.py</span>), the 05:30 floor and the 18:00 ceiling of the morning window (<span class="mono">morning_brief.py</span>), the plan composition, the judgements rule and the weekly review as a Pro room (<span class="mono">db/entitlements.py</span>), the conditions on the low-variability message (<span class="mono">recovery_observation.py</span>), and the language command (<span class="mono">menu.py</span>). The absence of frequency-domain measures, SDNN and pNN50 from the output was checked by a full search of the product’s texts and sources at the same revision. Product strings the product marks as drafts are paraphrased here, not quoted. Prices are those on the <a href="/en/pricing">pricing page</a> on the same date. <span class="note">FIZKULT.AI is an independent service. Apple, Garmin, Polar, WHOOP, Oura, Zwift, Google and Telegram are marks of their owners; we are not affiliated with them and not endorsed by them.</span></p>
+
+  <div class="cta">
+    <div class="kicker">Seven days of full Pro</div>
+    <h2>One number, one chain, one baseline</h2>
+    <p>While the metric, the window, the rescaling and the baseline stay put, your series reads — and you do not have to hold that chain in your head. Connect Garmin, Zwift, Google Health or Apple Watch: FIZKULT.AI takes the nocturnal value, refuses to let a daytime reading into the baseline, computes your usual as the median of sixty days, and says out loud when there are still too few nights. The baseline starts counting at 21 nights and is full at 28. The first seven days are full Pro. After that, Light 299 ₽ (numbers only, every morning), Basic 499 ₽ or Pro 999 ₽ for 30 days.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_rmssd_vs_sdnn">Open the bot in Telegram →</a>
+  </div>
+
+  <p class="back"><a href="/">← Home</a> · <a href="/en/hrv-measurement-protocol">HRV measurement protocol</a> · <a href="/en/garmin/hrv-status">Garmin HRV status</a> · <a href="/en/garmin/chest-strap">Garmin chest straps</a></p>
+</div>
+</body>
+</html>

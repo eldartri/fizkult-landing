@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WHOOP Strain and Recovery: how to read a number you cannot audit</title>
+<meta name="description" content="WHOOP publishes the scale, the bands and the list of inputs for Strain and Recovery, and does not publish the weights or the function. This is what that costs you in practice: which questions your score can answer, which it cannot, what the four honesty flags in the data mean, and why the ten-member ceiling decides which apps can read your WHOOP at all.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://fizkult.ai/en/whoop-strain-and-recovery">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/whoop-strain-i-recovery">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/whoop-strain-and-recovery">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/whoop-strain-i-recovery">
+<meta property="article:published_time" content="2026-12-29">
+<meta property="article:modified_time" content="2026-12-29">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FIZKULT.AI">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:title" content="WHOOP Strain and Recovery: how to read a number you cannot audit">
+<meta property="og:description" content="Strain 0-21 and Recovery 0-100: inputs published, weights not. A practical guide to reading your own number when there is nothing to check it against — plus the ten-seat developer ceiling that explains why so few apps support WHOOP.">
+<meta property="og:url" content="https://fizkult.ai/en/whoop-strain-and-recovery">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FIZKULT.AI — a personal coach in Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WHOOP Strain and Recovery: how to read a number you cannot audit">
+<meta name="twitter:description" content="Strain 0-21 and Recovery 0-100: inputs published, weights not. A practical guide to reading your own number when there is nothing to check it against — plus the ten-seat developer ceiling that explains why so few apps support WHOOP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover { background:var(--ink); color:var(--bg); }
+  /* Переключатель языка. Правила сняты с выпущенных разборов Garmin, чтобы
+     обе половины сайта выглядели одинаково; у пары ru/en блок <style>
+     сверяется побайтно, а он здесь общий — разойтись не может. */
+  .ends { display:flex; align-items:center; gap:8px; }
+  .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  h3 { font-size:17px; font-weight:800; margin:30px 0 8px; letter-spacing:-.01em; }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:560px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+  .box { margin:14px 0 26px; padding:14px 18px; background:var(--panel); border:1.5px solid var(--line); border-left:6px solid var(--accent); }
+  .box p { font-size:15px; margin:0 0 7px; }
+  .box p:last-child { margin-bottom:0; }
+  .box .lbl { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .mono { font-family:"Geist Mono",monospace; font-size:14px; line-height:1.9; }
+  .msg { margin:14px 0 10px; padding:16px 18px; background:var(--panel); border:1.5px solid var(--line); }
+  .msg p { font-size:15px; margin:0 0 10px; }
+  .msg p:last-child { margin-bottom:0; }
+  .answer { margin:0 0 20px; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); border-top:6px solid var(--ink); }
+  .answer p { margin:0 0 10px; font-size:16px; }
+  .answer p:last-child { margin-bottom:0; }
+  .router { margin:0 0 28px; padding:18px 20px; background:var(--ink); color:var(--bg); }
+  .router h3 { margin:0 0 10px; font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; color:#E8A79F; font-weight:500; }
+  .router ul { margin:0; padding-left:20px; }
+  .router li { font-size:15px; margin-bottom:7px; }
+  .router a { color:#F2A79F; }
+  .faq p { margin-bottom:16px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "WHOOP Strain and Recovery: how to read a number you cannot audit",
+      "description": "WHOOP publishes the scale, the bands and the list of inputs for Strain and Recovery, and does not publish the weights or the function. This is what that costs you in practice: which questions your score can answer, which it cannot, what the four honesty flags in the data mean, and why the ten-member ceiling decides which apps can read your WHOOP at all.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "mainEntityOfPage": "https://fizkult.ai/en/whoop-strain-and-recovery",
+      "url": "https://fizkult.ai/en/whoop-strain-and-recovery",
+      "image": "https://fizkult.ai/assets/og/og-share-v2.png",
+      "author": {
+        "@id": "https://fizkult.ai/#org"
+      },
+      "publisher": {
+        "@id": "https://fizkult.ai/#org"
+      },
+      "isPartOf": {
+        "@id": "https://fizkult.ai/#website"
+      },
+      "about": [
+        "WHOOP",
+        "Strain",
+        "Recovery",
+        "Training readiness",
+        "Wearables"
+      ],
+      "keywords": "WHOOP, Strain, Recovery, Training readiness, Wearables"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does my Strain barely move when I add volume?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because the scale is not linear, and WHOOP says so directly: it takes more stress to go from 16 to 17 than from 4 to 5. High in the scale, an extra half hour of steady running can be worth tenths of a point; low in the scale the same half hour is worth a whole point. You moved into the expensive part of the scale."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I add Strain up across a week and compare weeks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We would not. Nothing in the open documentation says the points add up to anything meaningful, and the scale is not linear. Day against day, or band against band, is sound. Weekly point totals are a weak foundation for a training decision."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does Recovery never change during the day?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "By design. WHOOP calculates it once, when you wake, and states plainly that unlike Strain it does not change over the day. It recalculates if you edit the boundaries of your sleep in the app."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What goes into Recovery?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "By WHOOP's own description, measurements from the previous day and your sleep: resting heart rate, heart rate variability, respiratory rate, sleep duration and quality, skin temperature and blood oxygen. That is a list of inputs, not a formula — the weights are not published on any page we were able to open."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does WHOOP know how far I ran?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The workout record carries distance in metres along with elevation gain, average and maximum heart rate, kilojoules, how much of the session was recorded, and time in six heart rate zones. What it does not carry is a second-by-second series, so there is no split to read and no way to see where the pace went."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why can my score not be compared with my training partner's?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because the scale is anchored to your own baseline — WHOOP states this for Strain, and it applies no less to Recovery. Two 70s calculated against two different personal normals are not the same 70. The only comparison with meaning is your number today against your number yesterday."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do so few apps support WHOOP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because of a ceiling WHOOP sets, not the apps. Every new developer app starts on a tier that admits up to ten connected WHOOP members. The ladder above goes one hundred, one thousand, five thousand and unlimited; tiers are granted one at a time; each step requires at least half of the current tier's seats filled before it can be requested; and requests are reviewed by hand."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I connect WHOOP to Fizkult?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is a door, and it asks for a named allowlist held by the owner of the service. It is closed by default and there is no application process: the door is either open to everyone or it is not. The reason is the ten-member ceiling above, which lifts only by WHOOP's decision. Whether your own button is live is visible in the bot, not on this page. If the connection is open, three kinds of data arrive — the daily summary, sleep and workouts — with no second-by-second stream."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will I see my Strain and Recovery inside Fizkult?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Strain is stored exactly as sent, together with the name of its scale, but no screen prints it today. WHOOP's own recovery score does not reach us at all: the columns exist, the code that fills them does not. What arrives instead is our own readiness number, with its weights published."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is your readiness different from WHOOP's Recovery?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Its composition is open: variability 0.30, load balance 0.20, stress 0.20, resting heart rate 0.15, sleep duration 0.15. Fifty points on a component means exactly your usual, and the comparison is against your own baseline rather than an age table. If fewer than two components are available there is no number at all — instead of an invented figure, the line does not print."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "FIZKULT.AI",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "WHOOP Strain and Recovery: how to read a number you cannot audit"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://fizkult.ai/#org",
+      "name": "FIZKULT.AI",
+      "alternateName": "FIZKULT.AI",
+      "url": "https://fizkult.ai/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://fizkult.ai/assets/favicon/favicon-32.png",
+        "width": 32,
+        "height": 32
+      },
+      "email": "hello@fizkult.ai",
+      "sameAs": [
+        "https://t.me/fizkult_ai_bot"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://fizkult.ai/#website",
+      "name": "FIZKULT.AI",
+      "url": "https://fizkult.ai/",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://fizkult.ai/#org"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Explainers · Screenless wearables</div>
+    <div class="ends">
+      <a class="lang" href="/whoop-strain-i-recovery" hreflang="ru" lang="ru" aria-label="Переключиться на русский">RU</a>
+      <a class="home" href="/" aria-label="Home">FIZKULT.AI</a>
+    </div>
+  </div>
+
+  <h1>WHOOP Strain and Recovery: how to read a number you cannot audit</h1>
+  <p class="lead">If you wear a WHOOP you already know what the two numbers are: Strain says how much you took on, Recovery says what you woke up with. What almost nobody writes down is the practical consequence of the thing WHOOP does not publish — the weights, and the function that turns six physiological inputs into one percentage. That gap does not make the number useless. It makes some questions answerable and others permanently out of reach, and the whole skill of living with a closed score is knowing which is which. Everything below comes from WHOOP's own developer documentation, checked on 29 December 2026.</p>
+
+  <div class="router">
+    <h3>What is where</h3>
+    <ul>
+    <li><a href="#closed"><b>What a closed formula actually costs</b></a> — three questions you can answer, three you cannot.</li>
+    <li><a href="#flags"><b>The four honesty flags</b></a> — WHOOP tells you when it does not know.</li>
+    <li><a href="#cycle"><b>Your day is not Monday</b></a> — the physiological cycle, and what it breaks in your log.</li>
+    <li><a href="#nonlinear"><b>A scale that is not linear</b></a> — why your weekly totals lie to you.</li>
+    <li><a href="#workout"><b>What is really in a workout record</b></a> — distance is there, the split is not.</li>
+    <li><a href="#notsharper"><b>A composite is never sharper than its parts</b></a> — the one mechanism that explains bad mornings.</li>
+    <li><a href="#tenseats"><b>The ten-seat ceiling</b></a> — why so few apps can read your WHOOP.</li>
+    <li><a href="#us"><b>What reaches you through us</b></a> — stored, printed, and gated — stated plainly.</li>
+    </ul>
+  </div>
+
+  <h2 id="closed">What a closed formula actually costs you</h2>
+  <div class="answer">
+    <p><b>Published:</b> the range of each score, the named bands with their boundaries, the list of physiological inputs, and the statement that both scores are relative to your own baseline. More than most manufacturers publish.</p>
+    <p><b>Not published:</b> how much each input weighs, how they are combined, what happens when one is missing, and any figure for measurement error.</p>
+    <p><b>Our reading, the whole page in one line:</b> you can read direction and band. You cannot read cause, and you cannot translate the number into anything outside WHOOP.</p>
+  </div>
+  <p>Work it through with the questions people ask their score.</p>
+  <div class="scroll">
+  <table>
+    <tr><th>Question</th><th>Can your score answer it?</th></tr>
+    <tr><td>Is today different from my usual?</td><td><b>Yes.</b> Both scores are built against your own baseline — WHOOP says it outright about Strain: "Strain is also specific to your baseline. Two people making the same motions will likely generate different Strain scores."</td></tr>
+    <tr><td>Which band am I in, and what does WHOOP mean by it?</td><td><b>Yes.</b> Four Strain bands and three Recovery colours, each with a published boundary and a published sentence.</td></tr>
+    <tr><td>Is today's 62 better or worse than yesterday's 55?</td><td><b>Yes, as a direction.</b> Same person, same construction, one day apart.</td></tr>
+    <tr><td>Why did it drop?</td><td><b>No.</b> It is a weighted combination you cannot see. Open the underlying measurements instead.</td></tr>
+    <tr><td>How much worse is 48 than 62?</td><td><b>No.</b> Fourteen points of an unpublished function is not fourteen of anything.</td></tr>
+    <tr><td>Is my 71 better than my partner's 64?</td><td><b>No.</b> Two different baselines; arithmetic without meaning.</td></tr>
+  </table>
+  </div>
+  <p><b>The rule that falls out of the table:</b> treat the score as a question, not an answer. "Something is not as usual today — what?" it raises well. "Train or rest?" it cannot answer: it does not know what you did last week or what is on the calendar for Saturday. WHOOP's own wording on the red band agrees more than most people notice — not rest, but "Rest is likely what your body needs." <i>Our reading:</i> the manufacturer hedged on purpose, and the athlete who reads red as an instruction is being stricter than WHOOP is.</p>
+
+  <h2 id="flags">The four honesty flags, and why they are worth more than the score</h2>
+  <p>Almost no review mentions this part of WHOOP's documentation, and it is the part we would check first. A number with no way of saying "I do not know" will invent an answer on a night when it has nothing. WHOOP's data model has four of them.</p>
+  <ul>
+    <li><b><span class="mono">score_state</span>.</b> Every scored object — cycle, sleep, workout, recovery — carries one of three states: <span class="mono">SCORED</span>, <span class="mono">PENDING_SCORE</span>, or <span class="mono">UNSCORABLE</span>. WHOOP defines the last plainly: "UNSCORABLE means this activity could not be scored for some reason - commonly because there is not enough user metric data for the time range." Measurements are present only when the state is <span class="mono">SCORED</span>.</li>
+    <li><b><span class="mono">user_calibrating</span>.</b> A boolean inside the recovery score object. <i>Our reading, flagged as ours because WHOOP does not spell it out in prose on the page we read:</i> a score shipped next to a flag saying the member is still calibrating is a score whose baseline is unfinished. Early numbers are a greeting, not a verdict.</li>
+    <li><b><span class="mono">percent_recorded</span>.</b> Inside the workout score: how much of the session was captured. A hard session with a low value here is a data problem, not a fitness problem.</li>
+    <li><b><span class="mono">total_no_data_time_milli</span>.</b> Inside the sleep stage summary, beside light, REM and slow-wave time. The night's gaps are counted and handed to you as their own number rather than folded into a stage.</li>
+  </ul>
+  <p><b>Why we rate this highly.</b> Every composite faces the same temptation: when an input is missing, print something anyway. Four explicit "not known" channels mean WHOOP resisted it in four places. The practical use is immediate: before arguing with a bad Recovery, check whether the night behind it was scored at all, how much of it had no data, and whether the strap was on your arm for the workout that supposedly caused it.</p>
+
+  <h2 id="cycle">Your day is not Monday</h2>
+  <p>Half of all confusion about WHOOP numbers resolves the moment you learn this: WHOOP does not have days, it has cycles — "We always reference a member's activity in the context of a Physiological Cycle (known as Cycle for short) rather than calendar days."</p>
+  <p>The reason given is the obvious one: calendar days and sleep patterns do not always line up. A past cycle has a start and an end; the current one has only a start — "If not present, the user is currently in this cycle." It reaches the step count too: <span class="mono">step_count</span> "covers the Physiological Cycle rather than a calendar day, so it may not match a midnight-to-midnight step total."</p>
+  <p><b>What it breaks, concretely.</b> A Tuesday evening session may land in Tuesday's cycle or open Wednesday's, depending on where the strap put the boundary of your sleep. If WHOOP's Tuesday and your training log's Tuesday disagree, neither is wrong — you compared two different stretches of time.</p>
+  <p><b>The habit we would build:</b> keep weekly volume where weeks are cut by the calendar, and read Strain as a property of a cycle. Two tallies of one thing on two different cuts gives you two truths and trust in neither.</p>
+
+  <!-- fk-inline-cta -->
+  <div class="inline-cta" style="margin:40px 0;padding:18px 20px;background:var(--ink);color:var(--bg);">
+    <div class="kicker" style="color:#E8A79F;">Seven days of full Pro</div>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_whoop_strain_and_recovery" style="display:inline-block;margin-top:10px;padding:12px 20px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;letter-spacing:.02em;">Open the bot in Telegram →</a>
+  </div>
+  <!-- /fk-inline-cta -->
+  <h2 id="nonlinear">A scale that is not linear, and what that does to your arithmetic</h2>
+  <p>Strain runs from 0 to 21 and is built on the Borg Scale of Perceived Exertion. WHOOP scores it continuously, both across the day and per workout, so one day routinely carries several Strain numbers at once. The warning sits in the documentation as a note: "Strain is not on a linear scale. It takes more stress to move from a score of 16 to 17 than 4 to 5."</p>
+  <div class="scroll">
+  <table>
+    <tr><th>Band</th><th>WHOOP's description</th><th>How we would read it in a training week</th></tr>
+    <tr><td><b>Light (0-9)</b></td><td>"room for active recovery with minimal stress on the body"</td><td>Rest day, shakeout, a walk. After a heavy week, a day here is the week working.</td></tr>
+    <tr><td><b>Moderate (10-13)</b></td><td>"moderate stress on the body, which helps maintain fitness"</td><td>Maintenance volume. A season spent here holds what you have; it does not build.</td></tr>
+    <tr><td><b>High (14-17)</b></td><td>"increased stress which helps build fitness gains in your training"</td><td>Long run, tempo, intervals. As many a week as you can actually absorb.</td></tr>
+    <tr><td><b>All Out (18-21)</b></td><td>"all-out training or a packed activity day that puts significant stress on the body and may be difficult to recover from the day after"</td><td>Race, test, a long day. Two in a row is a decision, not something you discover afterwards.</td></tr>
+  </table>
+  </div>
+  <p><b>First consequence: weekly totals.</b> Two tens are not one twenty. Five tens and two seventeens produce very different weekly sums in points, and the difference will not match the difference in hours or kilometres. <i>Our reading, not WHOOP's:</i> adding Strain across a week has no support in the documentation — nothing there promises the points add up to anything. Day against day, band against band: fine. Weekly point totals: a shaky thing to stand a training decision on.</p>
+  <p><b>Second consequence: the plateau that is not a plateau.</b> An athlete who adds volume and sees the number barely move usually decides the strap is not noticing. The likelier explanation is the opposite — they climbed into the part of the scale where a point is expensive. Half an hour of steady running at 16 may buy tenths; the same half hour at 5 buys a whole point.</p>
+  <p>As for what fills the number: WHOOP names what it keeps with each session — activity type, Strain, and "other physiological measurements such as duration in Heart Rate Zones" — and the workout object carries six zone durations, <span class="mono">zone_zero_milli</span> through <span class="mono">zone_five_milli</span>. <i>Our reading:</i> heart rate is the dominant input, so everything that distorts heart rate distorts Strain — heat, caffeine, a bad day at work, a strap worn loose. WHOOP does not publish that relationship, and we will not reconstruct it for them.</p>
+
+  <h2 id="workout">What is really in a workout record</h2>
+  <p>Alongside Strain and the six zone durations, the workout object carries average and maximum heart rate, energy in kilojoules, <span class="mono">percent_recorded</span>, <span class="mono">distance_meter</span>, <span class="mono">altitude_gain_meter</span> and <span class="mono">altitude_change_meter</span>, plus sport name and timezone offset. So the usual line about screenless wearables — "WHOOP does not know how far you ran" — is false, and easy to check. Distance is in the record, and so is elevation gain.</p>
+  <p><b>What is genuinely absent is the shape of the session.</b> There is no second-by-second series — one distance, one average, one maximum, six zone totals. Enough to say the work was hard. Not enough to say the third kilometre fell apart, or that you went out eleven seconds per kilometre too fast.</p>
+  <p><i>Our reading, the honest version of the complaint:</i> WHOOP measures the cost of a session well and the execution of it not at all. For base weeks that is a fine trade. For a build block with a goal race measured in minutes per kilometre, a device that records no splits cannot be the only one you own — not because it is inaccurate, but because the question you are asking is not the one it answers.</p>
+  <p><b>One place where WHOOP opens up further than almost anyone.</b> Sleep need is not a single figure; it is broken into four parts you can read separately — a baseline, an addition from sleep debt, an addition from recent strain, and a subtraction for recent naps (<span class="mono">baseline_milli</span>, <span class="mono">need_from_sleep_debt_milli</span>, <span class="mono">need_from_recent_strain_milli</span>, <span class="mono">need_from_recent_nap_milli</span>) — with the rule stated plainly: "Naps reduce the amount of sleep needed by a member for the next Cycle."</p>
+  <p>For an endurance athlete this matters more than the Recovery percentage. The bar for last night was raised by Saturday's long run, so your shortfall is measured against your own Saturday, not a generic eight hours. <i>Our reading:</i> that chain explains something; the percentage only grades it.</p>
+
+  <!-- fk-inline-cta -->
+  <div class="inline-cta" style="margin:40px 0;padding:18px 20px;background:var(--ink);color:var(--bg);">
+    <div class="kicker" style="color:#E8A79F;">Seven days of full Pro</div>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_whoop_strain_and_recovery" style="display:inline-block;margin-top:10px;padding:12px 20px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;letter-spacing:.02em;">Open the bot in Telegram →</a>
+  </div>
+  <!-- /fk-inline-cta -->
+  <h2 id="notsharper">A composite is never sharper than its parts</h2>
+  <p>This is the mechanism behind most bad mornings, and it is not specific to WHOOP — it applies to every readiness score ever built, ours included.</p>
+  <p>A composite is assembled from contributions, each measured with its own error. Variability is read optically through skin. Sleep duration comes from a model deciding whether you were asleep or lying still. Skin temperature comes from a sensor that also feels the duvet and the room. The errors do not disappear in the sum.</p>
+  <p><b>Stated as a mechanism:</b> averaging helps when the parts are wrong independently and in different directions. It does nothing when they are wrong together. A hot, stuffy bedroom raises resting heart rate, raises skin temperature, raises respiratory rate and degrades sleep — four inputs, one cause, all moving the same way. The composite drops confidently and unanimously, and no arithmetic inside it can notice that the cause was in the room rather than in your legs.</p>
+  <p>Three things follow, none of which require knowing the weights.</p>
+  <ol>
+    <li><b>One score is a hypothesis, not a measurement.</b> Red after a red-eye flight and red after a thirty-kilometre run are different reds.</li>
+    <li><b>Movement means more than level.</b> The scale is tied to your baseline, so your 68 and your friend's 68 are two different 68s.</li>
+    <li><b>To know why it moved, read the parts, not the sum.</b> A sum stops distinguishing causes by construction. That is what a sum is for.</li>
+  </ol>
+  <p><b>And a limit worth holding onto.</b> A long run of depressed recovery is a reason to ease off and watch whether it comes back. If a couple of weeks of easier training does not bring it back, or something else shows up alongside it — weight, mood, a cold that will not clear — see a doctor: training is not the only thing that does this. A coach's reading, not a medical one.</p>
+
+  <h2 id="tenseats">The ten-seat ceiling, and why so few apps read your WHOOP</h2>
+  <p>If you have wondered why your favourite training app syncs Garmin, Polar and COROS but not WHOOP, this is the answer, and it has nothing to do with the app. WHOOP's app approval page states it in the first sentence: "Every new app starts on the Sandbox tier, which allows up to 10 WHOOP members to connect." The ladder above it goes Build 100, Growth 1,000, Scale 5,000, Production unlimited. Two rules on that ladder matter more than the numbers.</p>
+  <ul>
+    <li><b>Tiers are earned one at a time.</b> "You can only request the tier directly above your current one." No jump from ten seats to five thousand, however many users are waiting.</li>
+    <li><b>Each step needs the previous one half full.</b> "Moving up requires at least 50% of your current tier's member limit to be connected." A Sandbox app needs five connected members before it may even ask for Build. Requests are then reviewed by hand, in the order received.</li>
+  </ul>
+  <p><i>Our reading:</i> a reasonable policy and an expensive one for small integrations. For any third-party app you want to connect your WHOOP to, the first ten seats are a real, finite thing — and the eleventh person to press connect is refused by WHOOP, on WHOOP's page, however well the app is built.</p>
+  <p><b>Which is the shape of our own door, so here it is without decoration.</b> Our connections screen opens some devices to everyone and keeps others behind a named allowlist; WHOOP is in the second group. The allowlist is a list of Telegram identifiers held by the owner of the service. It is closed by default, it is not an application queue, and there is no "write to us and we will add you" — the door is either open to everyone or it is not. Whether your own button is live you see in the bot, not on this page.</p>
+  <p>Where we act rather than apologise: the message carrying the WHOOP connection link states the ceiling before you tap — no more than ten people at a time, and that we have asked for the limit to be raised. And the onboarding question about which device you wear lists WHOOP on purpose, gated door and all: the answer is counted, not queued, which is the difference between knowing how many WHOOP athletes are waiting and guessing.</p>
+
+  <h2 id="us">What reaches you through us</h2>
+  <p>A page that explains someone else's closed formula has no business being vague about its own.</p>
+  <div class="box">
+    <p class="lbl">What WHOOP sends us, through our data partner</p>
+    <p class="mono">activity · sleep · workouts</p>
+    <p class="note">Three resources, measured with a live key on 7 October 2026. No second-by-second workout stream, and no separate channels for variability, heart rate or sleep cycles. So the short "how evenly did you hold it" note that follows sessions with a stream will not appear here — there is nothing to measure evenness on.</p>
+  </div>
+  <p><b>Strain we take and store exactly as sent.</b> The number from the workout's <span class="mono">score.strain</span> goes into its own column with the name of its scale, <span class="mono">whoop_strain_0_21</span>. Nothing is converted: a foreign scale is not rescaled into ours and not added to our training load. Putting logarithmic WHOOP points into the column built for training stress would mean two quantities under one name.</p>
+  <p><b>Now the half that is less flattering.</b> That column has no reader today — the value is printed nowhere: not in the morning message, not in the workout summary, not on the data screen. "See your Strain in Fizkult" is a promise we cannot make; "kept in its own scale, with its scale named, waiting for a screen" is the true version. WHOOP's Recovery is stricter still: there are columns for a provider recovery score and for skin temperature, no code in the main branch that fills them, and no reader either. WHOOP's own readiness number does not reach you through us at all.</p>
+  <p><b>What arrives instead is our own readiness, and its composition is public.</b> One number from 0 to 100, from five components with named weights: variability 0.30 · training load balance 0.20 · stress 0.20 · resting heart rate 0.15 · sleep duration 0.15. Fifty points on a component's scale means "exactly your usual"; twenty-five points is one of your own robust standard deviations. The comparison is against your personal baseline, not an age table. A missing component has its weight redistributed across the rest. <b>Fewer than two components and there is no number at all</b> — a composite of one component is that component wearing a borrowed name.</p>
+  <p><b>One rule in our code follows this page's argument literally.</b> A sleep score calculated by the device does not go into our readiness — an explicit prohibition in the specification, for the reason above: a provider's composite comes from a closed formula, and nesting it inside ours would inherit the opacity while adding nothing. We can name such a score alongside ours; we cannot add it to our components.</p>
+  <p><b>What two devices change.</b> From two live connections onward, every number in the morning message is signed with the device that measured it, and the night's score carries a mark footnoted as the watch's own grade. Without it, a person wearing two devices cannot tell which produced today's figure — and two devices have two different baselines.</p>
+  <p><b>And what "baseline" means on our side.</b> When there is not enough history, the product says so in the line itself: it names how many nights it counted and how many it needs, rather than printing a baseline it has not earned. The same instinct as WHOOP's calibration flag, pointed at the reader instead of the developer.</p>
+  <p><b>Plans, without small print.</b> The first seven days are full Pro, no card. After that Light, Basic or Pro. The morning message with the readiness number arrives on every level; on Light the number prints without the word that grades it, and baselines are cut from the letter entirely, because Light buys numbers and not judgements. Coach's words on request belong to the trial week, Basic and Pro. Prices: the <a href="/en/pricing">pricing page</a>.</p>
+
+
+  <span id="faq"></span>
+  <h2>Frequently asked questions</h2>
+  <div class="faq">
+  <p><b>Why does my Strain barely move when I add volume?</b><br>Because the scale is not linear, and WHOOP says so directly: it takes more stress to go from 16 to 17 than from 4 to 5. High in the scale, an extra half hour of steady running can be worth tenths of a point; low in the scale the same half hour is worth a whole point. You moved into the expensive part of the scale.</p>
+  <p><b>Can I add Strain up across a week and compare weeks?</b><br>We would not. Nothing in the open documentation says the points add up to anything meaningful, and the scale is not linear. Day against day, or band against band, is sound. Weekly point totals are a weak foundation for a training decision.</p>
+  <p><b>Why does Recovery never change during the day?</b><br>By design. WHOOP calculates it once, when you wake, and states plainly that unlike Strain it does not change over the day. It recalculates if you edit the boundaries of your sleep in the app.</p>
+  <p><b>What goes into Recovery?</b><br>By WHOOP&#x27;s own description, measurements from the previous day and your sleep: resting heart rate, heart rate variability, respiratory rate, sleep duration and quality, skin temperature and blood oxygen. That is a list of inputs, not a formula — the weights are not published on any page we were able to open.</p>
+  <p><b>Does WHOOP know how far I ran?</b><br>Yes. The workout record carries distance in metres along with elevation gain, average and maximum heart rate, kilojoules, how much of the session was recorded, and time in six heart rate zones. What it does not carry is a second-by-second series, so there is no split to read and no way to see where the pace went.</p>
+  <p><b>Why can my score not be compared with my training partner&#x27;s?</b><br>Because the scale is anchored to your own baseline — WHOOP states this for Strain, and it applies no less to Recovery. Two 70s calculated against two different personal normals are not the same 70. The only comparison with meaning is your number today against your number yesterday.</p>
+  <p><b>Why do so few apps support WHOOP?</b><br>Because of a ceiling WHOOP sets, not the apps. Every new developer app starts on a tier that admits up to ten connected WHOOP members. The ladder above goes one hundred, one thousand, five thousand and unlimited; tiers are granted one at a time; each step requires at least half of the current tier&#x27;s seats filled before it can be requested; and requests are reviewed by hand.</p>
+  <p><b>Can I connect WHOOP to Fizkult?</b><br>There is a door, and it asks for a named allowlist held by the owner of the service. It is closed by default and there is no application process: the door is either open to everyone or it is not. The reason is the ten-member ceiling above, which lifts only by WHOOP&#x27;s decision. Whether your own button is live is visible in the bot, not on this page. If the connection is open, three kinds of data arrive — the daily summary, sleep and workouts — with no second-by-second stream.</p>
+  <p><b>Will I see my Strain and Recovery inside Fizkult?</b><br>Strain is stored exactly as sent, together with the name of its scale, but no screen prints it today. WHOOP&#x27;s own recovery score does not reach us at all: the columns exist, the code that fills them does not. What arrives instead is our own readiness number, with its weights published.</p>
+  <p><b>How is your readiness different from WHOOP&#x27;s Recovery?</b><br>Its composition is open: variability 0.30, load balance 0.20, stress 0.20, resting heart rate 0.15, sleep duration 0.15. Fifty points on a component means exactly your usual, and the comparison is against your own baseline rather than an age table. If fewer than two components are available there is no number at all — instead of an invented figure, the line does not print.</p>
+  </div>
+
+  <h2 id="sources">Where this comes from</h2>
+  <p class="src">Everything said here about WHOOP comes from WHOOP's own developer documentation, and every address was opened by request on 29 December 2026, with a control request to a deliberately invented path on the same host (it answers 404, so the 200s are real pages and not a soft error screen). "WHOOP 101", <span class="mono">developer.whoop.com/docs/whoop-101</span> — the 0 to 21 scale and its origin in the Borg Scale of Perceived Exertion, the non-linearity note with the 16-to-17 against 4-to-5 example, the four bands and their descriptions, continuous scoring across the day and per workout, Strain being specific to your baseline, duration in heart rate zones kept with a workout, the definition of Recovery and its calculation on waking, the 0 to 100 per cent range, the input list, the statement that it does not change over the day, and the colour bands at 67-100, 34-66 and 0-33. "Recovery", <span class="mono">developer.whoop.com/docs/developing/user-data/recovery</span> — the shorter input list with the 4.0 qualification, the three score states with the wording of UNSCORABLE, and the <span class="mono">user_calibrating</span> field. "Cycle", <span class="mono">developer.whoop.com/docs/developing/user-data/cycle</span> — the physiological cycle, the missing end time, and the step count covering the cycle rather than midnight to midnight. "Sleep", <span class="mono">developer.whoop.com/docs/developing/user-data/sleep</span> — the four components of sleep need, the nap rule, and the stage summary including time with no data. "Workout", <span class="mono">developer.whoop.com/docs/developing/user-data/workout</span> — distance in metres, elevation gain, percent recorded and the six zone durations. "App Approval", <span class="mono">developer.whoop.com/docs/developing/app-approval</span> — the Sandbox tier and its ten-member limit, the ladder of 10 / 100 / 1,000 / 5,000 / unlimited, tiers earned one at a time, the half-full requirement, and manual review in order of receipt. Not on those pages and therefore not here: the weights behind Recovery, the function behind Strain, any claim about workout Strain summing into daily Strain, and any figure for measurement error. Our own conclusions are marked in the text as "our reading".Everything said about Fizkult was <b>checked against the product code on 29 December 2026</b>, branch origin/main at <span class="mono">c9b03487c</span>: WHOOP among the allowlisted connections of the "Watches and data" screen and how that allowlist works, the ten-member warning in the message before connecting, WHOOP in the onboarding device question with its door still gated, the three resources measured on 7 October 2026 and the absence of a workout stream, Strain stored unconverted in its own column with its scale name and no reader outside the module that writes it, the recovery score and skin temperature columns without a writer in the main branch, the composition and weights of our readiness, the rule that fewer than two components means no number, the prohibition on folding a provider sleep score into our own, the device signature from two live connections onward, and the baseline line that names how many nights it counted. Prices: the <a href="/en/pricing">pricing page</a>, same date. <span class="note">Fizkult is an independent service. WHOOP, Oura and Garmin are the marks of their owners; we are not affiliated with them and not endorsed by them.</span></p>
+
+  <div class="cta">
+    <div class="kicker">Seven days of full Pro</div>
+    <h2>A readiness number whose composition is published</h2>
+    <p>Seven days of full Pro. Every morning a message arrives: sleep, resting heart rate, variability, yesterday, and one readiness number from 0 to 100 — five values with named weights, measured against your own baseline rather than an age table. When fewer than two of them are available, no number comes: instead of an invented figure, the line does not print. And when one thing has dropped noticeably, the message says which.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_whoop_strain_and_recovery">Open the bot in Telegram →</a>
+  </div>
+
+  <p class="back"><a href="/">← Home</a> &middot; <a href="/en/oura-readiness-score">Oura Readiness Score</a> &middot; <a href="/en/ring-or-watch">Ring or watch</a> · <a href="/en/garmin/training-readiness">Training Readiness</a> · <a href="/en/garmin/hrv-status">HRV Status</a> · <a href="/en/garmin/recovery-time">Recovery Time</a></p>
+</div>
+</body>
+</html>

@@ -1,5 +1,6 @@
 PAGE = {
   "slug": "karbonovye-krossovki",
+  "alt": "carbon-plated-shoes",
   "date": "2026-12-29",
   "modified": "2026-12-29",
   "title": "Карбоновые кроссовки: откуда берутся проценты",

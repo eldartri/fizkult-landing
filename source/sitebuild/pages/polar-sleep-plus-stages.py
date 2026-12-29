@@ -1,5 +1,6 @@
 PAGE = {
   "slug": "polar-sleep-plus-stages",
+  "alt": "polar-sleep-score",
   "date": "2026-12-29",
   "modified": "2026-12-29",
   "title": "Sleep Plus Stages: как Polar размечает ночь",

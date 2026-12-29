@@ -1,5 +1,6 @@
 PAGE = {
   "slug": "rmssd-i-drugie-metriki-hrv",
+  "alt": "rmssd-vs-sdnn",
   "date": "2026-12-29",
   "modified": "2026-12-29",
   "title": "RMSSD, SDNN, pNN50 и логарифмы: что стоит за буквами вариабельности",

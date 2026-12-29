@@ -1,5 +1,6 @@
 PAGE = {
   "slug": "sauna-i-vynoslivost",
+  "alt": "sauna-and-endurance",
   "date": "2026-12-29",
   "modified": "2026-12-29",
   "title": "Сауна: тепловая адаптация как тренировка",

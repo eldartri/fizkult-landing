@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hammerhead Karoo: an open screen, and where each number on it came from</title>
+<meta name="description" content="Android under the lid means third parties can put new quantities on your bike computer — some read by a sensor, some produced by a model, all drawn in the same font. What the extensions SDK allows and where SRAM draws the line, how sensor precedence decides which device is actually recording, and which numbers on the Karoo were imported from somewhere else.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://fizkult.ai/en/hammerhead-karoo">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/hammerhead-karoo">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/hammerhead-karoo">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/hammerhead-karoo">
+<meta property="article:published_time" content="2026-12-29">
+<meta property="article:modified_time" content="2026-12-29">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FIZKULT.AI">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:title" content="Hammerhead Karoo: an open screen, and where each number on it came from">
+<meta property="og:description" content="One Karoo extension displays pedalling dynamics from ANT+. Another simulates a virtual power meter. A third estimates power from heart rate. The screen shows all three the same way — which is exactly why the source of a number matters more than its size.">
+<meta property="og:url" content="https://fizkult.ai/en/hammerhead-karoo">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FIZKULT.AI — a personal coach in Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hammerhead Karoo: an open screen, and where each number on it came from">
+<meta name="twitter:description" content="One Karoo extension displays pedalling dynamics from ANT+. Another simulates a virtual power meter. A third estimates power from heart rate. The screen shows all three the same way — which is exactly why the source of a number matters more than its size.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover { background:var(--ink); color:var(--bg); }
+  /* Переключатель языка. Правила сняты с выпущенных разборов Garmin, чтобы
+     обе половины сайта выглядели одинаково; у пары ru/en блок <style>
+     сверяется побайтно, а он здесь общий — разойтись не может. */
+  .ends { display:flex; align-items:center; gap:8px; }
+  .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  h3 { font-size:17px; font-weight:800; margin:30px 0 8px; letter-spacing:-.01em; }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:560px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+  .box { margin:14px 0 26px; padding:14px 18px; background:var(--panel); border:1.5px solid var(--line); border-left:6px solid var(--accent); }
+  .box p { font-size:15px; margin:0 0 7px; }
+  .box p:last-child { margin-bottom:0; }
+  .box .lbl { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .mono { font-family:"Geist Mono",monospace; font-size:14px; line-height:1.9; }
+  .msg { margin:14px 0 10px; padding:16px 18px; background:var(--panel); border:1.5px solid var(--line); }
+  .msg p { font-size:15px; margin:0 0 10px; }
+  .msg p:last-child { margin-bottom:0; }
+  .answer { margin:0 0 20px; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); border-top:6px solid var(--ink); }
+  .answer p { margin:0 0 10px; font-size:16px; }
+  .answer p:last-child { margin-bottom:0; }
+  .router { margin:0 0 28px; padding:18px 20px; background:var(--ink); color:var(--bg); }
+  .router h3 { margin:0 0 10px; font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; color:#E8A79F; font-weight:500; }
+  .router ul { margin:0; padding-left:20px; }
+  .router li { font-size:15px; margin-bottom:7px; }
+  .router a { color:#F2A79F; }
+  .faq p { margin-bottom:16px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Hammerhead Karoo: an open screen, and where each number on it came from",
+      "description": "Android under the lid means third parties can put new quantities on your bike computer — some read by a sensor, some produced by a model, all drawn in the same font. What the extensions SDK allows and where SRAM draws the line, how sensor precedence decides which device is actually recording, and which numbers on the Karoo were imported from somewhere else.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "mainEntityOfPage": "https://fizkult.ai/en/hammerhead-karoo",
+      "url": "https://fizkult.ai/en/hammerhead-karoo",
+      "image": "https://fizkult.ai/assets/og/og-share-v2.png",
+      "author": {
+        "@id": "https://fizkult.ai/#org"
+      },
+      "publisher": {
+        "@id": "https://fizkult.ai/#org"
+      },
+      "isPartOf": {
+        "@id": "https://fizkult.ai/#website"
+      },
+      "about": [
+        "Hammerhead Karoo",
+        "Bike computer",
+        "Cycling sensors"
+      ],
+      "keywords": "Hammerhead Karoo, Bike computer, Cycling sensors"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I install any Android app on a Karoo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Many, but not all, and Hammerhead says why. Karoo works with many Android apps, but apps that require Google Play services may not work properly, because Hammerhead devices are not Google Play Certified. Extensions written against the current SDK, karoo-ext, are supported on the new Karoo and on Karoo 2, and apps built for Karoo 2 on the older karoo-sdk continue to work there. Hammerhead also states that it does not provide support for the development of third-party applications; developers are pointed to a community forum."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does an extension get into the Extension Library?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Through SRAM. A developer creates a dashboard account, enables developer settings, and supplies contact details used to sign an SDK licensing agreement with SRAM. Testing is self-service by pointing the settings at an application manifest URL. Publishing is not: the app is submitted by email for SRAM approval, the submission stays pending until both parties have signed the licensing agreement, and Hammerhead warns that SRAM can take a few weeks to respond and the approval process several weeks more. After approval, Karoo pulls the latest package from the developer's manifest, and telling riders what changed is the developer's responsibility."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is virtual power from a Karoo extension the same as power from a meter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, and the extensions themselves do not pretend otherwise: one is described by its author as adding a device that simulates a virtual power meter, another as estimating real-time power and calories from heart rate using your individual parameters. Both are reasonable on a bike with no meter. The catch is downstream: those watts are written into the same field of the same file as a strain gauge's, so no service receiving the file can tell them apart. If you run such an extension, you know something about your data that nobody downstream can derive."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many sensors can a Karoo handle at once?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Any number of Bluetooth Low Energy sensors, and up to 15 ANT+ simultaneously. SRAM AXS connects through ANT+, so it counts against the same limit. Once 15 ANT+ sensors are paired, the Karoo will not pair another until one is removed; Bluetooth pairing continues regardless. The pairing screen can filter by ANT+, Bluetooth or SRAM AXS, and several sensors can be paired at once."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I choose which sensor the Karoo records from?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "By hand, which is unusual and useful. Hold down a paired sensor in the list and drag it up or down to set its precedence. The sensor icons turn green according to what data the Karoo is actually receiving and feeding into the ride app to record, so you can see which source is live rather than guessing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "My average power looks too low for how hard that ride felt.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Suspect the radio before your legs. Hammerhead's own troubleshooting says an unstable connection between the power meter and the head unit produces erratic or lowered average power figures, and gives the order of checks: sensor battery first, then re-pair devices one at a time, then adjust sensor precedence, then firmware, then contact support with the serial number and the FIT files."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where does the FTP shown on my Karoo come from?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Possibly from another platform entirely. Third-party sync pulls training metrics — FTP, power zones, heart rate zones and rider weight — from Strava, TrainingPeaks, intervals.icu or any third party using the public API, and what arrives depends on what each platform exposes. Only an already-connected account can be chosen as the sync partner, and the partner can be changed only in the Hammerhead dashboard, not on the device, although the Karoo will show you which one is active."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get my rides out of Hammerhead?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Any completed ride can be downloaded from the dashboard as a FIT file in three clicks, which is the export that depends on no partnership. Beyond that, the account links with AXS, Intervals.icu, Komoot, Ride with GPS, Sentiero, Strava, Suunto, TrainerRoad, TrainingPeaks and Xert, with rides published outward automatically or manually — a universal account setting changeable from the dashboard or the Karoo. On iOS, rides sync to Apple Health through the companion app, which Hammerhead notes must be open for the sync to run."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I connect a Karoo to FIZKULT.AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The door exists in the product, but it is gated: Hammerhead sits in the group of providers whose connection is checked against a named allow-list of permitted accounts, checked both when the button is drawn and when it is tapped, and an empty list admits nobody. We describe the mechanism rather than today's membership because the list lives in configuration and changes without a release. Ask us rather than trusting a page to be current."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "If I connect, will I get normalised power and kilojoules from my Karoo rides?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not today, and the reason is upstream of us. Hammerhead rides currently reach our ingest as summaries without a per-second recording, and all four power calculations — work in kilojoules, normalised power, variability index and efficiency in watts per heartbeat — are computed from the series itself, not from a summary. The rest still works: the ride counts towards weekly volume and club standings, and it feeds accumulated load, which we count in Edwards TRIMP from heart rate zones rather than in watts. If a stream starts arriving, the catalogue entry changes and the calculations switch on by themselves."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "FIZKULT.AI",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Hammerhead Karoo: an open screen, and where each number on it came from"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://fizkult.ai/#org",
+      "name": "FIZKULT.AI",
+      "alternateName": "FIZKULT.AI",
+      "url": "https://fizkult.ai/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://fizkult.ai/assets/favicon/favicon-32.png",
+        "width": 32,
+        "height": 32
+      },
+      "email": "hello@fizkult.ai",
+      "sameAs": [
+        "https://t.me/fizkult_ai_bot"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://fizkult.ai/#website",
+      "name": "FIZKULT.AI",
+      "url": "https://fizkult.ai/",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://fizkult.ai/#org"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">FIZKULT.AI / Devices</div>
+    <div class="ends">
+      <a class="lang" href="/hammerhead-karoo" hreflang="ru" lang="ru" aria-label="Переключиться на русский">RU</a>
+      <a class="home" href="/" aria-label="Home">FIZKULT.AI</a>
+    </div>
+  </div>
+
+  <h1>Hammerhead Karoo: an open screen, and where each number on it came from</h1>
+  <p class="lead">The Karoo is an Android computer with a touchscreen and an app store, which makes it the most extensible bike computer on the market and raises a question the others mostly avoid. When anyone can add a data field, your screen can show a number read from a strain gauge and a number produced by a model, in the same font, on the same row, with no mark to tell them apart. That is not a flaw in the platform. It is the cost of the thing people buy it for — and it is worth knowing how to read.</p>
+
+  <div class="router">
+    <h3>What is where</h3>
+    <ul>
+    <li><a href="#short"><b>Short answer</b></a> — five things the documentation settles.</li>
+    <li><a href="#open"><b>Android under the lid</b></a> — what openness buys, in Hammerhead's own words.</li>
+    <li><a href="#boundary"><b>Where the openness ends</b></a> — a licensing agreement and a few weeks.</li>
+    <li><a href="#fields"><b>Measured, derived, simulated</b></a> — the catalogue, read as three categories.</li>
+    <li><a href="#precedence"><b>Which sensor is actually recording</b></a> — the list you can drag, and the limits you cannot.</li>
+    <li><a href="#borrowed"><b>Numbers that arrived from elsewhere</b></a> — synced thresholds, linked accounts, exits.</li>
+    <li><a href="#fizkult"><b>What reaches a coach</b></a> — the gates, named — including one that is shut.</li>
+    </ul>
+  </div>
+
+  <h2 id="short">Short answer</h2>
+  <div class="answer">
+    <p><b>The platform is genuinely open, and Hammerhead says where that stops.</b> Extensions are built against an Android SDK; Karoo works with many Android apps, but apps requiring Google Play services may not work properly, because Hammerhead devices are not Google Play Certified. And support is explicit: Hammerhead does not provide support for the development of third-party applications, with a community forum offered instead.</p>
+    <p><b>Getting into the Extension Library runs through SRAM.</b> A developer signs an SDK licensing agreement with SRAM, submits by email, and the submission remains pending until the agreement is signed by both parties; Hammerhead warns it can take a few weeks for SRAM to respond, and several more for approval.</p>
+    <p><b>The catalogue contains both kinds of number.</b> One extension displays pedalling dynamics from ANT+ Cycling Dynamics; another, by its own description, simulates a virtual power meter; a third estimates real-time power and calories from your heart rate. All three draw data fields on the same screen.</p>
+    <p><b>Which sensor records is a list you control by hand.</b> Karoo connects to any number of Bluetooth Low Energy sensors and up to 15 ANT+ at once — SRAM AXS counts against the ANT+ limit — and you set precedence by holding a paired sensor and dragging it up or down.</p>
+    <p><b>Some numbers on the Karoo were never measured on the Karoo.</b> FTP, power zones, heart rate zones and rider weight can be synced from Strava, TrainingPeaks, intervals.icu or any third party using the public API — and the sync partner can only be changed in the dashboard, not on the device.</p>
+  </div>
+
+  <h2 id="open">Android under the lid: what openness actually buys</h2>
+  <p>Most bike computers are appliances: the maker decides what a screen can show, and that is the end of it. The Karoo is a computer. Hammerhead Extensions let third-party developers build experiences for the devices using an Android SDK, the current repository being <span class="mono">karoo-ext</span> for the new Karoo and Karoo 2, with applications built on the older <span class="mono">karoo-sdk</span> still supported on Karoo 2. The Extension Library is described by Hammerhead as its version of an app store: the folder where third-party applications live, where some apps are natively available so riders can install directly instead of sideloading, and where installing, uninstalling and force-quitting are three taps each.</p>
+  <p><b>Two limits are named in the same breath as the capability, which is to Hammerhead's credit.</b> First, compatibility: Karoo works with many Android apps, but those requiring Google Play services may not work properly, because the devices are not Google Play Certified. Second, support: Hammerhead does not provide support for the development of third-party applications, third parties are responsible for their own, and the help offered is a developers' community forum. <i>Our reading, not theirs:</i> the second sentence is the one that matters to a rider. The thing on your screen may be excellent, but it is maintained by whoever wrote it, at whatever pace they keep. That is the trade — a screen nobody else can offer, held up by people you have not met.</p>
+
+  <h2 id="boundary">Where the openness ends: a licensing agreement and a few weeks</h2>
+  <p>"Open" and "unsupervised" are different words, and the publishing path makes the difference concrete. Hammerhead's own instructions for developers run: create a developer account on the dashboard, enable the developer settings, and fill in contact information that will be used to sign an SDK licensing agreement with SRAM. Testing is self-service — point the Extension settings at a URL for a valid application manifest, and the app appears in the Extension Library on every Karoo signed in to that developer account. Publishing is not: submission goes by email to SRAM for approval, it can take a few weeks for SRAM to respond, the submission remains pending until the licensing agreement has been signed by both parties, and the approval process itself may take several weeks after that.</p>
+  <p><b>Updates then run on a pull model, which is worth understanding before you depend on an extension.</b> Once approved, Karoo pulls the latest package from the developer's manifest, and riders are prompted to update in the Extension Library — and Hammerhead states plainly that it is the developer's responsibility to tell users what changed. So a data field on your screen can change behaviour between one ride and the next, announced by nobody but its author. <i>Our conclusion:</i> this is still a better arrangement than a closed device, because the chain is at least documented and named. But it means an extension deserves the same question as a power meter — who maintains this, and when did it last change?</p>
+
+  <!-- fk-inline-cta -->
+  <div class="inline-cta" style="margin:40px 0;padding:18px 20px;background:var(--ink);color:var(--bg);">
+    <div class="kicker" style="color:#E8A79F;">Seven days of full Pro</div>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_hammerhead_karoo" style="display:inline-block;margin-top:10px;padding:12px 20px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;letter-spacing:.02em;">Open the bot in Telegram →</a>
+  </div>
+  <!-- /fk-inline-cta -->
+  <h2 id="fields">Measured, derived, simulated: how to read the catalogue</h2>
+  <p>Hammerhead publishes the list of native extensions, and it is long — weather, navigation, nutrition, camera control, component wear, crash detection, music. For a rider who cares about training numbers, though, the list sorts into three categories that the screen itself never distinguishes. The descriptions below are the developers' own, as published in that catalogue.</p>
+  <div class="scroll">
+  <table>
+    <tr><th>Category</th><th>Examples, described by their authors</th><th>What the number is</th></tr>
+    <tr>
+      <td><b>Read from a sensor</b></td>
+      <td>An extension showing balance, torque effectiveness and pedal smoothness from ANT+ Cycling Dynamics; one displaying muscle oxygenation from a Moxy sensor; one showing CdA, wind speed and slope from a connected AeroPod; one displaying real-time blood glucose from a CGM.</td>
+      <td>A measurement, with all the usual caveats about where the sensor sits and how it was calibrated.</td>
+    </tr>
+    <tr>
+      <td><b>Derived from a measurement</b></td>
+      <td>An extension doing W' balance tracking on the Skiba model with physics-based pacing at 1 Hz; a virtual speedometer for indoor riding whose speed is calculated from power, independent of the speed the trainer reports; an FTP testing app with three protocols and its own zone calculations.</td>
+      <td>A model applied to real inputs. Only as good as its assumptions — but its inputs were measured.</td>
+    </tr>
+    <tr>
+      <td><b>Produced by a model alone</b></td>
+      <td>An extension that, in its own words, adds a device that simulates a virtual power meter; one that will estimate real-time power and calories based on your heart rate, taking into account individual parameters such as minimum and maximum heart rate and FTP.</td>
+      <td>An estimate wearing the units of a measurement. Legitimate and useful on a bike with no meter — and indistinguishable on screen from a meter's output.</td>
+    </tr>
+  </table>
+  </div>
+  <p><b>None of this is a criticism of the extensions.</b> Estimating power from heart rate is a reasonable thing to do when you have no meter, and the author says exactly what the thing does. The problem is downstream: watts are watts in a FIT file. A number that began as a model and a number that began as a strain gauge are written to the same field, travel through the same upload, and arrive at whatever service you use wearing the same name. Nothing in the file says which was which.</p>
+  <p><b>That is the honest limit of our own admission rule too, and we would rather say it here than bury it.</b> We decide whether to compute power metrics by looking at the data — a non-empty power channel in the per-second recording — not by consulting a list of approved devices. The upside is that an unfamiliar meter works immediately. The downside is exactly this case: if a virtual-power extension fills the channel, we admit it and treat it as measured, because the file gives us nothing to object with. If you run one of those extensions, you know something about your data that no downstream service can work out by itself. <a href="/en/power-meters">Where a power number comes from</a> is the longer version of that argument.</p>
+
+  <h2 id="precedence">Which sensor is actually recording</h2>
+  <p>With an open platform and a well-stocked garage, a Karoo can have a lot of things talking to it at once: it connects with any number of Bluetooth Low Energy sensors and up to 15 ANT+ simultaneously, with the pairing screen filtering by ANT+, Bluetooth or SRAM AXS, and AXS counting against the ANT+ limit. Once the ANT+ list is full, nothing more joins on that side until something is unpaired; Bluetooth keeps going.</p>
+  <p><b>Here Hammerhead does something other makers do not, and it deserves naming.</b> Precedence is manual: hold a paired sensor and drag it up or down the list, and the sensor icons turn green based on what data the Karoo is receiving from them and feeding into the ride app to record. That is a meaningful difference from computers that silently prefer whichever device connected first — you can see which source is live, and you can change it deliberately.</p>
+  <p><b>What it does not protect you from is a dropout.</b> Hammerhead's own power-meter troubleshooting describes the symptom precisely: an unstable connection between meter and head unit produces erratic or lowered average power figures, and the recommended order of checks starts with the sensor battery, then re-pairing one device at a time, then changing precedence, then firmware, and finally support with the serial number and the FIT files. <i>Our note:</i> that symptom — a hard ride that recorded low — is the easiest thing in the sport to blame on your legs. Before you read it as fatigue, read it as radio.</p>
+
+  <!-- fk-inline-cta -->
+  <div class="inline-cta" style="margin:40px 0;padding:18px 20px;background:var(--ink);color:var(--bg);">
+    <div class="kicker" style="color:#E8A79F;">Seven days of full Pro</div>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_hammerhead_karoo" style="display:inline-block;margin-top:10px;padding:12px 20px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;letter-spacing:.02em;">Open the bot in Telegram →</a>
+  </div>
+  <!-- /fk-inline-cta -->
+  <h2 id="borrowed">Numbers that arrived from somewhere else</h2>
+  <p>The Karoo's second interesting property is how much of what it shows was computed elsewhere. Third-party sync lets riders automatically pull training metrics — FTP, power zones, heart rate zones, rider weight — from Strava, TrainingPeaks, intervals.icu or any third party connecting through the public API, with what is available depending on what each platform exposes. Two details in that article matter more than the feature itself: only already-connected accounts can be chosen as a sync partner, and you cannot change your sync partner from the Karoo — changes must be made in the dashboard, though the device will show you which partner is active.</p>
+  <p><b>Why a synced threshold deserves a date.</b> An FTP that arrived from another platform is a claim made at some moment, by some protocol, possibly on a different bike with a different meter — and once it lands, it marks up every zone and every session that follows. Nothing on the screen carries its age. <i>Our conclusion, and the rule we apply to ourselves:</i> a threshold is a measurement with a shelf life, not a setting.</p>
+  <p><b>The exits are well covered, which is the part to check before buying any computer.</b> A Hammerhead account links with AXS, Intervals.icu, Komoot, Ride with GPS, Sentiero, Strava, Suunto, TrainerRoad, TrainingPeaks and Xert; rides, workouts and key data points are imported or synced, and rides can be published outward automatically. Upload mode is a universal account setting — automatic or manual — changeable from either the dashboard or the Karoo. Any completed ride can be downloaded from the dashboard as a FIT file in three clicks, which is the one export that depends on nobody's partnership. And on iOS, rides logged on the Karoo sync to Apple Health through the companion app, with a caveat stated in the article: Apple Health relies on the companion app to sync activities, so the app must be open for the sync to start.</p>
+
+  <h2 id="fizkult">What reaches a coach, and through which gate</h2>
+  <p>We read rides, we do not record them. Everything in this section was checked against the product source on 29 December 2026, <span class="mono">origin/main</span> at <span class="mono">c9b03487c</span>.</p>
+  <p><b>The Hammerhead door exists in the product, behind a named allow-list.</b> The mechanism: some providers are open to everybody, and some sit in a gated group whose connection is checked against a list of permitted accounts supplied through configuration — Hammerhead is in the gated group. The check runs twice, once when the button is drawn and once when it is tapped, so a stale screen cannot be used to slip past it, and the same check refuses everyone while provider pilots are paused. An empty list admits nobody, ourselves included. We describe the mechanism rather than today's membership deliberately: the list lives in configuration, changes without a release, and a page claiming a state would be stale before you read it.</p>
+  <p><b>And one gate that is currently shut, which we would rather state than let you discover.</b> Hammerhead rides reach us as summaries without a per-second recording: in our ingest, Hammerhead sits in the set of providers that do not offer a workout stream. The rule behind that set is worth knowing, because it errs in the right direction — the catalogue decides, and a connection snapshot can only <i>object</i> by declaring that a stream is available; it can never quietly add a provider to the streamless set. A real stream event arriving from the integration layer is stronger evidence than any snapshot, and the question is open with that layer rather than closed by us.</p>
+  <div class="box">
+    <p class="lbl">What a per-second stream unlocks, and what a summary cannot</p>
+    <p class="mono">work in kilojoules / normalised power / variability index / efficiency in watts per heartbeat</p>
+    <p class="note">All four are cycling-only, and all four are computed from the series itself rather than from a ride summary. No stream, no numbers — for any provider, not only this one.</p>
+  </div>
+  <ul>
+    <li><b>What still works from a summary:</b> the ride exists, it counts towards weekly volume and club standings, it feeds accumulated load, and it is compared against the plan on the axes a summary supports.</li>
+    <li><b>Our load currency is not watts.</b> Accumulated load — the daily sum, the short and long windows, their ratio — is counted in Edwards TRIMP points from heart rate zones, with a duration-and-sport estimate where zones are missing. So a Karoo ride with heart rate counts in full on that axis whether or not a stream ever arrives.</li>
+    <li><b>A threshold here is yours, and it expires.</b> We accept a confirmed cycling FTP between 20 and 800 W, valid for 56 days — the same shelf life the training profile uses for a heart-rate threshold, so that both describe the same person. A value synced into a device from a platform you no longer use does not quietly become our reference.</li>
+    <li><b>Hammerhead workouts arrive without a timezone of their own</b>, so the day a ride belongs to is derived from the timezone on your profile rather than from the file. Invisible at home, very visible after a flight: set your timezone before a training camp.</li>
+    <li><b>Two devices, one ride, one session.</b> If a watch and the Karoo both record an outing, both files are kept whole and treated as one session when the devices differ, the sport matches and the windows overlap by more than half of the shorter one. Nothing is deleted, nothing is blended; the collapse happens on reading, so the ride is counted once.</li>
+  </ul>
+  <p><b>The practical ending for a Karoo rider.</b> Your computer is the most configurable one sold, which means your file is also the most individual one sold. Know which of your fields are measured and which are modelled, keep one source per quantity, give a synced threshold a date, and the series you accumulate will be worth reading for years. That last part is the only thing any coach, human or otherwise, can actually work with.</p>
+
+
+  <span id="faq"></span>
+  <h2>Frequently asked questions</h2>
+  <div class="faq">
+  <p><b>Can I install any Android app on a Karoo?</b><br>Many, but not all, and Hammerhead says why. Karoo works with many Android apps, but apps that require Google Play services may not work properly, because Hammerhead devices are not Google Play Certified. Extensions written against the current SDK, karoo-ext, are supported on the new Karoo and on Karoo 2, and apps built for Karoo 2 on the older karoo-sdk continue to work there. Hammerhead also states that it does not provide support for the development of third-party applications; developers are pointed to a community forum.</p>
+  <p><b>How does an extension get into the Extension Library?</b><br>Through SRAM. A developer creates a dashboard account, enables developer settings, and supplies contact details used to sign an SDK licensing agreement with SRAM. Testing is self-service by pointing the settings at an application manifest URL. Publishing is not: the app is submitted by email for SRAM approval, the submission stays pending until both parties have signed the licensing agreement, and Hammerhead warns that SRAM can take a few weeks to respond and the approval process several weeks more. After approval, Karoo pulls the latest package from the developer&#x27;s manifest, and telling riders what changed is the developer&#x27;s responsibility.</p>
+  <p><b>Is virtual power from a Karoo extension the same as power from a meter?</b><br>No, and the extensions themselves do not pretend otherwise: one is described by its author as adding a device that simulates a virtual power meter, another as estimating real-time power and calories from heart rate using your individual parameters. Both are reasonable on a bike with no meter. The catch is downstream: those watts are written into the same field of the same file as a strain gauge&#x27;s, so no service receiving the file can tell them apart. If you run such an extension, you know something about your data that nobody downstream can derive.</p>
+  <p><b>How many sensors can a Karoo handle at once?</b><br>Any number of Bluetooth Low Energy sensors, and up to 15 ANT+ simultaneously. SRAM AXS connects through ANT+, so it counts against the same limit. Once 15 ANT+ sensors are paired, the Karoo will not pair another until one is removed; Bluetooth pairing continues regardless. The pairing screen can filter by ANT+, Bluetooth or SRAM AXS, and several sensors can be paired at once.</p>
+  <p><b>How do I choose which sensor the Karoo records from?</b><br>By hand, which is unusual and useful. Hold down a paired sensor in the list and drag it up or down to set its precedence. The sensor icons turn green according to what data the Karoo is actually receiving and feeding into the ride app to record, so you can see which source is live rather than guessing.</p>
+  <p><b>My average power looks too low for how hard that ride felt.</b><br>Suspect the radio before your legs. Hammerhead&#x27;s own troubleshooting says an unstable connection between the power meter and the head unit produces erratic or lowered average power figures, and gives the order of checks: sensor battery first, then re-pair devices one at a time, then adjust sensor precedence, then firmware, then contact support with the serial number and the FIT files.</p>
+  <p><b>Where does the FTP shown on my Karoo come from?</b><br>Possibly from another platform entirely. Third-party sync pulls training metrics — FTP, power zones, heart rate zones and rider weight — from Strava, TrainingPeaks, intervals.icu or any third party using the public API, and what arrives depends on what each platform exposes. Only an already-connected account can be chosen as the sync partner, and the partner can be changed only in the Hammerhead dashboard, not on the device, although the Karoo will show you which one is active.</p>
+  <p><b>How do I get my rides out of Hammerhead?</b><br>Any completed ride can be downloaded from the dashboard as a FIT file in three clicks, which is the export that depends on no partnership. Beyond that, the account links with AXS, Intervals.icu, Komoot, Ride with GPS, Sentiero, Strava, Suunto, TrainerRoad, TrainingPeaks and Xert, with rides published outward automatically or manually — a universal account setting changeable from the dashboard or the Karoo. On iOS, rides sync to Apple Health through the companion app, which Hammerhead notes must be open for the sync to run.</p>
+  <p><b>Can I connect a Karoo to FIZKULT.AI?</b><br>The door exists in the product, but it is gated: Hammerhead sits in the group of providers whose connection is checked against a named allow-list of permitted accounts, checked both when the button is drawn and when it is tapped, and an empty list admits nobody. We describe the mechanism rather than today&#x27;s membership because the list lives in configuration and changes without a release. Ask us rather than trusting a page to be current.</p>
+  <p><b>If I connect, will I get normalised power and kilojoules from my Karoo rides?</b><br>Not today, and the reason is upstream of us. Hammerhead rides currently reach our ingest as summaries without a per-second recording, and all four power calculations — work in kilojoules, normalised power, variability index and efficiency in watts per heartbeat — are computed from the series itself, not from a summary. The rest still works: the ride counts towards weekly volume and club standings, and it feeds accumulated load, which we count in Edwards TRIMP from heart rate zones rather than in watts. If a stream starts arriving, the catalogue entry changes and the calculations switch on by themselves.</p>
+  </div>
+
+  <h2 id="sources">Where this comes from</h2>
+  <p class="src">Everything attributed to Hammerhead comes from its own help centre, and every article was opened and read in full on 29 December 2026. That help centre sits on Zendesk and refuses ordinary fetchers, so the articles were read through the open Help Center API on the same domain; a control shot on an invented article id returns 404, which means the response code carries information. Dates below are the articles' own last-updated stamps. <a href="https://support.hammerhead.io/hc/en-us/articles/31150180125083-FAQ-Hammerhead-Extensions">FAQ: Hammerhead Extensions</a> (18 October 2026) — the Android SDK, karoo-ext on the new Karoo and Karoo 2 with karoo-sdk apps still supported on Karoo 2, the Google Play services limitation and the absence of Google Play Certification, and the statement that Hammerhead does not support third-party development, with a community forum instead. <a href="https://support.hammerhead.io/hc/en-us/articles/34676015530907-Karoo-OS-Extensions-Library">Karoo OS - Extensions Library</a> (30 August 2026) — the library described as Hammerhead's version of an app store, natively available apps removing the need to sideload, and the install, uninstall and force-quit steps. <a href="https://support.hammerhead.io/hc/en-us/articles/53739708787099-Extensions-Self-Service-for-Developers">Extensions: Self-Service for Developers</a> (29 October 2026) — the developer account, the SDK licensing agreement with SRAM, manifest-based self-service testing, submission by email, the few weeks for SRAM to respond, the submission pending until both parties sign, the several further weeks for approval, the pull-based update model and the developer's responsibility to inform users. <a href="https://support.hammerhead.io/hc/en-us/articles/51862101013019-Native-Hammerhead-Extensions">Native Hammerhead Extensions</a> (10 November 2026) — the published catalogue of native extensions; the three-way reading of that catalogue is ours, but every description quoted or paraphrased is the developer's own as printed there, including the extension that simulates a virtual power meter, the one that estimates real-time power and calories from heart rate using minimum and maximum heart rate and FTP, the pedalling-dynamics extension reading ANT+ Cycling Dynamics, the W' balance extension on the Skiba model at 1 Hz, the virtual indoor speedometer computing speed from power independently of the trainer, the muscle-oxygenation, CGM and AeroPod extensions, and the FTP testing app. <a href="https://support.hammerhead.io/hc/en-us/articles/25181289784091-Karoo-OS-Pairing-Sensors">Karoo OS - Pairing Sensors</a> (21 October 2026) — any number of Bluetooth Low Energy sensors, up to 15 ANT+ simultaneously, SRAM AXS counting against the ANT+ limit, and the behaviour when that limit is reached. <a href="https://support.hammerhead.io/hc/en-us/articles/25332020385051-Karoo-OS-Sensor-Precedence">Karoo OS - Sensor Precedence</a> (18 February 2026) — manual precedence by holding and dragging a paired sensor, and the icons turning green according to what the Karoo is receiving and feeding into the ride app to record. <a href="https://support.hammerhead.io/hc/en-us/articles/360035617813-Karoo-2-Power-Meter-Issues">Karoo 2 - Power Meter Issues</a> (28 July 2026) — an unstable connection producing erratic or lowered average power figures, and the order of checks from battery to firmware to support with serial number and FIT files. <a href="https://support.hammerhead.io/hc/en-us/articles/25219578603291-Dashboard-Training-Metrics">Dashboard - Training Metrics</a> (25 June 2026) — third-party sync of FTP, power zones, heart rate zones and rider weight from Strava, TrainingPeaks, intervals.icu or any third party on the public API, only already-connected accounts as partners, and the sync partner changeable in the dashboard rather than on the Karoo. <a href="https://support.hammerhead.io/hc/en-us/articles/360006755614-Dashboard-Linking-Third-Party-Accounts">Dashboard - Linking Third-Party Accounts</a> (13 December 2026) — the ten linkable services and the universal automatic or manual upload setting. <a href="https://support.hammerhead.io/hc/en-us/articles/360003096654-Dashboard-Downloading-a-FIT-file">Dashboard - Downloading a FIT file</a> (15 July 2026) — downloading any completed ride as a FIT file. <a href="https://support.hammerhead.io/hc/en-us/articles/44241664005403-Companion-App-Apple-Health-Integration">Companion App - Apple Health Integration</a> (1 October 2026) — rides logged on Karoo syncing to Apple Health, with the companion app required to be open. <b>Our own conclusions are marked as ours in the text</b>: that an extension unsupported by the maker deserves the same maintenance question as a power meter; that the catalogue sorts into measured, derived and simulated while the screen does not; that a synced threshold needs a date; and that a low average on a hard ride should be read as radio before fatigue. <b>What we decided not to claim</b>: anything about the quality of any individual extension, which we have not tested; any statement that virtual power is inaccurate, as opposed to differently sourced; and any statement about which accounts are on our provider allow-list today, which is configuration rather than code. <b>Everything said about FIZKULT.AI was checked against the product source on 29 December 2026</b>, branch <span class="mono">origin/main</span> at <span class="mono">c9b03487c</span>: the gated provider group containing Hammerhead, with the allow-list read from configuration, the permission checked both when the button is drawn and when it is tapped, and pilots-paused refusing everyone; Hammerhead in the set of providers that deliver no per-second workout stream, together with the rule that the catalogue decides and a connection snapshot can only object by declaring a stream available; Hammerhead in the set of providers that deliver no workout timezone, so the day is derived from the profile timezone; admission to the four power calculations by a non-empty cleaned power channel on a bike ride rather than by a device catalogue; the four calculations being computed from the per-second series rather than from a summary; the accepted cycling threshold range of 20 to 800 W and its 56-day shelf life shared with the heart-rate reference; Edwards TRIMP as the load currency with its duration-and-sport estimate branch; and the grouping of one ride recorded by two devices by more than half-window overlap, with collapse on reading. Plan details are from the <a href="/en/pricing">pricing page</a> on the same date. <span class="note">FIZKULT.AI is an independent service. Hammerhead, Karoo, SRAM, Strava, TrainingPeaks, Apple, Garmin and the other names above are marks of their owners; we are neither affiliated with them nor endorsed by them.</span></p>
+
+  <div class="cta">
+    <div class="kicker">Seven days of full Pro</div>
+    <h2>Know which numbers are measured — then put them in a series</h2>
+    <p>Seven days of full Pro. We admit power calculations by what the data contains rather than by a list of approved devices, we say out loud which gates are open and which are shut, and we read rides as a series instead of one screen at a time. Hammerhead sits behind a named allow-list and currently arrives without a per-second recording, so ask us before you count on it; if you also ride with Garmin or Zwift, that door is open today.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_hammerhead_karoo">Open the bot in Telegram →</a>
+  </div>
+
+  <p class="back"><a href="/">← Home</a> · <a href="/en/power-meters">Power meters</a> · <a href="/en/wahoo-elemnt-data">Wahoo ELEMNT and your data</a></p>
+</div>
+</body>
+</html>

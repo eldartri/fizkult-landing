@@ -1,5 +1,6 @@
 PAGE = {
   "slug": "coros-recovery-timer",
+  "alt": "coros-recovery-timer",
   "date": "2026-12-29",
   "modified": "2026-12-29",
   "title": "Таймер восстановления COROS: до чего эти часы считают и чего в них нет",

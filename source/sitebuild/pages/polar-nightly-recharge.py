@@ -1,5 +1,6 @@
 PAGE = {
   "slug": "polar-nightly-recharge",
+  "alt": "polar-nightly-recharge",
   "date": "2026-12-29",
   "modified": "2026-12-29",
   "title": "Nightly Recharge: что Polar меряет ночью",

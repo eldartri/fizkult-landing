@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wahoo ELEMNT: the file on the device and the numbers above it</title>
+<meta name="description" content="A head unit records a file; an account computes numbers over it. Which fields exist before the internet does, which arrive only from the cloud, what you can carry out through USB, why auto-sharing behaves differently depending on where you authorised the app, and what a label on a screen does and does not promise.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://fizkult.ai/en/wahoo-elemnt-data">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/wahoo-elemnt-i-dannye">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/wahoo-elemnt-data">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/wahoo-elemnt-i-dannye">
+<meta property="article:published_time" content="2026-12-29">
+<meta property="article:modified_time" content="2026-12-29">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FIZKULT.AI">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:title" content="Wahoo ELEMNT: the file on the device and the numbers above it">
+<meta property="og:description" content="Wahoo's own offline article is the cleanest proof that a bike computer has two lives: distance, power, heart rate and laps appear with no connection at all, while DTL, maps, Fitness Score and Training Capacity wait for the cloud.">
+<meta property="og:url" content="https://fizkult.ai/en/wahoo-elemnt-data">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FIZKULT.AI — a personal coach in Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wahoo ELEMNT: the file on the device and the numbers above it">
+<meta name="twitter:description" content="Wahoo's own offline article is the cleanest proof that a bike computer has two lives: distance, power, heart rate and laps appear with no connection at all, while DTL, maps, Fitness Score and Training Capacity wait for the cloud.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover { background:var(--ink); color:var(--bg); }
+  /* Переключатель языка. Правила сняты с выпущенных разборов Garmin, чтобы
+     обе половины сайта выглядели одинаково; у пары ru/en блок <style>
+     сверяется побайтно, а он здесь общий — разойтись не может. */
+  .ends { display:flex; align-items:center; gap:8px; }
+  .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  h3 { font-size:17px; font-weight:800; margin:30px 0 8px; letter-spacing:-.01em; }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:560px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+  .box { margin:14px 0 26px; padding:14px 18px; background:var(--panel); border:1.5px solid var(--line); border-left:6px solid var(--accent); }
+  .box p { font-size:15px; margin:0 0 7px; }
+  .box p:last-child { margin-bottom:0; }
+  .box .lbl { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .mono { font-family:"Geist Mono",monospace; font-size:14px; line-height:1.9; }
+  .msg { margin:14px 0 10px; padding:16px 18px; background:var(--panel); border:1.5px solid var(--line); }
+  .msg p { font-size:15px; margin:0 0 10px; }
+  .msg p:last-child { margin-bottom:0; }
+  .answer { margin:0 0 20px; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); border-top:6px solid var(--ink); }
+  .answer p { margin:0 0 10px; font-size:16px; }
+  .answer p:last-child { margin-bottom:0; }
+  .router { margin:0 0 28px; padding:18px 20px; background:var(--ink); color:var(--bg); }
+  .router h3 { margin:0 0 10px; font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; color:#E8A79F; font-weight:500; }
+  .router ul { margin:0; padding-left:20px; }
+  .router li { font-size:15px; margin-bottom:7px; }
+  .router a { color:#F2A79F; }
+  .faq p { margin-bottom:16px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Wahoo ELEMNT: the file on the device and the numbers above it",
+      "description": "A head unit records a file; an account computes numbers over it. Which fields exist before the internet does, which arrive only from the cloud, what you can carry out through USB, why auto-sharing behaves differently depending on where you authorised the app, and what a label on a screen does and does not promise.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "mainEntityOfPage": "https://fizkult.ai/en/wahoo-elemnt-data",
+      "url": "https://fizkult.ai/en/wahoo-elemnt-data",
+      "image": "https://fizkult.ai/assets/og/og-share-v2.png",
+      "author": {
+        "@id": "https://fizkult.ai/#org"
+      },
+      "publisher": {
+        "@id": "https://fizkult.ai/#org"
+      },
+      "isPartOf": {
+        "@id": "https://fizkult.ai/#website"
+      },
+      "about": [
+        "Wahoo ELEMNT",
+        "Bike computer",
+        "Training data export"
+      ],
+      "keywords": "Wahoo ELEMNT, Bike computer, Training data export"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What can I see from a Wahoo ride with no internet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On ACE, BOLT 3 and ROAM 3, the FIT file transfers to the Wahoo app over Bluetooth as soon as you end the ride, and the app shows distance, duration, elevation gain, power, heart rate, speed, cadence and laps with no connection required. The activity is marked as synced locally, pending cloud sync. What waits for the internet is the computed layer: DTL metrics, map tiles, Fitness Score and State, Training Capacity, saved workout filters, and the ability to edit or share the activity."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Wahoo's DTL the same thing as TSS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, and Wahoo says so. Its own wording is that a composite DTL score for a given workout cannot or should not be interpreted in the same way as a static comparative value, like TSS. DTL is a composite of separately weighted load contributors across four dimensions for cycling or three for running, referenced to your own athlete profile, and it is relative to all activities in the last two years in your account rather than absolute. That makes it useful for watching your own trend and close to meaningless as a number to compare with another rider."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did my Wahoo numbers appear for a swim or a gym session?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because of the estimate branch. For activities other than cycling or running, and for cycling activities without power data, the Wahoo Cloud estimates a total DTL from the workout type, the duration and the post-session rating you gave; if you gave none, a default median rating is applied. It is a reasonable way to avoid a blank, but the resulting number was built from different evidence than a DTL computed from power and cadence."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long before Long Term Load means anything?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About 90 days of regular training, by Wahoo's own statement, because of the maths behind a rolling average with different decay rates per dimension. The same article adds a caveat worth keeping: Long Term Load does not represent fitness level, it shows the amount of work you have done over time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get my FIT files off an ELEMNT?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Three ways, all documented. Over USB: on ACE, BOLT 3 and ROAM 3 the device supports MTP, but USB access is disabled by default, so in the Wahoo app under Devices, your device, Settings, you must enable both USB access and FIT file access; then completed rides sit in the exports folder, with plans and routes in theirs. Use a real data cable, and on macOS an MTP client app. From the cloud: authorise a partner service and share, manually or automatically. Or simplest of all, switch on the option to auto-email yourself the workout as a FIT file when it completes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "I turned auto-share off, so why is my ride still appearing in another app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Almost certainly because that app was authorised from its own side rather than from the Wahoo app. Wahoo documents the difference: apps authorised in the Wahoo app have auto-sharing off by default and you toggle it; apps authorised in the partner's app or web interface are shared automatically whenever an activity reaches the Wahoo Cloud, and because the connection is controlled on the partner's side, auto-upload cannot be toggled off from Wahoo. To stop it, you deauthorise from the partner's interface."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Wahoo work with Apple Health or not?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both answers are currently published. One help article still states that the app does not share data with Apple Health; meanwhile Apple Health appears in the list of apps available for activity sharing, and a November article documents automatic import from Apple Health into Wahoo history, going forward plus the previous 30 days. The practical reading is that the integration exists and one older sentence has not caught up. It is a useful reminder to check the date on any sentence that says a feature does not exist."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I connect Wahoo to FIZKULT.AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The door exists in the product, but it is gated: Wahoo sits in the group of providers whose connection button is checked against a named allow-list of permitted accounts, and the check runs both when the button is drawn and when it is tapped. An empty list admits nobody. We deliberately describe the mechanism rather than today's membership, because the list lives in configuration and changes without a release. If you ride a Wahoo computer and want in, ask us rather than trusting a page to be current."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Would routing my rides through Apple Health get around that?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The activity would arrive, but not the part that matters most on a bike. Apple HealthKit announces workouts without a per-second recording, and our ingest treats it as a provider that does not offer a stream. Everything that needs seconds — work in kilojoules, normalised power, variability index, efficiency in watts per heartbeat — stays unavailable on that route, because those four are computed from the stream itself rather than from a ride summary."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "My watch and my head unit both recorded the ride. Does it count twice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Two activities from one person are treated as one session when the devices differ, the sport matches and the time windows overlap by more than half of the shorter one. Nothing is deleted and no numbers are blended: both records stay whole and the collapse happens when the data is read, so weekly volume and club standings count the ride once."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "FIZKULT.AI",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Wahoo ELEMNT: the file on the device and the numbers above it"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://fizkult.ai/#org",
+      "name": "FIZKULT.AI",
+      "alternateName": "FIZKULT.AI",
+      "url": "https://fizkult.ai/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://fizkult.ai/assets/favicon/favicon-32.png",
+        "width": 32,
+        "height": 32
+      },
+      "email": "hello@fizkult.ai",
+      "sameAs": [
+        "https://t.me/fizkult_ai_bot"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://fizkult.ai/#website",
+      "name": "FIZKULT.AI",
+      "url": "https://fizkult.ai/",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://fizkult.ai/#org"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">FIZKULT.AI / Devices</div>
+    <div class="ends">
+      <a class="lang" href="/wahoo-elemnt-i-dannye" hreflang="ru" lang="ru" aria-label="Переключиться на русский">RU</a>
+      <a class="home" href="/" aria-label="Home">FIZKULT.AI</a>
+    </div>
+  </div>
+
+  <h1>Wahoo ELEMNT: the file on the device and the numbers above it</h1>
+  <p class="lead">A bike computer does two different jobs that look like one. It records a file — seconds, watts, beats, coordinates — and that file is finished the moment you press stop. Then an account somewhere computes numbers over that file, and those numbers belong to the account, not to the device. Knowing which half you are looking at answers most of the practical questions: what you can see on a plane, what you can carry to another service, and what quietly disappears the day you stop paying.</p>
+
+  <div class="router">
+    <h3>What is where</h3>
+    <ul>
+    <li><a href="#short"><b>Short answer</b></a> — five things the documentation settles.</li>
+    <li><a href="#two-lives"><b>The file and the account</b></a> — Wahoo's own offline list draws the line for us.</li>
+    <li><a href="#cloud"><b>What the cloud adds</b></a> — DTL, Training Capacity, Fitness Score — and their stated limits.</li>
+    <li><a href="#leaving"><b>What you take with you</b></a> — USB, folders, the share list and the import side.</li>
+    <li><a href="#label"><b>A label is not a quantity</b></a> — where the same word means two things.</li>
+    <li><a href="#fizkult"><b>What reaches a coach</b></a> — the gates, named.</li>
+    </ul>
+  </div>
+
+  <h2 id="short">Short answer</h2>
+  <div class="answer">
+    <p><b>The ride exists before the internet does.</b> Wahoo's offline article lists exactly what you can see with no connection at all, straight off the device over Bluetooth: distance, duration, elevation gain, power, heart rate, speed, cadence and laps. Those are the file. Everything the same article names as unavailable offline — DTL metrics, map tiles, Fitness Score and State, Training Capacity — is the account.</p>
+    <p><b>The analysis is a paid service, and Wahoo says so plainly:</b> the Wahoo Cloud will analyse all cycling activities uploaded to your paid Wahoo subscription account that contain power and cadence data, and all running activities.</p>
+    <p><b>The headline training number is explicitly not comparable to TSS.</b> Wahoo's own sentence about Dimensional Training Load: a composite DTL score for a given workout cannot or should not be interpreted in the same way as a static comparative value, like TSS. It is also relative — a value relative to all activities within the last 2 years in your Wahoo account.</p>
+    <p><b>Where you authorised an app decides whether you can turn sharing off.</b> Apps authorised inside the Wahoo app have auto-share toggled off by default and you control it. Apps authorised in the partner's own interface are shared automatically, and Wahoo states that auto-upload cannot be toggled off there.</p>
+    <p><b>USB access to the newer computers is off until you turn it on.</b> On ACE, BOLT 3 and ROAM 3 both "Allow USB access" and "Allow .FIT file access" must be enabled before a computer can see your completed rides.</p>
+  </div>
+
+  <!-- fk-inline-cta -->
+  <div class="inline-cta" style="margin:40px 0;padding:18px 20px;background:var(--ink);color:var(--bg);">
+    <div class="kicker" style="color:#E8A79F;">Seven days of full Pro</div>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_wahoo_elemnt_data" style="display:inline-block;margin-top:10px;padding:12px 20px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;letter-spacing:.02em;">Open the bot in Telegram →</a>
+  </div>
+  <!-- /fk-inline-cta -->
+  <h2 id="two-lives">The file and the account: Wahoo's own offline list draws the line</h2>
+  <p>Most arguments about what a bike computer "has" dissolve once you separate the two lives. The device writes a FIT file: a per-second record of what the sensors reported. The cloud reads that file and produces numbers that did not exist in it. You cannot tell which is which by looking at the app, because both appear on the same screen — but Wahoo publishes the boundary itself, in an article about riding without a signal.</p>
+  <div class="scroll">
+  <table>
+    <tr><th>Available offline, straight from the file</th><th>Waits for the cloud</th></tr>
+    <tr>
+      <td>Distance · duration · elevation gain · power · heart rate · speed · cadence · laps, viewable in the History tab with no internet required, after the FIT file transfers to the phone over Bluetooth.</td>
+      <td><b>DTL metrics</b> — Wahoo states they require cloud-side calculation. <b>Maps</b> — tiles arrive only when the phone has connectivity. <b>Fitness Score and State, Training Capacity</b> and other Today-tab metrics will not incorporate the activity until it has been uploaded.</td>
+    </tr>
+    <tr>
+      <td>The activity is marked as "synced locally" or pending cloud sync, so the app tells you which half you are looking at.</td>
+      <td><b>Editing and sharing</b> to third-party apps, and <b>saved workout-list filters</b>, are unavailable until the workout has fully synced.</td>
+    </tr>
+  </table>
+  </div>
+  <p><b>Read that table twice, because it is a buying guide in disguise.</b> The left column is yours in a way the right column is not: it is a file on a device, and it exists whether or not an account does. The right column is a service — computed elsewhere, under terms that can change, and in Wahoo's case explicitly tied to a paid subscription. <i>Our conclusion, not Wahoo's:</i> when you compare head units, compare the left columns first. The right column is the part you are renting.</p>
+
+  <h2 id="cloud">What the cloud adds, and the limits its own documentation states</h2>
+  <p>Wahoo's current metric family is unusually well documented, including the caveats, which is rarer than it should be. The chain runs: every qualifying activity gets a <b>Dimensional Training Load</b>; a week of those averages into <b>Short Term Load</b>; months of them roll into <b>Long Term Load</b>; the ratio of the two becomes <b>Training Capacity</b>; and LTL plus TC produce a <b>Fitness Score</b> with a one-word <b>Fitness State</b> on top.</p>
+  <ul>
+    <li><b>DTL is a composite, referenced to your own profile.</b> It integrates duration, intensity, power or pace, and cadence, broken into load contributors across four dimensions for cycling (FTP, MAP, AC, NM) or three for running (TP, MAP, AC), each weighted separately. Wahoo adds the two caveats that matter: it should not be read like TSS, and it is not an absolute value — it is relative to the last two years in your account, or since your last fitness assessment.</li>
+    <li><b>The estimate branch includes your own opinion.</b> For all activities other than cycling or running, and for cycling activities without power data, the cloud estimates DTL from the workout type, the duration and the post-session rating you gave; where no rating exists, a default median is applied. That is a defensible way to fill a gap — and it means two numbers with the same name were built from different kinds of evidence.</li>
+    <li><b>Long Term Load needs about 90 days to mean anything.</b> Wahoo says so directly: because of the maths involved, LTL takes roughly 90 days of regular training to stabilise into a true long-term measure. It also warns that LTL does not represent fitness level, only the amount of work done over time.</li>
+    <li><b>Training Capacity has a sign, and neither sign is a verdict.</b> Negative TC means short-term load exceeds long-term load — training harder than your baseline, which Wahoo calls necessary for building fitness and suggests holding for two to three weeks. Positive means recent training is lighter. The article is explicit that a negative value is not "bad" and a positive one is not "good".</li>
+    <li><b>Mental Capacity is a test you take, not a measurement taken from you.</b> A Go/No-Go reaction task plus an emotional self-survey, once a day, calibrated over four tests — and it feeds Training Capacity and Fitness Score. <b>My Readiness</b> goes further outside the bike, combining training with sleep, HRV, resting heart rate and mental capacity from a connected service that provides them.</li>
+  </ul>
+  <p><b>Why we spell this out instead of grading it.</b> These are reasonable models, documented better than most. The point is what kind of thing they are: a number computed from your file plus your profile plus, in places, your own self-rating, and scaled against your own past two years. That makes it useful to you over time and nearly meaningless between two riders. Screenshot comparisons in a group chat are the one use these numbers were not built for, and the documentation says as much.</p>
+
+  <!-- fk-inline-cta -->
+  <div class="inline-cta" style="margin:40px 0;padding:18px 20px;background:var(--ink);color:var(--bg);">
+    <div class="kicker" style="color:#E8A79F;">Seven days of full Pro</div>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_wahoo_elemnt_data" style="display:inline-block;margin-top:10px;padding:12px 20px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;letter-spacing:.02em;">Open the bot in Telegram →</a>
+  </div>
+  <!-- /fk-inline-cta -->
+  <h2 id="leaving">What you take with you if you leave</h2>
+  <p>The honest test of any platform is what happens when you stop using it. For Wahoo the answer has three doors, and all three are documented.</p>
+  <p><b>The cable.</b> ACE, BOLT 3 and ROAM 3 support file transfer over MTP, the same USB standard used by cameras and Android phones, with the device powered on and a genuine USB data cable rather than a charge-only one. Access is disabled by default, which Wahoo frames as protecting potentially sensitive personal data: in the app, under Devices, your device, Settings, both "Allow USB access" and "Allow .FIT file access" have to be switched on before completed activities are visible. Then the layout is plain — completed rides in the <span class="mono">exports</span> folder, structured workouts in <span class="mono">plans</span>, routes in <span class="mono">routes</span>. On macOS you need an MTP client app; on Linux, libmtp. One asymmetry is worth knowing before you rely on it: files you copy <i>into</i> those folders by hand are only accessible from the computer itself and cannot be backed up or managed in the Wahoo app.</p>
+  <p><b>The share list.</b> From the Wahoo app you can authorise adidas Running, Apple Health on iOS, Coros, Dropbox, Google Health Connect on Android, Komoot, MapMyFitness, MapMyTracks, MyFitnessPal, RideWithGPS, Strava, TrainingPeaks and Xert — plus a toggle to auto-email yourself the workout as a FIT file when it completes. That last one is the quietest good feature on the list: an emailed FIT file is a copy you hold, with no account between you and it.</p>
+  <p><b>The asymmetry people trip over.</b> Sharing behaves differently depending on which side you authorised from. Apps authorised in the Wahoo app can be toggled to auto-share a FIT file on completion, and auto-sharing is off by default. Apps authorised in the partner's own app or web interface are shared automatically whenever an activity reaches the Wahoo Cloud — and because the connection is controlled on the partner's side, Wahoo states that auto-upload cannot be toggled off from Wahoo. <i>Our conclusion:</i> if you want to know where your rides go, the list in the Wahoo app is not the full answer. Check the other side's connections page too.</p>
+  <p><b>And the door swings inward as well.</b> Activities created in or uploaded to Strava or Apple Health can be auto-imported into Wahoo history. Two details decide what you actually get: the import runs from the moment you enable it forward, with Apple Health additionally covering the previous 30 days, and turning the feature off later stops future imports while previously imported activities remain unless you delete them by hand. For Strava it also depends on one checkbox staying ticked — the permission to view data about your private activities.</p>
+
+  <h2 id="label">A label is not a quantity</h2>
+  <p>Every screen in this hobby is a label over a number, and the two age at different speeds. Three live examples, all from Wahoo's own documentation, none of them a scandal — just the ordinary way wording falls behind product.</p>
+  <ul>
+    <li><b>"The app does not share data with Apple Health."</b> That sentence sits in a current Wahoo help article. Apple Health is also in the list of apps available for activity sharing, and a separate article from November documents automatic import <i>from</i> Apple Health into Wahoo history, going forward plus the previous 30 days. Both pages are live. <i>Our reading:</i> the integration grew and one sentence did not move. We point it out because it is the exact failure a reader is most likely to inherit — asking "can I do X" and getting last year's answer with this year's date on it.</li>
+    <li><b>"Share" means two different operations.</b> Pushing a finished FIT file to a partner, and granting a partner standing permission to pull everything you record. Same verb, same screen, different consequences — and, as above, different ability to turn it off.</li>
+    <li><b>"Power" on a screen is a channel, not a device.</b> Wahoo documents that ELEMNT computers automatically prioritise the first sensor of a given type that connects from the paired list, which means you cannot pick the source by hand; with a power meter and a smart trainer both awake, the unwanted one has to be temporarily unpaired. The field keeps its name while the thing behind it changes. <a href="/en/power-meters">What stands behind a power number</a> is a longer story in its own right.</li>
+  </ul>
+  <p><b>The habit this suggests is small and cheap.</b> When a number matters to you, find the sentence where the maker defines it, and check the date on it. Wahoo publishes those sentences, which is more than many do — the DTL caveat, the 90-day LTL warning, the "neither sign is good or bad" note on Training Capacity. A number with a published definition is worth more than a prettier number without one.</p>
+
+  <h2 id="fizkult">What reaches a coach, and through which gate</h2>
+  <p>We read rides, we do not record them. Everything in this section was checked against the product source on 29 December 2026, <span class="mono">origin/main</span> at <span class="mono">c9b03487c</span>.</p>
+  <p><b>The Wahoo door exists in the product, behind a named allow-list.</b> Mechanically: some providers are open to everyone, and some are gated — the gated set is checked against a list of permitted Telegram ids supplied through configuration, and Wahoo is in the gated group. The check runs twice, once when the connection button is drawn and once when it is tapped, so a stale screen cannot be used to slip through; the same check also refuses everyone while provider pilots are paused. An empty list lets nobody in, including us. We describe the mechanism rather than today's membership on purpose: the list lives in configuration, it changes without a release, and a page that claimed a state would be wrong by the time you read it. If you want in, the honest answer is to ask.</p>
+  <p><b>One concrete consequence of how Wahoo delivers data.</b> Wahoo workouts arrive without a timezone of their own, so the day a ride belongs to is derived from the timezone on your profile rather than from the file. That is invisible at home and very visible after a flight: set your timezone before a training camp, not after it.</p>
+  <p><b>And one route that looks like a workaround but is not.</b> Sending rides to us through Apple Health instead looks attractive, and the activity will indeed arrive. What will not arrive is the per-second recording: Apple HealthKit announces workouts without a stream, and in our ingest it sits in the set of providers that do not offer one. Everything that needs seconds therefore stays dark on that route — which, on a bike, is most of what a power meter is for.</p>
+  <div class="box">
+    <p class="lbl">What needs the per-second stream, and nothing else does</p>
+    <p class="mono">work in kilojoules / normalised power / variability index / efficiency in watts per heartbeat</p>
+    <p class="note">All four are cycling-only and behind one gate: the sport is a bike ride and the power channel is not empty. On a run they are never computed, because running power on a watch is a model's output rather than a gauge's reading.</p>
+  </div>
+  <ul>
+    <li><b>Admission is decided by the data, not by a brand list.</b> One numeric point in the cleaned power channel switches the calculations on; a null channel leaves them off. A meter we have never heard of is treated like a familiar one — and so, honestly, is anything that broadcasts estimated watts into that channel.</li>
+    <li><b>Normalised power has a floor of ten minutes</b>, derived rather than chosen: the source rule caps the 30-second smoothing window at a twentieth of the interval, which puts the shortest valid interval at 600 seconds.</li>
+    <li><b>Efficiency in watts per heartbeat asks for more</b>: a heart rate stream, and a session that reads as steady and aerobic — variation within 7%, at least 30 minutes moving, no repeating interval structure detected.</li>
+    <li><b>Every computed value carries a confidence caveat</b> built on one measurable basis: what share of the time axis the meter actually covered.</li>
+  </ul>
+  <p><b>Two devices, one ride, one session.</b> If a watch and a head unit both record the same outing, both files arrive and both are kept whole. They are treated as one session when the devices differ, the sport matches and the windows overlap by more than half of the shorter one; nothing is deleted and no numbers are blended, the collapse happens on reading, so weekly volume and club standings count the ride once.</p>
+  <p><b>Our load currency is not watts.</b> Accumulated load — the daily sum, the short and long windows, their ratio — is counted in Edwards TRIMP from heart rate zones, with a duration-and-sport estimate where zones are missing. That is a different choice from Wahoo's and we would rather name it than blur it: our ratio and their Training Capacity are not two measurements of one thing, and neither converts into the other.</p>
+
+
+  <span id="faq"></span>
+  <h2>Frequently asked questions</h2>
+  <div class="faq">
+  <p><b>What can I see from a Wahoo ride with no internet?</b><br>On ACE, BOLT 3 and ROAM 3, the FIT file transfers to the Wahoo app over Bluetooth as soon as you end the ride, and the app shows distance, duration, elevation gain, power, heart rate, speed, cadence and laps with no connection required. The activity is marked as synced locally, pending cloud sync. What waits for the internet is the computed layer: DTL metrics, map tiles, Fitness Score and State, Training Capacity, saved workout filters, and the ability to edit or share the activity.</p>
+  <p><b>Is Wahoo&#x27;s DTL the same thing as TSS?</b><br>No, and Wahoo says so. Its own wording is that a composite DTL score for a given workout cannot or should not be interpreted in the same way as a static comparative value, like TSS. DTL is a composite of separately weighted load contributors across four dimensions for cycling or three for running, referenced to your own athlete profile, and it is relative to all activities in the last two years in your account rather than absolute. That makes it useful for watching your own trend and close to meaningless as a number to compare with another rider.</p>
+  <p><b>Why did my Wahoo numbers appear for a swim or a gym session?</b><br>Because of the estimate branch. For activities other than cycling or running, and for cycling activities without power data, the Wahoo Cloud estimates a total DTL from the workout type, the duration and the post-session rating you gave; if you gave none, a default median rating is applied. It is a reasonable way to avoid a blank, but the resulting number was built from different evidence than a DTL computed from power and cadence.</p>
+  <p><b>How long before Long Term Load means anything?</b><br>About 90 days of regular training, by Wahoo&#x27;s own statement, because of the maths behind a rolling average with different decay rates per dimension. The same article adds a caveat worth keeping: Long Term Load does not represent fitness level, it shows the amount of work you have done over time.</p>
+  <p><b>How do I get my FIT files off an ELEMNT?</b><br>Three ways, all documented. Over USB: on ACE, BOLT 3 and ROAM 3 the device supports MTP, but USB access is disabled by default, so in the Wahoo app under Devices, your device, Settings, you must enable both USB access and FIT file access; then completed rides sit in the exports folder, with plans and routes in theirs. Use a real data cable, and on macOS an MTP client app. From the cloud: authorise a partner service and share, manually or automatically. Or simplest of all, switch on the option to auto-email yourself the workout as a FIT file when it completes.</p>
+  <p><b>I turned auto-share off, so why is my ride still appearing in another app?</b><br>Almost certainly because that app was authorised from its own side rather than from the Wahoo app. Wahoo documents the difference: apps authorised in the Wahoo app have auto-sharing off by default and you toggle it; apps authorised in the partner&#x27;s app or web interface are shared automatically whenever an activity reaches the Wahoo Cloud, and because the connection is controlled on the partner&#x27;s side, auto-upload cannot be toggled off from Wahoo. To stop it, you deauthorise from the partner&#x27;s interface.</p>
+  <p><b>Does Wahoo work with Apple Health or not?</b><br>Both answers are currently published. One help article still states that the app does not share data with Apple Health; meanwhile Apple Health appears in the list of apps available for activity sharing, and a November article documents automatic import from Apple Health into Wahoo history, going forward plus the previous 30 days. The practical reading is that the integration exists and one older sentence has not caught up. It is a useful reminder to check the date on any sentence that says a feature does not exist.</p>
+  <p><b>Can I connect Wahoo to FIZKULT.AI?</b><br>The door exists in the product, but it is gated: Wahoo sits in the group of providers whose connection button is checked against a named allow-list of permitted accounts, and the check runs both when the button is drawn and when it is tapped. An empty list admits nobody. We deliberately describe the mechanism rather than today&#x27;s membership, because the list lives in configuration and changes without a release. If you ride a Wahoo computer and want in, ask us rather than trusting a page to be current.</p>
+  <p><b>Would routing my rides through Apple Health get around that?</b><br>The activity would arrive, but not the part that matters most on a bike. Apple HealthKit announces workouts without a per-second recording, and our ingest treats it as a provider that does not offer a stream. Everything that needs seconds — work in kilojoules, normalised power, variability index, efficiency in watts per heartbeat — stays unavailable on that route, because those four are computed from the stream itself rather than from a ride summary.</p>
+  <p><b>My watch and my head unit both recorded the ride. Does it count twice?</b><br>No. Two activities from one person are treated as one session when the devices differ, the sport matches and the time windows overlap by more than half of the shorter one. Nothing is deleted and no numbers are blended: both records stay whole and the collapse happens when the data is read, so weekly volume and club standings count the ride once.</p>
+  </div>
+
+  <h2 id="sources">Where this comes from</h2>
+  <p class="src">Everything attributed to Wahoo comes from its own help centre, and every article was opened and read in full on 29 December 2026. That help centre sits on Zendesk and refuses ordinary fetchers, so the articles were read through the open Help Center API on the same domain; a control shot on an invented article id returns 404, which means the response code carries information. Dates below are the articles' own last-updated stamps. <a href="https://support.wahoofitness.com/hc/en-us/articles/35904622645650-Offline-activity-sync-for-ELEMNT-ACE-BOLT-3-and-ROAM-3">Offline activity sync for ELEMNT ACE, BOLT 3 and ROAM 3</a> (15 July 2026) — the fields viewable with no internet, the "synced locally" marking, and the list of what waits for the cloud: DTL metrics, maps, Fitness Score and State, Training Capacity, workout filters, editing and sharing. <a href="https://support.wahoofitness.com/hc/en-us/articles/29868373177746-Wahoo-Fitness-Metrics-explained">Wahoo Fitness Metrics explained</a> (12 November 2026) — the paid-subscription scope and the activity types analysed; DTL as a composite of weighted load contributors across four or three dimensions, the TSS caveat, and its relativity to the last two years in the account; the estimate branch from workout type, duration and post-session rating with a default median; STL as about a week of DTL; LTL as a rolling average over months with per-dimension decay, not a fitness level, roughly 90 days to stabilise; Training Capacity as the STL-to-LTL ratio with neither sign good or bad and the two-to-three week guidance; Fitness Score from LTL and Training Capacity; the five Fitness States — detraining, recovering, maintaining, building, overtraining; and Mental Capacity as a daily Go/No-Go task plus an emotional self-survey, calibrated over four tests. <a href="https://support.wahoofitness.com/hc/en-us/articles/39950425572498-My-Readiness">My Readiness</a> (18 November 2026) — readiness built from training, sleep, HRV, resting heart rate and mental capacity by way of a connected service. <a href="https://support.wahoofitness.com/hc/en-us/articles/28544587410450-Connect-an-ACE-BOLT-3-and-ROAM-3-to-a-desktop-laptop-computer">Connect an ACE, BOLT 3 and ROAM 3 to a desktop/laptop computer</a> (24 October 2026) — MTP over a USB data cable, USB access and FIT file access disabled by default, the exports, plans and routes folders, the macOS MTP client requirement, and the warning that manually imported files cannot be backed up or managed in the app. <a href="https://support.wahoofitness.com/hc/en-us/articles/22710510686098-Upload-and-share-a-completed-ride-from-ELEMNT-ACE-BOLT-3-and-ROAM-3">Upload and share a completed ride from ELEMNT ACE, BOLT 3 and ROAM 3</a> (24 October 2026) — the two upload paths, auto-sharing off by default for apps authorised in the Wahoo app, and the statement that for apps authorised in the partner interface auto-upload cannot be toggled off. <a href="https://support.wahoofitness.com/hc/en-us/articles/14467471126802-Authorized-Apps-Wahoo-app">Authorized Apps [Wahoo app]</a> (24 October 2026) — the thirteen services available for activity sharing and the auto-email FIT option. <a href="https://support.wahoofitness.com/hc/en-us/articles/22537303967506-Auto-upload-completed-Strava-or-Apple-Health-activities-to-Wahoo-History">Auto-upload completed Strava or Apple Health activities to Wahoo History</a> (3 November 2026) — import from that point forward, the previous 30 days for Apple Health, the Strava private-activities permission, and the fact that disabling leaves already-imported activities in place. <a href="https://support.wahoofitness.com/hc/en-us/articles/4406329958674-Apple-Watch-and-Apple-Health">Apple Watch and Apple Health</a> (24 October 2026) — the still-published sentence that the app does not share data with Apple Health, which is what the two pages together illustrate. <a href="https://support.wahoofitness.com/hc/en-us/articles/22709783683858-Pair-a-sensor-to-an-ELEMNT-ACE-or-ROAM-3">Pair a sensor to an ELEMNT ACE or ROAM 3</a> (24 October 2026) — automatic priority to the first sensor of a given type that connects, and the temporary unpairing it forces. <b>Our own conclusions are marked as ours in the text</b>: that the offline list doubles as a buying guide, with the left column owned and the right column rented; that cloud scores scaled to your own two years are poor material for comparison between riders; that the Wahoo app's authorised list is not a complete answer to "where do my rides go"; and that a sentence denying a feature deserves a date check. <b>What we decided not to claim</b>: anything about DTL, Fitness Score or Training Capacity beyond what Wahoo itself publishes, since we have no access to the models; any judgement on whether those models are good, which would need data we do not have; and any statement about which accounts are currently on our provider allow-list, which is configuration rather than code. <b>Everything said about FIZKULT.AI was checked against the product source on 29 December 2026</b>, branch <span class="mono">origin/main</span> at <span class="mono">c9b03487c</span>: the gated provider group containing Wahoo and the allow-list read from configuration, with the permission checked both when the button is drawn and when it is tapped, and with pilots-paused refusing everyone; Wahoo in the set of providers that deliver no workout timezone, so the day is derived from the profile timezone; Apple HealthKit in the set of providers that deliver no per-second workout stream; admission to the four power calculations by a non-empty cleaned power channel on a bike ride rather than by a device catalogue; the ten-minute floor under normalised power derived from the 30-second window and the one-twentieth rule; the efficiency gates of a heart-rate stream, 7% variation, 30 minutes of moving time and no detected interval structure; the coverage basis of the confidence caveat; the prohibition on power calculations for runs; the grouping of one ride recorded by two devices by more than half-window overlap with collapse on reading; and Edwards TRIMP as the load currency with its duration-and-sport estimate branch. Plan details are from the <a href="/en/pricing">pricing page</a> on the same date. <span class="note">FIZKULT.AI is an independent service. Wahoo, ELEMNT, Apple, Strava, TrainingPeaks, Garmin and the other names above are marks of their owners; we are neither affiliated with them nor endorsed by them.</span></p>
+
+  <div class="cta">
+    <div class="kicker">Seven days of full Pro</div>
+    <h2>Keep the file, and let someone read it in series</h2>
+    <p>Seven days of full Pro. We read rides as a series rather than one screen at a time — which is where a device swap, a forgotten calibration or a timezone set after the flight stops being invisible. If you ride a Wahoo computer, the connection sits behind a named allow-list, so ask us rather than guessing from a page; if you ride Garmin or Zwift, the door is open now.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_wahoo_elemnt_data">Open the bot in Telegram →</a>
+  </div>
+
+  <p class="back"><a href="/">← Home</a> &middot; <a href="/en/hammerhead-karoo">Hammerhead Karoo</a> · <a href="/en/power-meters">Power meters</a> · <a href="/en/garmin/power-guide">Garmin power guide</a></p>
+</div>
+</body>
+</html>

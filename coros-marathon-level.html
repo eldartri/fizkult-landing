@@ -7,12 +7,16 @@
 <meta name="description" content="Откуда берётся уровень бегуна в COROS, какая у него шкала, почему он привязан к марафону и чем отличается от прогноза времени. Где старое имя Marathon Level живо до сих пор, какие записи его двигают и какие на него не влияют вовсе.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <link rel="canonical" href="https://fizkult.ai/coros-marathon-level">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/coros-marathon-level">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/coros-marathon-level">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/coros-marathon-level">
 <meta property="article:published_time" content="2026-12-29">
 <meta property="article:modified_time" content="2026-12-29">
 <link rel="icon" href="/assets/favicon/favicon-32.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Физкульт">
 <meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="Marathon Level у COROS: что означает уровень и почему это не прогноз результата">
 <meta property="og:description" content="Уровень бегуна у COROS не измеряет марафон — он измеряет, как меняется твой пульс на привычном темпе. Отсюда и всё остальное: и почему трейл на него не влияет, и почему это не предсказание финишного времени.">
 <meta property="og:url" content="https://fizkult.ai/coros-marathon-level">
@@ -271,7 +275,10 @@
 <div class="wrap">
   <div class="topbar">
     <div class="kicker">Физкульт · COROS и EvoLab</div>
-    <a class="home" href="/">FIZKULT.AI</a>
+    <div class="ends">
+      <a class="lang" href="/en/coros-marathon-level" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+      <a class="home" href="/" aria-label="На главную">FIZKULT.AI</a>
+    </div>
   </div>
 
   <h1>Marathon Level: что означает уровень у COROS</h1>
@@ -406,7 +413,7 @@
   <ul>
     <li><b>Apple Health.</b> Приложение COROS умеет отдавать данные в Apple Health штатной настройкой — Profile → Setting → 3rd Party Apps → Data Sync → Apple Health. Наша дверь к Apple Health открыта всем, без списка допуска; дальше всё решают разрешения HealthKit на айфоне.</li>
     <li><b>Health Connect на Android.</b> COROS числит Health Connect среди поддерживаемых сервисов; наша дверь к Google Health открыта всем с 5 декабря 2026 — без флага, без списка участников, без привязки к тарифу.</li>
-    <li><b>Файл FIT.</b> Есть команда <span class="mono">/fit</span> и приём файла прямо в чат: разборщик читает круги и семь каналов — время, пульс, каденс, скорость, расстояние, высоту, мощность. Ворота узкие: импорт открыт поимённым списком участников, нужно действующее согласие на обработку данных, файл не тяжелее 5 МБ.</li>
+    <li><b>Файл FIT.</b> Есть команда <span class="mono">/fit</span> и приём файла прямо в чат. Этот путь берёт из файла сводку одной завершённой сессии: вид спорта, начало и конец, дистанцию, время в движении, средний и максимальный пульс, набор высоты. Круги и посекундные каналы читает другой разборщик — тот, которому файл приходит от провайдера, а не от тебя. Ворота узкие: импорт открыт поимённым списком участников, нужно действующее согласие на обработку данных, файл не тяжелее 5 МБ.</li>
   </ul>
   <p><b>Сам уровень не едет ни по одному из них.</b> COROS перечисляет типы, которые отдаёт в Apple Health, поимённо: расстояние на велосипеде, пульс, анализ сна, шаги, расстояние в плавании, расстояние ходьбы и бега, плюс пульс покоя во сне. Marathon Level, Running Fitness, прогнозы и VO2max в этот список не входят. В файле FIT их тоже нет — там запись занятия, а не то, что производитель из неё посчитал.</p>
   <p><b>Своего «уровня бегуна» мы вместо него не печатаем — и это осознанно.</b> Называть своё число чужим именем нельзя: уровень COROS построен на его зонах, его популяции сравнения и его условиях записи, и наша цифра с той же подписью была бы другой величиной под тем же словом.</p>

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ring or watch: what an endurance athlete gives up without a screen</title>
+<meta name="description" content="Oura and WHOOP own the night. The real question is what the workout costs you — no GPS of its own, no live heart rate on screen, zones from an age formula, and a session that arrives as one number. Item by item, from the manufacturers' own documentation.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://fizkult.ai/en/ring-or-watch">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/kolco-ili-chasy">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/ring-or-watch">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/kolco-ili-chasy">
+<meta property="article:published_time" content="2026-12-29">
+<meta property="article:modified_time" content="2026-12-29">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FIZKULT.AI">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:title" content="Ring or watch: what an endurance athlete gives up without a screen">
+<meta property="og:description" content="The ring wins the night, the watch wins the workout, and the 24 hours go to whichever one is actually on you. What is missing during the session is specific and nameable — so name it before you buy.">
+<meta property="og:url" content="https://fizkult.ai/en/ring-or-watch">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FIZKULT.AI — a personal coach in Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ring or watch: what an endurance athlete gives up without a screen">
+<meta name="twitter:description" content="The ring wins the night, the watch wins the workout, and the 24 hours go to whichever one is actually on you. What is missing during the session is specific and nameable — so name it before you buy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover { background:var(--ink); color:var(--bg); }
+  /* Переключатель языка. Правила сняты с выпущенных разборов Garmin, чтобы
+     обе половины сайта выглядели одинаково; у пары ru/en блок <style>
+     сверяется побайтно, а он здесь общий — разойтись не может. */
+  .ends { display:flex; align-items:center; gap:8px; }
+  .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  h3 { font-size:17px; font-weight:800; margin:30px 0 8px; letter-spacing:-.01em; }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:560px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+  .box { margin:14px 0 26px; padding:14px 18px; background:var(--panel); border:1.5px solid var(--line); border-left:6px solid var(--accent); }
+  .box p { font-size:15px; margin:0 0 7px; }
+  .box p:last-child { margin-bottom:0; }
+  .box .lbl { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .mono { font-family:"Geist Mono",monospace; font-size:14px; line-height:1.9; }
+  .msg { margin:14px 0 10px; padding:16px 18px; background:var(--panel); border:1.5px solid var(--line); }
+  .msg p { font-size:15px; margin:0 0 10px; }
+  .msg p:last-child { margin-bottom:0; }
+  .answer { margin:0 0 20px; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); border-top:6px solid var(--ink); }
+  .answer p { margin:0 0 10px; font-size:16px; }
+  .answer p:last-child { margin-bottom:0; }
+  .router { margin:0 0 28px; padding:18px 20px; background:var(--ink); color:var(--bg); }
+  .router h3 { margin:0 0 10px; font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; color:#E8A79F; font-weight:500; }
+  .router ul { margin:0; padding-left:20px; }
+  .router li { font-size:15px; margin-bottom:7px; }
+  .router a { color:#F2A79F; }
+  .faq p { margin-bottom:16px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Ring or watch: what an endurance athlete gives up without a screen",
+      "description": "Oura and WHOOP own the night. The real question is what the workout costs you — no GPS of its own, no live heart rate on screen, zones from an age formula, and a session that arrives as one number. Item by item, from the manufacturers' own documentation.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "mainEntityOfPage": "https://fizkult.ai/en/ring-or-watch",
+      "url": "https://fizkult.ai/en/ring-or-watch",
+      "image": "https://fizkult.ai/assets/og/og-share-v2.png",
+      "author": {
+        "@id": "https://fizkult.ai/#org"
+      },
+      "publisher": {
+        "@id": "https://fizkult.ai/#org"
+      },
+      "isPartOf": {
+        "@id": "https://fizkult.ai/#website"
+      },
+      "about": [
+        "Oura",
+        "WHOOP",
+        "Smart ring",
+        "Sports watch",
+        "Choosing a device"
+      ],
+      "keywords": "Oura, WHOOP, Smart ring, Sports watch, Choosing a device"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "If I can only have one — ring or watch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For an endurance athlete, the watch. Pace, distance and heart rate in front of your eyes during the session exist only there: a ring has no satellite receiver, the app takes pace and distance from your phone, and Oura states that the ring does not stream live heart rate to the screen during an activity. The ring is stronger at night, but the night does not replace reading a workout."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a ring really more accurate than a watch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The manufacturer claims less than the internet does. Oura's support pages recommend the index, middle or ring finger because those fingers have larger blood vessels, which helps the optical pulse measurement. Louder comparisons with the wrist live in marketing material without a published method, so we do not compare the two numerically."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I run with a ring and no phone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can run, and the ring will record the session and your heart rate. You will not get pace or distance: the app takes those from your phone's GPS, and location services have to be on before you start. If distance matters, either the phone comes with you or you need a device with its own receiver."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will a ring show me heart rate during intervals?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not on a screen. Oura says plainly that the ring does not stream live heart rate to your phone during an activity, and that live heart rate requires a third-party Bluetooth monitor. The session's heart rate is recorded and visible afterwards. Note too that Oura's live tracking is not supported through the Apple Watch, so that particular workaround is closed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do my Oura heart-rate zones feel wrong?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most likely because they have never been personalised. Oura uses six zones and assigns their ranges from an age-based estimate of your maximum heart rate until you change that maximum in the app, under Settings and then Activity. For a trained athlete an age formula misplaces every boundary, and every zone-based reading after it inherits the error."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it worth wearing both?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, if you care about both the work and the recovery: the watch serves the session, the ring or band serves the night. You pay for it with a second charger, a second subscription and the risk of double counting, since one night and one workout both arrive twice. The double counting is solved on our side — the night is chosen by device seniority rather than by length, and records of one session from different devices are stitched into one."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why can't I compare one device's readiness with another's recovery?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because they are different numbers with different ingredients, different weights and different baselines. WHOOP says its scale is specific to your baseline; Oura says its contributors are built from your personal averages and need up to two weeks to learn them. The two are not obliged to agree even for one person on one night, and neither is the correct one."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does it mean that a composite is never sharper than its parts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That addition does not create precision. Averaging cancels independent errors and is powerless against a shared one. A stuffy bedroom raises your pulse and your skin temperature, worsens your sleep and adds awakenings — several contributions move the same way from a single cause. The result looks confident, but by construction it has stopped telling causes apart."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "My readiness dropped and I did nothing unusual. What now?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open the contributors and see whether one of them is down or the whole group is. One alone, with the rest in place, is a signal worth acting on: drop the intensity and look again tomorrow. A whole group at once usually points at a shared cause — a warm room, a late dinner, a flight, something starting. If the dip holds and does not lift after a couple of weeks of lighter training, or something else joins it — weight, mood, a cold that will not clear — see a doctor: training is not the only thing that does this. That is a coach's read, not a medical one."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I connect WHOOP to FIZKULT.AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The door exists but asks the allowlist. The reason is WHOOP's and it is checkable: a new third-party app starts on a Sandbox tier capped at ten connected members, and each step up is reviewed manually. Until the cap is lifted, an open door would send the eleventh person to a refusal on somebody else's page. We do not run a write-to-us-and-we-will-open-it process."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I connect Oura to FIZKULT.AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no direct button: the ring is in neither the open list nor the gated one. The way round is Apple Health or Google Health, both open to everyone, and Oura writes to both — sleep, heart rate, steps, respiratory rate and workouts to Apple Health, and heart-rate variability as well to Health Connect. We have not measured that route end to end with a ring, so we invite you to try it in the free week rather than promise a result."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will I still get a workout breakdown if my device does not record seconds?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, a different one. The session is analysed whole — minutes, heart rate, kilometres, weekly volume. What is missing is the short run of lines built from the second-by-second stream: heart rate against output, the pace drop-off in the second half, cadence spread, work in kilojoules. The stream arrives from Garmin, Zwift, Peloton, Wahoo and Google Health, and does not arrive from Polar, Hammerhead, Oura, Apple HealthKit or WHOOP."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "FIZKULT.AI",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ring or watch: what an endurance athlete gives up without a screen"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://fizkult.ai/#org",
+      "name": "FIZKULT.AI",
+      "alternateName": "FIZKULT.AI",
+      "url": "https://fizkult.ai/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://fizkult.ai/assets/favicon/favicon-32.png",
+        "width": 32,
+        "height": 32
+      },
+      "email": "hello@fizkult.ai",
+      "sameAs": [
+        "https://t.me/fizkult_ai_bot"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://fizkult.ai/#website",
+      "name": "FIZKULT.AI",
+      "url": "https://fizkult.ai/",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://fizkult.ai/#org"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">FIZKULT.AI · Rings, bands and watches</div>
+    <div class="ends">
+      <a class="lang" href="/kolco-ili-chasy" hreflang="ru" lang="ru" aria-label="Переключиться на русский">RU</a>
+      <a class="home" href="/" aria-label="Home">FIZKULT.AI</a>
+    </div>
+  </div>
+
+  <h1>Ring or watch: what an endurance athlete gives up without a screen</h1>
+  <p class="lead">If you already own a ring or a band, the honest version of this question is not "which device is more accurate". It is narrower and more useful: what exactly stops being available during the session itself. Oura and WHOOP are excellent at the night and say so carefully in their own documentation; the gap opens at the moment you start running. There is no satellite receiver on your finger, no number in front of your eyes, and the session comes back as a verdict rather than as a shape. That gap is specific and can be listed — which is what this page does first, before the night, before the 24-hour case, and before the reason that comparing the two headline scores settles nothing at all. Everything attributed to a manufacturer is quoted from its own support pages or developer documentation, each one opened on 29 December 2026.</p>
+
+  <div class="router">
+    <h3>What is where</h3>
+    <ul>
+    <li><a href="#short"><b>Short answer</b></a> — who wins which of the three scenarios.</li>
+    <li><a href="#workout"><b>The workout, item by item</b></a> — what is actually missing during the session.</li>
+    <li><a href="#night"><b>The night</b></a> — where the ring genuinely wins, and how far.</li>
+    <li><a href="#day"><b>The twenty-four hours</b></a> — battery, charging habits, and a day that is not a calendar day.</li>
+    <li><a href="#scores"><b>Why the headline scores settle nothing</b></a> — worth understanding once.</li>
+    <li><a href="#both"><b>Wearing both</b></a> — what it gives and what it costs.</li>
+    <li><a href="#buy"><b>Before you buy</b></a> — seven questions that save money.</li>
+    <li><a href="#fizkult"><b>What reaches us</b></a> — the doors, the gates and the gap.</li>
+    </ul>
+  </div>
+
+  <h2 id="short">Short answer</h2>
+  <div class="answer">
+    <p><b>The workout goes to the watch,</b> and not because of the sensor. A ring has no satellite receiver and no screen: the Oura app takes pace and distance from your phone's GPS, and Oura states outright that the ring does not stream live heart rate to your phone's screen during an activity. For live heart rate you need a third-party chest strap or armband.</p>
+    <p><b>The night goes to the device you forget you are wearing.</b> A ring sits evenly around a finger instead of sliding about on a wrist, and Oura measures heart-rate variability only during sleep, in five-minute samples all night, reporting the mean of those samples. A band on the upper arm solves the same problem differently, and solves it.</p>
+    <p><b>The twenty-four hours go to whichever device is genuinely on you for twenty-four hours.</b> Any number computed against your own baseline lives on continuity: a missing night is a missing contribution, and the summary still prints.</p>
+    <p><b>So the honest answer is not a diplomatic draw.</b> If you are training for something measured in minutes per kilometre, a watch is not optional. A ring or a band is a second pair of eyes on the night — not a replacement for the first pair.</p>
+  </div>
+
+  <h2 id="workout">The workout, item by item</h2>
+  <p>This is where the argument is actually settled, and it is worth being precise about what is missing rather than waving at "accuracy". Every line below comes from Oura's or WHOOP's own pages.</p>
+  <div class="scroll">
+  <table>
+    <tr><th>What you lose</th><th>What the manufacturer says</th></tr>
+    <tr>
+      <td><b>Pace and distance without a phone</b></td>
+      <td>Oura's Live Activity Tracking uses your phone's GPS to show live pace, distance and a route map, for supported outdoor activities only. The phone has to come with you, charged, with location services on before you start.</td>
+    </tr>
+    <tr>
+      <td><b>Heart rate in front of your eyes</b></td>
+      <td>"Your Oura Ring does not stream live heart rate to your phone's screen during an activity." Live heart rate needs a separate monitor exposing the standard Bluetooth heart rate service — most chest straps and armbands. The ring still records heart rate for the session; you see it afterwards.</td>
+    </tr>
+    <tr>
+      <td><b>Short sessions, if you rely on automatic detection</b></td>
+      <td>Oura's automatic activity detection needs an activity of at least ten minutes and a ring battery of at least five per cent. A warm-up jog or a set of strides falls under the floor.</td>
+    </tr>
+    <tr>
+      <td><b>Zones that mean anything for a trained athlete</b></td>
+      <td>Oura uses six heart-rate zones and assigns their ranges from an age-based estimate of your maximum heart rate. You can edit the maximum in the app — and for an endurance athlete that edit is the difference between zones that describe you and zones that describe the average person born the same year.</td>
+    </tr>
+    <tr>
+      <td><b>The shape of the session</b></td>
+      <td>A WHOOP workout comes back as a score object: strain, average and maximum heart rate, kilojoules, percentage recorded, distance, elevation, and time in six heart-rate zones as six durations. Enough to say the session was hard. Not enough to see where the wheels came off.</td>
+    </tr>
+    <tr>
+      <td><b>Calories you can correct</b></td>
+      <td>For automatically detected and live-tracked Oura sessions the calorie value comes from activity type, duration and intensity; with no heart rate it falls back to "moderate", and Oura says the value for these workouts cannot be adjusted.</td>
+    </tr>
+  </table>
+  </div>
+  <p><b>The line that matters most is the second one, and it is worth saying why.</b> On an interval session the decision to hold or back off is made inside the rep, not that evening. A device that records everything faithfully and shows it to you at dinner is a training diary. A device you can read on the third rep is an instrument. Those are different objects, and no sensor improvement turns one into the other. <i>Our conclusion, not a manufacturer's claim:</i> everything in the table above is about access to a number at the moment it is useful, not about how well the number was measured.</p>
+  <p><b>One curiosity for Apple Watch owners.</b> Oura's live tracking accepts third-party monitors over Bluetooth, and on iOS that includes Apple devices through HealthKit — but the page adds that Live Activity Tracking is not supported through the Apple Watch. If your plan was ring for the night and Apple Watch for the run, that is a documented limit rather than a setup problem. Oura lists what it has tested instead: Garmin HRM Dual, Polar H10 and Verity Sense, Powerbeats Pro 2, AirPods Pro 3.</p>
+  <p><b>And one thing we know from our own measurement rather than from a manual.</b> A device without a receiver sometimes sends a distance anyway — modelled, not measured. We have that pinned to one exact pair: WHOOP reports a distance for stationary-bike sessions that nothing on the device measured. We flag those numbers on arrival and keep them out of baselines and totals, because modelled kilometres would blur your real speed. For every other device-and-sport pair we have no measurement, and the code says so honestly: it answers "origin not established", not "measured".</p>
+
+  <h2 id="night">The night, and how far the ring's advantage actually runs</h2>
+  <p>The night is what devices without screens exist for, and here the advantage is real rather than promotional.</p>
+  <p><b>The physics of contact.</b> Optical measurement suffers from two things: the sensor moving against the skin, and the pressure varying. A ring wraps a finger evenly; a watch case on a strap rolls, twists and presses unevenly overnight. Oura's own FAQ recommends the index, middle or ring finger "as these fingers have larger blood vessels, which help optimize photoplethysmogram (PPG) pulse monitoring". That is the strongest comparative statement in Oura's support pages. Louder comparisons with the wrist live in marketing material without a published method, and we are not going to repeat them.</p>
+  <p><b>What follows for variability.</b> Oura measures HRV only during sleep, taking five-minute samples throughout the night, and the average you see is the mean of all of them. That is categorically better than any single morning reading: one reading belongs to your posture, your breathing and your mood, while a night-long distribution belongs to you. See <a href="/en/garmin/hrv-status">how Garmin does the same job</a> for the contrast — a seven-day average against a personal baseline, with three weeks of sleep data required before it says anything.</p>
+  <p><b>And what follows for the readiness score — with a December 2026 change worth knowing.</b> Oura's readiness contributors now come in three groups: Recovery (HRV balance, resting heart rate, time in recovery state), Sleep (total sleep, restorative sleep, time awake, sleep fragmentation) and Body Balance (body temperature, respiratory rate, nighttime breathing). Ten contributors, every one of them measured while you sleep. Previous Day Activity, Activity Balance and Sleep Balance were removed from the score in that update. WHOOP computes its recovery percentage once, at wake, and does not change it during the day; its stated inputs are resting heart rate, HRV, respiratory rate, sleep duration and quality, skin temperature and blood oxygen.</p>
+  <p><i>Our conclusion:</i> for an endurance athlete the night is worth owning, because accumulated fatigue and a badly placed hard block show up there long before they show up in Saturday's pace. But note what just happened to the Oura score — after December 2026 it contains no training input at all. It is an excellent answer to "how did your body do overnight" and it was never designed to answer "how is the block going".</p>
+  <p><b>The caveat without which the section would be an advertisement.</b> Better measuring conditions are not correct sleep stages. No wearable measures sleep stages: it sees pulse, movement and temperature, and infers the stages with a model. Better contact improves the raw material; it does not turn a model into a measurement.</p>
+
+  <!-- fk-inline-cta -->
+  <div class="inline-cta" style="margin:40px 0;padding:18px 20px;background:var(--ink);color:var(--bg);">
+    <div class="kicker" style="color:#E8A79F;">Seven days of full Pro</div>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_ring_or_watch" style="display:inline-block;margin-top:10px;padding:12px 20px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;letter-spacing:.02em;">Open the bot in Telegram →</a>
+  </div>
+  <!-- /fk-inline-cta -->
+  <h2 id="day">The twenty-four hours</h2>
+  <p>The most underrated scenario, because it is about habit rather than hardware.</p>
+  <p><b>Battery, and when you charge.</b> Oura's own figures: Oura Ring 5 typically 6 to 9 days, Ring 4 typically 5 to 8, Generation 3 up to seven, with a full charge taking 20 to 80 minutes. Water resistance is 100 metres, so showers and swims are fine. A watch with the satellite receiver running lives on a very different schedule, and a night on the charger is a missing night. For a number computed against your own baseline that is not neutral: the contributor with no data drops out of the sum, and the sum keeps printing. The practical fix is small — charge in the shower or at your desk, never at bedtime.</p>
+  <p><b>A WHOOP day is not a calendar day.</b> WHOOP scores strain continuously, for the whole day and for each workout, on a 0 to 21 scale based on the Borg scale of perceived exertion — and it is deliberately not linear: "It takes more stress to move from a score of 16 to 17 than 4 to 5." But the developer documentation is explicit that activity is referenced to a physiological cycle rather than to calendar days, and that even the step count covers the cycle and "may not match a midnight-to-midnight step total". Comparing Tuesday in the app with Tuesday in your logbook compares two different stretches of time.</p>
+  <p><i>Our conclusion, and it doubles as the selection rule:</i> a device you take off at night cannot compute night baselines, however many sensors it holds. A device you take off to train cannot compute training ones. Each scenario is won by whoever is physically present for it.</p>
+
+  <h2 id="scores">Why the headline scores settle nothing</h2>
+  <p>The temptation is to compare devices by their flagship numbers — readiness 78 against recovery 64 — and decide which one is right. You cannot.</p>
+  <p>Every readiness and recovery score is a weighted sum of contributions, each carrying its own error, and adding them does not remove it. Averaging damps scatter when errors are independent; it is powerless when they are correlated. <b>A composite is never sharper than its parts — a property of arithmetic, not a complaint about a manufacturer.</b></p>
+  <p>Watch how that looks in practice. A warm, stuffy bedroom raises overnight heart rate, raises skin temperature, degrades sleep structure and adds awakenings. For Oura that moves four of ten contributors; for WHOOP, four of its six named inputs. The score drops confidently and in unison, and nothing inside it records that the cause was singular and sitting in the room. The device did not get it wrong — it answered its own question. The reading goes wrong if you take the answer as a verdict on your legs.</p>
+  <p><b>Three reading rules follow, identical for a ring and a band.</b></p>
+  <ol>
+    <li><b>Compare a number only with your own yesterday.</b> WHOOP says its strain scale is specific to your baseline — two people making the same motions generate different strain scores. Oura says its contributors are based on your personal averages and can take up to two weeks to learn them, with "long-term" meaning the past two months. Identical numbers on two people were computed from different foundations.</li>
+    <li><b>When the number moves, open the contributors.</b> One contributor down while the rest hold is a signal. The whole group down at once is more likely one shared cause: the room, a flight, a late dinner, something starting.</li>
+    <li><b>Do not compare scores across devices.</b> Different ingredients, different weights, different baselines. Two devices on one person give two numbers and neither is the correct one.</li>
+  </ol>
+  <p><b>Which is the point of the whole section.</b> If the headline scores are not comparable in principle, choosing a device by them is meaningless. Choose by which <i>parts</i> it can capture and in which scenario it is on you. Parts are comparable: a satellite receiver is there or it is not, heart rate is on a screen or it is not, the night runs unbroken or it runs through a charger. Sums are not.</p>
+
+  <h2 id="both">Wearing both</h2>
+  <p>Watch by day for the training, ring or band by night for the sleep, is not an exotic setup — it is the usual answer among people who train seriously and also watch their recovery. Worth laying out without varnish.</p>
+  <p><b>What it gives</b> is that each scenario is served by the device that is good at it — better raw material in exactly the contributions that used to be gathered badly.</p>
+  <p><b>What it costs, first: one night arrives twice.</b> Two devices write the same night as two different numbers, and deciding which is yours is not an arithmetic question — picking the longer one means picking a device at random, because the longer one belongs to whichever model is more generous. <b>Second, one workout arrives twice too:</b> if you did not take the ring off for the run, both devices record it, and your weekly volume risks counting it twice, kilometres and all. <b>Third, money and wear.</b> Oura's Live Activity Tracking and Activity Heart Rate both require an active membership, so the subscription is part of the device rather than a pleasant extra — plus a second charger in the routine, and the habit of taking a ring off before anything heavy in your hands.</p>
+  <p><b>The good news is that the first two are not yours to solve by hand</b> — they are solved by whatever reads both devices. Ours does, and the section below says how.</p>
+
+  <!-- fk-inline-cta -->
+  <div class="inline-cta" style="margin:40px 0;padding:18px 20px;background:var(--ink);color:var(--bg);">
+    <div class="kicker" style="color:#E8A79F;">Seven days of full Pro</div>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_ring_or_watch" style="display:inline-block;margin-top:10px;padding:12px 20px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;letter-spacing:.02em;">Open the bot in Telegram →</a>
+  </div>
+  <!-- /fk-inline-cta -->
+  <h2 id="buy">Before you buy: seven questions</h2>
+  <div class="scroll">
+  <table>
+    <tr><th>Question</th><th>Why it costs money</th></tr>
+    <tr><td>Does the device have a satellite receiver of its own?</td><td>If not, pace and distance only exist with a phone in your pocket. For winter, open water and long sessions that is decisive.</td></tr>
+    <tr><td>Can you see heart rate during the session?</td><td>A ring does not put live heart rate on the screen; you need a separate Bluetooth monitor. Decide whether you make decisions inside a rep or after it.</td></tr>
+    <tr><td>Where do the heart-rate zones come from?</td><td>Oura's six zones are assigned from an age-based maximum until you edit it. An untouched age formula will misplace every zone boundary for a trained athlete.</td></tr>
+    <tr><td>From what duration does auto-detection trigger?</td><td>Oura's floor is ten minutes and five per cent battery. Short efforts and cool-downs have to be added by hand.</td></tr>
+    <tr><td>How long does the battery last, and when will you charge?</td><td>A night on the charger is a contribution missing from the night's sum. Charge in the shower, not at bedtime.</td></tr>
+    <tr><td>What does the device write into your phone's health store?</td><td>Oura publishes separate lists for Apple Health and Health Connect, and they differ: heart-rate variability is exported to Health Connect and is not on the Apple Health list. That decides what can travel onward.</td></tr>
+    <tr><td>How many people does the manufacturer let into third-party services?</td><td>An unexpected but real question. A new WHOOP app starts on a Sandbox tier capped at ten connected members; the tiers above are 100, 1,000, 5,000 and unlimited, earned one at a time, and you need half your current tier connected before you can even request the next.</td></tr>
+  </table>
+  </div>
+
+  <h2 id="fizkult">What reaches us, and where our doors are</h2>
+  <p>Stated in both directions: what we can do and where the door is shut. Checked against the product source on <span class="mono">origin/main</span>, not from memory.</p>
+  <p><b>Watches and indoor sources — an open door.</b> The Devices and data screen lets anyone connect Garmin, Zwift, Apple Health and Google Health. Five more doors — Wahoo, Peloton, Hammerhead, Polar and WHOOP — stand behind an allowlist: a list of Telegram identifiers the owner keeps by hand, and an empty list admits nobody, the owner included. It is not an application process. A door is either open to everyone or it is shut.</p>
+  <p><b>For WHOOP the reason is somebody else's and you can verify it.</b> WHOOP's developer documentation puts every new app on a Sandbox tier that allows up to ten connected members, with manual review for each step up. If we opened that door to everyone, the eleventh person would be refused on a page that is not ours. So the product warns about it in the message that carries the link, before you tap: "WHOOP currently lets no more than ten of us through at a time — we're asking for that limit to be lifted, but today it's there."</p>
+  <p><b>For Oura there is no direct door at all.</b> The ring is in neither list, open or gated. The provider name exists in the product and our intermediary supports the ring, but no button connects it. The way round: Apple Health and Google Health are open to everyone, and Oura writes to both — sleep, heart rate, steps, respiratory rate, active energy and workouts to Apple Health, and to Health Connect also heart-rate variability. We have not measured that particular route end to end with a ring, which is why we invite you to try it in the free week rather than promise a result. One small honesty: the onboarding question that asks what you record with lists Polar, Suunto, COROS, Wahoo and WHOOP by name — a ring owner picks "Something else", because we would rather have an accurate list than a flattering one.</p>
+  <p><b>Now the part that makes a two-device setup worth having.</b> Both problems from the section above are solved in code, and have been for a while.</p>
+  <div class="box">
+    <p class="lbl">How two devices are reconciled</p>
+    <p class="mono">night: by device seniority first, length only within one device · workout: stitched when the devices differ, the sport matches and the sessions overlap by more than half</p>
+    <p class="note">The night is not chosen by length, because length would pick whichever model is more generous rather than whichever device you trust. Stitching only applies across different devices, so two genuine back-to-back sessions on one watch never merge — and the stitch carries through to the weekly total, not just to one screen.</p>
+  </div>
+  <p><b>The morning letter also knows which device measured what.</b> With two live connections every number carries the device name right after it — without that signature you cannot tell whose number today is, and the personal baseline differs per device. And there is a courtesy built for exactly the split setup: the letter waits for the senior device's sleep, but only if that device ever sends sleep. A watch worn by day and a ring worn by night gives a live watch connection that will never send a night, and without the check the letter would be late every morning. The check stands on a fact rather than a declaration — did this device send a single overnight value in the past seven days.</p>
+  <p><b>And here is the real boundary between devices in our analysis, which is a property of the source rather than of you.</b> A second-by-second stream arrives from Garmin, Zwift, Peloton, Wahoo and Google Health, and does not arrive from Polar, Hammerhead, Oura, Apple HealthKit or WHOOP. A session that arrives as a summary is still analysed whole — minutes, heart rate, kilometres, weekly volume — but its middle cannot be shown, because its middle is not in the record.</p>
+  <div class="box">
+    <p class="lbl">What the second-by-second summary adds, when the stream is there</p>
+    <p class="mono">heart rate against output into the second half · pace drop-off in the second half · work in kilojoules · cadence median and spread · economy</p>
+    <p class="note">A short run of lines, one per quantity, built from the stream and tagged with how much of the session each channel actually covered. The composition depends on what is in the recording: no power, no kilojoules; no cadence, no cadence. We do not quote the exact wording, because the product changes it.</p>
+  </div>
+  <p><b>Readiness we compute ourselves, and the recipe is published whole:</b> heart-rate variability 0.30, training-load balance 0.20, stress 0.20, resting heart rate 0.15, sleep duration 0.15. Fifty points on a component means "exactly your usual", twenty-five points is one robust standard deviation of your own history, and the deviation is measured against your baseline rather than a table by age. A missing component has its weight redistributed; with fewer than two components there is no number at all and the line is not printed. Another device's sleep score is deliberately not an ingredient: it is computed by a closed formula, and folding it in would inherit the opacity and add nothing. What is in there that a ring's readiness no longer has is training-load balance — your own sessions.</p>
+  <p><b>Plans, without small print.</b> The first seven days are full Pro. After that Light at 299 roubles, Basic at 499 or Pro at 999 for 30 days. The morning letter with a readiness number arrives on every level; on Light the number prints without the word that grades it. Automatic workout summaries come in the trial week, on Basic and on Pro, with AI breakdowns on request there too and up to three a calendar week on Basic. The rest is on the <a href="/en/pricing">pricing page</a>.</p>
+
+
+  <span id="faq"></span>
+  <h2>Frequently asked questions</h2>
+  <div class="faq">
+  <p><b>If I can only have one — ring or watch?</b><br>For an endurance athlete, the watch. Pace, distance and heart rate in front of your eyes during the session exist only there: a ring has no satellite receiver, the app takes pace and distance from your phone, and Oura states that the ring does not stream live heart rate to the screen during an activity. The ring is stronger at night, but the night does not replace reading a workout.</p>
+  <p><b>Is a ring really more accurate than a watch?</b><br>The manufacturer claims less than the internet does. Oura&#x27;s support pages recommend the index, middle or ring finger because those fingers have larger blood vessels, which helps the optical pulse measurement. Louder comparisons with the wrist live in marketing material without a published method, so we do not compare the two numerically.</p>
+  <p><b>Can I run with a ring and no phone?</b><br>You can run, and the ring will record the session and your heart rate. You will not get pace or distance: the app takes those from your phone&#x27;s GPS, and location services have to be on before you start. If distance matters, either the phone comes with you or you need a device with its own receiver.</p>
+  <p><b>Will a ring show me heart rate during intervals?</b><br>Not on a screen. Oura says plainly that the ring does not stream live heart rate to your phone during an activity, and that live heart rate requires a third-party Bluetooth monitor. The session&#x27;s heart rate is recorded and visible afterwards. Note too that Oura&#x27;s live tracking is not supported through the Apple Watch, so that particular workaround is closed.</p>
+  <p><b>Why do my Oura heart-rate zones feel wrong?</b><br>Most likely because they have never been personalised. Oura uses six zones and assigns their ranges from an age-based estimate of your maximum heart rate until you change that maximum in the app, under Settings and then Activity. For a trained athlete an age formula misplaces every boundary, and every zone-based reading after it inherits the error.</p>
+  <p><b>Is it worth wearing both?</b><br>Yes, if you care about both the work and the recovery: the watch serves the session, the ring or band serves the night. You pay for it with a second charger, a second subscription and the risk of double counting, since one night and one workout both arrive twice. The double counting is solved on our side — the night is chosen by device seniority rather than by length, and records of one session from different devices are stitched into one.</p>
+  <p><b>Why can&#x27;t I compare one device&#x27;s readiness with another&#x27;s recovery?</b><br>Because they are different numbers with different ingredients, different weights and different baselines. WHOOP says its scale is specific to your baseline; Oura says its contributors are built from your personal averages and need up to two weeks to learn them. The two are not obliged to agree even for one person on one night, and neither is the correct one.</p>
+  <p><b>What does it mean that a composite is never sharper than its parts?</b><br>That addition does not create precision. Averaging cancels independent errors and is powerless against a shared one. A stuffy bedroom raises your pulse and your skin temperature, worsens your sleep and adds awakenings — several contributions move the same way from a single cause. The result looks confident, but by construction it has stopped telling causes apart.</p>
+  <p><b>My readiness dropped and I did nothing unusual. What now?</b><br>Open the contributors and see whether one of them is down or the whole group is. One alone, with the rest in place, is a signal worth acting on: drop the intensity and look again tomorrow. A whole group at once usually points at a shared cause — a warm room, a late dinner, a flight, something starting. If the dip holds and does not lift after a couple of weeks of lighter training, or something else joins it — weight, mood, a cold that will not clear — see a doctor: training is not the only thing that does this. That is a coach&#x27;s read, not a medical one.</p>
+  <p><b>Can I connect WHOOP to FIZKULT.AI?</b><br>The door exists but asks the allowlist. The reason is WHOOP&#x27;s and it is checkable: a new third-party app starts on a Sandbox tier capped at ten connected members, and each step up is reviewed manually. Until the cap is lifted, an open door would send the eleventh person to a refusal on somebody else&#x27;s page. We do not run a write-to-us-and-we-will-open-it process.</p>
+  <p><b>Can I connect Oura to FIZKULT.AI?</b><br>There is no direct button: the ring is in neither the open list nor the gated one. The way round is Apple Health or Google Health, both open to everyone, and Oura writes to both — sleep, heart rate, steps, respiratory rate and workouts to Apple Health, and heart-rate variability as well to Health Connect. We have not measured that route end to end with a ring, so we invite you to try it in the free week rather than promise a result.</p>
+  <p><b>Will I still get a workout breakdown if my device does not record seconds?</b><br>Yes, a different one. The session is analysed whole — minutes, heart rate, kilometres, weekly volume. What is missing is the short run of lines built from the second-by-second stream: heart rate against output, the pace drop-off in the second half, cadence spread, work in kilojoules. The stream arrives from Garmin, Zwift, Peloton, Wahoo and Google Health, and does not arrive from Polar, Hammerhead, Oura, Apple HealthKit or WHOOP.</p>
+  </div>
+
+  <h2 id="sources">Where this comes from</h2>
+  <p class="src">Everything about other manufacturers is taken from their own documentation, and every address was opened on 29 December 2026 with a control shot at a deliberately non-existent path on the same domain — each answered 404, so the 200s are real pages rather than a soft fallback. <b>Oura</b> (the support site now serves these articles as pages; the old Zendesk API on that domain is gone, so they were read as HTML): "General FAQs", <span class="mono">support.ouraring.com/hc/en-us/articles/4408961184147-General-FAQs</span> — the finger recommendation and the reason given for it, battery life of 6–9 / 5–8 / up to seven days by generation, the 20–80 minute charge, water resistance to 100 metres, and the advice against wearing the ring only at night; "Live Activity Tracking", <span class="mono">…/50433376859283-Live-Activity-Tracking</span> — pace and distance from the phone's GPS, the membership and Gen3 requirement, the sentence that the ring does not stream live heart rate to the screen, the third-party Bluetooth monitor requirement, the tested devices and the note that live tracking is not supported through the Apple Watch; "Activity Heart Rate", <span class="mono">…/6321008135699-Activity-Heart-Rate</span> — the higher sampling rate during exercise, the ten-minute and five-per-cent floors for automatic detection, the six heart-rate zones assigned from an age-based maximum, and the calorie rule for these sessions; "Heart Rate Variability", <span class="mono">…/360025441974</span> — measurement only during sleep, five-minute samples through the night and the average as their mean; "Readiness Contributors", <span class="mono">…/360057791533</span> — the three groups and ten contributors, the December 2026 removal of Previous Day Activity, Activity Balance and Sleep Balance, and the reliance on personal averages that take up to two weeks to learn; "Apple Health Integration" and "Health Connect by Android Integration", <span class="mono">…/360025438734</span> and <span class="mono">…/10786105824531</span> — the export lists for each store, including the fact that heart-rate variability is on the Health Connect list and not on the Apple Health one. <b>WHOOP</b> developer documentation: "WHOOP 101", <span class="mono">developer.whoop.com/docs/whoop-101</span> — the 0 to 21 strain scale, its basis in the Borg scale, its non-linearity, its tie to your baseline, the recovery score computed at wake and unchanged through the day, and the named recovery inputs; "Cycle", <span class="mono">developer.whoop.com/docs/developing/user-data/cycle</span> — the physiological cycle in place of calendar days and the step count that follows it; "Workout", <span class="mono">developer.whoop.com/docs/developing/user-data/workout</span> — the workout score fields and the six zone durations; "App Approval", <span class="mono">developer.whoop.com/docs/developing/app-approval</span> — the Sandbox cap of ten members, the tiers at 100, 1,000, 5,000 and unlimited, the rule that half the current tier must be connected before requesting the next, and the manual review. What is not on those pages and therefore not here: the weights inside any composite score, any formula, any error figure, and any numerical comparison of finger against wrist. Conclusions of our own are marked in the text with the words "our conclusion". Everything about FIZKULT.AI is <b>checked against the product source on 29 December 2026</b>, branch <span class="mono">origin/main</span> at <span class="mono">c9b03487c</span>: the open and gated device lists on the Devices and data screen and the allowlist behind the gated ones, the absence of Oura from both lists and from the onboarding device list, the wording of the WHOOP warning shown before connecting, the set of providers that send no second-by-second stream, the choice of the main nightly session by device seniority with length deciding only within one device, the stitching rule of different device plus matching sport plus more than half overlap and its effect on the weekly total, the device signature printed beside a value once two connections are live, the morning gate that waits for the senior device's sleep only when that device has sent an overnight value in the past seven days, the lines that make up the second-by-second summary, the flag that marks WHOOP stationary-bike distance as modelled and keeps it out of baselines and totals, the five components and weights of our readiness score, the rule that fewer than two components means no number, and the decision not to fold another device's sleep score into ours. Prices are from our <a href="/en/pricing">pricing page</a> on the same date. <span class="note">FIZKULT.AI is an independent service. Oura, WHOOP, Garmin, Apple, Google, Polar, Wahoo, Peloton, Hammerhead and Zwift are marks of their owners; we are not affiliated with them and not endorsed by them.</span></p>
+
+  <div class="cta">
+    <div class="kicker">Seven days of full Pro</div>
+    <h2>Two devices, one row of numbers</h2>
+    <p>Seven days of full Pro. A night that arrives from two devices is not counted twice: the main session is chosen by device seniority, not by whichever model was more generous. A workout recorded by two devices stays one workout in your weekly volume. In the morning letter every number is signed with the device that measured it. And the readiness score is ours — five components with published weights, measured against your own baseline, with your own training in the mix.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_ring_or_watch">Open the bot in Telegram →</a>
+  </div>
+
+  <p class="back"><a href="/">← Home</a> &middot; <a href="/en/whoop-strain-and-recovery">WHOOP Strain and Recovery</a> &middot; <a href="/en/oura-readiness-score">Oura Readiness Score</a> · <a href="/en/garmin/hrv-status">HRV status</a> · <a href="/en/garmin/chest-strap">Chest strap or wrist</a> · <a href="/en/pricing">Pricing</a></p>
+</div>
+</body>
+</html>

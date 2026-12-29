@@ -1,5 +1,6 @@
 PAGE = {
   "slug": "izmeriteli-moshchnosti",
+  "alt": "power-meters",
   "date": "2026-12-29",
   "modified": "2026-12-29",
   "title": "Измерители мощности: где их ставят и что это меняет",

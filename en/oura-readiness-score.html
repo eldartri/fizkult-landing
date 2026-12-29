@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oura Readiness Score: ten contributors, and the inputs behind them</title>
+<meta name="description" content="Oura publishes all ten readiness contributors with definitions, several of their thresholds, and the four score bands — and then says the score also uses other information beyond those ten. What that means for reading your own number, how long each contributor takes to earn a baseline, what the December 2026 change removed, and where the ring's day falls short of a watch.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://fizkult.ai/en/oura-readiness-score">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/oura-readiness">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/oura-readiness-score">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/oura-readiness">
+<meta property="article:published_time" content="2026-12-29">
+<meta property="article:modified_time" content="2026-12-29">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FIZKULT.AI">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:title" content="Oura Readiness Score: ten contributors, and the inputs behind them">
+<meta property="og:description" content="Oura names every contributor to its readiness score and publishes real thresholds for some of them. It also says the score uses inputs outside that list. Here is how to read the number honestly, and what to watch while your baselines are still growing.">
+<meta property="og:url" content="https://fizkult.ai/en/oura-readiness-score">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FIZKULT.AI — a personal coach in Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Oura Readiness Score: ten contributors, and the inputs behind them">
+<meta name="twitter:description" content="Oura names every contributor to its readiness score and publishes real thresholds for some of them. It also says the score uses inputs outside that list. Here is how to read the number honestly, and what to watch while your baselines are still growing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover { background:var(--ink); color:var(--bg); }
+  /* Переключатель языка. Правила сняты с выпущенных разборов Garmin, чтобы
+     обе половины сайта выглядели одинаково; у пары ru/en блок <style>
+     сверяется побайтно, а он здесь общий — разойтись не может. */
+  .ends { display:flex; align-items:center; gap:8px; }
+  .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  h3 { font-size:17px; font-weight:800; margin:30px 0 8px; letter-spacing:-.01em; }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:560px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+  .box { margin:14px 0 26px; padding:14px 18px; background:var(--panel); border:1.5px solid var(--line); border-left:6px solid var(--accent); }
+  .box p { font-size:15px; margin:0 0 7px; }
+  .box p:last-child { margin-bottom:0; }
+  .box .lbl { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .mono { font-family:"Geist Mono",monospace; font-size:14px; line-height:1.9; }
+  .msg { margin:14px 0 10px; padding:16px 18px; background:var(--panel); border:1.5px solid var(--line); }
+  .msg p { font-size:15px; margin:0 0 10px; }
+  .msg p:last-child { margin-bottom:0; }
+  .answer { margin:0 0 20px; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); border-top:6px solid var(--ink); }
+  .answer p { margin:0 0 10px; font-size:16px; }
+  .answer p:last-child { margin-bottom:0; }
+  .router { margin:0 0 28px; padding:18px 20px; background:var(--ink); color:var(--bg); }
+  .router h3 { margin:0 0 10px; font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; color:#E8A79F; font-weight:500; }
+  .router ul { margin:0; padding-left:20px; }
+  .router li { font-size:15px; margin-bottom:7px; }
+  .router a { color:#F2A79F; }
+  .faq p { margin-bottom:16px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Oura Readiness Score: ten contributors, and the inputs behind them",
+      "description": "Oura publishes all ten readiness contributors with definitions, several of their thresholds, and the four score bands — and then says the score also uses other information beyond those ten. What that means for reading your own number, how long each contributor takes to earn a baseline, what the December 2026 change removed, and where the ring's day falls short of a watch.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "mainEntityOfPage": "https://fizkult.ai/en/oura-readiness-score",
+      "url": "https://fizkult.ai/en/oura-readiness-score",
+      "image": "https://fizkult.ai/assets/og/og-share-v2.png",
+      "author": {
+        "@id": "https://fizkult.ai/#org"
+      },
+      "publisher": {
+        "@id": "https://fizkult.ai/#org"
+      },
+      "isPartOf": {
+        "@id": "https://fizkult.ai/#website"
+      },
+      "about": [
+        "Oura",
+        "Readiness Score",
+        "Smart ring",
+        "Recovery",
+        "HRV"
+      ],
+      "keywords": "Oura, Readiness Score, Smart ring, Recovery, HRV"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What goes into the Oura Readiness Score?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ten contributors in three groups. Recovery: HRV balance, resting heart rate, time in recovery state. Sleep: total sleep, restorative sleep, time awake, sleep fragmentation. Body Balance: body temperature, respiratory rate, nighttime breathing. Oura also says the score uses other available information beyond those ten, such as your lowest sleeping heart rate and a two-week HRV trend — so the published list is not the whole input, and the weights are not published."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does yesterday's training count towards my readiness?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not any more. Previous Day Activity, Activity Balance and Sleep Balance were removed as contributors in the December 2026 update, and Sleep Regularity went with them, though it is still in Trends. The score answers how the night went, not how the week went."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the score bands?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Four, shared with the Sleep and Activity scores: 85-100 Optimal, 70-84 Good, 60-69 Fair, 0-59 Pay Attention. Oura reads 85 and above as a sign you can take on new challenges, and below 70 as a sign that rest in the indicated areas may help."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long until the score is worth reading?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Up to two weeks for the app to learn your averages, with HRV balance needing about two weeks of its own, and 14 nights within the last 90 for sleep fragmentation and respiratory rate. Long-term, in Oura's definition, means the past two months. The score is still calculated from day one out of whatever contributors are available — which is why the first fortnight is better spent on contributors than totals."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is one contributor compared with my age instead of with me?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That is how Oura built it. Nine contributors are measured against your personal averages; restorative sleep is compared against typical amounts for your age. It is the one place inside the score where a table rather than your own history decides, and an adult athlete who sleeps short but deep can sit below that line consistently without anything being wrong."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which numbers does Oura actually publish about contributors?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Two you can act on directly. The resting heart rate contributor may decline with a resting heart rate 3-5 bpm above your usual average or 10-15 bpm below it. Time in recovery state gets a boost from six hours or more of sleep after your heart rate reaches its lowest point, so it helps for that low point to arrive in the first half of the night."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the ring measure heart rate during the day?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, but not the way a watch does: one full minute in every five, with green LEDs, and only under low movement and a balanced average body temperature. An update may therefore be up to 30 minutes old, and the graph draws dotted lines where reliable data is unavailable. Exercise uses a separate mode with a higher sampling rate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will the ring show my heart rate and pace during intervals?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not from the ring alone. Oura states that the ring does not stream live heart rate during an activity; for a live number you need a third-party monitor using the standard Bluetooth heart rate service, and Apple Watch is not supported. Live pace, distance and a route map come from your phone's GPS, which means carrying the phone. The ring still records heart rate and shows it afterwards."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I connect Oura to Fizkult?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not directly: the ring is in neither the list of connections open to everyone nor the list behind our allowlist, and there is no application process. A route does exist — Apple Health and Google Health are open to everyone here, and Oura writes sleep, heart rate and, on Android, heart rate variability into those stores. We have not measured that route for the ring, so we invite you to try it in the free week rather than promise a result."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is your readiness different from Oura's?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In composition and in what is published. Ours has five components with named weights: variability 0.30, load balance 0.20, stress 0.20, resting heart rate 0.15, sleep duration 0.15. Fifty points on a component means exactly your usual, measured against your own baseline, and fewer than two components means no number prints at all. One substantive difference: load balance puts your recent training inside our number, which it no longer is inside Oura's."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "FIZKULT.AI",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Oura Readiness Score: ten contributors, and the inputs behind them"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://fizkult.ai/#org",
+      "name": "FIZKULT.AI",
+      "alternateName": "FIZKULT.AI",
+      "url": "https://fizkult.ai/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://fizkult.ai/assets/favicon/favicon-32.png",
+        "width": 32,
+        "height": 32
+      },
+      "email": "hello@fizkult.ai",
+      "sameAs": [
+        "https://t.me/fizkult_ai_bot"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://fizkult.ai/#website",
+      "name": "FIZKULT.AI",
+      "url": "https://fizkult.ai/",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://fizkult.ai/#org"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Explainers · Screenless wearables</div>
+    <div class="ends">
+      <a class="lang" href="/oura-readiness" hreflang="ru" lang="ru" aria-label="Переключиться на русский">RU</a>
+      <a class="home" href="/" aria-label="Home">FIZKULT.AI</a>
+    </div>
+  </div>
+
+  <h1>Oura Readiness Score: ten contributors, and the inputs behind them</h1>
+  <p class="lead">Oura is unusually open about this score. It names all ten contributors, defines each one, publishes the band boundaries, and publishes real thresholds for a few of them — how many beats per minute of drift costs you, how many hours after your heart rate bottoms out earn a bonus. It does not publish the weights, and it says in its own help article that the score draws on information beyond the ten. This page reads the number with both halves in mind: what the published numbers let you do, what the unpublished function stops you doing, and how long you have to wear the thing before any of it means anything. Checked against Oura's help articles on 29 December 2026.</p>
+
+  <div class="router">
+    <h3>What is where</h3>
+    <ul>
+    <li><a href="#short"><b>The short answer</b></a> — what the number is, and what it needs to exist.</li>
+    <li><a href="#beyond"><b>Ten contributors is not the whole input</b></a> — Oura says so itself, and it changes how you read it.</li>
+    <li><a href="#ten"><b>The ten, with the numbers Oura publishes</b></a> — definitions, thresholds, and the one age comparison.</li>
+    <li><a href="#baseline"><b>How long before it means anything</b></a> — two weeks, fourteen nights, two months.</li>
+    <li><a href="#changed"><b>What December 2026 removed</b></a> — your training is no longer in the score.</li>
+    <li><a href="#day"><b>Where the ring's day falls short</b></a> — one minute in five, and no live pulse.</li>
+    <li><a href="#notsharper"><b>A composite is never sharper than its parts</b></a> — seven of ten rest on one model.</li>
+    <li><a href="#us"><b>Oura and us: the door we do not have</b></a> — stated plainly, with the route that does exist.</li>
+    </ul>
+  </div>
+
+  <h2 id="short">The short answer</h2>
+  <div class="answer">
+    <p><b>Readiness is a 0 to 100 score built almost entirely from the night.</b> Ten named contributors in three groups — Recovery, Sleep, Body Balance — and nine of the ten are measured while you sleep.</p>
+    <p><b>The bands are published, and shared with the Sleep and Activity scores:</b> 85-100 Optimal, 70-84 Good, 60-69 Fair, 0-59 "Pay Attention". Oura adds its reading: 85 or above "may be a sign that you are ready to take on new challenges", below 70 "you may benefit from prioritizing rest and recovery in the indicated areas."</p>
+    <p><b>What it needs to exist:</b> a Gen3 ring or later with an active membership. The readiness view described in Oura's help articles "is not available on Gen2 or older" — older rings show the legacy view with a different set of contributors.</p>
+  </div>
+  <p>Keep one line of Oura's in view throughout: "Some variation in your Readiness Score is a good thing. It shows you're challenging your body in healthy ways."</p>
+
+  <h2 id="beyond">Ten contributors is not the whole input</h2>
+  <p>This is the single most useful sentence on Oura's readiness page, and almost nobody quotes it: "In addition to these contributors, your Readiness Score charts and uses other available information such as your lowest heart rate while you sleep, and a two-week trend of your average HRV." Oura also says the score "takes into account natural biometric fluctuations throughout the menstrual cycle and during pregnancy."</p>
+  <p><b>Read those together and a tempting project collapses.</b> Seeing ten named contributors each rated 0-100, plenty of people try to reverse-engineer the weights: watch the contributors, watch the score, solve for the coefficients. It cannot work. The inputs you can see are not all the inputs there are, so any weights you fit are wrong in a way you cannot detect.</p>
+  <p><i>Our reading, and the practical conclusion of the page:</i> stop explaining the score and start reading the contributors. The score is a one-line summary of a night; the contributors are the night. Everything you can act on — a warm room, a late meal, a heart rate that bottomed out too late — shows up in a contributor, never in the total.</p>
+  <p>Be fair about it, though. A manufacturer that lists ten inputs, defines each, publishes thresholds for several and then admits in writing that the list is not exhaustive is more honest than one that publishes nothing. The limit is stated, not hidden.</p>
+
+  <h2 id="ten">The ten, with the numbers Oura publishes</h2>
+  <p>Definitions are Oura's own, condensed where the wording repeats.</p>
+  <div class="scroll">
+  <table>
+    <tr><th>Group</th><th>Contributor</th><th>What Oura says it measures</th></tr>
+    <tr><td rowspan="3"><b>Recovery</b></td><td>HRV Balance</td><td>Compares "your average HRV from the past few weeks against your longer-term baseline, with data from the past several days being weighted more" — aimed at prolonged stressors such as overtraining or illness, and at rest.</td></tr>
+    <tr><td>Resting Heart Rate</td><td>Evaluates "the lowest heart rate from the previous night against the long-term average heart rate". <b>Published threshold:</b> the score may decline with a resting heart rate 3-5 bpm above your usual average, or 10-15 bpm below it.</td></tr>
+    <tr><td>Time in Recovery State</td><td>"The time spent sleeping after the heart rate reaches its lowest point during the night." <b>Published threshold:</b> six hours or more after that low point earns a boost, so the low point is better reached in the first half of the night.</td></tr>
+    <tr><td rowspan="4"><b>Sleep</b></td><td>Total Sleep</td><td>"The amount of time you actually spend asleep, not the time you spend in bed", compared with your baseline.</td></tr>
+    <tr><td>Restorative Sleep</td><td>Time in deep and REM sleep. <b>The one exception to personalisation:</b> "compared against typical amounts for your age".</td></tr>
+    <tr><td>Time Awake</td><td>Time awake inside the sleep period.</td></tr>
+    <tr><td>Sleep Fragmentation</td><td>How often sleep was interrupted — "by brief awakenings or by shifts from deep or REM sleep into lighter sleep stages" — against your personal baseline. Needs 14 nights in the last 90.</td></tr>
+    <tr><td rowspan="3"><b>Body Balance</b></td><td>Body Temperature</td><td>Last night's change against your long-term nighttime average; excursions beyond it lower the score. Oura gives 35.5-37.4 °C (95.9-99.3 °F) as normal for long-term averages.</td></tr>
+    <tr><td>Respiratory Rate</td><td>Average breaths per minute last night. Needs 14 nights in the last 90.</td></tr>
+    <tr><td>Nighttime Breathing</td><td>Suspected disturbances in breathing during sleep, shown as bars on a timeline, labelled Steady, Mostly steady, Varied or Highly varied.</td></tr>
+  </table>
+  </div>
+  <p><b>Two things in this table deserve a second look.</b></p>
+  <p>First, the one contributor that is not about you. Nine are measured against your own averages — "Readiness contributors are based on your personal averages" — and Restorative Sleep against typical amounts for your age. <i>Our reading:</i> that is the one place inside the score where an age table decides whether you did well, and an adult athlete who sleeps short but deep can sit below that line month after month while doing nothing wrong.</p>
+  <p>Second, the published thresholds are more usable than the score. "3-5 bpm above your usual" you can watch on any device. "Six hours after the low point" is a bedtime decision, not a rating. <i>Our reading:</i> these are the most actionable things Oura publishes about readiness, and both sit inside contributors most people never open.</p>
+
+  <!-- fk-inline-cta -->
+  <div class="inline-cta" style="margin:40px 0;padding:18px 20px;background:var(--ink);color:var(--bg);">
+    <div class="kicker" style="color:#E8A79F;">Seven days of full Pro</div>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_oura_readiness_score" style="display:inline-block;margin-top:10px;padding:12px 20px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;letter-spacing:.02em;">Open the bot in Telegram →</a>
+  </div>
+  <!-- /fk-inline-cta -->
+  <h2 id="baseline">How long before the number means anything</h2>
+  <p>Three clocks run here, and Oura names all three.</p>
+  <ul>
+    <li><b>Up to two weeks</b> for the app "to learn your average values for each contributor"; HRV Balance "requires about two weeks".</li>
+    <li><b>14 nights of data within the last 90</b> before Sleep Fragmentation and Respiratory Rate produce a contributor score at all.</li>
+    <li><b>Two months</b> is what "long-term" means — "personal data collected over the past two months".</li>
+  </ul>
+  <p>And the score does not wait for any of them: "Your Readiness is still calculated on day one from the contributors that are available."</p>
+  <p><b>What that means in practice is sharper than it sounds.</b> Two mornings can both print 74 and rest on a different number of contributors, and nothing on the screen distinguishes a 74 assembled from ten from a 74 assembled from six. The first is a reading; the second is a sketch.</p>
+  <p>It matters most in two situations. Your first fortnight, when the set of available contributors changes day to day as each earns its nights — so part of the movement belongs to the ring, not to you. And if you do not wear it every night: miss enough and a contributor drops out silently while the total keeps printing from what remains. <i>Our reading:</i> for the first two weeks, read the contributors and ignore the total. They show the raw material on day one, when the summary has nothing to compare itself against.</p>
+
+  <h2 id="changed">What December 2026 removed, and why it matters to an athlete</h2>
+  <p>Oura states it in a highlighted line on both readiness articles: "Previous Day Activity, Activity Balance, and Sleep Balance are no longer used as Readiness contributors." Sleep Regularity went the same way — still visible in Trends, no longer a contributor.</p>
+  <p><b>So yesterday's training is not in your readiness score.</b> Nothing about how far you ran, how hard, or how that compares with recent weeks enters it. The score answers one question — how did the night go and what did you wake up with — and no longer pretends to answer a second.</p>
+  <p><i>Our reading, in two parts.</i> A defensible narrowing: a score that mixes "you slept badly" with "you trained hard yesterday" cannot tell you which it is reacting to, and the two call for opposite responses. But for an endurance athlete it leaves a hole. A readiness number that does not know about Saturday's thirty-kilometre run reads Sunday morning the same way it reads a morning after a late dinner.</p>
+  <p>One maintenance point, which applies to this page too: any article about Oura readiness written before December 2026 describes a composition that no longer exists. That is how writing about someone else's composite ages — which is why our check date is in the sources block, and why you should look for one on anything else you read about this number.</p>
+
+  <h2 id="day">Where the ring's day falls short of a watch</h2>
+  <p>Both popular claims are wrong. "The ring does not measure daytime heart rate" is false; "it measures it like a watch" is also false.</p>
+  <p><b>Daytime.</b> Oura "takes measurements of your daytime heart rate for one full minute, every five minutes, using the Oura Ring's green LEDs" — and only "under optimal conditions, which include low movement and balanced average body temperature." Because those conditions come first, an automatic update may not arrive for up to 30 minutes, and where data is not reliable the graph draws a dotted line instead of guessing.</p>
+  <p><b>Exercise.</b> A separate mode: Activity Heart Rate "uses a higher sampling rate to accurately record your pulse during exercise", and Oura says of the other two that "Daytime Heart Rate and Live Heart Rate are not intended to record workouts." Automatic detection needs at least ten minutes and five per cent battery.</p>
+  <p><b>Zones.</b> Six heart rate zones, with ranges assigned from "an age-based estimate of your maximum heart rate" — Zone 0 at or below 49 per cent, then 50-59, 60-69, 70-79, 80-89, 90-100. You can enter your own maximum in Settings. <i>Our reading:</i> if you have tested your maximum and found it well off the age formula, do that before reading a single zone chart. An age-based maximum misplaces every boundary, and not by a little.</p>
+  <p><b>Pace, distance and live pulse.</b> Live Activity Tracking gives real-time pace, distance and a map for supported outdoor activities — from the phone's GPS, which means carrying the phone. And one sentence to read before you buy: "Your Oura Ring does not stream live heart rate to your phone's screen during an activity." For a live number you need a third-party monitor exposing the standard Bluetooth heart rate service; most chest straps and armbands qualify, and Oura notes that Apple Watch is not supported. Without one, the ring still records your heart rate and shows it afterwards.</p>
+  <div class="box">
+    <p class="lbl">What this means for interval work</p>
+    <p class="mono">pulse during the rep — only with a third-party strap · pace and distance — only with the phone · sessions under ten minutes may not be detected</p>
+    <p class="note">Our reading, not Oura's: a session where the decision is made mid-rep — hold it or back off — is not served by the ring alone. A session you review afterwards is served perfectly well.</p>
+  </div>
+  <p>One note that bears on everything above: a full charge lasts 6-9 days on Ring 5, 5-8 on Ring 4 and up to seven on Generation 3, and the ring is water-resistant to 100 metres. For a score built from personal baselines, continuous wear is a condition, not a convenience.</p>
+
+  <!-- fk-inline-cta -->
+  <div class="inline-cta" style="margin:40px 0;padding:18px 20px;background:var(--ink);color:var(--bg);">
+    <div class="kicker" style="color:#E8A79F;">Seven days of full Pro</div>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_oura_readiness_score" style="display:inline-block;margin-top:10px;padding:12px 20px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;letter-spacing:.02em;">Open the bot in Telegram →</a>
+  </div>
+  <!-- /fk-inline-cta -->
+  <h2 id="notsharper">A composite is never sharper than its parts</h2>
+  <p>Count what the ten stand on. Total Sleep, Restorative Sleep, Time Awake, Sleep Fragmentation, Time in Recovery State — plus the two breathing contributors measured across the sleep period — all depend on one prior question: were you asleep just then, and in which stage. That is not a measurement but a model: the ring sees pulse, motion and temperature, and infers the stages.</p>
+  <p><b>Hence the mechanism, which matters more than any formula.</b> If the sleep model misreads a night, several contributors are wrong at once and in the same direction. Averaging cancels independent errors and is helpless against a shared one. The same goes for ordinary causes: a warm room raises nighttime temperature and heart rate, degrades sleep structure and adds awakenings — four contributors, one cause, one confident conclusion that you did not recover. The ring is not wrong; it answers the question asked. The reading is wrong, if you take the total as a verdict on your legs.</p>
+  <p><i>Our reading, which doubles as the technique:</i> when readiness drops, open the contributors and see whether one moved or a group moved. One down with the rest in place is a signal. A whole group usually means a shared cause — look for it in the room, the dinner, the flight or an incoming illness, not in Saturday's long run.</p>
+  <p><b>One boundary worth holding.</b> A long stretch of depressed readiness is a reason to ease off and watch whether it returns. If a couple of weeks of easier training does not bring it back, or something else appears alongside it — weight, mood, a cold that will not clear — see a doctor: training is not the only thing that does this. A coach's reading, not a medical one. Oura states the same limit: the ring "is not a medical device and is not intended to diagnose, treat, cure, monitor, or prevent medical conditions or illnesses."</p>
+
+  <h2 id="us">Oura and us: the door we do not have</h2>
+  <p><b>Start with the bad news, because hiding it would be pointless.</b> There is no direct Oura connection in our product. Our "Watches and data" screen opens Garmin, Zwift, Apple Health and Google Health to everyone, plus five behind a named allowlist: Wahoo, Peloton, Hammerhead, Polar, WHOOP. Oura is in neither list. There is no button and no "write to us and we will open it" process, because a closed door is not an application queue.</p>
+  <p>The name is in the product, and our data partner supports the ring: a measurement with a live key on 7 October 2026 found fourteen resources, none a second-by-second workout stream. The capability exists in the industry; the button does not exist here.</p>
+  <p><b>Now the door that does exist.</b> Apple Health and Google Health are open to everyone here, and Oura publishes what it writes into each:</p>
+  <ul>
+    <li><b>To Apple Health</b> — sleep with duration, start and end times and stages; heart rate in one-minute intervals; average nighttime respiratory rate; workouts and routes; steps; active energy; height and weight.</li>
+    <li><b>To Health Connect on Android</b> — sleep; heart rate; heart rate variability; steps; distance; exercise; active calories; height and weight.</li>
+  </ul>
+  <p>Note the asymmetry, which decides which phone suits you better here: variability is in the Android list and not the Apple one; respiratory rate is in the Apple list and not the Android one.</p>
+  <p><b>And the caveat without which that would be a promise.</b> We have not measured this route for Oura — no measurement shows which of those values arrive on our side, or in what form. So: the door is open, the route exists, and the free week is the cheap way to find out. Not "connect your ring and it all shows up."</p>
+  <p><b>The readiness score itself does not travel that way at all.</b> It is in neither export list — what crosses is the parts. Oura does expose a daily readiness collection through its own developer API: we requested that endpoint on 29 December 2026 and got a missing-token error rather than a not-found, while an invented path on the same host returned not-found. That says the route exists, nothing more — we receive nothing from it, having not built that door. <i>Our reading:</i> a foreign composite is not what we want anyway.</p>
+  <div class="box">
+    <p class="lbl">Our readiness: the whole composition</p>
+    <p class="mono">variability 0.30 · training load balance 0.20 · stress 0.20 · resting heart rate 0.15 · sleep duration 0.15</p>
+    <p class="note">One number from 0 to 100. Fifty points on a component means "exactly your usual"; twenty-five points is one of your own robust standard deviations, measured from your personal baseline rather than an age table. A missing component has its weight redistributed; fewer than two and there is no number at all — the line does not print.</p>
+  </div>
+  <p><b>One rule in our code is this page's argument, written as code.</b> A sleep score calculated by the device does not enter our readiness — an explicit prohibition in the specification the number was built from, for the reason above: nesting a closed formula inside ours would inherit the opacity and add nothing. Naming such a score alongside ours is fine; adding it to our components is not.</p>
+  <p><b>And the difference that matters most against Oura's current composition:</b> training load balance is one of our five. Your recent training is inside our number; since December 2026 it is no longer inside theirs.</p>
+  <p><b>For anyone wearing two devices.</b> From two live connections onward, every number in the morning message is signed with the device that measured it, and the night's score carries a mark footnoted as the watch's own grade. The main night is chosen by device precedence, not by whichever record is longer — otherwise one night arriving twice would be settled by arithmetic.</p>
+  <p><b>Plans, without small print.</b> The first seven days are full Pro, no card; after that Light, Basic or Pro. The morning message arrives on every level; on Light the readiness number prints without the word that grades it, and baselines are cut from the letter, because Light buys numbers and not judgements. Coach's words on request belong to the trial week, Basic and Pro. Prices: the <a href="/en/pricing">pricing page</a>.</p>
+
+
+  <span id="faq"></span>
+  <h2>Frequently asked questions</h2>
+  <div class="faq">
+  <p><b>What goes into the Oura Readiness Score?</b><br>Ten contributors in three groups. Recovery: HRV balance, resting heart rate, time in recovery state. Sleep: total sleep, restorative sleep, time awake, sleep fragmentation. Body Balance: body temperature, respiratory rate, nighttime breathing. Oura also says the score uses other available information beyond those ten, such as your lowest sleeping heart rate and a two-week HRV trend — so the published list is not the whole input, and the weights are not published.</p>
+  <p><b>Does yesterday&#x27;s training count towards my readiness?</b><br>Not any more. Previous Day Activity, Activity Balance and Sleep Balance were removed as contributors in the December 2026 update, and Sleep Regularity went with them, though it is still in Trends. The score answers how the night went, not how the week went.</p>
+  <p><b>What are the score bands?</b><br>Four, shared with the Sleep and Activity scores: 85-100 Optimal, 70-84 Good, 60-69 Fair, 0-59 Pay Attention. Oura reads 85 and above as a sign you can take on new challenges, and below 70 as a sign that rest in the indicated areas may help.</p>
+  <p><b>How long until the score is worth reading?</b><br>Up to two weeks for the app to learn your averages, with HRV balance needing about two weeks of its own, and 14 nights within the last 90 for sleep fragmentation and respiratory rate. Long-term, in Oura&#x27;s definition, means the past two months. The score is still calculated from day one out of whatever contributors are available — which is why the first fortnight is better spent on contributors than totals.</p>
+  <p><b>Why is one contributor compared with my age instead of with me?</b><br>That is how Oura built it. Nine contributors are measured against your personal averages; restorative sleep is compared against typical amounts for your age. It is the one place inside the score where a table rather than your own history decides, and an adult athlete who sleeps short but deep can sit below that line consistently without anything being wrong.</p>
+  <p><b>Which numbers does Oura actually publish about contributors?</b><br>Two you can act on directly. The resting heart rate contributor may decline with a resting heart rate 3-5 bpm above your usual average or 10-15 bpm below it. Time in recovery state gets a boost from six hours or more of sleep after your heart rate reaches its lowest point, so it helps for that low point to arrive in the first half of the night.</p>
+  <p><b>Does the ring measure heart rate during the day?</b><br>Yes, but not the way a watch does: one full minute in every five, with green LEDs, and only under low movement and a balanced average body temperature. An update may therefore be up to 30 minutes old, and the graph draws dotted lines where reliable data is unavailable. Exercise uses a separate mode with a higher sampling rate.</p>
+  <p><b>Will the ring show my heart rate and pace during intervals?</b><br>Not from the ring alone. Oura states that the ring does not stream live heart rate during an activity; for a live number you need a third-party monitor using the standard Bluetooth heart rate service, and Apple Watch is not supported. Live pace, distance and a route map come from your phone&#x27;s GPS, which means carrying the phone. The ring still records heart rate and shows it afterwards.</p>
+  <p><b>Can I connect Oura to Fizkult?</b><br>Not directly: the ring is in neither the list of connections open to everyone nor the list behind our allowlist, and there is no application process. A route does exist — Apple Health and Google Health are open to everyone here, and Oura writes sleep, heart rate and, on Android, heart rate variability into those stores. We have not measured that route for the ring, so we invite you to try it in the free week rather than promise a result.</p>
+  <p><b>How is your readiness different from Oura&#x27;s?</b><br>In composition and in what is published. Ours has five components with named weights: variability 0.30, load balance 0.20, stress 0.20, resting heart rate 0.15, sleep duration 0.15. Fifty points on a component means exactly your usual, measured against your own baseline, and fewer than two components means no number prints at all. One substantive difference: load balance puts your recent training inside our number, which it no longer is inside Oura&#x27;s.</p>
+  </div>
+
+  <h2 id="sources">Where this comes from</h2>
+  <p class="src">Everything said here about Oura comes from Oura's own help articles, each opened by request on 29 December 2026 with a control request to a deliberately invented article id on the same host (it answers 404, so the 200s are real pages). "Readiness Contributors", <span class="mono">support.ouraring.com/hc/en-us/articles/360057791533</span> (updated 15 December 2026) — the three groups and all ten contributors with definitions, the removal of the previous-day activity, activity balance and sleep balance contributors, sleep regularity no longer being one, contributors based on personal averages, restorative sleep compared against typical amounts for your age, up to two weeks to learn averages, the 14-nights-in-90 requirement, the 3-5 bpm above and 10-15 bpm below thresholds, the six-hour boost for time in recovery state, the 35.5-37.4 °C normal range, the nighttime breathing labels, the four bands, and "long-term" meaning the past two months. "Readiness Score", <span class="mono">support.ouraring.com/hc/en-us/articles/360025589793</span> (7 December 2026) — what the score looks at, the sentence about other available information such as your lowest sleeping heart rate and a two-week HRV trend, the menstrual cycle and pregnancy adjustment, the Gen3-or-later and active-membership requirement, HRV balance needing about two weeks, the score still being calculated on day one, and the line about variation being a good thing. "General FAQs", <span class="mono">support.ouraring.com/hc/en-us/articles/4408961184147</span> — water resistance to 100 metres, battery life by generation, and the statement that the ring is not a medical device. "Heart Rate Graph", <span class="mono">support.ouraring.com/hc/en-us/articles/4410656562579</span> (14 October 2026) — one full minute every five with green LEDs, the low-movement and balanced-temperature conditions, the up-to-30-minute delay, the dotted lines, and daytime and live heart rate not being intended to record workouts. "Activity Heart Rate", <span class="mono">support.ouraring.com/hc/en-us/articles/6321008135699</span> (18 December 2026) — the higher sampling rate during exercise, the ten-minute and five-per-cent-battery thresholds, and the six zones from an age-based maximum. "Live Activity Tracking", <span class="mono">support.ouraring.com/hc/en-us/articles/50433376859283</span> (3 December 2026) — pace, distance and route from the phone's GPS, no live heart rate from the ring, the third-party Bluetooth requirement, and Apple Watch not supported. "Apple Health Integration", <span class="mono">support.ouraring.com/hc/en-us/articles/360025438734</span> (2 December 2026) and "Health Connect by Android Integration", <span class="mono">support.ouraring.com/hc/en-us/articles/10786105824531</span> (23 December 2026) — what the ring writes into each store. One check is ours, not a citation: on 29 December 2026 we requested <span class="mono">api.ouraring.com/v2/usercollection/daily_readiness</span> without a token and got a missing-token error, while an invented path on the same host returned not-found — evidence the route exists, nothing more. Not on the pages we read and therefore not here: the contributor weights, the formula, any figure for measurement error, and any numerical comparison of the ring against a wrist device — those louder claims live in Oura's marketing without a published method. Our own conclusions are marked as "our reading". Everything said about Fizkult was <b>checked against the product code on 29 December 2026</b>, branch origin/main at <span class="mono">c9b03487c</span>: both connection lists on the "Watches and data" screen and Oura's absence from each, the provider name, the ring's fourteen resources measured on 7 October 2026 and the absence of a workout stream, the composition and weights of our readiness, the fewer-than-two-components rule, the prohibition on folding a provider sleep score into our own, the device signature from two live connections onward, and the main night chosen by device precedence. That we have not measured the route from ring to phone store to us is stated in the text and backed by no source, because no measurement exists. Prices: the <a href="/en/pricing">pricing page</a>, same date. <span class="note">Fizkult is an independent service. Oura, Apple, Google and Garmin are the marks of their owners; we are not affiliated with them and not endorsed by them.</span></p>
+
+  <div class="cta">
+    <div class="kicker">Seven days of full Pro</div>
+    <h2>A readiness number with your training inside it</h2>
+    <p>Seven days of full Pro. Every morning a message arrives: sleep, resting heart rate, variability, yesterday, and one readiness number from 0 to 100 — five values with named weights, measured against your own baseline rather than an age table. One of the five is training load balance: your recent sessions. And when fewer than two values are available, no number comes — instead of an invented figure, the line does not print.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_oura_readiness_score">Open the bot in Telegram →</a>
+  </div>
+
+  <p class="back"><a href="/">← Home</a> &middot; <a href="/en/whoop-strain-and-recovery">WHOOP Strain and Recovery</a> &middot; <a href="/en/ring-or-watch">Ring or watch</a> · <a href="/en/garmin/sleep-score">Sleep Score</a> · <a href="/en/garmin/hrv-status">HRV Status</a> · <a href="/en/garmin/training-readiness">Training Readiness</a></p>
+</div>
+</body>
+</html>

@@ -1,5 +1,6 @@
 PAGE = {
   "slug": "suunto-body-resources",
+  "alt": "suunto-resources",
   "date": "2026-12-29",
   "modified": "2026-12-29",
   "title": "Ресурсы тела: что считает Suunto",

@@ -1,5 +1,6 @@
 PAGE = {
   "slug": "oura-readiness",
+  "alt": "oura-readiness-score",
   "date": "2026-12-29",
   "modified": "2026-12-29",
   "title": "Готовность Oura: кольцо вместо часов",

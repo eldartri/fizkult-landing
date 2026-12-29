@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polar Fitness Test and OwnIndex: what the five minutes actually measure</title>
+<meta name="description" content="Five minutes lying down and a VO2max estimate. Polar's own white paper says the heart rate measurement and your self-rated activity level explain about half the result and your weight, sex, age and height the other half - and its own reference list contains two independent checks that disagree with the headline accuracy. We opened both.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://fizkult.ai/en/polar-fitness-test">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/polar-fitness-test">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/polar-fitness-test">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/polar-fitness-test">
+<meta property="article:published_time" content="2026-12-29">
+<meta property="article:modified_time" content="2026-12-29">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FIZKULT.AI">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:title" content="Polar Fitness Test and OwnIndex: what the five minutes actually measure">
+<meta property="og:description" content="Polar's white paper: the activity assessment together with heart rate measurement explain about half the result, and the background variables explain the other half. Half of a resting test is a questionnaire.">
+<meta property="og:url" content="https://fizkult.ai/en/polar-fitness-test">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FIZKULT.AI — a personal coach in Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Polar Fitness Test and OwnIndex: what the five minutes actually measure">
+<meta name="twitter:description" content="Polar's white paper: the activity assessment together with heart rate measurement explain about half the result, and the background variables explain the other half. Half of a resting test is a questionnaire.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover { background:var(--ink); color:var(--bg); }
+  /* Переключатель языка. Правила сняты с выпущенных разборов Garmin, чтобы
+     обе половины сайта выглядели одинаково; у пары ru/en блок <style>
+     сверяется побайтно, а он здесь общий — разойтись не может. */
+  .ends { display:flex; align-items:center; gap:8px; }
+  .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  h3 { font-size:17px; font-weight:800; margin:30px 0 8px; letter-spacing:-.01em; }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:560px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+  .box { margin:14px 0 26px; padding:14px 18px; background:var(--panel); border:1.5px solid var(--line); border-left:6px solid var(--accent); }
+  .box p { font-size:15px; margin:0 0 7px; }
+  .box p:last-child { margin-bottom:0; }
+  .box .lbl { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .mono { font-family:"Geist Mono",monospace; font-size:14px; line-height:1.9; }
+  .msg { margin:14px 0 10px; padding:16px 18px; background:var(--panel); border:1.5px solid var(--line); }
+  .msg p { font-size:15px; margin:0 0 10px; }
+  .msg p:last-child { margin-bottom:0; }
+  .answer { margin:0 0 20px; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); border-top:6px solid var(--ink); }
+  .answer p { margin:0 0 10px; font-size:16px; }
+  .answer p:last-child { margin-bottom:0; }
+  .router { margin:0 0 28px; padding:18px 20px; background:var(--ink); color:var(--bg); }
+  .router h3 { margin:0 0 10px; font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; color:#E8A79F; font-weight:500; }
+  .router ul { margin:0; padding-left:20px; }
+  .router li { font-size:15px; margin-bottom:7px; }
+  .router a { color:#F2A79F; }
+  .faq p { margin-bottom:16px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Polar Fitness Test and OwnIndex: what the five minutes actually measure",
+      "description": "Five minutes lying down and a VO2max estimate. Polar's own white paper says the heart rate measurement and your self-rated activity level explain about half the result and your weight, sex, age and height the other half - and its own reference list contains two independent checks that disagree with the headline accuracy. We opened both.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "mainEntityOfPage": "https://fizkult.ai/en/polar-fitness-test",
+      "url": "https://fizkult.ai/en/polar-fitness-test",
+      "image": "https://fizkult.ai/assets/og/og-share-v2.png",
+      "author": {
+        "@id": "https://fizkult.ai/#org"
+      },
+      "publisher": {
+        "@id": "https://fizkult.ai/#org"
+      },
+      "isPartOf": {
+        "@id": "https://fizkult.ai/#website"
+      },
+      "about": [
+        "Polar",
+        "Fitness test",
+        "OwnIndex",
+        "VO2max"
+      ],
+      "keywords": "Polar, Fitness test, OwnIndex, VO2max"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How long does the Polar Fitness Test take and what do I do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Three to five minutes lying down, with at least 240 heartbeats recorded. Lie down for one to three minutes first so your heart rate settles, then stay relaxed and still in a quiet place - no television, telephone or conversation. Avoid heavy meals, smoking, stimulants and physical exertion for two to three hours beforehand. You breathe normally: Polar states there is no need to control the effects of breathing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much of the result is actually measured on me?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About half, and Polar says so in its white paper: the activity assessment together with the heart rate measurement explain about half of the result, and the background variables - body weight, gender, age and height - explain the other half. Since the activity assessment is also something you enter yourself, the part genuinely measured during those five minutes is the heart rate and its beat-to-beat variation, sharing its half with a self-rating."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did my number change when I updated my weight?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because weight is one of the background variables that explain roughly half the result. The model is working as designed: change a profile field and the output moves, whether or not anything changed in your fitness. The same is true of the activity level setting, which is why Polar tells you to leave it alone if your exercise habits have not changed in the last six months."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the activity level setting, exactly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A six-level scale with weekly hours attached: Pro is more than 12 hours a week of heavy exercise at competitive athlete level, Semi-Pro 8 to 12, Heavy 5 to 8, Frequent 3 to 5 - Polar's own example is 20 to 50 km of running a week - Regular 1 to 3, about 5 to 10 km of running, and Occasional less than an hour. Polar takes the scale from work originally done at NASA's Johnson Space Center for predicting aerobic capacity without exercise."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How accurate is OwnIndex?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Polar reports a correlation of 0.97 with measured VO2max and a mean error of 6.5% in its development data of 305 laboratory measurements - agreement with the data the model was built on. It also supplies honest context: other predictive tests typically carry an 8 to 15% error, and a laboratory VO2max measurement itself varies 3 to 5% from test to test within one person. Two independent studies in Polar's own reference list report weaker agreement."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Has anyone checked it independently?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, and both studies are in Polar's own reference list. Cooper and Shafer, 2019, tested the Polar A300 against a Bruce protocol in 19 recreationally active young adults: test-retest reliability was high at r = .907, but agreement with the criterion was r = .635 and r = .645, and the authors conclude the feature is not a valid predictor of VO2max while noting it may be useful for tracking changes. Koteles and colleagues, 2015, found in 45 participants that the only significant predictor of OwnIndex was self-reported physical activity, explaining 88.3% of the variance, and showed experimentally that running the test with the activity setting at its lowest and then its highest changes the result substantially."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work for a well-trained endurance athlete?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "With a caveat Polar states but does not highlight. The development data covered measured maximal aerobic power of 25 to 60 ml/min/kg, while the same document's benchmark table puts top endurance athletes above 70 for men and above 60 for women. A value in the sixties or seventies therefore sits beyond the range the model was fitted on. That is our reading of Polar's own figures, not a claim Polar makes - and it points to using the test for its trend rather than for its absolute number."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my test keep failing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Polar lists the causes: a disturbed environment, movement during the measurement, a heart rhythm that is not regular, and states that keep heart rate elevated. Arrhythmia is named specifically, and the test was developed for healthy adults roughly 20 to 65 years old. The white paper also notes the test can be performed sitting, which sometimes succeeds when lying down does not."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will my VO2max estimate reach FIZKULT.AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Through a direct Polar connection, that depends on the allowlist: Polar sits behind a named list the owner maintains, an empty list admits nobody, and opening it to everyone is a recorded decision rather than a request process - the state of your own button is visible in the bot. There is also a documented side route, since Polar's instructions list VO2 max among what Polar Flow writes to Health Connect and our Google Health door is open to everyone, but we have not run that chain end to end and will not sell it as working."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the bot say about a VO2max number?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It prints the value with its date and age in the same line and adds the caveat beside it: an endurance estimate by the watch's model, with no such thing as a direct VO2max sensor. If no estimate has ever arrived, it says so plainly rather than leaving a blank. Values outside 20 to 90 ml/kg/min are dropped as impossible rather than displayed - that is a filter against transport noise, not a correction for heat or altitude."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "FIZKULT.AI",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Polar Fitness Test and OwnIndex: what the five minutes actually measure"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://fizkult.ai/#org",
+      "name": "FIZKULT.AI",
+      "alternateName": "FIZKULT.AI",
+      "url": "https://fizkult.ai/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://fizkult.ai/assets/favicon/favicon-32.png",
+        "width": 32,
+        "height": 32
+      },
+      "email": "hello@fizkult.ai",
+      "sameAs": [
+        "https://t.me/fizkult_ai_bot"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://fizkult.ai/#website",
+      "name": "FIZKULT.AI",
+      "url": "https://fizkult.ai/",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://fizkult.ai/#org"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">FIZKULT.AI · Device explainers · Polar</div>
+    <div class="ends">
+      <a class="lang" href="/polar-fitness-test" hreflang="ru" lang="ru" aria-label="Переключиться на русский">RU</a>
+      <a class="home" href="/" aria-label="Home">FIZKULT.AI</a>
+    </div>
+  </div>
+
+  <h1>Polar Fitness Test and OwnIndex: what the five minutes actually measure</h1>
+  <p class="lead">You lie still for five minutes and the watch returns a VO2max number. That is a remarkable thing to get for nothing, and the question worth asking is not whether it is accurate but what it is made of. Polar answers that itself, in a white paper most people never open: the measurement and your self-rated activity level account for about half the result, and your weight, sex, age and height account for the other half. This page follows that arithmetic, reads the two independent checks sitting in Polar's own reference list, and names the ceiling in the development data that matters most to endurance athletes.</p>
+
+  <div class="router">
+    <h3>What is where</h3>
+    <ul>
+    <li><a href="#short"><b>Short answer</b></a> — what the test is and what the number means.</li>
+    <li><a href="#inputs"><b>Half measurement, half questionnaire</b></a> — Polar's own split, in its own words.</li>
+    <li><a href="#activity"><b>The dropdown that moves the number</b></a> — six levels with hours attached.</li>
+    <li><a href="#protocol"><b>The five minutes themselves</b></a> — and the conditions that make the series comparable.</li>
+    <li><a href="#numbers"><b>Polar's accuracy figures, and where they come from</b></a> — 305 measurements, r = 0.97, and what that number is.</li>
+    <li><a href="#independent"><b>Two independent checks in Polar's own reference list</b></a> — r around 0.64, and a study that found only the questionnaire.</li>
+    <li><a href="#ceiling"><b>The ceiling nobody mentions</b></a> — the development data stopped at 60 ml/kg/min.</li>
+    <li><a href="#us"><b>What we do with a VO2max estimate</b></a> — the exact line the bot prints, and why.</li>
+    <li><a href="#instead"><b>What to measure instead</b></a> — if you want a number that responds to your training.</li>
+    </ul>
+  </div>
+
+  <h2 id="short">Short answer</h2>
+  <div class="answer">
+    <p><b>The Polar Fitness Test is a resting test lasting three to five minutes.</b> You lie down, stay still, and the watch records at least 240 heartbeats. The result is called OwnIndex and is given in millilitres of oxygen per kilogram of body weight per minute - the same units as a laboratory VO2max, arrived at by a completely different route.</p>
+    <p><b>About half of the result is not measured on you at that moment.</b> Polar's white paper: "the activity assessment together with heart rate measurement explain about half of the result and the background variables (body weight, gender, age, and height) explain the other half." The activity assessment is a six-level dropdown you fill in yourself.</p>
+    <p><b>Polar states its own accuracy as a correlation of 0.97 with measured VO2max and a mean error of 6.5%</b> in the development data. Two independent studies in Polar's own reference list report considerably weaker agreement, and we opened both rather than take the summary line.</p>
+    <p><b>It is a trend instrument.</b> Polar says so itself: the result "is most meaningful when used in comparing individual values and changes". Repeat it under identical conditions and watch the direction; do not read the absolute figure as a laboratory value.</p>
+  </div>
+
+  <h2 id="inputs">Half measurement, half questionnaire</h2>
+  <p>The sentence that should be on the first screen of the feature is in section 2 of the white paper, and it is unusually frank for a manufacturer document.</p>
+  <div class="box">
+    <p class="lbl">Polar Fitness Test white paper, verbatim</p>
+    <p class="note">"In the Polar Fitness Test, the activity assessment together with heart rate measurement explain about half of the result and the background variables (body weight, gender, age, and height) explain the other half."</p>
+  </div>
+  <p><b>Unpack that.</b> Four of the inputs are things you typed into your profile once. One is a self-rating. Only the heart rate and its beat-to-beat variation are measured during the five minutes - and they share their half of the explanatory power with the self-rating.</p>
+  <p><i>Our read:</i> this is not a flaw, it is the design. A test that asks nothing of you but lying still has very little signal to work with, so the model fills the gap with population regularities - a heavier person needs more oxygen, a younger person generally has more, a man generally has more in absolute terms. What follows from the design is a practical rule: <b>if your profile changes, your OwnIndex changes, whether or not your fitness did.</b> Enter a weight three kilograms lower and the number moves. That is the model working as specified, not the watch noticing anything about you.</p>
+  <p><b>How the measured half is turned into a number.</b> Polar uses an artificial neural network trained on laboratory data, taking resting heart rate, heart rate variability, sex, age, height, weight and the self-rated activity level, and returning maximal aerobic power. The method is published - Vainamo and colleagues, 1996 to 1998 - and the network was not designed around a physiological equation but fitted to measured outcomes. That matters for interpreting it: there is no mechanism inside to inspect, only an input-output mapping checked against a sample.</p>
+
+  <h2 id="activity">The dropdown that moves the number</h2>
+  <p>The activity level is not a mood question. Polar takes it from a six-level scale originally developed at NASA's Johnson Space Center for exactly this purpose - predicting aerobic capacity without exercise - and the levels have hours attached.</p>
+  <div class="scroll">
+  <table>
+    <tr><th>Level</th><th>What Polar means by it</th></tr>
+    <tr><td><b>Pro</b></td><td>More than 12 hours a week of heavy physical exercise, competitive athlete level.</td></tr>
+    <tr><td><b>Semi-Pro</b></td><td>8 to 12 hours a week.</td></tr>
+    <tr><td><b>Heavy</b></td><td>5 to 8 hours a week of vigorous exercise.</td></tr>
+    <tr><td><b>Frequent</b></td><td>3 to 5 hours a week - Polar's own example is 20 to 50 km of running a week.</td></tr>
+    <tr><td><b>Regular</b></td><td>1 to 3 hours a week - about 5 to 10 km of running.</td></tr>
+    <tr><td><b>Occasional</b></td><td>Less than an hour a week of regular exercise.</td></tr>
+  </table>
+  </div>
+  <p><b>Polar's own instruction about changing it.</b> If your exercise habits have not changed in the last six months, the activity level should stay the same. Changing it changes the result for a reason that has nothing to do with your heart.</p>
+  <p><i>Our read, and the practical consequence:</i> an honest setting that you leave alone is what makes the series comparable. Nudge it upward after a good month and you have manufactured an improvement. The same hazard appears in Polar's other recovery feature, where the training background setting moves your individual limits - and it is the standard hazard of any non-exercise prediction. A number that depends on a dropdown is only as stable as the dropdown.</p>
+
+  <h2 id="protocol">The five minutes themselves</h2>
+  <p>Polar's conditions are strict, and the strictness is the point: the test is designed to be repeated, and comparability rests on constant conditions.</p>
+  <p><b>Before.</b> Lie down for one to three minutes before starting, so heart rate settles. Avoid eating heavily, smoking and physical exertion for two to three hours beforehand, and no stimulants. Be in a quiet place - no television, no telephone, nobody talking to you.</p>
+  <p><b>During.</b> Lie relaxed and still for three to five minutes while the watch collects at least 240 heartbeats. One detail Polar states that distinguishes this test from older paper protocols: "There is no need to control the effects of breathing." You breathe normally and do not follow a metronome.</p>
+  <p><b>After, and every time after that.</b> The test can be done at any hour, but should always be repeated at about the same time of day. Polar is explicit that the result is most meaningful in comparing individual values and changes - the series, not the point.</p>
+  <p><b>When it does not work.</b> Polar lists the causes: a disturbed environment, a heart rhythm that is not regular, movement, and physiological states that keep heart rate elevated. The test was developed for healthy adults roughly 20 to 65 years old, and arrhythmia is named as a reason the measurement may fail. The white paper notes the test can also be performed sitting, which sometimes works when lying does not.</p>
+
+  <!-- fk-inline-cta -->
+  <div class="inline-cta" style="margin:40px 0;padding:18px 20px;background:var(--ink);color:var(--bg);">
+    <div class="kicker" style="color:#E8A79F;">Seven days of full Pro</div>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_polar_fitness_test" style="display:inline-block;margin-top:10px;padding:12px 20px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;letter-spacing:.02em;">Open the bot in Telegram →</a>
+  </div>
+  <!-- /fk-inline-cta -->
+  <h2 id="numbers">Polar's accuracy figures, and where they come from</h2>
+  <p>Polar publishes its development numbers, which is more than most. Here is what each one actually refers to.</p>
+  <div class="scroll">
+  <table>
+    <tr><th>Figure</th><th>What it is a figure about</th></tr>
+    <tr><td><b>r = 0.97, mean error 6.5%</b></td><td>The original development data: 305 laboratory measurements. This is the agreement of the model with the data it was built on, which is not the same as its performance on a new person.</td></tr>
+    <tr><td><b>424 subjects, 381 teaching and 43 validation</b></td><td>The final development set after 119 American subjects were added. In the teaching data 95% of predictions were within 0.5 l/min; in the validation data, 60%.</td></tr>
+    <tr><td><b>r = 0.96, mean error 8.2%</b></td><td>OwnIndexS, the version that takes self-assessment into account: 450 measurements, mean error 3.7 ml/kg/min, with 95% of errors under 9.4 ml/kg/min.</td></tr>
+    <tr><td><b>Mean error 2.2% and -0.7%</b></td><td>A validation of change: 52 men aged 20 to 60 through an eight-week programme with 15 controls, measured before and after. Mean deviation 4 to 5 ml/min/kg.</td></tr>
+    <tr><td><b>Individual SD under 8%</b></td><td>Repeatability: 11 subjects, three times a day for eight days, sitting and lying. The white paper marks this one unpublished.</td></tr>
+  </table>
+  </div>
+  <p><b>Two pieces of context Polar supplies itself,</b> and they are fair to it. Other predictive tests typically carry an 8 to 15% error, so 6.5% is good company. And a laboratory VO2max measurement is not a fixed point either: the white paper puts test-to-test variation within an individual at 3 to 5%. <i>Our read:</i> both are reasons to take the test seriously as a trend instrument and neither is a reason to read your OwnIndex as a laboratory value - the same distinction Polar draws in its own closing line.</p>
+  <p><b>One figure you cannot trace.</b> The overweight-men study and the repeatability study are both marked unpublished in the reference list, which means the numbers above rest on Polar's own report of its own data. We are passing them on with that label attached, which is where Polar put it.</p>
+
+  <h2 id="independent">Two independent checks in Polar's own reference list</h2>
+  <p>This is the part the summary pages leave out, and it is the strongest reason to read a white paper's references rather than its abstract. We opened both studies ourselves.</p>
+  <p><b>First: Cooper and Shafer, 2019,</b> "Validity and Reliability of the Polar A300's Fitness Test Feature to Predict VO2max", International Journal of Exercise Science 12(3), 393-401. Nineteen recreationally active young adults, the watch's estimate against a Bruce protocol criterion. Test-retest reliability was high - r = .907 - so the device repeats itself well. Agreement with the criterion was r = .635 and r = .645 across the two trials, and the authors conclude the A300 fitness test feature "is not a valid predictor of VO2max" while noting it may be useful for tracking changes over time.</p>
+  <p><i>Our read:</i> put the two numbers side by side. Reliability .907, validity around .64. That pattern describes an instrument that gives you the same answer every time without that answer being the laboratory value - which is a precise description of a good trend tool and a poor absolute one, and it matches what Polar itself says about comparing individual changes.</p>
+  <p><b>Second: Koteles and colleagues, 2015,</b> "Polar OwnIndex is not a reliable indicator of aerobic training status", Acta Physiologica Hungarica 102(4), 419-427. Two studies. In the first, 45 participants: the only significant predictor of OwnIndex was self-reported physical activity, and the model explained 88.3% of the variance. In the second, 21 participants ran the test on the same watch twice, once with the activity setting at its lowest and once at its highest; the difference was large and highly significant, while the correlation with actual reported activity was not significant.</p>
+  <p><i>Our read:</i> the second study is an experiment on the dropdown rather than on the heart, and it demonstrates empirically what the white paper states as arithmetic - a large part of the output is the input you typed. It does not make the test useless; it makes the honesty of your activity setting a precondition for the number meaning anything at all.</p>
+  <p><b>Why we are showing you studies that argue with the feature.</b> Because they are in Polar's own reference list, cited by Polar, and because the pattern they describe is the same one Polar's closing line describes. A reader who knows the test is a trend instrument built half from a profile will use it correctly. A reader who thinks a five-minute lie-down measured their VO2max will abandon it the first time a laboratory disagrees.</p>
+
+  <!-- fk-inline-cta -->
+  <div class="inline-cta" style="margin:40px 0;padding:18px 20px;background:var(--ink);color:var(--bg);">
+    <div class="kicker" style="color:#E8A79F;">Seven days of full Pro</div>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_polar_fitness_test" style="display:inline-block;margin-top:10px;padding:12px 20px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;letter-spacing:.02em;">Open the bot in Telegram →</a>
+  </div>
+  <!-- /fk-inline-cta -->
+  <h2 id="ceiling">The ceiling nobody mentions</h2>
+  <p>Buried in the white paper's description of the development data is one sentence that matters more to an endurance athlete than any correlation coefficient.</p>
+  <div class="box">
+    <p class="lbl">Polar Fitness Test white paper, on the development data, verbatim</p>
+    <p class="note">"The measured maximal aerobic power values in the data varied between 1-6 l/min (25-60 ml/min/kg)."</p>
+  </div>
+  <p><b>Sixty is the top of the range the model was fitted on.</b> Now set that against Polar's own benchmark table in the same document: for top endurance athletes it gives above 70 ml/kg/min for men and above 60 for women. The benchmark describes athletes the training data did not contain.</p>
+  <p><i>Our read, stated as ours:</i> a model is on firmest ground inside the range it was fitted on. If your true value is in the sixties or seventies, the figure a resting test returns is an extrapolation beyond the development sample, and nothing in the white paper claims otherwise. This is not a defect to complain about - it is a boundary to know, and it points the fast reader towards the trend rather than the absolute figure, which is where the test was useful anyway.</p>
+  <p><b>The classification tables are a separate thing again.</b> Polar grades the result against seven fitness classes by age and sex, from "very poor" to "elite", taken from Shvartz and Reibold's 1990 review of 62 studies across the USA, Canada and seven European countries. In that distribution 34% of people land in the middle class, 22% in each of the two beside it, and 11% in each of the two pairs at the ends. <i>Our read:</i> a class is a statement about where you sit in a population measured decades ago, not a statement about your training. Watching your class change is far weaker information than watching your own number change.</p>
+
+  <h2 id="us">What we do with a VO2max estimate</h2>
+  <p><b>The door first.</b> Polar in FIZKULT.AI is a connection behind an allowlist. The button is built and works: it has a label, the "Watch and data" screen can draw it, the tap is handled, the Polar Flow sign-in page is issued. Both the drawing and the tap ask the same question first, and the answer comes from a list of Telegram IDs the product's owner maintains. An empty list admits nobody, the owner included: a working state meaning the door is shut, not a forgotten setting. There is no application route - opening the provider to everyone means lifting it out of the gated group by a recorded decision, and a separate switch can pause this one provider alone. Whether the door is open for you is shown in the bot. Open to everyone today: Garmin, Zwift, Google Health and Apple Watch through HealthKit. There is also a documented side route for this particular value: Polar's instructions list VO2 max among what Polar Flow writes to Health Connect, marked as a physical setting, and our Google Health door is open to everyone. We have not run that chain end to end and our route matrix says so, so we name the route and do not sell it.</p>
+  <p><b>What the bot prints when a VO2max estimate arrives,</b> word for word, because the caveat is in the product rather than in the marketing: <span class="mono">"VO2max: {value} ml/kg/min (last estimate {date}, {age}) - an endurance estimate by the watch's model; there's no such thing as a direct VO2max sensor."</span> When no estimate has ever arrived, the line reads: <span class="mono">"VO2max: none - your watch has never sent this estimate."</span></p>
+  <p><i>Our read on why that wording exists:</i> every number of this kind on every wrist is a model's output, and the honest place to say so is beside the number rather than in a footnote. The same discipline runs through how we handle the value: an estimate is stored as an estimate, a measurement as a measurement, and something you told us yourself as your word - three origins that are never mixed, with a self-reported threshold carrying its date and ceasing to count as support after eight weeks. Values arriving outside physiological bounds are dropped rather than displayed; for VO2max the accepted band is 20 to 90 ml/kg/min, which is a filter against transport noise and not a correction for heat, altitude or a bad night.</p>
+  <p><b>And what the estimate does not touch.</b> It is not a component of our morning readiness. That number is built from five published components - variability 0.30, load balance 0.20, stress 0.20, resting heart rate 0.15, sleep duration 0.15 - each scaled against your own baseline, and a provider's finished score never enters it. VO2max belongs to the data screen and the conversation, not to the daily verdict.</p>
+  <p>What your plan buys: the Morning arrives on every paid level, while judgements - the model's words, the personal baseline beside a number, the colour mark and the level wording - belong to the trial week, Basic and Pro. The data screen is open on every level, but baselines are stripped from it without judgements, so "the number is visible to everyone" is true while "the baseline beside the number is visible to everyone" is not. Figures are on the <a href="/en/pricing">pricing page</a>.</p>
+
+  <h2 id="instead">What to measure instead</h2>
+  <p>If you want a number that responds to your training rather than to your profile, the resting test is the wrong instrument - and Polar agrees, which is why the same range contains loaded tests.</p>
+  <p><b>Use the test for what it is good at.</b> Same hour, same conditions, honest and unchanged activity setting, and read the direction over months. A rising series under constant conditions means something. One figure means very little.</p>
+  <p><b>For an absolute value, work for it.</b> Anything that makes you breathe hard carries more information about aerobic capacity than five minutes of lying down, because the system is being asked a question. In Polar's own range that means a loaded test; in a laboratory it means a ramp to exhaustion with a mask.</p>
+  <p><b>For day-to-day training decisions, VO2max is the wrong variable anyway.</b> It moves over months. What moves over days is your load balance, your overnight numbers and how you actually feel - which is why our morning readiness is built from those and not from an annual estimate.</p>
+  <p><b>And the conclusion a coach owes you if the series does fall.</b> A declining OwnIndex under constant conditions and a constant activity setting is worth a conversation, not a diagnosis: look first at whether the load really went up, whether the overnight numbers are returning after easy days, and whether sleep has been holding. If a couple of weeks of unloading does not turn it around, or something else joins in - weight, mood, breathlessness at a pace that never used to cost you anything - see a doctor, because that picture is not produced by training alone. This is a coach's read, not a medical one.</p>
+  <p>Related reading on the other major ecosystem's version of the same estimate: <a href="/en/garmin/vo2max">VO2max on Garmin</a>.</p>
+
+
+  <span id="faq"></span>
+  <h2>Frequently asked questions</h2>
+  <div class="faq">
+  <p><b>How long does the Polar Fitness Test take and what do I do?</b><br>Three to five minutes lying down, with at least 240 heartbeats recorded. Lie down for one to three minutes first so your heart rate settles, then stay relaxed and still in a quiet place - no television, telephone or conversation. Avoid heavy meals, smoking, stimulants and physical exertion for two to three hours beforehand. You breathe normally: Polar states there is no need to control the effects of breathing.</p>
+  <p><b>How much of the result is actually measured on me?</b><br>About half, and Polar says so in its white paper: the activity assessment together with the heart rate measurement explain about half of the result, and the background variables - body weight, gender, age and height - explain the other half. Since the activity assessment is also something you enter yourself, the part genuinely measured during those five minutes is the heart rate and its beat-to-beat variation, sharing its half with a self-rating.</p>
+  <p><b>Why did my number change when I updated my weight?</b><br>Because weight is one of the background variables that explain roughly half the result. The model is working as designed: change a profile field and the output moves, whether or not anything changed in your fitness. The same is true of the activity level setting, which is why Polar tells you to leave it alone if your exercise habits have not changed in the last six months.</p>
+  <p><b>What is the activity level setting, exactly?</b><br>A six-level scale with weekly hours attached: Pro is more than 12 hours a week of heavy exercise at competitive athlete level, Semi-Pro 8 to 12, Heavy 5 to 8, Frequent 3 to 5 - Polar&#x27;s own example is 20 to 50 km of running a week - Regular 1 to 3, about 5 to 10 km of running, and Occasional less than an hour. Polar takes the scale from work originally done at NASA&#x27;s Johnson Space Center for predicting aerobic capacity without exercise.</p>
+  <p><b>How accurate is OwnIndex?</b><br>Polar reports a correlation of 0.97 with measured VO2max and a mean error of 6.5% in its development data of 305 laboratory measurements - agreement with the data the model was built on. It also supplies honest context: other predictive tests typically carry an 8 to 15% error, and a laboratory VO2max measurement itself varies 3 to 5% from test to test within one person. Two independent studies in Polar&#x27;s own reference list report weaker agreement.</p>
+  <p><b>Has anyone checked it independently?</b><br>Yes, and both studies are in Polar&#x27;s own reference list. Cooper and Shafer, 2019, tested the Polar A300 against a Bruce protocol in 19 recreationally active young adults: test-retest reliability was high at r = .907, but agreement with the criterion was r = .635 and r = .645, and the authors conclude the feature is not a valid predictor of VO2max while noting it may be useful for tracking changes. Koteles and colleagues, 2015, found in 45 participants that the only significant predictor of OwnIndex was self-reported physical activity, explaining 88.3% of the variance, and showed experimentally that running the test with the activity setting at its lowest and then its highest changes the result substantially.</p>
+  <p><b>Does it work for a well-trained endurance athlete?</b><br>With a caveat Polar states but does not highlight. The development data covered measured maximal aerobic power of 25 to 60 ml/min/kg, while the same document&#x27;s benchmark table puts top endurance athletes above 70 for men and above 60 for women. A value in the sixties or seventies therefore sits beyond the range the model was fitted on. That is our reading of Polar&#x27;s own figures, not a claim Polar makes - and it points to using the test for its trend rather than for its absolute number.</p>
+  <p><b>Why does my test keep failing?</b><br>Polar lists the causes: a disturbed environment, movement during the measurement, a heart rhythm that is not regular, and states that keep heart rate elevated. Arrhythmia is named specifically, and the test was developed for healthy adults roughly 20 to 65 years old. The white paper also notes the test can be performed sitting, which sometimes succeeds when lying down does not.</p>
+  <p><b>Will my VO2max estimate reach FIZKULT.AI?</b><br>Through a direct Polar connection, that depends on the allowlist: Polar sits behind a named list the owner maintains, an empty list admits nobody, and opening it to everyone is a recorded decision rather than a request process - the state of your own button is visible in the bot. There is also a documented side route, since Polar&#x27;s instructions list VO2 max among what Polar Flow writes to Health Connect and our Google Health door is open to everyone, but we have not run that chain end to end and will not sell it as working.</p>
+  <p><b>What does the bot say about a VO2max number?</b><br>It prints the value with its date and age in the same line and adds the caveat beside it: an endurance estimate by the watch&#x27;s model, with no such thing as a direct VO2max sensor. If no estimate has ever arrived, it says so plainly rather than leaving a blank. Values outside 20 to 90 ml/kg/min are dropped as impossible rather than displayed - that is a filter against transport noise, not a correction for heat or altitude.</p>
+  </div>
+
+  <h2 id="sources">Where this comes from</h2>
+  <p class="src">Everything said about Polar here comes from Polar's own published documents and from studies in Polar's own reference list, each opened on <b>29 December 2026</b>. On method: <span class="mono">support.polar.com</span> and <span class="mono">polar.com</span> return 200 for any address, including invented ones - a control request to <span class="mono">/en/zzz-does-not-exist-control-probe</span> returned 200 with a page titled "Page not found 404", and an invented PDF path under the whitepapers directory returned 200 carrying HTML - so each source is confirmed by title and body, not by status code. <b>Polar Fitness Test white paper</b>, 6 pages, verified as a real PDF and parsed (<a href="https://polar.com/img/static/whitepapers/pdf/polar-fitness-test-white-paper.pdf">polar.com/img/static/whitepapers/pdf/polar-fitness-test-white-paper.pdf</a>) - the half-and-half split of explanatory power, the neural network and its development history, every accuracy figure in the table above with the labels Polar itself attaches to them, the 8 to 15% error of other predictive tests, the 3 to 5% laboratory test-to-test variation, the statement that breathing need not be controlled, the failure causes, the healthy-adult range and the sitting alternative, the 1-6 l/min and 25-60 ml/min/kg range of the development data, the Shvartz and Reibold classification with its population distribution, the benchmark figures for endurance athletes, and the closing line about comparing individual values and changes. <b>"The what and how of Polar Fitness test"</b> (<a href="https://support.polar.com/en/the-what-and-how-of-polar-fitness-test">support.polar.com/en/the-what-and-how-of-polar-fitness-test</a>) - the 240-heartbeat requirement, the preparation and conditions, the six activity levels with their weekly hours and running examples, and the instruction to leave the activity level unchanged if habits have not changed in six months. <b>"Polar tests - Which one is for me?"</b> (<a href="https://support.polar.com/en/polar-tests-which-one-is-for-me">support.polar.com/en/polar-tests-which-one-is-for-me</a>) - the place of the resting test among Polar's loaded tests. <b>"Connecting Polar Flow app to Health Connect"</b> (<a href="https://support.polar.com/en/flow-app-health-connect">support.polar.com/en/flow-app-health-connect</a>) - VO2 max on the export list, marked as a physical setting. <b>Cooper K.D., Shafer A.B.</b>, "Validity and Reliability of the Polar A300's Fitness Test Feature to Predict VO2max", International Journal of Exercise Science 12(3), 393-401 (2019), PMID 30899351 - opened through the Europe PMC REST interface on the same date; the correlations of .635 and .645, the test-retest reliability of .907, the sample of 19, and the authors' conclusion. <b>Koteles F., Domotor Z., Berkes T., Szemerszky R.</b>, "Polar OwnIndex is not a reliable indicator of aerobic training status", Acta Physiologica Hungarica 102(4), 419-427 (2015), DOI <span class="mono">10.1556/036.102.2015.4.9</span>, PMID 26690034 - publication data confirmed through a citation-format request to doi.org and the abstract through Europe PMC, each identifier queried on its own; the 45-participant study and the 21-participant experiment on the activity setting. Both studies appear in the white paper's own reference list. Our own inferences are marked "our read" and are ours, not Polar's: the consequence of the half-and-half split for a changed profile field, the reading of high reliability beside moderate validity, the significance of the 60 ml/min/kg ceiling against Polar's own benchmark table, and the weakness of a fitness class as training information. Everything about FIZKULT.AI is <b>checked against the product code on 29 December 2026</b>, branch <span class="mono">origin/main</span> at <span class="mono">c9b03487c</span>: Polar in the gated connection group with one allowlist decision governing both the drawing of the button and the handling of the tap, the empty list as a working "door shut" state, the per-provider pause switch, the open doors for Garmin, Zwift, Google Health and Apple HealthKit, the two VO2max lines quoted word for word from the English locale file, the acceptance band of 20 to 90 ml/kg/min, the separation of measured, estimated and self-stated origins with the eight-week shelf life of a self-reported threshold, the five readiness components with their weights and the absence of VO2max among them, the code-level bar on a provider score entering our number, and the tier split between measurements and judgements. The unrun state of the Polar Flow to Health Connect chain is from our own route matrix at the same commit. Prices are per the <a href="/en/pricing">pricing page</a> on the same date. <span class="note">FIZKULT.AI is an independent service. Polar, Garmin, Apple and Google are marks of their respective owners; we are neither affiliated with nor endorsed by them.</span></p>
+
+  <div class="cta">
+    <div class="kicker">Seven days of full Pro</div>
+    <h2>A number with its caveat printed beside it</h2>
+    <p>Seven days of full Pro. When a VO2max estimate arrives from your watch, the bot prints it with its date and says in the same line that it is the watch model's endurance estimate and that no direct VO2max sensor exists. When none has ever arrived, it says that instead of leaving a blank. What drives the daily verdict is something else entirely: five components with published weights, each measured against your own baseline.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_polar_fitness_test">Open the bot in Telegram →</a>
+  </div>
+
+  <p class="back"><a href="/">← Home</a> &middot; <a href="/en/polar-nightly-recharge">Polar Nightly Recharge</a> &middot; <a href="/en/polar-orthostatic-test">Polar Orthostatic Test and Recovery Pro</a> &middot; <a href="/en/polar-running-index">Running Index</a> &middot; <a href="/en/polar-sleep-score">Polar sleep score</a> · <a href="/en/garmin/vo2max">VO2max</a> · <a href="/en/garmin/hrv-status">HRV Status</a> · <a href="/en/garmin/body-battery">Body Battery</a></p>
+</div>
+</body>
+</html>

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Training Load Pro: read Polar's limitations first</title>
+<meta name="description" content="Cardio Load, Muscle Load and Perceived Load in Polar's own words: what each measures, why they never add up, and where Polar itself says the evidence stops.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://fizkult.ai/en/polar-training-load-pro">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/polar-training-load-pro">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/polar-training-load-pro">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/polar-training-load-pro">
+<meta property="article:published_time" content="2026-12-29">
+<meta property="article:modified_time" content="2026-12-29">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FIZKULT.AI">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:title" content="Training Load Pro: read Polar's limitations first">
+<meta property="og:description" content="Three loads in three units. Polar writes a Limitations paragraph under each one, and that is the part worth reading twice.">
+<meta property="og:url" content="https://fizkult.ai/en/polar-training-load-pro">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FIZKULT.AI — a personal coach in Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Training Load Pro: read Polar's limitations first">
+<meta name="twitter:description" content="Three loads in three units. Polar writes a Limitations paragraph under each one, and that is the part worth reading twice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover { background:var(--ink); color:var(--bg); }
+  /* Переключатель языка. Правила сняты с выпущенных разборов Garmin, чтобы
+     обе половины сайта выглядели одинаково; у пары ru/en блок <style>
+     сверяется побайтно, а он здесь общий — разойтись не может. */
+  .ends { display:flex; align-items:center; gap:8px; }
+  .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  h3 { font-size:17px; font-weight:800; margin:30px 0 8px; letter-spacing:-.01em; }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); min-width:560px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .src { font-size:13px; color:var(--muted); }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+  .box { margin:14px 0 26px; padding:14px 18px; background:var(--panel); border:1.5px solid var(--line); border-left:6px solid var(--accent); }
+  .box p { font-size:15px; margin:0 0 7px; }
+  .box p:last-child { margin-bottom:0; }
+  .box .lbl { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .mono { font-family:"Geist Mono",monospace; font-size:14px; line-height:1.9; }
+  .msg { margin:14px 0 10px; padding:16px 18px; background:var(--panel); border:1.5px solid var(--line); }
+  .msg p { font-size:15px; margin:0 0 10px; }
+  .msg p:last-child { margin-bottom:0; }
+  .answer { margin:0 0 20px; padding:18px 20px; background:var(--panel); border:1.5px solid var(--line); border-top:6px solid var(--ink); }
+  .answer p { margin:0 0 10px; font-size:16px; }
+  .answer p:last-child { margin-bottom:0; }
+  .router { margin:0 0 28px; padding:18px 20px; background:var(--ink); color:var(--bg); }
+  .router h3 { margin:0 0 10px; font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; color:#E8A79F; font-weight:500; }
+  .router ul { margin:0; padding-left:20px; }
+  .router li { font-size:15px; margin-bottom:7px; }
+  .router a { color:#F2A79F; }
+  .faq p { margin-bottom:16px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Training Load Pro: read Polar's limitations first",
+      "description": "Cardio Load, Muscle Load and Perceived Load in Polar's own words: what each measures, why they never add up, and where Polar itself says the evidence stops.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "mainEntityOfPage": "https://fizkult.ai/en/polar-training-load-pro",
+      "url": "https://fizkult.ai/en/polar-training-load-pro",
+      "image": "https://fizkult.ai/assets/og/og-share-v2.png",
+      "author": {
+        "@id": "https://fizkult.ai/#org"
+      },
+      "publisher": {
+        "@id": "https://fizkult.ai/#org"
+      },
+      "isPartOf": {
+        "@id": "https://fizkult.ai/#website"
+      },
+      "about": [
+        "Polar",
+        "Training Load Pro",
+        "Training load"
+      ],
+      "keywords": "Polar, Training Load Pro, Training load"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which of the three numbers should I treat as the main one?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The one you get every time. Cardio Load appears on any session with heart rate, so it produces an unbroken series. Muscle Load exists only for running and for cycling with a power meter; Perceived Load only if you rate every session. A quantity that disappears every other day never becomes a series. If you reliably have all three, the better move is not to pick one but to watch the ratio of average heart rate to average power — exactly what Polar proposes in its white paper as a way to see fitness change."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do my training partner and I get different Cardio Loads for the same session?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because the Banister formula takes resting heart rate, maximum heart rate and gender from the profile, and Polar states the value may vary slightly between users even at the same heart rate and duration. There is a second reason: for the same external load, fitter athletes show a lower TRIMP, because they do the same work at a lower heart rate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I add Cardio Load and Muscle Load together for a total?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, and Polar never suggests it. Different units and different natures: kilojoules measure the work done, TRIMP points measure what that work cost the cardiovascular system. Muscle Load is also sport-specific, and Polar says comparisons between sports are impossible. The absence of a combined figure is a design decision, not an unfinished feature."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the asterisk next to Tolerance mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That the data supports an estimate but not an assertion. To clear it, Polar requires data going back at least 28 days and at least eight sessions on different days in that period. Before that, three sessions on different days inside a 28-day window are enough for an estimated Tolerance — and if you already have history in Flow, one of those three has to be at least eight days old."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "My watch says Overreaching and the Flow app says Productive. Which is right?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Neither is broken; they are two calculations. The updated Cardio Load Status lives in the Flow app and web service and weighs absolute Strain and Tolerance values plus your status over the past 14 days, not the ratio alone. Grit X, Grit X Pro, Ignite, Ignite 2, Pacer, Pacer Pro, Vantage M, Vantage M2, Vantage V and Vantage V2 still run the older ratio-only logic. Polar itself recommends reading the status in Flow."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much should I trust the 1.5 threshold for injury risk?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "As a landmark, quite a lot; as a measurement of your personal risk, not at all, and Polar says so. The sweet spot model of 0.8 to 1.3 was validated in Australian football, cricket and rugby. Under Limitations, Polar writes that the same principles are believed to apply to individual endurance and technical sports even though research confirmation is lacking, and that the relationship has not been investigated at all in people who frequently switch between sports."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will my Cardio Load and Muscle Load arrive in Fizkult?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Neither appears in Polar Flow's export list for Apple Health or for Health Connect, and manufacturers' proprietary indices do not travel over general health channels. What arrives is raw material: sessions, heart rate, sleep. We recompute load from that with a published formula — Edwards TRIMP over six heart-rate buckets, weights from zero to five."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I connect Polar to Fizkult today?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no open door: Polar sits in the gated group, and the Connect Polar button is drawn only for people whose Telegram id the product owner has named in the allow list. An empty list admits nobody, the owner included, and whether your own button is there is something you see inside the bot. The open route is different: switch on the Apple Health export in the Polar Flow app on iPhone, or Health Connect on Android, then connect that door in Fizkult. Those doors are open to everyone."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "FIZKULT.AI",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Training Load Pro: read the limitations first"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://fizkult.ai/#org",
+      "name": "FIZKULT.AI",
+      "alternateName": "FIZKULT.AI",
+      "url": "https://fizkult.ai/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://fizkult.ai/assets/favicon/favicon-32.png",
+        "width": 32,
+        "height": 32
+      },
+      "email": "hello@fizkult.ai",
+      "sameAs": [
+        "https://t.me/fizkult_ai_bot"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://fizkult.ai/#website",
+      "name": "FIZKULT.AI",
+      "url": "https://fizkult.ai/",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://fizkult.ai/#org"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">FIZKULT.AI · Other people's metrics</div>
+    <div class="ends">
+      <a class="lang" href="/polar-training-load-pro" hreflang="ru" lang="ru" aria-label="Переключиться на русский">RU</a>
+      <a class="home" href="/" aria-label="Home">FIZKULT.AI</a>
+    </div>
+  </div>
+
+  <h1>Training Load Pro: read the limitations first</h1>
+  <p class="lead">Polar gives you three numbers after a session and calls all three a load. Most explainers stop at describing them. This one walks the parts of Polar's own documentation that readers skip — the paragraph headed <b>Limitations</b> under each metric, the sentence admitting the five-dot scale has no firm evidence behind it, and the one-line <b>Validity</b> section of the white paper. Those passages say how far each number actually travels, and everything quoted is from the manufacturer's English originals, linked at the bottom.</p>
+
+  <div class="router">
+    <h3>What is where</h3>
+    <ul>
+    <li><a href="#short"><b>The short version</b></a> — what the three numbers answer, and what they do not.</li>
+    <li><a href="#three"><b>Three loads, three units</b></a> — and the limitation Polar prints under each.</li>
+    <li><a href="#nosum"><b>Why they are never summed</b></a> — and the comparison Polar suggests instead.</li>
+    <li><a href="#dots"><b>Absolute number, relative dots</b></a> — the five-step scale and its honest footnote.</li>
+    <li><a href="#strain"><b>Strain and Tolerance</b></a> — two ordinary words doing technical work.</li>
+    <li><a href="#status"><b>Two algorithms, one screen</b></a> — why the watch and the app can disagree.</li>
+    <li><a href="#risk"><b>Where the 1.5 came from</b></a> — contact-sport research, endurance reader.</li>
+    <li><a href="#coach"><b>What crosses into Fizkult</b></a> — and the load we compute ourselves.</li>
+    </ul>
+  </div>
+
+  <h2 id="short">The short version</h2>
+  <div class="answer">
+    <p><b>Three numbers, three questions, three units — so comparing them with each other means nothing.</b> Cardio Load is what the session cost your heart, in TRIMP points. Muscle Load is how much mechanical work you produced, in kilojoules. Perceived Load is your own one-to-ten rating multiplied by duration. Polar splits them into internal load (heart rate, perception) and external load (power), and nowhere offers a combined figure.</p>
+    <p><b>Two athletes doing an identical session get different Cardio Loads, by design.</b> The TRIMP formula takes resting heart rate, maximum heart rate and gender from your profile, and Polar states plainly that the value "may vary slightly between users, even if they exercise with the same heart rate and duration". The profile is not decoration; it is an input.</p>
+    <p><b>The word next to the number ("Medium", "High") is not a position on an absolute scale.</b> It compares this session with your average session over the last 90 days, and Polar says the two have no fixed relationship: "Since they are adaptive they do not have a direct link with the absolutes numeric values." (The typo is Polar's.)</p>
+  </div>
+
+  <h2 id="three">Three loads, three units — and the limitation under each</h2>
+  <p>The design intent explains the structure. The white paper opens by admitting there is no winner — "To date, no gold standard exists for quantifying training load" — and cites the International Olympic Committee consensus on load and injury risk, which recommends using the internal and external load measures relevant to each sport. Three numbers are not three attempts at one answer; they are what following that recommendation looks like.</p>
+  <div class="scroll">
+  <table>
+    <tr><th>Metric</th><th>What is actually counted</th><th>When you get it</th></tr>
+    <tr>
+      <td><b>Cardio Load</b><br>internal</td>
+      <td>Training impulse (TRIMP), by "the traditional Banister TRIMP formula", chosen after a survey of scientists and practitioners. Impulses are computed each second and summed; the weighting factor comes from the relationship between heart rate and blood lactate during incremental exercise. Resting heart rate, maximum heart rate and gender come from your settings.</td>
+      <td>Any sport with recorded heart rate. Polar's typical range for a 60-minute session: 70 to 130.</td>
+    </tr>
+    <tr>
+      <td><b>Muscle Load</b><br>external</td>
+      <td>Mechanical energy in kilojoules: average power across the session times its duration. Polar: "It reflects your energy output, not the energy input required to generate that effort."</td>
+      <td>Only where power exists: running (from the wrist with no external sensor on Grit X, Grit X Pro, Grit X2, Grit X2 Pro, Street X, Vantage M3, V2, V3; an external sensor on Vantage M and M2) and cycling with a power meter, in a running or cycling profile. Not available on Polar Loop, Ignite, Ignite 2, Ignite 3. Typical: 700–1400 an hour running, 360–720 cycling.</td>
+    </tr>
+    <tr>
+      <td><b>Perceived Load</b><br>internal</td>
+      <td>Session RPE times duration, on a scale where "1 is very, very easy and 10 is maximum effort".</td>
+      <td>Only if you rate the session — in the Flow app, or on the watch in the post-session summary on Grit X2, Grit X2 Pro, Ignite 3, Street X, Vantage M3 and Vantage V3. Polar's advice: "Ideally, RPE should be answered 30 minutes after training." Typical for an hour: 180 to 360.</td>
+    </tr>
+  </table>
+  </div>
+  <p><b>Now the part most summaries leave out: each of the three carries its own Limitations paragraph, and each one names something real.</b></p>
+  <ul>
+    <li><b>Cardio Load.</b> Heart rate is poor at quantifying short bouts of very high intensity, where the anaerobic system supplies the energy. And the weighting equations are generic — they "only differentiate between males and females", after which Polar adds the sentence that matters most: "It is evident that gender is not the sole factor contributing to differences among athletes." The manufacturer is telling you the formula cannot personalise past a binary.</li>
+    <li><b>Muscle Load.</b> "Muscle Load does not consider the effort required to exercise." The same kilojoules cost different amounts depending on fitness, fatigue, altitude or heat. And it is sport-specific: "different muscles are engaged in each sport, making comparisons between sports impossible." The glossary at the back adds one line the body text omits — "For running, body weight is also taken into account."</li>
+    <li><b>Perceived Load.</b> Subjective, so you can influence it. And it merges what you might want separated: perceived exertion "is likely a product of cardiovascular and muscle effort and does not, therefore, separate the different physiological systems".</li>
+  </ul>
+  <p><b>One consequence catches endurance athletes out.</b> For the same external load, Polar says, fitter athletes show a lower TRIMP, "because they perform the same exercise with a lower heart rate". So a Cardio Load drifting down across a block of unchanged mileage is not evidence of doing less; it can be evidence that the same work got cheaper. Opposite conclusions, identical falling line, and the number alone cannot separate them.</p>
+
+  <h2 id="nosum">Why Polar never sums them — and what it suggests instead</h2>
+  <p>The temptation is obvious: three things called load, surely one total. Three reasons it cannot work. <b>Different units</b> — TRIMP points, kilojoules and rating-minutes; 137 Cardio Load next to 512 Muscle Load is not "512 is bigger". <b>Different nature</b> — power measures work done and is indifferent to its cost, while heart rate and RPE measure precisely that cost, and adding the price to the goods is not arithmetic. <b>Different coverage</b> — Cardio Load is nearly always there, Muscle Load only with power, Perceived Load only if you answer, and a series whose terms vanish on different days is noise.</p>
+  <p><b>What Polar offers instead is the most useful page in the white paper, and it is easy to miss.</b> Compare the internal measure against the external one. Section 3.4 works an example: a runner takes ten sessions and divides average heart rate by average power for each.</p>
+  <div class="scroll">
+  <table>
+    <tr><th>Session</th><th>Average heart rate, bpm</th><th>Average power, W</th><th>Ratio</th></tr>
+    <tr><td>1</td><td>178</td><td>385</td><td>0.462</td></tr>
+    <tr><td>5</td><td>144</td><td>326</td><td>0.442</td></tr>
+    <tr><td>7</td><td>180</td><td>415</td><td>0.434</td></tr>
+    <tr><td>10</td><td>155</td><td>380</td><td>0.408</td></tr>
+  </table>
+  </div>
+  <p class="note">Four of Polar's ten rows, to show the direction; the full set runs from 0.462 down to 0.408.</p>
+  <p>The lower the ratio, the less effort for the same output. Polar reads a falling ratio as improved submaximal running performance and a rising one as a decline — the same idea cycling calls aerobic decoupling, built from numbers you already have. Then comes the caveat without which the technique misleads: hydration, temperature, mood, sleep quality and nutrition all feed heart rate and RPE, so "changes in the ratio of average heart rate to average power are not necessarily caused by lower fitness unless they are measured under comparable conditions." <i>Our read:</i> the method is worth exactly as much as your ability to repeat conditions. A steady block on a familiar loop qualifies; a July tempo against a January treadmill session does not.</p>
+  <p>One more line rewards attention: comparing RPE with heart rate can help, Polar notes, because "the 'normal' relationship between these variables may be inverted before illness". <i>Our read:</i> a reason to look closer, not an alarm — a session ordinary by heart rate and brutal by feel earns two attentive days afterwards.</p>
+
+  <!-- fk-inline-cta -->
+  <div class="inline-cta" style="margin:40px 0;padding:18px 20px;background:var(--ink);color:var(--bg);">
+    <div class="kicker" style="color:#E8A79F;">Seven days of full Pro</div>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_polar_training_load_pro" style="display:inline-block;margin-top:10px;padding:12px 20px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;letter-spacing:.02em;">Open the bot in Telegram →</a>
+  </div>
+  <!-- /fk-inline-cta -->
+  <h2 id="dots">The number is absolute, the dots are not</h2>
+  <p>Beside each of the three numbers Polar draws five dots and a word: Very low, Low, Medium, High, Very High. These are not marks on a fixed scale. They compare the new session against your average session over the previous 90 days.</p>
+  <div class="scroll">
+  <table>
+    <tr><th>Level</th><th>How it is computed</th></tr>
+    <tr><td>Very low</td><td>less than 0.5 times your 90-day session average</td></tr>
+    <tr><td>Low</td><td>0.5–0.75 times the average</td></tr>
+    <tr><td>Medium</td><td>0.75–1.25 times the average</td></tr>
+    <tr><td>High</td><td>1.25–2 times the average</td></tr>
+    <tr><td>Very high</td><td>2 times the average or more</td></tr>
+  </table>
+  </div>
+  <p><b>Polar spells out the consequence.</b> A session ranked three dots a couple of months ago can rank two now — not because it got easier, but because your tolerance for training improved. Same effort, moved goalposts. There is also a floor: with fewer than three sessions inside the sliding 90-day window the average is not updated and the last valid one is reused, so after a layoff your first sessions are graded against the old yardstick rather than against emptiness.</p>
+  <p><b>And then the most honest sentence in this part of the documentation.</b> Under Limitations, on the boundaries between the five levels: "These boundaries are based on the analysis of training loads from Polar customers, and are therefore not grounded in firm scientific evidence." The numbers 0.5, 0.75, 1.25 and 2 are a convention drawn from a customer database, not a law of physiology. <i>Our read:</i> the word beside the number is a fine nudge that today was unusual for you, and a poor basis for a decision about next week. For that, Strain and Tolerance are the better instruments.</p>
+
+  <h2 id="strain">Strain and Tolerance: two ordinary words doing technical work</h2>
+  <p>Here Polar does what almost everyone does: averages Cardio Load over two windows. <b>Strain</b> is the rolling average of the most recent seven days of daily average Cardio Load — acute load, in the literature. <b>Tolerance</b> is the same over 28 days — chronic load. Polar maps them onto states: Strain "analogous to a state of 'fatigue'", Tolerance "analogous to a state of 'fitness'", citing Banister's systems model, where performance is estimated from the difference between a negative function and a positive one. The 7 and 28 days are credited to Gabbett's recommendations, with a note that Tolerance "can vary between three to six weeks of training".</p>
+  <p><b>A word of warning about the word.</b> Tolerance here is not endurance, grit or your ability to absorb hard weeks. It is your average daily Cardio Load over 28 days, full stop — a friendly name for an arithmetic quantity, and the friendliness is where misreadings start.</p>
+  <p><b>Polar also names a situation in which the whole interpretation stops working,</b> and almost no third-party explainer repeats it: "these interpretations do not apply during block training, where highly concentrated training workloads target carefully selected fitness components". Train in blocks and Strain and Tolerance keep producing numbers, with the manufacturer having said in advance that their meaning does not carry over. Useful honesty, buried on page 7.</p>
+  <p><b>When the numbers appear is a fair question, because a new user has neither.</b> Polar lists the conditions:</p>
+  <ul>
+    <li>Strain appears after at least one session in the past seven days; with none, Strain is 0;</li>
+    <li>with no history in Flow, estimated Tolerance needs three sessions on different days inside a 28-day window;</li>
+    <li>with existing history, the same three, one of them at least eight days old;</li>
+    <li>to lose the estimate asterisk, data going back at least 28 days and at least eight sessions on different days in it.</li>
+  </ul>
+  <p><b>So the asterisk is not a fault:</b> it says the data supports an estimate but not an assertion. Polar adds that in your first four weeks an unusually light or heavy week can distort the status, and that after a month resembling your normal habits it should be reliable.</p>
+
+  <h2 id="status">Two algorithms, one screen</h2>
+  <p>Cardio Load Status is a single division: Strain over Tolerance. Recent load against habitual load. Here is how Polar maps the result, following the white paper's Table 3 rather than the shorter version on the support page.</p>
+  <div class="scroll">
+  <table>
+    <tr><th>Strain ÷ Tolerance</th><th>Status</th><th>What Polar says it means</th></tr>
+    <tr><td>below 0.8</td><td><b>Recovering</b><br>if overreaching occurred on a day in the past 14</td><td>Giving your body time to recover — the right move after an intensive period.</td></tr>
+    <tr><td>below 0.8</td><td><b>Detraining</b></td><td>Training less than usual; keep it up and fitness goes down.</td></tr>
+    <tr><td>0.8 – 1.0</td><td><b>Maintaining</b></td><td>Less than usual, enough to hold the level; long term, detraining follows.</td></tr>
+    <tr><td>1.0 – 1.3</td><td><b>Productive</b></td><td>Training progressively, which should improve fitness.</td></tr>
+    <tr><td>above 1.3</td><td><b>Productive</b> or <b>Overreaching</b>, with the risk alert</td><td>Which you see "depends on Strain, Tolerance, and the Strain-to-Tolerance ratio".</td></tr>
+  </table>
+  </div>
+  <p><b>The Recovering status is recent, and Polar explains why it exists.</b> Under the previous calculation you could hit Overreaching too quickly — when just starting out, or just starting to use the feature — "This could give the impression that you were training too hard, even if you weren't." The updated calculation in the Flow app and web service now also weighs absolute Strain and Tolerance values and your status over the past 14 days.</p>
+  <p><b>Which creates the discrepancy to know about before you compare watch with phone.</b> The update lives in Flow; a list of watches still runs the older, ratio-only logic, and Polar names them: Grit X, Grit X Pro, Ignite, Ignite 2, Pacer, Pacer Pro, Vantage M, Vantage M2, Vantage V, Vantage V2. On those, "the feedback on these watches may differ in certain situations from the updated feedback shown in the Flow app and web service", and Polar recommends reading the status in Flow. The app versions carrying the update: 6.25.0 or newer for iOS and Android, 7.25.0 or newer for Huawei.</p>
+  <p><i>Our read:</i> watch says Overreaching, phone says Productive — not a bug, but two generations of one calculation. Pick a surface and read your series on it; the gap belongs to software versions, not to your body.</p>
+
+  <!-- fk-inline-cta -->
+  <div class="inline-cta" style="margin:40px 0;padding:18px 20px;background:var(--ink);color:var(--bg);">
+    <div class="kicker" style="color:#E8A79F;">Seven days of full Pro</div>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_polar_training_load_pro" style="display:inline-block;margin-top:10px;padding:12px 20px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;letter-spacing:.02em;">Open the bot in Telegram →</a>
+  </div>
+  <!-- /fk-inline-cta -->
+  <h2 id="risk">Where the 1.5 came from</h2>
+  <p>Polar shows a separate injury and illness risk alert from the same ratio, and names its sources directly — the one place in this feature where you can see the join between measurement and borrowing.</p>
+  <p><b>What Polar asserts.</b> The training "Sweet Spot" is where the acute-to-chronic ratio sits between 0.8 and 1.3. The model, Polar writes, "has been validated in Australian football, cricket, and rugby, demonstrating that injury likelihood is low (&lt;10%) when the acute-to-chronic load ratio (Strain divided by Tolerance) is within the range of 0.8–1.3. The likelihood of injury doubles when the ratio exceeds 1.5". Hence the alert bands: 1.3 to 1.5 gives a slightly increased warning, above 1.5 an increased one.</p>
+  <p><b>What Polar does not claim, in its own words.</b> From the same Limitations: "It is believed that the same principles applt to athletes participating in individual endurance sports and technical sports, even though researcg confirmation is lacking." Both typos are in the published PDF; the admission is unambiguous. And: "The relationship between injury risk and the acute-to-chronic load ratio has not been investigated in users who frequently switch between sports… this feature may be less precise for users who participate in a diversity of sports."</p>
+  <p><b>Read those twice if you are a runner, a cyclist or a triathlete.</b> The numbers 0.8, 1.3 and 1.5 arrived from collision sports with sprints and tackles. That does not make them useless — the "ramped up too fast, broke something" relationship holds in running too, and Polar cites Nielsen on excessive progression in weekly running distance. It does mean the threshold is a landmark rather than a measurement of your risk, and the triathlete with three sports in a week is served worst of anyone here.</p>
+  <p><b>Two conditions decide whether you see the alert at all.</b> The minimum is three days with a calculated Cardio Load inside a 28-day window, with at least one of them outside the seven-day window for existing users. And if your Cardio Load is below the WHO guidelines on physical activity, no alert is given and Productive appears instead of Overreaching — in that state a ratio above 2 earns a supportive message about rest days instead.</p>
+  <p><b>Finally, the two shortest sections of the white paper, which are also the most telling.</b> Validity, in full: "The calculations of Cardio Load, Muscle Load, Perceived Load, and injury and illness risk are based on scientifically accepted methods." A claim about methods, not about the assembled system. Limitations, in full: "Although Polar Training Load Pro employs a unique holistic approach, it does not encompass all possible aspects of the body's physiological and psychological systems." <i>Our read:</i> the usual situation with any composite index — every brick respectable, the house untested as a house. Polar says so itself, in small type on page 10.</p>
+
+  <h2 id="coach">What crosses into Fizkult — and the load we compute ourselves</h2>
+  <p><b>The gate first, with no "write to us and we'll see".</b> Fizkult has a door to Polar, held shut by an allow list. In the product code the slug <span class="mono">polar</span> sits among the devices the "Watch and data" screen knows how to open, in the subset that does not open for everyone. One function decides for the pair of person and device: open-list devices get yes for everybody, gated ones only if your Telegram id has been named by the product owner — and an empty list lets nobody through, the owner included. The button is not even drawn, because the same answer governs rendering and tap. Opening Polar to everyone means a recorded decision moving it out of the gated group, not an environment variable; it is not a request process, and whether your own button is there is something you see inside the bot. Garmin, Zwift, Google Health and Apple HealthKit are open to everyone today, which gives a Polar owner an honest route now.</p>
+  <div class="box">
+    <p class="lbl">The bridge that is open to everybody</p>
+    <p class="mono">Polar Flow → Apple Health (iOS) or Health Connect (Android) → Fizkult</p>
+    <p class="note">What travels is described by Polar itself. To Apple Health: workouts with type, duration, distance and times; heart rate during workouts, with continuous heart rate explicitly excluded; active and resting energy; sleep analysis; steps; weight. To Health Connect: exercise with laps and route, speed, distance, workout heart rate, resting heart rate and VO2 max from physical settings, sleep with stages, SpO2, steps, height, weight. The exchange is one-way: Polar states that syncing from Apple Health back into Flow is not possible.</p>
+  </div>
+  <p><b>And the point of this section: not one of the three loads crosses that bridge.</b> Cardio Load, Muscle Load and Perceived Load appear in neither export list, and none of those names exists in our product's source tree — checked by searching the whole repository on the current branch, not from memory. A property of the bridge rather than a slight: proprietary indices do not travel over general health channels. What arrives is raw material, and load is recomputed from it.</p>
+  <p><b>So our load is our own, with the formula published — and the real difference is what each formula demands as input.</b> Polar runs Banister TRIMP second by second and needs your resting heart rate, maximum heart rate and gender, which is exactly why it warns the number varies between people on identical sessions. We run <b>Edwards TRIMP</b>: minutes in each of six heart-rate buckets multiplied by the bucket's weight — 0, 1, 2, 3, 4, 5 for below 50%, 50–60, 60–70, 70–80, 80–90 and 90–100% of maximum heart rate — then summed. The buckets arrive already computed, so the formula over them is plain arithmetic and needs none of those three personal values, which we do not reliably have for everybody.</p>
+  <p><b>Two rules we keep strict.</b> No heart-rate buckets, no number — and that is not a zero: an empty cell means "there was no heart-rate source", never "an easy session", and a heart rate outside the 20–250 bpm intake bound is not a measurement. Where there was no heart rate at all, a separate branch estimates from duration and sport and marks the result as an estimate; a sum of estimates and a sum of measurements are different statements, kept apart by the data structure rather than by a footnote.</p>
+  <p><b>What happens next is close to Polar, from the same literature.</b> Daily totals are smoothed over two time constants — 42 days for chronic load, 7 for acute — and their difference is freshness. Separately we compute the ratio of the 7-day mean to the 28-day mean: the quantity Polar calls Strain over Tolerance. The 42 and 7 and the difference form come from Coggan's model at TrainingPeaks; the 7 and 28 windows are Polar's own. One deliberate difference: both curves are seeded with the mean daily load across the known days of the window instead of starting at zero. Without that, freshness dives negative in the first weeks and the product tells a newly connected athlete they are overloaded — the same false alarm Polar guards against with its WHO floor and its Recovering status. Same problem, different answer.</p>
+  <p><b>Now the gates on our side, because "computed" and "shown" are not one claim.</b></p>
+  <ul>
+    <li><b>Load balance enters the morning readiness score with a weight of 0.20.</b> From 05:30 local time, once per day, a letter arrives with readiness as a number from 0 to 100 and as a phrase. Freshness is one of five terms; the others are heart rate variability (0.30), stress (0.20), resting heart rate (0.15) and sleep duration (0.15). With fewer than two terms there is no number at all — no dash, no zero, no line.</li>
+    <li><b>The 7-to-28 ratio reaches you as a sentence, not a row.</b> No screen in the product carries that ratio. It is printed only inside a proactive message saying the load of your last seven days is N times your usual four weeks.</li>
+    <li><b>That message passes four gates.</b> The ratio must exceed 1.5 — the threshold at which, in the research Polar cites, injury likelihood doubles. Chronic load must be at least 5 points, because on a small base the ratio is noisy and a brand-new user with two sessions would otherwise get a spurious spike. Not during quiet hours. And not more than once per 72 hours, under the per-plan ceiling on cheap proactive messages: three a day and seven a week on the trial week and on Pro, one a day and three a week on Basic.</li>
+  </ul>
+  <p><b>Three neighbouring quantities, so there are no surprises.</b> We do not receive Muscle Load, but we do compute work in kilojoules ourselves — on the bike only, and only from real power meter data: average watts times moving time. Running power is excluded on purpose, being a model output rather than a sensor reading. We do not ask for a 1-to-10 effort rating either: the morning letter asks "How are you feeling?" on a 1-to-5 scale, a question about your day rather than your session. And the internal-versus-external comparison from Polar's own white paper lives in a different window for us: after a steady aerobic run or ride, one line reports the decoupling of heart rate against output into the second half. Same idea, inside one session instead of across ten.</p>
+  <p>Who sees what depends on your plan: seven days of full Pro, then Light at 299 ₽, Basic at 499 ₽ or Pro at 999 ₽ for 30 days. The morning letter arrives on all three; Light buys the numbers without the words — no model commentary, no personal baseline, no coloured marks. Details on the <a href="/en/pricing">pricing page</a>; the nearest equivalents from another manufacturer are <a href="/en/garmin/training-load">Garmin Training Load</a> and <a href="/en/garmin/training-status">Training Status</a>.</p>
+
+
+  <span id="faq"></span>
+  <h2>Frequently asked questions</h2>
+  <div class="faq">
+  <p><b>Which of the three numbers should I treat as the main one?</b><br>The one you get every time. Cardio Load appears on any session with heart rate, so it produces an unbroken series. Muscle Load exists only for running and for cycling with a power meter; Perceived Load only if you rate every session. A quantity that disappears every other day never becomes a series. If you reliably have all three, the better move is not to pick one but to watch the ratio of average heart rate to average power — exactly what Polar proposes in its white paper as a way to see fitness change.</p>
+  <p><b>Why do my training partner and I get different Cardio Loads for the same session?</b><br>Because the Banister formula takes resting heart rate, maximum heart rate and gender from the profile, and Polar states the value may vary slightly between users even at the same heart rate and duration. There is a second reason: for the same external load, fitter athletes show a lower TRIMP, because they do the same work at a lower heart rate.</p>
+  <p><b>Can I add Cardio Load and Muscle Load together for a total?</b><br>No, and Polar never suggests it. Different units and different natures: kilojoules measure the work done, TRIMP points measure what that work cost the cardiovascular system. Muscle Load is also sport-specific, and Polar says comparisons between sports are impossible. The absence of a combined figure is a design decision, not an unfinished feature.</p>
+  <p><b>What does the asterisk next to Tolerance mean?</b><br>That the data supports an estimate but not an assertion. To clear it, Polar requires data going back at least 28 days and at least eight sessions on different days in that period. Before that, three sessions on different days inside a 28-day window are enough for an estimated Tolerance — and if you already have history in Flow, one of those three has to be at least eight days old.</p>
+  <p><b>My watch says Overreaching and the Flow app says Productive. Which is right?</b><br>Neither is broken; they are two calculations. The updated Cardio Load Status lives in the Flow app and web service and weighs absolute Strain and Tolerance values plus your status over the past 14 days, not the ratio alone. Grit X, Grit X Pro, Ignite, Ignite 2, Pacer, Pacer Pro, Vantage M, Vantage M2, Vantage V and Vantage V2 still run the older ratio-only logic. Polar itself recommends reading the status in Flow.</p>
+  <p><b>How much should I trust the 1.5 threshold for injury risk?</b><br>As a landmark, quite a lot; as a measurement of your personal risk, not at all, and Polar says so. The sweet spot model of 0.8 to 1.3 was validated in Australian football, cricket and rugby. Under Limitations, Polar writes that the same principles are believed to apply to individual endurance and technical sports even though research confirmation is lacking, and that the relationship has not been investigated at all in people who frequently switch between sports.</p>
+  <p><b>Will my Cardio Load and Muscle Load arrive in Fizkult?</b><br>No. Neither appears in Polar Flow&#x27;s export list for Apple Health or for Health Connect, and manufacturers&#x27; proprietary indices do not travel over general health channels. What arrives is raw material: sessions, heart rate, sleep. We recompute load from that with a published formula — Edwards TRIMP over six heart-rate buckets, weights from zero to five.</p>
+  <p><b>Can I connect Polar to Fizkult today?</b><br>There is no open door: Polar sits in the gated group, and the Connect Polar button is drawn only for people whose Telegram id the product owner has named in the allow list. An empty list admits nobody, the owner included, and whether your own button is there is something you see inside the bot. The open route is different: switch on the Apple Health export in the Polar Flow app on iPhone, or Health Connect on Android, then connect that door in Fizkult. Those doors are open to everyone.</p>
+  </div>
+
+  <h2 id="sources">Where this comes from</h2>
+  <p class="src">Everything said here about Polar comes from Polar's own English documents, each opened and read in full on <b>29 December 2026</b>. A note on how they were checked: <span class="mono">support.polar.com</span> and <span class="mono">polar.com</span> answer 200 to any address, including invented ones — control requests to <span class="mono">/en/zzz-ne-sushchestvuet-proverka-control</span> and <span class="mono">/img/static/whitepapers/pdf/zzz-does-not-exist-control.pdf</span> both returned 200 with a page titled "Page not found 404". The sources below are therefore confirmed by title and body, and the white papers additionally by content type (<span class="mono">application/pdf</span> against <span class="mono">text/html</span> for the invented path), not by status code. <b>"Training Load Pro"</b> (<a href="https://support.polar.com/en/training-load-pro">support.polar.com/en/training-load-pro</a>) — the three loads and their definitions, Cardio Load's dependence on physical settings and gender, the model lists for wrist running power and for devices without Muscle Load, the RPE scale and where it is entered, typical 60-minute ranges, the five-step adaptive scale, Strain and Tolerance definitions, the availability rules and the estimate asterisk, the watch-side ratio bands, the list of watches on the previous calculation, the Flow app versions 6.25.0 and 7.25.0, and the injury and illness risk description. <b>White paper "Polar Training Load Pro"</b> (<a href="https://www.polar.com/img/static/whitepapers/pdf/polar-training-load-pro-white-paper.pdf">polar.com/img/static/whitepapers/pdf/polar-training-load-pro-white-paper.pdf</a>, dated 12 November 2019 with a March 2025 revision mark, 12 pages) — the absence of a gold standard, the IOC consensus reference (Soligard et al., Br. J. Sports Med. 50, 1030–41, 2016), the choice of Banister TRIMP and the per-second computation, the Limitations paragraphs for all three loads including the generic gendered weighting sentence, the Muscle Load and Perceived Load formulas, the internal-versus-external framing, the ten-session heart-rate-to-power table and its caveat, the RPE-inverted-before-illness note citing Buchheit et al. on a camp at 3600 m, Table 2 of training load levels and the admission that its boundaries are not grounded in firm scientific evidence, the Gabbett-based choice of 7 and 28 days with the three-to-six-week note, the block training limitation, the sweet spot of 0.8–1.3 and the doubling above 1.5 after Blanch and Gabbett (2016) with the sports it was validated in, the alert bands 1.3–1.5 and above 1.5, the minimum data requirements, the WHO floor rule and the supportive message above a ratio of 2, Table 3 of Cardio Load Status logic, and the one-sentence Validity and Limitations sections on page 10. <b>"Connecting Polar Flow with Apple Health"</b> (<a href="https://support.polar.com/en/support/connecting_polar_flow_with_apple_health">support.polar.com/en/support/connecting_polar_flow_with_apple_health</a>) and <b>"Connecting Polar Flow app to Health Connect"</b> (<a href="https://support.polar.com/en/flow-app-health-connect">support.polar.com/en/flow-app-health-connect</a>) — the contents of both exports, the one-way nature of the Apple Health sync, and the absence of any of the three loads from both lists. Typographical errors inside quoted Polar sentences are reproduced as published. Conclusions of our own are marked in the text with the words "our read" and must not be attributed to Polar. Everything said about Fizkult was <b>verified against the product code on 29 December 2026</b>, on branch <span class="mono">origin/main</span> at <span class="mono">c9b03487c</span>: Polar's membership of the gated device group and the allow-list rule over Telegram ids, the empty list as "admit nobody", the same decision hiding the button, the open status of Garmin, Zwift, Google Health and Apple HealthKit, the Edwards formula and the six bucket weights, the 20–250 bpm heart-rate intake bound, the estimate branch and its marking, the 42-day and 7-day smoothing constants, the 7-day and 28-day ratio windows, the seeding with mean daily load, the 0.20 weight of load balance in the readiness score and the other four terms, the rule that fewer than two terms means no number, the 05:30 morning window and one letter per day, the 1.5 ratio threshold and the chronic-load floor of 5 points on the proactive message, the 72-hour pause, quiet hours and the per-plan daily and weekly ceilings on cheap messages, kilojoules computed only for cycling with real power data, and the 1-to-5 wellbeing question in the morning letter. The absence of the names Cardio Load, Muscle Load, Perceived Load and Running Index from the product code was verified by an exhaustive search of the whole repository tree on the same branch, not from memory. Prices are from our own <a href="/en/pricing">pricing page</a> on the same date. <span class="note">Fizkult is an independent service. Polar, Garmin, Apple and Google are the marks of their owners; we are neither affiliated with them nor endorsed by them.</span></p>
+
+  <div class="cta">
+    <div class="kicker">Seven days of full Pro</div>
+    <h2>A load number is a start. A coach who reads it out loud is the point.</h2>
+    <p>Seven days of full Pro. We compute load with a published formula — minutes in six heart-rate buckets, weights from zero to five — and smooth it over 42 and 7 days, the same as everyone. The difference is what happens to the number afterwards: load balance carries a weight of 0.20 inside the morning readiness score and reaches you in words every morning rather than as a chart. And when the load of your last seven days passes one and a half times your usual four weeks, we say so first, and say what to do about it this week.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_polar_training_load_pro">Open the bot in Telegram →</a>
+  </div>
+
+  <p class="back"><a href="/">← Home</a> &middot; <a href="/en/polar-fitness-test">Polar Fitness Test and OwnIndex</a> &middot; <a href="/en/polar-nightly-recharge">Polar Nightly Recharge</a> &middot; <a href="/en/polar-orthostatic-test">Polar Orthostatic Test and Recovery Pro</a> &middot; <a href="/en/polar-running-index">Running Index</a> · <a href="/en/pricing">Pricing</a> · <a href="/en/garmin/training-load">Garmin Training Load</a></p>
+</div>
+</body>
+</html>

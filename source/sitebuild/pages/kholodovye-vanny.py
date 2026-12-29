@@ -1,5 +1,6 @@
 PAGE = {
   "slug": "kholodovye-vanny",
+  "alt": "cold-water-immersion",
   "date": "2026-12-29",
   "modified": "2026-12-29",
   "title": "Холодовая ванна: что она делает и чему мешает",

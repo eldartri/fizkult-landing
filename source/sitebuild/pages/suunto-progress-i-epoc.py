@@ -1,5 +1,6 @@
 PAGE = {
   "slug": "suunto-progress-i-epoc",
+  "alt": "suunto-epoc-training-effect",
   "date": "2026-12-29",
   "modified": "2026-12-29",
   "title": "EPOC и тренировочный эффект у Suunto",

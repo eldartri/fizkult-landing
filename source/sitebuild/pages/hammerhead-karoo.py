@@ -1,5 +1,6 @@
 PAGE = {
   "slug": "hammerhead-karoo",
+  "alt": "hammerhead-karoo",
   "date": "2026-12-29",
   "modified": "2026-12-29",
   "title": "Hammerhead Karoo: велокомпьютер на Android",
