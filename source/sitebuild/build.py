@@ -52,8 +52,15 @@ def render(p: dict) -> str:
     faq_html = "\n".join(
         f"  <p><b>{html.escape(q)}</b><br>{html.escape(a)}</p>" for q, a in faq)
 
+    # Точку ставит сборщик, но только если её нет: хвост, написанный с точкой
+    # (а так писали двадцать пять страниц), иначе получает вторую. Дефект жил
+    # в выпущенном виде и ни одним сторожем не ловился — он косметический.
+    def _router_tail(tail: str) -> str:
+        tail = tail.rstrip()
+        return tail if tail.endswith((".", "!", "?", "…", ":")) else tail + "."
+
     router_html = "\n".join(
-        f'    <li><a href="{href}"><b>{name}</b></a> — {tail}.</li>'
+        f'    <li><a href="{href}"><b>{name}</b></a> — {_router_tail(tail)}</li>'
         for href, name, tail in p["router"])
 
     ld = {
