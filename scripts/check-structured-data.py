@@ -101,6 +101,8 @@ FAQ_PAGES = [
     "brik-trenirovki.html",
     "zwift.html",
     "zwift-vatty-i-stanok.html",
+    "zapis-plavaniya-v-basseyne.html",
+    "plavanie-na-otkrytoy-vode.html",
 ] + sorted(
     str(p.relative_to(ROOT))
     for d in ("garmin", "en/garmin", "calc", "en/calc", "how")
@@ -162,6 +164,7 @@ SITEMAP_FILES = {
     "https://fizkult.ai/vosstanovlenie-posle-trenirovki": "vosstanovlenie-posle-trenirovki.html",
     "https://fizkult.ai/zwift": "zwift.html",
     "https://fizkult.ai/zwift-vatty-i-stanok": "zwift-vatty-i-stanok.html",
+    "https://fizkult.ai/plavanie-na-otkrytoy-vode": "plavanie-na-otkrytoy-vode.html",
     "https://fizkult.ai/dlinnaya-probezhka": "dlinnaya-probezhka.html",
     "https://fizkult.ai/intervalnye-trenirovki-beg": "intervalnye-trenirovki-beg.html",
     "https://fizkult.ai/tempovyj-beg": "tempovyj-beg.html",
@@ -173,6 +176,7 @@ SITEMAP_FILES = {
     "https://fizkult.ai/dlinnaya-velopoezdka": "dlinnaya-velopoezdka.html",
     "https://fizkult.ai/pervyj-triatlon": "pervyj-triatlon.html",
     "https://fizkult.ai/brik-trenirovki": "brik-trenirovki.html",
+    "https://fizkult.ai/zapis-plavaniya-v-basseyne": "zapis-plavaniya-v-basseyne.html",
     "https://fizkult.ai/oferta": "oferta.html",
     "https://fizkult.ai/privacy": "privacy.html",
     "https://fizkult.ai/en/": "en/index.html",
