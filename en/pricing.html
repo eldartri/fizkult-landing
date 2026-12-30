@@ -440,7 +440,7 @@
         <div class="per">for 30 days · ≈10 ₽ a day</div>
         <div class="year">monthly only · this level has no yearly price</div>
         <ul>
-          <li>Readiness — one number from 0 to 100: I build it myself from five values and measure it against your own baseline, not an age table</li>
+          <li>Readiness — one number from 0 to 100: I build it myself from five values and lean on your own baseline, not an age table</li>
           <li>Morning every day: sleep, resting heart rate, HRV, yesterday, this week's sessions</li>
           <li>"Today" — reopen the morning message at any hour</li>
           <li>"My data" — everything that came off the watch</li>
@@ -518,6 +518,18 @@
             <td class="no" data-label="Light">no</td>
             <td class="yes" data-label="Basic">up to three workouts you choose per calendar week</td>
             <td class="yes" data-label="Pro">no weekly plan limit</td>
+          </tr>
+          <tr>
+            <th scope="row">Writes first when there is a reason, beyond the morning letter</th>
+            <td class="no" data-label="Light">no</td>
+            <td class="yes" data-label="Basic">one a day, three a week</td>
+            <td class="yes" data-label="Pro">three a day, seven a week</td>
+          </tr>
+          <tr>
+            <th scope="row">Three "More on…" buttons under the morning letter</th>
+            <td class="no" data-label="Light">no</td>
+            <td class="yes" data-label="Basic">sleep, recovery, training</td>
+            <td class="yes" data-label="Pro">the same</td>
           </tr>
           <tr>
             <th scope="row">Text questions to the coach</th>
@@ -607,7 +619,8 @@
         </tbody>
       </table>
     </div>
-    <p class="mxnote rv">"My data" stays open always — including after a paid period ends: the data is yours.</p>
+    <p class="mxnote rv">"My data" stays open always — including after a paid period ends: the data is yours. If your watch stops sending data, the bot will say so on any level: that is a service notice and does not count against your tier.</p>
+    <p class="mxnote rv">Tier contents, message limits and the readiness formula were verified against the product code on 30 December 2026.</p>
   </div>
 </section>
 
@@ -622,7 +635,8 @@
         <div class="tag">Every morning</div>
         <h3>Morning</h3>
         <p>Every morning the bot sends your sleep, recovery and training load numbers. Basic and Pro also show comparisons with your own baseline and offer an AI breakdown on request.</p>
-        <p>Light gives you the numbers, including your readiness score.</p>
+        <p>Light gives you the numbers, including your readiness score: two of the five values are already enough for it to exist. Sleep in your watch and it rests on more of them, which makes it sharper.</p>
+        <p>Your baseline does two different jobs. The comparison marks show in the letter on Basic and Pro only — but the baseline is built into the readiness score itself on every level, Light included. Four of its five parts are measured against it. The fifth, training balance, is deliberately not compared with it: otherwise habitual overload would look like an ordinary day.</p>
       </div>
       <div class="card">
         <div class="tag">Any hour</div>
@@ -635,6 +649,18 @@
         <p>When a supported workout syncs, Basic and Pro automatically get a summary with pace, duration and other available metrics. Tap “AI breakdown” for the coach’s explanation.</p>
         <p class="warn">On Light, the workout appears in My data and its volume is included in the weekly totals in Morning.</p>
         <p class="warn">Basic lets you choose up to three workouts a week. If you train four times and care most about Sunday’s long session, save one breakdown for it. Pro has no weekly plan limit.</p>
+      </div>
+      <div class="card">
+        <div class="tag">Without your question</div>
+        <h3>When it writes first</h3>
+        <p>No reason, no message. Given one, the coach opens the conversation. Here is an example (1.7 stands in for a number that will be your own):</p>
+        <p><b>⚡ You've built up fast.</b> The last seven days carry 1.7 times the load of your usual four weeks. I'm counting from your own workouts, not from someone else's norm.<br>
+        Building up is right, but not this steeply and not two weeks running. Here's what I'd do: don't add anything this week. Keep the volume where it is and watch your morning readiness — if it holds, you can keep growing.<br>
+        How are you?</p>
+        <p><b>Coaching reasons:</b> recovery dropped — and, separately, when it lifted; load climbed faster than usual; a pause in training; a missed day of the plan; a week held in rhythm; a day when you are fresher than in the past two weeks; a personal baseline that shifted for the better.<br>
+        <b>Marks in your history:</b> a streak at risk, three days without a workout, a month, your first week, a workout off the plan, a plan that ran out.</p>
+        <p><b>You are the one in control.</b> During your quiet hours the bot says nothing at all, and every message carries a "🔕 No thanks" button that silences that kind and only that kind. One such button silences every mark in your history at once.</p>
+        <p><b>Above that sits a ceiling:</b> on Basic no more than one message a day and three a week, on Pro no more than three a day and seven a week. On Light there are none. The difference shows when several reasons arrive at once: if recovery drops, load spikes and the plan falls apart on the same day, Basic delivers no more than one of the three messages — and you do not choose which. The rest do not queue up: the bot re-reads the conditions every hour, so a reason that still holds can arrive later, and one that has passed is gone.</p>
       </div>
       <div class="card">
         <div class="tag">Your question</div>
