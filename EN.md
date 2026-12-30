@@ -137,7 +137,8 @@ python3 scripts/check-locale-parity.py
 | Спортпрофиль | Sport profile |
 | Мой план | My plan |
 | Команда | Team |
-| Что ты помнишь обо мне | Memory |
+| Что ты обо мне помнишь | What you remember about me |
+| Мои данные | My data |
 
 ## Расхождение, найденное попутно
 
