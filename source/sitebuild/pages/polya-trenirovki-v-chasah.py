@@ -96,7 +96,7 @@ PAGE = {
 <span class="note">Физкульт — независимый сервис. Garmin, Apple, Polar, Suunto, Coros, Stryd, Zwift, Google и Telegram — знаки их владельцев; мы с ними не аффилированы и ими не одобрены.</span>""",
   "cta_h2": "Пусть тренировку прочитают против твоей нормы",
   "cta_kicker": "Физкульт · семь дней полного Pro",
-  "cta_body": '<p>Подключи Garmin, Zwift или Google Health — тренировки приедут сами; для Apple Watch бот даст код к приложению Vital Connect на iPhone. Дальше просто тренируйся: разбор приходит сам после занятия. Первые семь дней открыт полный Pro.</p>',
+  "cta_body": '<p>Подключи Garmin, Zwift или Google Health — тренировки приедут сами; для Apple Watch бот даст код к приложению Vital Connect на iPhone. Разбор словами входит в пробную неделю, Basic и Pro; на Basic их три в неделю, а сводка с числами приходит после каждой тренировки — <a href="/tarify">тарифы</a>. Дальше просто тренируйся: сводка с числами приходит сама после занятия, разбор словами — по кнопке. Первые семь дней открыт полный Pro.</p>',
   "start": "site_polya_trenirovki",
   "back_extra": ' · <a href="/analiz-trenirovki">Разбор тренировки</a> · <a href="/sportivnye-chasy">Какие часы выбрать</a> · <a href="/dnevnik-trenirovok">Дневник тренировок</a> · <a href="/tochnost-gps-v-chasah">Точность GPS</a> · <a href="/chto-chasy-znayut-o-sne">Сон по часам</a>',
 }

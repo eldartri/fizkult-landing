@@ -20,6 +20,14 @@
 #
 # Новый внутренний файл в корне — строка в `_redirects` и строка здесь.
 #
+# 🔴 30.12.2026: список ВЕДЁТСЯ РУКАМИ, и ровно поэтому он пропустил целый
+# каталог. `.claude/agent-memory/` отдавался живым сайтом с кодом 200 —
+# 7815 байт внутренних разборов барьеров, с номерами задач и путями в
+# коде. Контрольный выстрел той же формы (`MEMORY-zzz.md`) дал 404, то
+# есть отдавалось по-настоящему. Правило в `_redirects` теперь на каталог
+# (`/.claude/*`), а не на файл: список файлов внутри него вести нельзя,
+# барьеры заводят новые сами.
+#
 #   ./scripts/check-no-internal-docs-public.sh [база]
 #   база по умолчанию https://fizkult.ai
 
@@ -42,6 +50,10 @@ PATHS=(
   scripts/check-no-internal-docs-public.sh
   source/constructivist-landing.jsx
   source/landing-inside.jsx
+  .claude/agent-memory/red-team/MEMORY.md
+  .claude/agent-memory/brand-guardian/MEMORY.md
+  .claude/settings.json
+  .gitignore
 )
 
 # Отдельный список для внутренних страниц (`.html`), и это не прихоть: признак
