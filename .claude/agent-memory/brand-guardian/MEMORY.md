@@ -1,3 +1,5 @@
+- [Выдуманные авторы у позднего источника](late-added-source-has-invented-authors-and-title.md) — числа и PMID верны, фамилии и название сочинены; сверять authorString/title
+- [Пересказ чисел словами](prose-restates-numbers-wrongly.md) — таблица верна, а «80 Вт», «вдвое», «целая ступень», «десяток» рядом ложны
 - [Близнец теряет оговорки в мета и JSON-LD](twin-page-drops-attribution-in-meta.md) — EN-перевод: тело точное, а og/Article.description и имя вопроса FAQ расходятся с RU
 - [Light: абсолютные «нет» и глоссарий](light-tier-absolute-denials.md) — «нормы нет» на Light ложно: строка объёма недели печатает «обычно»; глоссарий про всех сразу протухает
 - [Страница-сервис: FAQ не самодостаточен](service-page-faq-not-self-contained.md) — «калькулятор выше/на странице» без имени; RU-мета шире EN; округление диапазона в милях

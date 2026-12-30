@@ -58,7 +58,8 @@ site_en_<раздел>[_<место>]     — её английский двой
 | `how/google-health.html` | `site_gh_device_step` · `site_gh_device_end` |
 | `how/garmin-workouts.html` | `site_how_garmin_workouts` |
 | `how/start.html` | `site_how_start` |
-| `how/club.html` | `site_how_club` |
+| `how/club.html` | метки нет: кнопки ведут в клубного бота `@fizkultai_club`, а он `/start` с хвостом в `acquisition_source` не пишет (сверено 30.12.2026 с `fizkult-v2@origin/main` `d86a13a9c`, `community/webhook.py`) |
+| `clubs/`, `en/clubs/` | ссылки строит `assets/league/render.mjs`, не HTML: `league_create_utm_site-clubs` (`…-en`) · `league_join_<клуб>` · `league_story_<клуб>` — пространство имён лиги, на `site_` не переименовывать |
 | `how/trener.html` | `site_how_trener` |
 | `ai-trener-po-begu.html` | `site_ai_coach_mid` (середина) · `site_ai_coach` (конец) |
 | `onlajn-trener.html` | `site_online_coach` |
