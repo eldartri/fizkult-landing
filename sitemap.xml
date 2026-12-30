@@ -1164,7 +1164,7 @@
 
   <url>
     <loc>https://fizkult.ai/garmin/power-curve</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/power-curve"/>
@@ -1487,6 +1487,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://fizkult.ai/zony-moshchnosti</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://fizkult.ai/razminka-i-zaminka</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -1494,7 +1500,7 @@
   </url>
   <url>
     <loc>https://fizkult.ai/ftp-test</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
