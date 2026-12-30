@@ -134,5 +134,5 @@ PAGE = {
   "start": "site_dlya_trenera",
   "cta_h2": "Откройте Тренерскую — свои часы для этого не нужны",
   "cta_body": '<p>В меню бота дверь «🏆 Хочу вести атлетов»: отвечаете в двух словах, кого тренируете, и комната открывается сразу. Тарифа она не требует. Дальше — одна ссылка на всю команду.</p>',
-  "back_extra": ' &middot; <a href="/how/trener">Как вести своих спортсменов</a> &middot; <a href="/tarify">Тарифы</a> &middot; <a href="/clubs/">Лига клубов</a>',
+  "back_extra": ' &middot; <a href="/how/trener">Как вести своих спортсменов</a> &middot; <a href="/tarify">Тарифы</a> &middot; <a href="/clubs/">Лига клубов</a> &middot; <a href="/professiya-onlajn-trener">Профессия онлайн-тренер</a> &middot; <a href="/trener-i-gruppa">Тренер и группа</a>',
 }
