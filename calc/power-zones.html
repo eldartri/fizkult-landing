@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Калькулятор зон мощности по FTP: шесть зон Коггана в ваттах — Физкульт</title>
+<meta name="description" content="Впиши FTP и получи шесть зон мощности по шкале Коггана в ваттах. С весом — каждая граница ещё и в Вт/кг. Что делать с таблицей и почему свежий FTP важнее точных границ.">
+<link rel="canonical" href="https://fizkult.ai/calc/power-zones">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/calc/power-zones">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/calc/power-zones">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/calc/power-zones">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Физкульт">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Калькулятор зон мощности по FTP">
+<meta property="og:description" content="Шесть зон Коггана в ваттах и в ваттах на килограмм.">
+<meta property="og:url" content="https://fizkult.ai/calc/power-zones">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Физкульт — личный тренер в Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Калькулятор зон мощности по FTP">
+<meta name="twitter:description" content="Шесть зон Коггана в ваттах и в ваттах на килограмм.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .calc { background:var(--panel); border:1.5px solid var(--line); padding:22px 20px; margin:0 0 10px; }
+  .modes { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
+  .modes button { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+    font-weight:700; padding:8px 12px; border:1.5px solid var(--line); background:transparent; color:var(--ink); cursor:pointer; }
+  .modes button[aria-pressed="true"] { background:var(--ink); color:var(--bg); }
+  .fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:18px; }
+  .field label { display:block; font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+  .field input, .field select { width:100%; font-family:"Geist Mono",monospace; font-size:17px; padding:10px 12px;
+    border:1.5px solid var(--line); background:var(--bg); color:var(--ink); }
+  .field input:focus, .field select:focus { outline:2px solid var(--accent); outline-offset:-2px; }
+  .field input:disabled, .field select:disabled { opacity:.45; }
+  .hint { font-size:12px; color:var(--muted); margin:6px 0 0; }
+  .leg { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--muted); margin:22px 0 10px; padding-top:14px; border-top:1.5px solid var(--line); }
+  .out { display:flex; flex-wrap:wrap; gap:24px; margin-top:20px; padding-top:18px; border-top:1.5px solid var(--line); }
+  .out div { min-width:120px; }
+  .out span { display:block; font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--muted); }
+  .out strong { font-family:"Geist Mono",monospace; font-size:24px; font-weight:700; letter-spacing:-.02em; }
+  .out .big { font-size:34px; color:var(--accent); }
+  .out em { font-style:normal; font-size:14px; color:var(--muted); display:block; }
+  .hit { font-size:17px; font-weight:700; margin:18px 0 0; padding-top:16px; border-top:1.5px solid var(--line); }
+  .err { color:var(--accent); font-weight:700; margin:14px 0 0; }
+  .nudge { background:var(--panel); border:1.5px dashed var(--line); padding:14px 18px; margin:0 0 10px;
+    display:flex; flex-wrap:wrap; align-items:center; gap:12px; font-size:15px; }
+  .nudge button { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+    font-weight:700; padding:8px 12px; border:1.5px solid var(--line); background:var(--ink); color:var(--bg); cursor:pointer; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); }
+  .scroll table { min-width:560px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  tr.mark td { background:#F6EFE2; font-weight:700; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  .mk { font-family:"Geist",system-ui,sans-serif; font-size:12px; font-weight:400; color:var(--accent); white-space:nowrap; }
+  .note { font-size:13px; color:var(--muted); }
+  .src { font-size:14px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+  .nudge[hidden] { display:none; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Калькулятор зон мощности по FTP",
+      "url": "https://fizkult.ai/calc/power-zones",
+      "applicationCategory": "SportsApplication",
+      "operatingSystem": "Любой браузер",
+      "inLanguage": "ru",
+      "description": "Впиши FTP и получи шесть зон мощности по шкале Коггана в ваттах. С весом — каждая граница ещё и в Вт/кг. Что делать с таблицей и почему свежий FTP важнее точных границ.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "RUB"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Физкульт",
+        "url": "https://fizkult.ai/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Физкульт",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Калькулятор зон мощности",
+          "item": "https://fizkult.ai/calc/power-zones"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Как посчитать зоны мощности по FTP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Умножь FTP на 56, 76, 91, 106 и 121 % — это начала зон со второй по шестую по шкале Коггана; первая зона — всё ниже начала второй. При FTP 250 Вт вторая зона выходит 140–189 Вт, четвёртая — 228–264 Вт. Калькулятор округляет границы вверх до целого ватта."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Сколько зон мощности у Коггана — шесть или семь?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "У автора семь уровней, но седьмой, нервно-мышечной мощности, задан без процентов от FTP. Поэтому в таблице шесть зон — те, что можно посчитать от одного числа."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Что такое ватты на килограмм?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Мощность, поделённая на вес тела. FTP 250 Вт при 75 кг — это 3,33 Вт/кг. Число удобно для сравнения с собой при изменении веса или FTP, но скорость по нему не предсказать: рельеф, ветер, посадка и велосипед в него не входят."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как часто пересчитывать зоны мощности?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Каждый раз, когда измерил новый FTP, и раньше срока — если прежние задания стали легки или перестали выполняться. Физкульт считает замер годным восемь недель; это решение продукта, а не вывод из исследований."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Где взять FTP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Из теста: протоколы и то, чему верить в полученном числе, разобраны на странице про FTP-тест. Калькулятор мощность не измеряет — он только раскладывает твоё число по зонам."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Сервисы · Калькуляторы</div>
+    <div class="ends">
+      <a class="lang" href="/en/calc/power-zones" hreflang="en" lang="en" aria-label="Switch to English version">EN</a>
+      <a class="home" href="/calc/" aria-label="Все калькуляторы">КАЛЬКУЛЯТОРЫ</a>
+    </div>
+  </div>
+
+  <h1>Калькулятор зон мощности по FTP</h1>
+
+  <p class="lead">Впиши FTP — получишь шесть зон мощности по шкале Эндрю Коггана в ваттах. Добавишь вес — увидишь каждую границу ещё и в ваттах на килограмм. Границы округлены вверх до целого ватта. Считается прямо в браузере: введённые числа не уходят на наш сервер, нигде не сохраняются, а поля и результат закрыты от записи сеанса аналитикой.</p>
+
+  <div class="calc ym-hide-content">
+    <div class="fields">
+      <div class="field">
+        <label for="ftp">FTP, ватт</label>
+        <input id="ftp" inputmode="numeric" value="250">
+        <p class="hint">От 20 до 800. Поставь свой — таблица пересчитается</p>
+      </div>
+
+      <div class="field">
+        <label for="kg">Вес, кг</label>
+        <input id="kg" inputmode="decimal" value="75">
+        <p class="hint">Поставь свой — колонка «Вт/кг» пересчитается</p>
+      </div>
+    </div>
+
+    <p class="note" style="margin-top:14px">В полях FTP и веса стоят примеры — поставь свои числа.</p>
+
+    <div class="out" aria-live="polite">
+      <div><span>FTP</span><strong class="big" id="o-ftp">250</strong><em>Замер, от которого считаются зоны</em></div>
+      <div><span>FTP на килограмм</span><strong id="o-wkg">3,33</strong><em id="o-wkg-note">FTP, делённый на вес</em></div>
+      <div><span>Верх второй зоны</span><strong id="o-z2">189</strong><em>Потолок ровной работы, ватт</em></div>
+    </div>
+
+    <p class="hit" id="o-hit" aria-live="polite" hidden style="display:none"></p>
+
+    <p class="err" id="err" hidden></p>
+  </div>
+
+  <div class="scroll" aria-live="polite">
+  <table>
+    <thead><tr><th>Зона</th><th>Ватты</th><th>Вт/кг</th><th>% FTP</th></tr></thead>
+    <tbody id="rows">
+      <tr><td>1 · восстановление</td><td class="num">до 139</td><td class="num">до 1,85</td><td class="num">до 55 %</td></tr>
+      <tr><td>2 · выносливость</td><td class="num">140–189</td><td class="num">1,87–2,52</td><td class="num">56–75 %</td></tr>
+      <tr><td>3 · темп</td><td class="num">190–227</td><td class="num">2,53–3,03</td><td class="num">76–90 %</td></tr>
+      <tr><td>4 · лактатный порог</td><td class="num">228–264</td><td class="num">3,04–3,52</td><td class="num">91–105 %</td></tr>
+      <tr><td>5 · МПК</td><td class="num">265–302</td><td class="num">3,53–4,03</td><td class="num">106–120 %</td></tr>
+      <tr><td>6 · анаэробная ёмкость</td><td class="num">от 303</td><td class="num">от 4,04</td><td class="num">от 121 %</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="nudge" id="nudge" hidden>
+    <div>Колонка «Вт/кг» пустая: впиши вес, и каждая граница получит второе число.</div>
+    <button type="button" id="to-kg">Вписать вес</button>
+  </div>
+
+  <h2>Почему свежий FTP важнее точных границ</h2>
+
+  <p>Все границы — проценты от одного числа. Ошибся в FTP на несколько процентов — все границы уехали на столько же в ту же сторону, и никакой спор о 75 против 76 % этого не исправит. Пример на этом же калькуляторе: при FTP 250 вторая зона — 140–189 Вт, при 240 — 135–182, а начало четвёртой смещается с 228 на 219 Вт. Число к тому же стареет: за месяцы тренировок порог может сдвинуться (<a href="/zony-moshchnosti#how">по каким признакам перемерить</a>).</p>
+
+  <p class="note">Шкала — Эндрю Коггана: границы на 56, 76, 91, 106 и 121 % FTP. Седьмой уровень, нервно-мышечной мощности, у автора без процентов, поэтому в таблице его нет. Откуда берётся число зон, чем FTP отличается от лактатного порога и почему одинаковый процент не значит одинаковую нагрузку, разобрано на странице <a href="/zony-moshchnosti">«Зоны мощности»</a>. Как измерить само число — на странице <a href="/ftp-test">про FTP-тест</a>.</p>
+
+  <p class="note">Ватты в задании <a href="https://t.me/fizkult_ai_bot?start=site_calc_power_out">Физкульт</a> считает от FTP, который ты вписываешь сам вместе с датой замера.</p>
+
+  <h2>Что сделать с таблицей на следующей тренировке</h2>
+
+  <p><b>Выпиши только то, что нужно этой тренировке.</b> Для ровного катания — потолок второй зоны, для интервалов — коридор рабочих отрезков. Все шесть строк на руле не нужны.</p>
+
+  <p><b>Где держаться внутри коридора, зависит от длины работы:</b> <a href="/zony-moshchnosti#how">короткие отрезки ближе к верху, долгую езду ближе к низу</a>.</p>
+
+  <p><b>Если зоны задаются в велокомпьютере или приложении, проверь их границы.</b> Перенеси туда тот же FTP и сравни: разметка бывает другой, и «пятая зона» в двух местах может означать разное.</p>
+  <h2>Что показывают ватты на килограмм и чего не показывают</h2>
+
+  <p>Это твои ватты, поделённые на твой вес. Так удобно сравнивать себя с собой, когда меняется вес или FTP: 250 Вт при 75 кг — 3,33 Вт/кг, те же 250 Вт при 70 кг — 3,57.</p>
+
+  <p>Скорость по этому числу не предсказать: рельефа, ветра, посадки и велосипеда в нём нет. И не подставляй его в чужие таблицы вслепую: Валенсуэла с соавторами делили любителей и тренированных по пиковой мощности (ниже 4,5 Вт/кг — любители), а не по FTP. Это разные числа. Взвешивайся в одних и тех же условиях, иначе колонка будет меняться от завтрака.</p>
+
+  <h2>Частые вопросы</h2>
+
+  <p><b>Как посчитать зоны мощности по FTP?</b><br>
+  Умножь FTP на 56, 76, 91, 106 и 121 % — это начала зон со второй по шестую по шкале Коггана; первая зона — всё ниже начала второй. При FTP 250 Вт вторая зона выходит 140–189 Вт, четвёртая — 228–264 Вт. Калькулятор округляет границы вверх до целого ватта.</p>
+
+  <p><b>Сколько зон мощности у Коггана — шесть или семь?</b><br>
+  У автора семь уровней, но седьмой, нервно-мышечной мощности, задан без процентов от FTP. Поэтому в таблице шесть зон — те, что можно посчитать от одного числа.</p>
+
+  <p><b>Что такое ватты на килограмм?</b><br>
+  Мощность, поделённая на вес тела. FTP 250 Вт при 75 кг — это 3,33 Вт/кг. Число удобно для сравнения с собой при изменении веса или FTP, но скорость по нему не предсказать: рельеф, ветер, посадка и велосипед в него не входят.</p>
+
+  <p><b>Как часто пересчитывать зоны мощности?</b><br>
+  Каждый раз, когда измерил новый FTP, и раньше срока — если <a href="/zony-moshchnosti#how">прежние задания стали легки или перестали выполняться</a>. Физкульт считает замер годным восемь недель; это решение продукта, а не вывод из исследований.</p>
+
+  <p><b>Где взять FTP?</b><br>
+  Из теста: протоколы и то, чему верить в полученном числе, разобраны на странице про FTP-тест. Калькулятор мощность не измеряет — он только раскладывает твоё число по зонам.</p>
+
+  <h2>Источники</h2>
+
+  <p class="src">1. Эндрю Когган. Cycling Power Zones Explained. <i>TrainingPeaks</i>, опубликовано 29.04.2016, обновлено 18.07.2026. Страница автора системы: семь уровней с границами в процентах FTP (&lt; 55, 56–75, 76–90, 91–105, 106–120, от 121 и седьмой без процентов), про условность числа зон и про край диапазона на коротких и длинных занятиях. Не рецензируемая публикация и не отчёт об измерении: <a href="https://www.trainingpeaks.com/learn/articles/power-training-levels/">trainingpeaks.com</a></p>
+  <p class="src">2. Валенсуэла, Моралес, Фостер, Лусия, де ла Вилья, 2018. Is the Functional Threshold Power a Valid Surrogate of the Lactate Threshold? <i>Int J Sports Physiol Perform</i>. 20 велосипедистов-мужчин: 11 любителей (пиковая мощность ниже 4,5 Вт/кг) и 9 тренированных: <a href="https://pubmed.ncbi.nlm.nih.gov/29745765/">PubMed 29745765</a></p>
+
+  <div class="cta">
+    <div class="kicker">Физкульт в Telegram</div>
+    <h2>Калькулятор считает таблицу. Физкульт — ставит ватты в задание</h2>
+    <p>Таблица показывает, где твои зоны. Физкульт делает следующий шаг: в режиме «По мощности» велозадание приходит коридором в ваттах, и пересчитывать проценты перед выездом не нужно. А после заезда с измерителем мощности разбор показывает среднюю мощность, работу в килоджоулях, ватты по кругам и экономичность — сколько ватт приходится на удар пульса.</p>
+    <p>Коридор держится на одном твоём числе: FTP и дату теста вписываешь ты. Сам Физкульт его не вычисляет и не достаёт из заездов — у мощности автоматического источника нет вовсе, в отличие от бегового темпа, который он снимает с твоих забегов сам. Зато следит за сроком: замер старше восьми недель в новые задания не идёт, и они выходят по ощущению усилия, пока не впишешь свежий. За ваттами на килограмм, TSS, фактором интенсивности и кривой мощности иди в свою велопрограмму: Физкульт занят заданием и разбором, а не этими расчётами.</p>
+    <p>Часы подключаются один раз. Первая неделя бесплатно, всё включено. Дальше разбор заезда есть на Basic и Pro, на Light его нет.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_calc_power">Подключить часы в Telegram →</a>
+    <p class="note" style="margin-bottom:0">Это тренерский разбор, не медицинский. Если самочувствие не восстанавливается — покажись врачу.</p>
+  </div>
+
+  <p style="margin-top:32px"><a href="/calc/hr-zones">Калькулятор пульсовых зон</a> — те же границы, но по пульсу. <a href="/calc/predict">Калькулятор прогноза времени</a> — что из твоей формы получается на дистанции. <a href="/calc/pace">Калькулятор темпа</a> — как разложить её по километрам.</p>
+
+  <a class="back" href="/">← На главную</a>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // Числа и логика у двух языков общие, различаются только строки: см.
+  // CALC_PAIRS в scripts/check-locale-parity.py. Правка арифметики обязана
+  // лечь на обе страницы.
+  //
+  // Начала зон со второй по шестую в процентах FTP — шкала Коггана, те же
+  // пять чисел, что в продукте (metrics/power_zones.py). Округление вверх.
+  var STARTS = [56, 76, 91, 106, 121];
+  // Пределы ввода. FTP — те же, что принимает продукт; вес — защита от опечатки.
+  var FTP_MIN = 20;
+  var FTP_MAX = 800;
+  var KG_MIN = 30;
+  var KG_MAX = 200;
+  var T = {
+    dec: ",",
+    upTo: "до ",
+    dash: "—",
+    w: " Вт",
+    wkg: " Вт/кг",
+    noteKg: "Нужен вес",
+    noteKgOk: "FTP, делённый на вес",
+    badFtp: "FTP нужен числом от 20 до 800 ватт.",
+    badKg: "Вес нужен числом от 30 до 200 кг.",
+    hitA: "FTP ",
+    hitB: " Вт при ",
+    hitC: " кг — это ",
+    hitD: " Вт/кг.",
+    from: "от ",
+    zones: [
+      "1 · восстановление",
+      "2 · выносливость",
+      "3 · темп",
+      "4 · лактатный порог",
+      "5 · МПК",
+      "6 · анаэробная ёмкость"
+    ],
+    pcts: [
+      "до 55 %",
+      "56–75 %",
+      "76–90 %",
+      "91–105 %",
+      "106–120 %",
+      "от 121 %"
+    ]
+  };
+
+  var el = {};
+  ["ftp", "kg", "o-ftp", "o-wkg", "o-wkg-note", "o-z2", "o-hit", "err", "rows", "nudge", "to-kg"]
+    .forEach(function (id) { el[id] = document.getElementById(id); });
+
+  function num(v) {
+    v = String(v).replace(",", ".").trim();
+    if (!v) return NaN;
+    var n = Number(v);
+    return isFinite(n) && n > 0 ? n : NaN;
+  }
+
+  // Ошибка не стирает последний верный ответ и видна только по уходу из поля.
+  function fail(msg, loud) {
+    if (!loud) return;
+    el.err.textContent = msg;
+    el.err.hidden = false;
+  }
+
+  function perKg(w, kg) {
+    return (w / kg).toFixed(2).replace(".", T.dec);
+  }
+
+  function rows(ftp, kg) {
+    var cut = STARTS.map(function (p) { return Math.floor((ftp * p + 99) / 100); });
+    var html = "", i;
+    for (i = 0; i <= STARTS.length; i++) {
+      var lo = i === 0 ? NaN : cut[i - 1];
+      var hi = i === STARTS.length ? NaN : cut[i] - 1;
+      var watts, rel = T.dash;
+      if (isNaN(lo)) {
+        watts = T.upTo + hi;
+        if (isFinite(kg)) rel = T.upTo + perKg(hi, kg);
+      } else if (isNaN(hi)) {
+        watts = T.from + lo;
+        if (isFinite(kg)) rel = T.from + perKg(lo, kg);
+      } else {
+        watts = lo + "–" + hi;
+        if (isFinite(kg)) rel = perKg(lo, kg) + "–" + perKg(hi, kg);
+      }
+      html += '<tr><td>' + T.zones[i] + '</td><td class="num">' + watts +
+        '</td><td class="num">' + rel + '</td><td class="num">' + T.pcts[i] + "</td></tr>";
+    }
+    el.rows.innerHTML = html;
+    el["o-z2"].textContent = String(cut[1] - 1);
+  }
+
+  function calc(loud) {
+    el.err.hidden = true;
+
+    var ftp = Math.round(num(el.ftp.value));
+    if (!isFinite(ftp) || ftp < FTP_MIN || ftp > FTP_MAX) return fail(T.badFtp, loud);
+
+    var kg = NaN;
+    if (String(el.kg.value).trim() !== "") {
+      kg = num(el.kg.value);
+      if (!isFinite(kg) || kg < KG_MIN || kg > KG_MAX) return fail(T.badKg, loud);
+    }
+
+    el["o-ftp"].textContent = String(ftp);
+    el["o-wkg"].textContent = isFinite(kg) ? perKg(ftp, kg) : T.dash;
+    el["o-wkg-note"].textContent = isFinite(kg) ? T.noteKgOk : T.noteKg;
+    el.nudge.hidden = isFinite(kg);
+
+    if (isFinite(kg)) {
+      el["o-hit"].textContent = T.hitA + ftp + T.hitB + String(kg).replace(".", T.dec) + T.hitC + perKg(ftp, kg) + T.hitD;
+      el["o-hit"].hidden = false;
+    } else {
+      el["o-hit"].hidden = true;
+    }
+
+    rows(ftp, kg);
+  }
+
+  ["ftp", "kg"].forEach(function (id) {
+    el[id].addEventListener("input", function () { calc(false); });
+    el[id].addEventListener("blur", function () { calc(true); });
+  });
+  el["to-kg"].addEventListener("click", function () { el.kg.focus(); });
+
+  calc(false);
+})();
+</script>
+</body>
+</html>

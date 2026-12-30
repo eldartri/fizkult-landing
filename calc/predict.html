@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Калькулятор прогноза времени на дистанции: от 1500 м до марафона</title>
-<meta name="description" content="Пересчитывает твой результат в прогноз на другие дистанции по формуле Ригеля. Дашь два своих результата — посчитает твой собственный показатель выносливости вместо книжного 1,06. Марафонскую строку помечает отдельно: там формула систематически завышает. Считается в браузере, введённые числа никуда не уходят.">
+<meta name="description" content="Пересчитывает твой результат в прогноз на другие дистанции по формуле Ригеля и по Дэниелсу–Гилберту (VDOT) и показывает разницу. Дашь два своих результата — посчитает твой собственный показатель выносливости вместо книжного 1,06. Марафонскую строку помечает отдельно: там формула систематически завышает. Считается в браузере.">
 <link rel="canonical" href="https://fizkult.ai/calc/predict">
 <link rel="alternate" hreflang="ru" href="https://fizkult.ai/calc/predict">
 <link rel="alternate" hreflang="en" href="https://fizkult.ai/en/calc/predict">
@@ -31,6 +31,7 @@
 <style>
   :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
   * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
   body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
   .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
   .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
@@ -78,13 +79,15 @@
   .goalbox { background:var(--panel); border:1.5px solid var(--line); padding:16px 20px; margin:0 0 10px; max-width:340px; }
   .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
   table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); }
-  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
-  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+  th, td { text-align:left; padding:9px 7px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:10px; font-family:"Geist Mono",monospace; letter-spacing:.02em; text-transform:uppercase;
     border-bottom:1.5px solid var(--line); }
   tr:last-child td { border-bottom:none; }
   tr.mark td { background:#F6EFE2; font-weight:700; }
   .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
-  .mk { font-family:"Geist",system-ui,sans-serif; font-size:12px; font-weight:400; color:var(--accent); white-space:nowrap; }
+  .sub { display:block; font-size:12px; font-weight:400; color:var(--muted); }
+  .out + .out { margin-top:16px; }
+  .mk { font-family:"Geist",system-ui,sans-serif; font-size:12px; font-weight:400; color:var(--accent); display:block; white-space:nowrap; }
   .note { font-size:13px; color:var(--muted); }
   .src { font-size:14px; color:var(--muted); }
   .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
@@ -108,7 +111,7 @@
       "applicationCategory": "SportsApplication",
       "operatingSystem": "Любой браузер",
       "inLanguage": "ru",
-      "description": "Пересчитывает результат на одной дистанции в прогноз на остальные по формуле Ригеля: время₂ = время₁ × (дистанция₂ / дистанция₁) в степени k. По двум результатам считает личный показатель выносливости вместо книжного 1,06 и помечает строки, где прогноз выходит за границы, в которых формула проверялась, или систематически завышает, как на марафоне. Всё считается в браузере, введённые величины никуда не отправляются.",
+      "description": "Пересчитывает результат на одной дистанции в прогноз на остальные по формуле Ригеля: время₂ = время₁ × (дистанция₂ / дистанция₁) в степени k. Рядом считает тот же прогноз по уравнениям Дэниелса–Гилберта (VDOT) и показывает разницу. По двум результатам считает личный показатель выносливости вместо книжного 1,06 и помечает строки, где прогноз Ригеля выходит за границы, в которых формула проверялась, или систематически завышает, как на марафоне. Всё считается в браузере.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" },
       "publisher": { "@type": "Organization", "name": "Физкульт", "url": "https://fizkult.ai/" }
     },
@@ -193,9 +196,9 @@
 
   <h1>Калькулятор прогноза времени на дистанции</h1>
 
-  <p class="lead">Один твой результат — и остальные дистанции считаются от него. Два результата — и книжная степень 1,06 меняется на твою собственную: во что лично тебе обходится удвоение дистанции. Марафон и всё, что выходит за границы, в которых формулу проверяли, помечено прямо в таблице. Считается в браузере: введённые числа никуда не уходят.</p>
+  <p class="lead">Один твой результат — и остальные дистанции считаются от него двумя способами: по формуле Ригеля и по Дэниелсу–Гилберту (VDOT), а разница между ними стоит рядом. Два результата — и книжная степень 1,06 меняется на твою собственную: во что лично тебе обходится удвоение дистанции. Марафон и всё, что выходит за границы, в которых формулу проверяли, помечено прямо в таблице. Считается прямо в браузере: введённые числа не уходят на наш сервер, нигде не сохраняются, а поля и результат закрыты от записи сеанса аналитикой.</p>
 
-  <div class="calc">
+  <div class="calc ym-hide-content">
     <div class="modes" role="group" aria-label="По скольким результатам считать">
       <button type="button" id="m-one" aria-pressed="true">По одному результату</button>
       <button type="button" id="m-two" aria-pressed="false">По двум — под тебя</button>
@@ -259,9 +262,15 @@
     </div>
 
     <div class="out" aria-live="polite">
-      <div><span>Прогноз</span><strong class="big" id="o-t">—</strong><em id="o-t-note">Марафон † оптимистично</em></div>
+      <div><span>Прогноз · Ригель</span><strong class="big" id="o-t">—</strong><em id="o-t-note">Марафон † оптимистично</em></div>
+      <div><span>Прогноз · Дэниелс–Гилберт</span><strong class="big" id="o-dg">—</strong><em id="o-dg-note">Марафон</em></div>
+      <div><span>Разница двух способов</span><strong id="o-diff">—</strong><em id="o-diff-note"></em></div>
+    </div>
+
+    <div class="out">
       <div><span>Показатель выносливости</span><strong id="o-k">—</strong><em id="o-k-note">Книжный 1,06 из работы Ригеля</em></div>
       <div><span>Цена удвоения дистанции</span><strong id="o-pct">—</strong><em id="o-pct-note">На столько темп становится медленнее</em></div>
+      <div><span>VDOT</span><strong id="o-vdot">—</strong><em>Опора второго способа. Сравнивать имеет смысл со своим прежним, не с чужим</em></div>
     </div>
 
     <p class="err" id="err" hidden></p>
@@ -269,29 +278,31 @@
   </div>
 
   <div class="nudge" id="nudge">
-    <div>Прогноз посчитан по книжной степени, общей для всех. Есть второй твой забег на другой дистанции — калькулятор пересчитает по тебе.</div>
+    <div>Прогноз Ригеля посчитан по книжной степени, общей для всех. Есть второй твой забег на другой дистанции — калькулятор пересчитает по тебе.</div>
     <button type="button" id="to-two">Пересчитать по двум</button>
   </div>
 
   <div class="scroll">
   <table>
-    <thead><tr><th>Дистанция</th><th>Прогноз</th><th>Темп</th></tr></thead>
+    <thead><tr><th>Дистанция</th><th>Ригель</th><th>Дэниелс–Гилберт</th><th>Разница</th></tr></thead>
     <tbody id="rows">
-      <tr><td>1500 м</td><td class="num">06:42</td><td class="num">4:28 /км</td></tr>
-      <tr><td>1 миля</td><td class="num">07:13</td><td class="num">4:29 /км</td></tr>
-      <tr><td>3 км</td><td class="num">13:57</td><td class="num">4:39 /км</td></tr>
-      <tr><td>5 км</td><td class="num">23:59</td><td class="num">4:48 /км</td></tr>
-      <tr class="mark"><td>10 км · Твой результат</td><td class="num">50:00</td><td class="num">5:00 /км</td></tr>
-      <tr><td>15 км</td><td class="num">1:16:51</td><td class="num">5:07 /км</td></tr>
-      <tr><td>Половина марафона</td><td class="num">1:50:19</td><td class="num">5:14 /км</td></tr>
-      <tr><td>Марафон</td><td class="num">3:50:01 <span class="mk">† оптимистично</span></td><td class="num">5:27 /км</td></tr>
+      <tr><td>1500 м</td><td class="num">06:42<span class="sub">4:28 /км</span></td><td class="num">06:35<span class="sub">4:23 /км</span></td><td class="num">−0:07</td></tr>
+      <tr><td>1 миля</td><td class="num">07:13<span class="sub">4:29 /км</span></td><td class="num">07:07<span class="sub">4:25 /км</span></td><td class="num">−0:06</td></tr>
+      <tr><td>3 км</td><td class="num">13:57<span class="sub">4:39 /км</span></td><td class="num">14:02<span class="sub">4:41 /км</span></td><td class="num">+0:05</td></tr>
+      <tr><td>5 км</td><td class="num">23:59<span class="sub">4:48 /км</span></td><td class="num">24:06<span class="sub">4:49 /км</span></td><td class="num">+0:07</td></tr>
+      <tr class="mark"><td>10 км · Твой результат</td><td class="num">50:00<span class="sub">5:00 /км</span></td><td class="num">50:00<span class="sub">5:00 /км</span></td><td class="num">—</td></tr>
+      <tr><td>15 км</td><td class="num">1:16:51<span class="sub">5:07 /км</span></td><td class="num">1:17:01<span class="sub">5:08 /км</span></td><td class="num">+0:10</td></tr>
+      <tr><td>Половина марафона</td><td class="num">1:50:19<span class="sub">5:14 /км</span></td><td class="num">1:50:52<span class="sub">5:15 /км</span></td><td class="num">+0:33</td></tr>
+      <tr><td>Марафон</td><td class="num">3:50:01 <span class="mk">† оптимистично</span><span class="sub">5:27 /км</span></td><td class="num">3:49:34<span class="sub">5:26 /км</span></td><td class="num">−0:27</td></tr>
     </tbody>
   </table>
   </div>
 
-  <p class="note" id="leg-mar"><b>† оптимистично</b> — марафонская строка, посчитанная с более короткого результата. В исследовании 2303 бегунов-любителей такой прогноз оказывался слишком быстрым на 10 минут и больше примерно у половины из них. Это ориентир, а не план.</p>
+  <p class="note"><b>Разница</b> — прогноз Дэниелса–Гилберта минус прогноз Ригеля: минус значит, что он быстрее, плюс — что медленнее. Дэниелс–Гилберт считает только по первому результату, второй на него не влияет.</p>
 
-  <p class="note" id="leg-star"><b>✱ вне диапазона</b> — время выходит за границы, в которых формулу проверяли: усилия примерно от 3,5 до 230 минут. За ними она просто не проверена.</p>
+  <p class="note" id="leg-mar"><b>† оптимистично</b> — марафонский прогноз, посчитанный с более короткого результата. Пометка стоит на обеих колонках: оба способа продолжают короткую дистанцию формулой, и ни один не моделирует то, что случается на марафоне после тридцатого километра. Измерено это у Ригеля — в исследовании 2303 бегунов-любителей его прогноз оказывался слишком быстрым на 10 минут и больше примерно у половины из них; у Дэниелса–Гилберта такого замера нет вовсе, и это не повод считать его точнее. Это ориентир, а не план.</p>
+
+  <p class="note" id="leg-star"><b>✱ вне диапазона</b> — время по Ригелю выходит за границы, в которых его формулу проверяли: усилия примерно от 3,5 до 230 минут. За ними она просто не проверена.</p>
 
   <div class="goalbox">
     <div class="field">
@@ -308,6 +319,16 @@
   <p><b>Формула, на которой стоит страница, выглядит так: время₂ = время₁ × (дистанция₂ / дистанция₁)<sup>k</sup>.</b> Питер Ригель вывел степень 1,06 из мировых рекордов, и там же, в статье 1981 года, стоят границы, в которых он её проверял: усилия примерно от 3,5 до 230 минут. Ни спринт, ни суточный бег ею не описываются. И главное — откуда взялось само число: рекорды на разных дистанциях ставят разные люди, каждый в своей лучшей. Применяя одну степень к одному человеку, мы допускаем, что он одинаково готов на всех дистанциях. У живого человека степень своя — её и считает режим двух результатов.</p>
 
   <p><b>На марафоне формула завышает, и это измерено.</b> Викерс и Вертосик собрали результаты 2303 бегунов-любителей: до половины марафона формула Ригеля ложилась на факт довольно хорошо, а марафон предсказывала слишком быстро — на 10 минут и больше примерно у половины из них. Средний квадрат ошибки у их собственных моделей был на 40–45 % ниже, и лучшая смотрела на два прошлых забега и на недельный объём. Наш режим двух результатов — тот же ход, но без объёма, а значит с оговоркой: забеги в нём есть, объёма нет. Объём и восстановление в калькулятор не введёшь — их видно тому, кто смотрит на тебя каждый день.</p>
+
+  <h2>Почему два способа дают разные числа</h2>
+
+  <p><b>Ригель смотрит только на отношение дистанций.</b> Это степенная зависимость: пока степень одна, каждое удвоение дистанции стоит одинаковую долю темпа, кто бы ни бежал и быстро или медленно.</p>
+
+  <p><b>Дэниелс–Гилберт идёт через кислород.</b> Первое уравнение оценивает, сколько кислорода стоит бег на скорости v (метры в минуту): VO₂ = −4,60 + 0,182258·v + 0,000104·v². Второе — какую долю максимума человек удерживает t минут: доля = 0,8 + 0,1894393·e<sup>−0,012778·t</sup> + 0,2989558·e<sup>−0,1932605·t</sup>. Первое, делённое на второе, и есть VDOT. Прогноз — это время на другой дистанции, при котором VDOT получается тем же; страница находит его перебором. VDOT вычислен из результата забега, это не VO₂max, измеренный в лаборатории.</p>
+
+  <p><b>Где они расходятся — наш расчёт по этим уравнениям.</b> Пятёрка из 25:00: на десятке Дэниелс–Гилберт быстрее Ригеля на 14 секунд, на марафоне — уже на 1:52 (3:57:55 против 3:59:47). Но правило «чем дальше, тем больше» выполняется не всегда. У десятки из 50:00 на половине Дэниелс–Гилберт медленнее на 33 секунды, а на марафоне быстрее на 27: две кривые пересекаются. Многое решает и сам уровень: по пятёрке из 17:30 марафонские прогнозы расходятся на 10 секунд, по пятёрке из 35:00 — на 7:11.</p>
+
+  <p><b>Ни один из способов не знает,</b> готовился ли ты именно к марафону, какая будет жара и какой рельеф. Совпадение двух чисел не делает прогноз проверенным, а более быстрое из двух — не повод закладывать его в раскладку. Исследование Викерса и Вертосика, на котором стоит пометка «оптимистично», проверяло формулу Ригеля, и его цифры на Дэниелса–Гилберта мы не переносим.</p>
 
   <h2>Частые вопросы</h2>
 
@@ -329,14 +350,16 @@
   <h2>Источники</h2>
 
   <p class="src">1. Riegel P. Athletic Records and Human Endurance. <i>American Scientist</i>, 1981, 69(3), 285–290. Из этой статьи — степень 1,06 и границы, в которых она проверена: усилия примерно от 3,5 до 230 минут.<br>
-  2. Vickers A. J., Vertosick E. A. An empirical study of race times in recreational endurance runners. <i>BMC Sports Science, Medicine and Rehabilitation</i>, 2016, 8:26. DOI 10.1186/s13102-016-0052-y. Полный текст: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5000509" rel="nofollow">pmc.ncbi.nlm.nih.gov/articles/PMC5000509</a>. Оттуда 2303 бегуна, совпадение формулы с фактом до половины марафона, «на 10 минут и больше примерно у половины бегунов» и средние квадраты ошибки моделей: 227,6 и 208,3 против 380,7 у Ригеля.</p>
+  2. Vickers A. J., Vertosick E. A. An empirical study of race times in recreational endurance runners. <i>BMC Sports Science, Medicine and Rehabilitation</i>, 2016, 8:26. DOI 10.1186/s13102-016-0052-y. Полный текст: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5000509" rel="nofollow">pmc.ncbi.nlm.nih.gov/articles/PMC5000509</a>. Оттуда 2303 бегуна, совпадение формулы с фактом до половины марафона, «на 10 минут и больше примерно у половины бегунов» и средние квадраты ошибки моделей: 227,6 и 208,3 против 380,7 у Ригеля.<br>
+  3. Daniels J., Gilbert J. <i>Oxygen Power: Performance Tables for Distance Runners</i>. Tempe, Arizona: Oxygen Power, 1979. Отсюда родом два уравнения: кислородная цена скорости и доля максимума по времени. Самой книги мы не открывали — уравнения взяты с теми же коэффициентами из открытого воспроизведения на <a href="https://run-down.com/statistics/calcs_explained.php">run-down.com</a>, которое ссылается на ту же книгу (проверено 30.12.2026). Раз первоисточник в руках не держали, проверили не ссылку, а сходимость: четыре времени одного бегуна — 5 км из 19:57, 10 км из 41:21, половина из 1:31:35 и марафон из 3:10:49 — дают у нас VDOT от 49,95 до 50,00, то есть четыре разные дистанции сходятся в одно число. Повторить эту проверку можно прямо здесь. Таблицы из книги не используются: считают уравнения.</p>
 
   <div class="cta">
     <div class="kicker">Физкульт в Telegram</div>
     <h2>Прогноз считается по двум числам. Результат складывается из всего остального</h2>
-    <p>В том самом исследовании лучший прогноз давала связка «прошлые забеги плюс недельный объём». Забеги ты только что ввёл руками. Объём вводить не придётся: Физкульт складывает его сам из твоих тренировок — километры за неделю по каждому виду стоят в разборе недели.</p>
+    <p>Своего прогноза времени Физкульт не печатает — ни по Ригелю, ни по Дэниелсу: это работа калькулятора, и он здесь. Бот держит вторую половину того же вопроса — не сколько ты пробежишь, а чем ты к этому дню подходишь.</p>
+    <p>В том самом исследовании лучший прогноз давала связка «прошлые забеги плюс недельный объём». Забеги ты только что ввёл руками. Объём вводить не придётся: Физкульт складывает его сам из твоих тренировок — километры за неделю по каждому виду стоят в разборе недели (пробная неделя и Pro).</p>
     <p>Дальше он читает сигналы часов — сон, пульс, нагрузку — и сравнивает их с твоей собственной нормой. После тренировки приходит разбор: во сколько ударов пульса обошлась эта скорость и что из этого следует для ближайших дней. Каждое утро — короткое письмо: сон короче обычного, вчера была тяжёлая работа — и что делать сегодня. Под ним кнопка «ИИ-разбор»: по ней вторым сообщением приходит развёрнутый разбор.</p>
-    <p>Часы подключаются один раз. Дальше вывод, норма и разбор входят в Basic и Pro; на Light остаётся письмо с цифрами. Первая неделя бесплатно, всё включено.</p>
+    <p>Часы подключаются один раз. Дальше утренний вывод, личная норма и разбор тренировки входят в Basic и Pro, разбор недели — в Pro; на Light остаётся утреннее письмо с цифрами. Первая неделя бесплатно, всё включено.</p>
     <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_calc_predict">Подключить часы в Telegram →</a>
     <p class="note" style="margin-bottom:0">Это тренерский разбор, не медицинский. Если самочувствие не восстанавливается — покажись врачу.</p>
   </div>
@@ -374,7 +397,37 @@
   // короткие прогнозы в минуты.
   var K_MIN = 0.8;
   var K_MAX = 1.4;
-  var DEC = ",";
+  // Уравнения Daniels–Gilbert (1979): кислородная цена скорости v (м/мин) и
+// доля максимума, удерживаемая t минут. VDOT — первое, делённое на второе.
+function vdotOf(km, sec) {
+  var min = sec / 60, v = km * 1000 / min;
+  var cost = -4.60 + 0.182258 * v + 0.000104 * v * v;
+  var frac = 0.8 + 0.1894393 * Math.exp(-0.012778 * min) +
+    0.2989558 * Math.exp(-0.1932605 * min);
+  return cost / frac;
+}
+// Время на дистанции при заданном VDOT. С ростом времени VDOT только падает,
+// поэтому хватает деления отрезка пополам.
+function dgTime(km, vdot) {
+  if (!(vdot > 0)) return NaN;
+  var lo = 0, hi = 1e7, mid = 0;
+  for (var i = 0; i < 60; i++) {
+    mid = (lo + hi) / 2;
+    if (vdotOf(km, mid) > vdot) lo = mid;
+    else hi = mid;
+  }
+  return mid;
+}
+// Разница считается по уже округлённым секундам — чтобы сходиться с тем,
+// что напечатано в двух соседних колонках.
+function fmtDiff(dg, r) {
+  var d = Math.round(dg) - Math.round(r);
+  if (!isFinite(d)) return "—";
+  if (d === 0) return "0:00";
+  var a = Math.abs(d);
+  return (d > 0 ? "+" : "−") + (a < 3600 ? fmtPace(a) : fmtClock(a));
+}
+var DEC = ",";
   var UNIT0 = "km";
   var DISTS = [
     { km: 1.5, name: "1500 м" },
@@ -414,6 +467,9 @@
     yours: " · Твой результат",
     starMark: " ✱ вне диапазона",
     marMark: " † оптимистично",
+    dgFaster: "Дэниелс–Гилберт быстрее Ригеля · это нижняя граница погрешности прогноза",
+    dgSlower: "Дэниелс–Гилберт медленнее Ригеля · это нижняя граница погрешности прогноза",
+    dgSame: "Способы сошлись — и всё равно это не проверка прогноза",
     empty: "Введи свой результат",
     dash: "—",
     time1: "50:00",
@@ -432,7 +488,7 @@
   var ownB = false;
   var el = {};
   ["preset1", "dist1", "time1", "preset2", "dist2", "time2", "goal", "o-t", "o-t-note",
-   "o-k", "o-k-note", "o-pct", "o-pct-note", "err", "rows", "m-one", "m-two", "u-mi", "u-km",
+   "o-dg", "o-dg-note", "o-diff", "o-diff-note", "o-vdot", "o-k", "o-k-note", "o-pct", "o-pct-note", "err", "rows", "m-one", "m-two", "u-mi", "u-km",
    "hint-d1", "hint-d2", "goal-label", "nudge", "to-two", "leg-star", "leg-mar", "leg2", "block2"]
     .forEach(function (id) { el[id] = document.getElementById(id); });
 
@@ -549,9 +605,13 @@
     el.err.textContent = msg;
     el.err.hidden = false;
     el["o-t"].textContent = T.dash;
+    el["o-dg"].textContent = T.dash;
+    el["o-diff"].textContent = T.dash;
+    el["o-diff-note"].textContent = "";
+    el["o-vdot"].textContent = T.dash;
     el["o-k"].textContent = T.dash;
     el["o-pct"].textContent = T.dash;
-    el.rows.innerHTML = '<tr><td colspan="3">' + T.empty + "</td></tr>";
+    el.rows.innerHTML = '<tr><td colspan="4">' + T.empty + "</td></tr>";
     el["leg-star"].hidden = true;
     el["leg-mar"].hidden = true;
   }
@@ -624,6 +684,17 @@
     el["o-t"].textContent = fmtClock(tTgt);
     el["o-t-note"].textContent = nameOf(tgt) + markOf(tgt, tTgt, d1Km, tgtMine);
 
+    var vdot = vdotOf(d1Km, t1);
+    var dgTgt = dgTime(tgt, vdot);
+    var gap = Math.round(dgTgt) - Math.round(tTgt);
+    el["o-dg"].textContent = fmtClock(dgTgt);
+    el["o-dg-note"].textContent = nameOf(tgt) +
+      (markOf(tgt, tTgt, d1Km, tgtMine) === T.marMark ? T.marMark : "");
+    el["o-diff"].textContent = fmtDiff(dgTgt, tTgt);
+    el["o-diff-note"].textContent = !isFinite(gap) ? "" :
+      gap < 0 ? T.dgFaster : gap > 0 ? T.dgSlower : T.dgSame;
+    el["o-vdot"].textContent = vdot > 0 ? vdot.toFixed(1).replace(".", DEC) : T.dash;
+
     el["o-k"].textContent = fmtK(k);
     el["o-k-note"].textContent = note;
     el["o-pct"].textContent = fmtPct(Math.pow(2, k - 1) - 1);
@@ -638,6 +709,14 @@
   // по построению возвращает на ней ровно введённое время.
   function rows(dKm, tSec, k, mineB) {
     var list = [], i, j, star = false, mar = false;
+    var vdot = vdotOf(dKm, tSec);
+
+    function cell(sec, km, mark) {
+      return '<td class="num">' + fmtClock(sec) +
+        (mark ? ' <span class="mk">' + mark.slice(1) + "</span>" : "") +
+        '<span class="sub">' + fmtPace(sec / (km / factor())) +
+        (miles() ? T.paceMi : T.paceKm) + "</span></td>";
+    }
 
     function add(km, name, isMine) {
       if (!isFinite(km) || km <= 0) return;
@@ -668,11 +747,17 @@
       var mark = markOf(r.km, t, dKm, r.mine);
       if (mark === T.marMark) mar = true;
       else if (mark === T.starMark) star = true;
+      // На дистанции первого результата оба способа возвращают введённое
+      // время — разницы там нет по построению.
+      var first = Math.abs(r.km - dKm) <= NEAR;
+      var dg = first ? tSec : dgTime(r.km, vdot);
+      // Марафонская пометка висит на обеих колонках: оба способа
+      // продолжают короткий результат, стену не моделирует ни один.
+      // Звёздочка — только у Ригеля: это граница проверки его формулы.
+      var markDg = (mark === T.marMark) ? mark : "";
       html += "<tr" + (r.mine ? ' class="mark"' : "") + "><td>" + r.name +
-        '</td><td class="num">' + fmtClock(t) +
-        (mark ? ' <span class="mk">' + mark.slice(1) + "</span>" : "") +
-        '</td><td class="num">' + fmtPace(t / (r.km / factor())) +
-        (miles() ? T.paceMi : T.paceKm) + "</td></tr>";
+        "</td>" + cell(t, r.km, mark) + cell(dg, r.km, markDg) +
+        '<td class="num">' + (first ? T.dash : fmtDiff(dg, t)) + "</td></tr>";
     }
     el.rows.innerHTML = html;
     // Объяснение пометки показывается только тогда, когда пометка есть:

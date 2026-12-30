@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Калькуляторы для бегунов: темп, прогноз времени, пульсовые зоны, ИМТ</title>
-<meta name="description" content="Четыре калькулятора, которые не только считают, но и говорят, что означает полученное число и где у него границы. Темп и раскладка по дистанции, прогноз времени по формуле Ригеля, пульсовые зоны по двум шкалам сразу, индекс массы тела со второй меркой. Всё считается в браузере: введённые числа никуда не уходят.">
+<title>Калькуляторы для бегунов: темп, прогноз времени, пульсовые зоны, зоны мощности, ИМТ</title>
+<meta name="description" content="Шесть калькуляторов, которые не только считают, но и говорят, что означает полученное число и где у него границы. Темп и раскладка по дистанции, прогноз времени по формуле Ригеля, пульсовые зоны по двум шкалам сразу, зоны мощности по FTP, индекс массы тела со второй меркой. Всё считается в браузере.">
 <link rel="canonical" href="https://fizkult.ai/calc/">
 <link rel="alternate" hreflang="ru" href="https://fizkult.ai/calc/">
 <link rel="alternate" hreflang="en" href="https://fizkult.ai/en/calc/">
@@ -15,7 +15,7 @@
 <meta property="og:locale" content="ru_RU">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="Калькуляторы для бегунов — с разбором, что означает число">
-<meta property="og:description" content="Темп, прогноз времени, пульсовые зоны, ИМТ. Считается в браузере, числа никуда не уходят.">
+<meta property="og:description" content="Темп, прогноз времени, пульсовые зоны, зоны мощности, ИМТ. Считается в браузере.">
 <meta property="og:url" content="https://fizkult.ai/calc/">
 <meta property="og:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="Физкульт — личный тренер в Telegram">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Калькуляторы для бегунов — с разбором, что означает число">
-<meta name="twitter:description" content="Темп, прогноз времени, пульсовые зоны, ИМТ. Считается в браузере, числа никуда не уходят.">
+<meta name="twitter:description" content="Темп, прогноз времени, пульсовые зоны, зоны мощности, ИМТ. Считается в браузере.">
 <meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,7 +77,7 @@
     {
       "@type": "CollectionPage",
       "name": "Калькуляторы для бегунов",
-      "description": "Четыре калькулятора для бега с разбором: темп и раскладка по дистанции, прогноз времени, пульсовые зоны, индекс массы тела.",
+      "description": "Шесть калькуляторов для бега и велосипеда с разбором: темп и раскладка по дистанции, прогноз времени, пульсовые зоны, зоны мощности, индекс массы тела.",
       "inLanguage": "ru",
       "url": "https://fizkult.ai/calc/",
       "isPartOf": { "@type": "WebSite", "name": "Физкульт", "url": "https://fizkult.ai/" },
@@ -86,6 +86,8 @@
         { "@type": "WebApplication", "name": "Калькулятор темпа бега", "url": "https://fizkult.ai/calc/pace", "applicationCategory": "SportsApplication", "inLanguage": "ru" },
         { "@type": "WebApplication", "name": "Калькулятор прогноза времени на дистанции", "url": "https://fizkult.ai/calc/predict", "applicationCategory": "SportsApplication", "inLanguage": "ru" },
         { "@type": "WebApplication", "name": "Калькулятор пульсовых зон", "url": "https://fizkult.ai/calc/hr-zones", "applicationCategory": "SportsApplication", "inLanguage": "ru" },
+        { "@type": "WebApplication", "name": "Калькулятор зон мощности по FTP", "url": "https://fizkult.ai/calc/power-zones", "applicationCategory": "SportsApplication", "inLanguage": "ru" },
+        { "@type": "WebApplication", "name": "Калькулятор темпа в плавании и SWOLF", "url": "https://fizkult.ai/calc/swim-pace", "applicationCategory": "SportsApplication", "inLanguage": "ru" },
         { "@type": "WebApplication", "name": "Калькулятор ИМТ", "url": "https://fizkult.ai/calc/bmi", "applicationCategory": "SportsApplication", "inLanguage": "ru" }
       ]
     },
@@ -125,7 +127,7 @@
 
   <h1>Калькуляторы для бегунов</h1>
 
-  <p class="lead">Калькулятор, который выдаёт одно число и молчит, оставляет человека ровно там, где он был. Эти четыре считают так же, как любые другие, но дальше объясняют, из чего получилось число, на каких данных стоит формула и в каком месте она врёт. Ничего никуда не отправляется: расчёт идёт в браузере, а поля остаются у тебя.</p>
+  <p class="lead">Калькулятор, который выдаёт одно число и молчит, оставляет человека ровно там, где он был. Эти шесть считают так же, как любые другие, но дальше объясняют, из чего получилось число, на каких данных стоит формула и в каком месте она врёт. Расчёт идёт в браузере: числа не уходят на наш сервер, нигде не сохраняются, а поля и результат закрыты от записи сеанса аналитикой.</p>
 
   <div class="item">
     <div class="no">Темп</div>
@@ -155,6 +157,24 @@
   </div>
 
   <div class="item">
+    <div class="no">Мощность</div>
+    <h2><a href="/calc/power-zones">Калькулятор зон мощности по FTP</a></h2>
+    <p>Раскладывает твой FTP по шести зонам Коггана в ваттах; впишешь вес — покажет каждую границу ещё и в ваттах на килограмм. Рядом — что делать с таблицей на тренировке и почему свежесть замера важнее точности границ.</p>
+    <div class="links">
+      <a href="/calc/power-zones">Открыть</a>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="no">Плавание</div>
+    <h2><a href="/calc/swim-pace">Калькулятор темпа в плавании и SWOLF</a></h2>
+    <p>Переводит заплыв в темп на сто метров и обратно, в метрах и ярдах, и считает SWOLF отрезка. Рядом показывает, как один и тот же балл выходит у двух заплывов разной скорости — балл этой разницы не видит, а темп видит.</p>
+    <div class="links">
+      <a href="/calc/swim-pace">Открыть</a>
+    </div>
+  </div>
+
+  <div class="item">
     <div class="no">ИМТ</div>
     <h2><a href="/calc/bmi">Калькулятор ИМТ</a></h2>
     <p>Индекс массы тела и вторая мерка рядом с ним — отношение талии к росту, которую мышцы сбивают заметно меньше. Полосы ВОЗ показаны не индексами, а коридором килограммов для твоего роста: сразу видно, что в «нормальный вес» помещается больше двадцати килограммов.</p>
@@ -166,7 +186,7 @@
 
   <div class="rule">
     <p class="note">Серия продолжается: расчёт пороговых темпов, перевод мощности в темп, таблица эквивалентных усилий. Калькулятор здесь появляется тогда, когда к нему есть что сказать помимо арифметики.</p>
-    <p class="note">Формулы и источники названы на каждой странице поимённо: Ригель, Танака, ВОЗ. Где источник кончается и начинается наше объяснение — отмечено прямо в тексте.</p>
+    <p class="note">Формулы и источники названы на каждой странице поимённо: Ригель, Танака, Когган, ВОЗ. Где источник кончается и начинается наше объяснение — отмечено прямо в тексте.</p>
   </div>
 
   <div class="cta">

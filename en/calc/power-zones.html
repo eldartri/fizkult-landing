@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cycling Power Zones Calculator by FTP: Six Coggan Zones — Fizkult</title>
+<meta name="description" content="Enter your FTP and get the six Coggan power zones in watts. Add weight to see every boundary in W/kg. What to do with the table and why a fresh FTP beats precise boundaries.">
+<link rel="canonical" href="https://fizkult.ai/en/calc/power-zones">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/calc/power-zones">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/calc/power-zones">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/calc/power-zones">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fizkult">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:title" content="Cycling power zones calculator by FTP">
+<meta property="og:description" content="Six Coggan zones in watts and in watts per kilogram.">
+<meta property="og:url" content="https://fizkult.ai/en/calc/power-zones">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fizkult — a personal coach in Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cycling power zones calculator by FTP">
+<meta name="twitter:description" content="Six Coggan zones in watts and in watts per kilogram.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .calc { background:var(--panel); border:1.5px solid var(--line); padding:22px 20px; margin:0 0 10px; }
+  .modes { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
+  .modes button { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+    font-weight:700; padding:8px 12px; border:1.5px solid var(--line); background:transparent; color:var(--ink); cursor:pointer; }
+  .modes button[aria-pressed="true"] { background:var(--ink); color:var(--bg); }
+  .fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:18px; }
+  .field label { display:block; font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+  .field input, .field select { width:100%; font-family:"Geist Mono",monospace; font-size:17px; padding:10px 12px;
+    border:1.5px solid var(--line); background:var(--bg); color:var(--ink); }
+  .field input:focus, .field select:focus { outline:2px solid var(--accent); outline-offset:-2px; }
+  .field input:disabled, .field select:disabled { opacity:.45; }
+  .hint { font-size:12px; color:var(--muted); margin:6px 0 0; }
+  .leg { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--muted); margin:22px 0 10px; padding-top:14px; border-top:1.5px solid var(--line); }
+  .out { display:flex; flex-wrap:wrap; gap:24px; margin-top:20px; padding-top:18px; border-top:1.5px solid var(--line); }
+  .out div { min-width:120px; }
+  .out span { display:block; font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--muted); }
+  .out strong { font-family:"Geist Mono",monospace; font-size:24px; font-weight:700; letter-spacing:-.02em; }
+  .out .big { font-size:34px; color:var(--accent); }
+  .out em { font-style:normal; font-size:14px; color:var(--muted); display:block; }
+  .hit { font-size:17px; font-weight:700; margin:18px 0 0; padding-top:16px; border-top:1.5px solid var(--line); }
+  .err { color:var(--accent); font-weight:700; margin:14px 0 0; }
+  .nudge { background:var(--panel); border:1.5px dashed var(--line); padding:14px 18px; margin:0 0 10px;
+    display:flex; flex-wrap:wrap; align-items:center; gap:12px; font-size:15px; }
+  .nudge button { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+    font-weight:700; padding:8px 12px; border:1.5px solid var(--line); background:var(--ink); color:var(--bg); cursor:pointer; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); }
+  .scroll table { min-width:560px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  tr.mark td { background:#F6EFE2; font-weight:700; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  .mk { font-family:"Geist",system-ui,sans-serif; font-size:12px; font-weight:400; color:var(--accent); white-space:nowrap; }
+  .note { font-size:13px; color:var(--muted); }
+  .src { font-size:14px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+  .nudge[hidden] { display:none; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Cycling power zones calculator by FTP",
+      "url": "https://fizkult.ai/en/calc/power-zones",
+      "applicationCategory": "SportsApplication",
+      "operatingSystem": "Any browser",
+      "inLanguage": "en",
+      "description": "Enter your FTP and get the six Coggan power zones in watts. Add weight to see every boundary in W/kg. What to do with the table and why a fresh FTP beats precise boundaries.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Fizkult",
+        "url": "https://fizkult.ai/en/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Fizkult",
+          "item": "https://fizkult.ai/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Power zones calculator",
+          "item": "https://fizkult.ai/en/calc/power-zones"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I calculate power zones from FTP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Multiply FTP by 56, 76, 91, 106 and 121% to get the start of zones two to six on the Coggan scale; zone one is everything below the start of zone two. At FTP 250 W, zone two is 140–189 W and zone four is 228–264 W. The calculator rounds boundaries up to a whole watt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many Coggan power zones are there, six or seven?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The author lists seven levels, but the seventh, neuromuscular power, has no percentage of FTP. So the table has six zones, the ones you can calculate from one number."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are watts per kilogram?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Power divided by body weight. An FTP of 250 W at 75 kg is 3.33 W/kg. It is handy for comparing yourself with yourself when weight or FTP changes, but it does not predict speed: terrain, wind, position and the bike are not part of it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often should I recalculate power zones?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every time you measure a new FTP, and sooner if old workouts have become easy or you can no longer finish them. Fizkult treats a measurement as valid for eight weeks; that is a product decision, not a research finding."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where do I get my FTP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "From a test: the protocols and how much to trust the result are covered in our FTP test article (in Russian). This calculator does not measure power, it only splits your number into zones."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Services · Calculators</div>
+    <div class="ends">
+      <a class="lang" href="/calc/power-zones" hreflang="ru" lang="ru" aria-label="Switch to Russian version">RU</a>
+      <a class="home" href="/en/calc/" aria-label="All calculators">CALCULATORS</a>
+    </div>
+  </div>
+
+  <h1>Cycling power zones calculator by FTP</h1>
+
+  <p class="lead">Enter your FTP and you get the six power zones of Andrew Coggan’s scale in watts. Add your weight and every boundary also appears in watts per kilogram. Boundaries are rounded up to a whole watt. It runs right in your browser: the numbers you type are not sent to our server, are stored nowhere, and the fields and the result are excluded from analytics session recording.</p>
+
+  <div class="calc ym-hide-content">
+    <div class="fields">
+      <div class="field">
+        <label for="ftp">FTP, watts</label>
+        <input id="ftp" inputmode="numeric" value="250">
+        <p class="hint">From 20 to 800. Put in yours and the table recalculates</p>
+      </div>
+
+      <div class="field">
+        <label for="kg">Weight, kg</label>
+        <input id="kg" inputmode="decimal" value="75">
+        <p class="hint">Put in yours and the W/kg column recalculates</p>
+      </div>
+    </div>
+
+    <p class="note" style="margin-top:14px">The FTP and weight fields hold examples. Put in your own numbers.</p>
+
+    <div class="out" aria-live="polite">
+      <div><span>FTP</span><strong class="big" id="o-ftp">250</strong><em>The measurement the zones are built on</em></div>
+      <div><span>FTP per kilogram</span><strong id="o-wkg">3.33</strong><em id="o-wkg-note">FTP divided by weight</em></div>
+      <div><span>Top of zone 2</span><strong id="o-z2">189</strong><em>Ceiling for steady work, watts</em></div>
+    </div>
+
+    <p class="hit" id="o-hit" aria-live="polite" hidden style="display:none"></p>
+
+    <p class="err" id="err" hidden></p>
+  </div>
+
+  <div class="scroll" aria-live="polite">
+  <table>
+    <thead><tr><th>Zone</th><th>Watts</th><th>W/kg</th><th>% FTP</th></tr></thead>
+    <tbody id="rows">
+      <tr><td>1 · active recovery</td><td class="num">up to 139</td><td class="num">up to 1.85</td><td class="num">up to 55%</td></tr>
+      <tr><td>2 · endurance</td><td class="num">140–189</td><td class="num">1.87–2.52</td><td class="num">56–75%</td></tr>
+      <tr><td>3 · tempo</td><td class="num">190–227</td><td class="num">2.53–3.03</td><td class="num">76–90%</td></tr>
+      <tr><td>4 · lactate threshold</td><td class="num">228–264</td><td class="num">3.04–3.52</td><td class="num">91–105%</td></tr>
+      <tr><td>5 · VO2max</td><td class="num">265–302</td><td class="num">3.53–4.03</td><td class="num">106–120%</td></tr>
+      <tr><td>6 · anaerobic capacity</td><td class="num">from 303</td><td class="num">from 4.04</td><td class="num">from 121%</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="nudge" id="nudge" hidden>
+    <div>The W/kg column is empty: enter your weight and each boundary gets a second number.</div>
+    <button type="button" id="to-kg">Enter weight</button>
+  </div>
+
+  <h2>Why a fresh FTP matters more than precise boundaries</h2>
+
+  <p>All boundaries are percentages of one number. If your FTP is off by a few percent, every boundary moves the same way by the same share, and no argument about 75 versus 76% will fix that. An example from this calculator: at FTP 250, zone 2 is 140–189 W; at 240 it is 135–182, and the start of zone 4 moves from 228 to 219 W. The number also ages: over months of training the threshold can shift (<a href="/zony-moshchnosti#how" hreflang="ru">signs that it is time to retest, in Russian</a>).</p>
+
+  <p class="note">The scale is Andrew Coggan’s: boundaries at 56, 76, 91, 106 and 121% of FTP. The seventh level, neuromuscular power, has no percentages in the author’s table, so it is not here. Where the number of zones comes from, how FTP differs from the lactate threshold and why the same percentage is not the same load is covered in <a href="/zony-moshchnosti" hreflang="ru">our article on power zones (in Russian)</a>. How to measure the number itself is in <a href="/ftp-test" hreflang="ru">the FTP test article (in Russian)</a>.</p>
+
+  <p class="note"><a href="https://t.me/fizkult_ai_bot?start=site_en_calc_power_out">Fizkult</a> calculates the watts in a workout from the FTP you type in yourself, along with the date it was measured.</p>
+
+  <h2>What to do with the table at your next workout</h2>
+
+  <p><b>Write down only what this workout needs.</b> For a steady ride, the ceiling of zone 2; for intervals, the range of the work bouts. You do not need all six rows on your handlebars.</p>
+
+  <p><b>Where to sit inside the range depends on how long the work is:</b> <a href="/zony-moshchnosti#how" hreflang="ru">short efforts near the top, long rides near the bottom (in Russian)</a>.</p>
+
+  <p><b>If your bike computer or app has its own zones, check the boundaries.</b> Enter the same FTP there and compare: the layout can differ, and “zone 5” in two places may mean different things.</p>
+  <h2>What watts per kilogram show and what they do not</h2>
+
+  <p>They are your watts divided by your weight. That is handy for comparing yourself with yourself when weight or FTP changes: 250 W at 75 kg is 3.33 W/kg, the same 250 W at 70 kg is 3.57.</p>
+
+  <p>You cannot predict speed from this number: terrain, wind, position and the bike are not in it. And do not drop it into other people’s tables blindly: Valenzuela and colleagues split amateurs from trained cyclists by peak power output (below 4.5 W/kg meant amateur), not by FTP. Those are different numbers. Weigh yourself under the same conditions, or the column will move with your breakfast.</p>
+
+  <h2>Frequently asked questions</h2>
+
+  <p><b>How do I calculate power zones from FTP?</b><br>
+  Multiply FTP by 56, 76, 91, 106 and 121% to get the start of zones two to six on the Coggan scale; zone one is everything below the start of zone two. At FTP 250 W, zone two is 140–189 W and zone four is 228–264 W. The calculator rounds boundaries up to a whole watt.</p>
+
+  <p><b>How many Coggan power zones are there, six or seven?</b><br>
+  The author lists seven levels, but the seventh, neuromuscular power, has no percentage of FTP. So the table has six zones, the ones you can calculate from one number.</p>
+
+  <p><b>What are watts per kilogram?</b><br>
+  Power divided by body weight. An FTP of 250 W at 75 kg is 3.33 W/kg. It is handy for comparing yourself with yourself when weight or FTP changes, but it does not predict speed: terrain, wind, position and the bike are not part of it.</p>
+
+  <p><b>How often should I recalculate power zones?</b><br>
+  Every time you measure a new FTP, and sooner if <a href="/zony-moshchnosti#how" hreflang="ru">old workouts have become easy or you can no longer finish them</a>. Fizkult treats a measurement as valid for eight weeks; that is a product decision, not a research finding.</p>
+
+  <p><b>Where do I get my FTP?</b><br>
+  From a test: the protocols and how much to trust the result are covered in our FTP test article (in Russian). This calculator does not measure power, it only splits your number into zones.</p>
+
+  <h2>Sources</h2>
+
+  <p class="src">1. Andrew Coggan. Cycling Power Zones Explained. <i>TrainingPeaks</i>, published 29.04.2016, updated 18.07.2026. The page by the author of the system: seven levels bounded in percent of FTP (&lt; 55, 56–75, 76–90, 91–105, 106–120, from 121, and a seventh without percentages), the arbitrariness of the zone count and which edge short and long sessions sit on. Not a peer-reviewed publication and not a measurement report: <a href="https://www.trainingpeaks.com/learn/articles/power-training-levels/">trainingpeaks.com</a></p>
+  <p class="src">2. Valenzuela, Morales, Foster, Lucia, de la Villa, 2018. Is the Functional Threshold Power a Valid Surrogate of the Lactate Threshold? <i>Int J Sports Physiol Perform</i>. 20 male cyclists: 11 amateurs (peak power below 4.5 W/kg) and 9 trained: <a href="https://pubmed.ncbi.nlm.nih.gov/29745765/">PubMed 29745765</a></p>
+
+  <div class="cta">
+    <div class="kicker">Fizkult in Telegram</div>
+    <h2>The calculator builds the table. Fizkult puts the watts into your workout</h2>
+    <p>The table shows where your zones are. Fizkult takes the next step: in “By power” mode the bike workout arrives as a range in watts, so there are no percentages to work out before you head out. And after a ride with a power meter, the breakdown shows average power, work in kilojoules, watts by lap and efficiency: how many watts you get per heartbeat.</p>
+    <p>The range rests on one number of yours: you type in the FTP and the test date. Fizkult neither calculates it nor pulls it out of your rides — power has no automatic source at all, unlike running pace, which it takes from your own races. What it does watch is the date: a measurement older than eight weeks goes into no new workout, and those come out by perceived effort until you enter a fresh one. For watts per kilogram, TSS, intensity factor and the power curve, go to your cycling software: Fizkult is there for the workout and the breakdown, not for those calculations.</p>
+    <p>The watch connects once. The first week is free, everything included. After that the ride breakdown is on Basic and Pro; Light does not have it.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_calc_power">Connect your watch in Telegram →</a>
+    <p class="note" style="margin-bottom:0">This is a coach’s read, not a medical one. If you are not recovering, see a doctor.</p>
+  </div>
+
+  <p style="margin-top:32px"><a href="/en/calc/hr-zones">Heart rate zones calculator</a> — the same idea by heart rate. <a href="/en/calc/predict">Race time predictor</a> — what your fitness gives over a distance. <a href="/en/calc/pace">Pace calculator</a> — how to split it into kilometres.</p>
+
+  <a class="back" href="/en/">← Home</a>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // Numbers and logic are shared by both languages, only strings differ: see
+  // CALC_PAIRS in scripts/check-locale-parity.py. A change to the arithmetic
+  // must go to both pages.
+  //
+  // Starts of zones two to six in percent of FTP (Coggan), the same five
+  // numbers as in the product (metrics/power_zones.py). Rounded up.
+  var STARTS = [56, 76, 91, 106, 121];
+  // Input limits. FTP: what the product accepts; weight: typo protection.
+  var FTP_MIN = 20;
+  var FTP_MAX = 800;
+  var KG_MIN = 30;
+  var KG_MAX = 200;
+  var T = {
+    dec: ".",
+    upTo: "up to ",
+    dash: "—",
+    w: " W",
+    wkg: " W/kg",
+    noteKg: "Weight needed",
+    noteKgOk: "FTP divided by weight",
+    badFtp: "FTP must be a number from 20 to 800 watts.",
+    badKg: "Weight must be a number from 30 to 200 kg.",
+    hitA: "FTP ",
+    hitB: " W at ",
+    hitC: " kg is ",
+    hitD: " W/kg.",
+    from: "from ",
+    zones: [
+      "1 · active recovery",
+      "2 · endurance",
+      "3 · tempo",
+      "4 · lactate threshold",
+      "5 · VO2max",
+      "6 · anaerobic capacity"
+    ],
+    pcts: [
+      "up to 55%",
+      "56–75%",
+      "76–90%",
+      "91–105%",
+      "106–120%",
+      "from 121%"
+    ]
+  };
+
+  var el = {};
+  ["ftp", "kg", "o-ftp", "o-wkg", "o-wkg-note", "o-z2", "o-hit", "err", "rows", "nudge", "to-kg"]
+    .forEach(function (id) { el[id] = document.getElementById(id); });
+
+  function num(v) {
+    v = String(v).replace(",", ".").trim();
+    if (!v) return NaN;
+    var n = Number(v);
+    return isFinite(n) && n > 0 ? n : NaN;
+  }
+
+  // An error keeps the last valid answer and shows only on leaving the field.
+  function fail(msg, loud) {
+    if (!loud) return;
+    el.err.textContent = msg;
+    el.err.hidden = false;
+  }
+
+  function perKg(w, kg) {
+    return (w / kg).toFixed(2).replace(".", T.dec);
+  }
+
+  function rows(ftp, kg) {
+    var cut = STARTS.map(function (p) { return Math.floor((ftp * p + 99) / 100); });
+    var html = "", i;
+    for (i = 0; i <= STARTS.length; i++) {
+      var lo = i === 0 ? NaN : cut[i - 1];
+      var hi = i === STARTS.length ? NaN : cut[i] - 1;
+      var watts, rel = T.dash;
+      if (isNaN(lo)) {
+        watts = T.upTo + hi;
+        if (isFinite(kg)) rel = T.upTo + perKg(hi, kg);
+      } else if (isNaN(hi)) {
+        watts = T.from + lo;
+        if (isFinite(kg)) rel = T.from + perKg(lo, kg);
+      } else {
+        watts = lo + "–" + hi;
+        if (isFinite(kg)) rel = perKg(lo, kg) + "–" + perKg(hi, kg);
+      }
+      html += '<tr><td>' + T.zones[i] + '</td><td class="num">' + watts +
+        '</td><td class="num">' + rel + '</td><td class="num">' + T.pcts[i] + "</td></tr>";
+    }
+    el.rows.innerHTML = html;
+    el["o-z2"].textContent = String(cut[1] - 1);
+  }
+
+  function calc(loud) {
+    el.err.hidden = true;
+
+    var ftp = Math.round(num(el.ftp.value));
+    if (!isFinite(ftp) || ftp < FTP_MIN || ftp > FTP_MAX) return fail(T.badFtp, loud);
+
+    var kg = NaN;
+    if (String(el.kg.value).trim() !== "") {
+      kg = num(el.kg.value);
+      if (!isFinite(kg) || kg < KG_MIN || kg > KG_MAX) return fail(T.badKg, loud);
+    }
+
+    el["o-ftp"].textContent = String(ftp);
+    el["o-wkg"].textContent = isFinite(kg) ? perKg(ftp, kg) : T.dash;
+    el["o-wkg-note"].textContent = isFinite(kg) ? T.noteKgOk : T.noteKg;
+    el.nudge.hidden = isFinite(kg);
+
+    if (isFinite(kg)) {
+      el["o-hit"].textContent = T.hitA + ftp + T.hitB + String(kg).replace(".", T.dec) + T.hitC + perKg(ftp, kg) + T.hitD;
+      el["o-hit"].hidden = false;
+    } else {
+      el["o-hit"].hidden = true;
+    }
+
+    rows(ftp, kg);
+  }
+
+  ["ftp", "kg"].forEach(function (id) {
+    el[id].addEventListener("input", function () { calc(false); });
+    el[id].addEventListener("blur", function () { calc(true); });
+  });
+  el["to-kg"].addEventListener("click", function () { el.kg.focus(); });
+
+  calc(false);
+})();
+</script>
+</body>
+</html>

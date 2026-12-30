@@ -544,7 +544,7 @@
   -->
   <url>
     <loc>https://fizkult.ai/calc/</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/calc/"/>
@@ -563,6 +563,42 @@
   </url>
 
   <url>
+    <loc>https://fizkult.ai/calc/power-zones</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/calc/power-zones"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fizkult.ai/en/calc/power-zones"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fizkult.ai/calc/power-zones"/>
+  </url>
+<url>
+    <loc>https://fizkult.ai/calc/swim-pace</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/calc/swim-pace"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fizkult.ai/en/calc/swim-pace"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fizkult.ai/calc/swim-pace"/>
+  </url>
+<url>
+    <loc>https://fizkult.ai/en/calc/power-zones</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/calc/power-zones"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fizkult.ai/en/calc/power-zones"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fizkult.ai/calc/power-zones"/>
+  </url>
+<url>
+    <loc>https://fizkult.ai/en/calc/swim-pace</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/calc/swim-pace"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fizkult.ai/en/calc/swim-pace"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fizkult.ai/calc/swim-pace"/>
+  </url>
+<url>
     <loc>https://fizkult.ai/calc/pace</loc>
     <lastmod>2026-11-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -584,7 +620,7 @@
 
   <url>
     <loc>https://fizkult.ai/calc/predict</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/calc/predict"/>
@@ -594,7 +630,7 @@
 
   <url>
     <loc>https://fizkult.ai/en/calc/predict</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/calc/predict"/>
@@ -1064,7 +1100,7 @@
 
   <url>
     <loc>https://fizkult.ai/garmin/swolf</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/swolf"/>
@@ -1548,13 +1584,13 @@
   </url>
   <url>
     <loc>https://fizkult.ai/zapis-plavaniya-v-basseyne</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://fizkult.ai/plavanie-na-otkrytoy-vode</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

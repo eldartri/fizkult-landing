@@ -153,5 +153,5 @@ PAGE = {
   "cta_h2": "Подключи часы и посмотри свой заплыв по отрезкам",
   "cta_body": '<p>Семь дней полного Pro. После заплыва приходит сводка: дистанция и время, средний и лучший темп на сотню, пульс, гребки в минуту и честная строка о том, сколько минут из общего времени ты действительно плыл. Под ней — кнопка «🔁 Круги», если отрезков в записи не меньше двух: время и пульс по каждому. Колонки пульса по кругам нет на экране самих часов — как менялось усилие от серии к серии, больше не видно нигде. Следом приходит разбор словами.</p>',
   "start": "site_zapis_plavaniya",
-  "back_extra": ' · <a href="/trenirovki-po-plavaniyu">Тренировки по плаванию</a> · <a href="/plavanie-na-otkrytoy-vode">Открытая вода</a> · <a href="/garmin/swolf">SWOLF в часах</a> · <a href="/garmin/critical-swim-speed">CSS в часах</a> · <a href="/analiz-trenirovki">Анализ тренировки</a>',
+  "back_extra": ' · <a href="/trenirovki-po-plavaniyu">Тренировки по плаванию</a> · <a href="/plavanie-na-otkrytoy-vode">Открытая вода</a> · <a href="/garmin/swolf">SWOLF в часах</a> · <a href="/garmin/critical-swim-speed">CSS в часах</a> · <a href="/analiz-trenirovki">Анализ тренировки</a> · <a href="/calc/swim-pace">Калькулятор темпа и SWOLF</a>',
 }

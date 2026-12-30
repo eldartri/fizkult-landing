@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swim pace and SWOLF calculator</title>
+<meta name="description" content="Pace per 100 meters and per 100 yards from distance and time, times for 50–1500 from a target pace, and SWOLF for one length next to the pace of that length. 25 m, 50 m or 25 yd pool. Computed in your browser.">
+<link rel="canonical" href="https://fizkult.ai/en/calc/swim-pace">
+<link rel="alternate" hreflang="ru" href="https://fizkult.ai/calc/swim-pace">
+<link rel="alternate" hreflang="en" href="https://fizkult.ai/en/calc/swim-pace">
+<link rel="alternate" hreflang="x-default" href="https://fizkult.ai/calc/swim-pace">
+<link rel="icon" href="/assets/favicon/favicon-32.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fizkult">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:title" content="Swim pace and SWOLF calculator">
+<meta property="og:description" content="Pace per 100, times over distance and SWOLF: one stroke fewer and one second faster give the same score, not the same pace.">
+<meta property="og:url" content="https://fizkult.ai/en/calc/swim-pace">
+<meta property="og:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fizkult — a personal coach in Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Swim pace and SWOLF calculator">
+<meta name="twitter:description" content="Pace per 100, times over distance and SWOLF: one stroke fewer and one second faster give the same score, not the same pace.">
+<meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EFE6D6; --panel:#FFFFFF; --ink:#1A1A1A; --muted:#5B5347; --accent:#C8261A; --line:#1A1A1A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Geist",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width:820px; margin:0 auto; padding:48px 20px 80px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; }
+  .ends { display:flex; align-items:center; gap:8px; }
+  .kicker { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .home, .lang { font-family:"Geist Mono",monospace; font-size:10px; letter-spacing:.18em; font-weight:700;
+    text-decoration:none; color:var(--ink); border:1.5px solid var(--line); padding:4px 9px; white-space:nowrap; }
+  .home:hover, .lang:hover { background:var(--ink); color:var(--bg); }
+  h1 { font-size:clamp(26px,5.4vw,40px); font-weight:900; letter-spacing:-.03em; line-height:1.12; margin:0 0 14px; }
+  .lead { font-size:17px; color:var(--muted); border-left:3px solid var(--accent); padding-left:16px; margin:0 0 28px; }
+  h2 { font-size:19px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em;
+    margin:44px 0 14px; padding-top:14px; border-top:2px solid var(--line); }
+  p, li { font-size:16px; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:8px; }
+  a { color:var(--accent); }
+  b { font-weight:700; }
+  .calc { background:var(--panel); border:1.5px solid var(--line); padding:22px 20px; margin:0 0 10px; }
+  .modes { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
+  .modes button { font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+    font-weight:700; padding:8px 12px; border:1.5px solid var(--line); background:transparent; color:var(--ink); cursor:pointer; }
+  .modes button[aria-pressed="true"] { background:var(--ink); color:var(--bg); }
+  .fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:18px; }
+  .field label { display:block; font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+  .field input, .field select { width:100%; font-family:"Geist Mono",monospace; font-size:17px; padding:10px 12px;
+    border:1.5px solid var(--line); background:var(--bg); color:var(--ink); }
+  .field input:focus, .field select:focus { outline:2px solid var(--accent); outline-offset:-2px; }
+  .field input[readonly] { background:#F6EFE2; color:var(--accent); font-weight:700; }
+  .hint { font-size:12px; color:var(--muted); margin:6px 0 0; }
+  .out { display:flex; flex-wrap:wrap; gap:24px; margin-top:20px; padding-top:18px; border-top:1.5px solid var(--line); }
+  .out div { min-width:120px; }
+  .out span { display:block; font-family:"Geist Mono",monospace; font-size:11px; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--muted); }
+  .out strong { font-family:"Geist Mono",monospace; font-size:24px; font-weight:700; letter-spacing:-.02em; }
+  .err { color:var(--accent); font-weight:700; margin:14px 0 0; }
+  .splitbox { background:var(--panel); border:1.5px solid var(--line); padding:16px 20px; margin:0 0 10px; max-width:340px; }
+  .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); border:1.5px solid var(--line); }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #D8CDB8; font-size:14px; vertical-align:top; }
+  th { font-size:11px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase;
+    border-bottom:1.5px solid var(--line); }
+  tr:last-child td { border-bottom:none; }
+  tr.mark td { background:#F6EFE2; font-weight:700; }
+  .num { white-space:nowrap; font-family:"Geist Mono",monospace; }
+  @media (max-width:520px) { th.rest, td.rest { display:none; } }
+  .note { font-size:13px; color:var(--muted); }
+  .cta { background:var(--ink); color:var(--bg); padding:26px 24px; margin:52px 0 0; }
+  .cta .kicker { color:#E8A79F; }
+  .cta h2 { color:var(--bg); border-top:none; padding-top:0; margin:10px 0 12px; font-size:22px; }
+  .cta p { font-size:15px; }
+  .cta a.btn { display:inline-block; margin-top:8px; padding:13px 22px; background:var(--accent); color:#fff;
+    text-decoration:none; font-weight:700; letter-spacing:.02em; }
+  .cta a.btn:hover { background:#A81E14; }
+  .cta .note { color:#BDB3A2; }
+  .back { display:inline-block; margin-top:44px; font-family:"Geist Mono",monospace; font-size:12px; letter-spacing:.06em; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Swim pace and SWOLF calculator",
+      "url": "https://fizkult.ai/en/calc/swim-pace",
+      "applicationCategory": "SportsApplication",
+      "operatingSystem": "Any browser",
+      "inLanguage": "en",
+      "description": "Gives pace per 100 meters and per 100 yards from distance and time, times for 50, 100, 200, 400, 800 and 1500 from a target pace, and SWOLF for one length in 25 m, 50 m and 25 yd pools. Everything is computed in the browser.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Fizkult",
+        "url": "https://fizkult.ai/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Fizkult",
+          "item": "https://fizkult.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Swim pace and SWOLF calculator",
+          "item": "https://fizkult.ai/en/calc/swim-pace"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I calculate swim pace per 100?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divide the time by the distance and multiply by 100. 400 yards in 8:00 is 2:00 per 100 yards. The Fizkult calculator also shows the pace per 100 meters for the same swim: 2:11."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I convert pace per 100 yards to pace per 100 meters?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A yard is 0.9144 meters, so divide your pace per 100 yards by 0.9144. To go the other way, multiply by 0.9144. 2:00 per 100 meters is 1:50 per 100 yards."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I calculate SWOLF?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Add the time of one length in seconds to the number of strokes on it: 23 seconds and 14 strokes make 37. Use the stroke count the watch keeps, which is full cycles of the arm wearing it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What helps SWOLF more: one stroke fewer or one second faster?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For the number itself there is no difference: from 37 you get 36 either way. For the swim there is: a saved second changes your pace, a saved stroke at the same time does not. Choose by what the set is for."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I work out my time for a distance from my pace?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Multiply the pace by the distance and divide by 100: 400 yards at 2:00 per 100 yards is 8:00. In the calculator choose “Find time”: it also shows the other distances from 50 to 1500 at the same pace."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114508365', 'ym');
+
+    ym(114508365, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114508365" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Tools · Calculators</div>
+    <div class="ends">
+      <a class="lang" href="/calc/swim-pace" hreflang="ru" lang="ru" aria-label="Перейти на русскую версию">RU</a>
+      <a class="home" href="/en/calc/" aria-label="All calculators">CALCULATORS</a>
+    </div>
+  </div>
+
+  <h1>Swim pace and SWOLF calculator</h1>
+
+  <p class="lead">Distance and time give you pace per 100 meters and per 100 yards; a pace gives you times from 50 to 1500. Below is SWOLF for one length with the pace of that length beside it: the pace shows a difference the score hides. It runs right in your browser: the numbers you type are not sent to our server, are stored nowhere, and the fields and the result are excluded from analytics session recording.</p>
+
+  <div class="calc ym-hide-content">
+    <div class="modes" role="group" aria-label="What to calculate">
+      <button type="button" id="m-pace" aria-pressed="true">Find pace</button>
+      <button type="button" id="m-time" aria-pressed="false">Find time</button>
+    </div>
+
+    <div class="modes" role="group" aria-label="Pool">
+      <button type="button" id="p-m25" aria-pressed="false">25 m pool</button>
+      <button type="button" id="p-m50" aria-pressed="false">50 m pool</button>
+      <button type="button" id="p-y25" aria-pressed="true">25 yd pool</button>
+    </div>
+
+    <div class="fields">
+      <div class="field">
+        <label for="preset">Distance</label>
+        <select id="preset">
+          <option value="">Custom distance</option>
+          <option value="50">50</option>
+          <option value="100" selected>100</option>
+          <option value="200">200</option>
+          <option value="400">400</option>
+          <option value="800">800</option>
+          <option value="1500">1500</option>
+        </select>
+        <input id="dist" inputmode="decimal" aria-label="Distance in pool units" style="margin-top:8px">
+        <p class="hint" id="hint-dist">Yards.</p>
+      </div>
+
+      <div class="field">
+        <label for="time">Time</label>
+        <input id="time" placeholder="8:00">
+        <p class="hint">MM:SS or H:MM:SS. Plain digits work too: 800 → 8:00</p>
+      </div>
+
+      <div class="field">
+        <label for="pace" id="l-pace">Pace per 100 yd</label>
+        <input id="pace" placeholder="2:00">
+        <p class="hint">Minutes:seconds per hundred. Digits work too: 200 → 2:00</p>
+      </div>
+    </div>
+
+    <div class="out" aria-live="polite">
+      <div><span>Per 100 m</span><strong id="o-pm">—</strong></div>
+      <div><span>Per 100 yd</span><strong id="o-py">—</strong></div>
+      <div><span>Time</span><strong id="o-time">—</strong></div>
+      <div><span>Lengths</span><strong id="o-len">—</strong></div>
+    </div>
+
+    <p class="err" id="err" hidden></p>
+  </div>
+
+  <p class="note">The field being calculated is highlighted and fills itself in. Pace here is all the time you typed divided by the distance: if there was rest at the wall inside it, the rest counts too.</p>
+
+  <h2>Times over distance</h2>
+
+  <p>What each distance takes if you hold this pace. The unit is that of the pool you picked.</p>
+
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Distance</th><th>Time</th><th>Lengths</th></tr></thead>
+    <tbody id="rows">
+      <tr><td>50 yd</td><td class="num">0:46</td><td class="num">2</td></tr>
+      <tr class="mark"><td>100 yd</td><td class="num">1:32</td><td class="num">4</td></tr>
+      <tr><td>200 yd</td><td class="num">3:04</td><td class="num">8</td></tr>
+      <tr><td>400 yd</td><td class="num">6:08</td><td class="num">16</td></tr>
+      <tr><td>800 yd</td><td class="num">12:16</td><td class="num">32</td></tr>
+      <tr><td>1500 yd</td><td class="num">23:00</td><td class="num">60</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>SWOLF misses the difference, pace shows it</h2>
+
+  <p>SWOLF is the time of one length in seconds plus the strokes on it. Take a length of 25 in 23 seconds with 14 strokes. Drop a stroke or take off a second, and either way you get 36. With one stroke fewer, though, you are still swimming at 1:32 per hundred, while one second faster puts you at 1:28. So read the score together with the pace of the length: the pace tells you whether you got any faster.</p>
+
+  <div class="calc ym-hide-content">
+    <div class="fields">
+      <div class="field">
+        <label for="len">Pool length</label>
+        <select id="len">
+          <option value="m25">25 m</option>
+          <option value="m50">50 m</option>
+          <option value="y25" selected>25 yd</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="lap">Length time, seconds</label>
+        <input id="lap" inputmode="decimal" value="23">
+      </div>
+      <div class="field">
+        <label for="strokes">Strokes on the length</label>
+        <input id="strokes" inputmode="numeric" value="14">
+        <p class="hint">The watch's count: full cycles of the arm wearing it.</p>
+      </div>
+    </div>
+
+    <div class="out" aria-live="polite">
+      <div><span>SWOLF</span><strong id="o-swolf">37</strong></div>
+    </div>
+
+    <p class="err" id="sw-err" hidden></p>
+  </div>
+
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Option</th><th>Time</th><th>Strokes</th><th>SWOLF</th><th>Length pace per 100 (m or yd)</th></tr></thead>
+    <tbody id="sw-rows">
+      <tr><td>As it is</td><td class="num">23 s</td><td class="num">14</td><td class="num">37</td><td class="num">1:32</td></tr>
+      <tr><td>One stroke fewer</td><td class="num">23 s</td><td class="num">13</td><td class="num">36</td><td class="num">1:32</td></tr>
+      <tr><td>One second faster</td><td class="num">22 s</td><td class="num">14</td><td class="num">36</td><td class="num">1:28</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>Compare the score only with your own: why, and what the number is on the watch, is covered in <a href="/en/garmin/swolf">Garmin SWOLF</a>.</p>
+
+  <h2>What to do with the number at your next session</h2>
+
+  <p><b>Take the time for 50 from the table and swim repeats to it.</b> The pace turns into a task you can check on the pool clock at every wall: made it or not.</p>
+
+  <p><b>For SWOLF, pick one route per set.</b> Either hold the time and drop a stroke, which is work on stroke length and glide. Or hold the strokes and take off a second, which is work on speed. Change both at once and the score will not tell you what happened.</p>
+
+  <p><b>Do not trust a single length.</b> In a test of the Garmin Swim watch, the stroke count matched video to within one stroke on 62.5% of lengths <a href="#source-2">[2]</a>. A difference of one stroke on one length can be a counting error, so look at several lengths in a row. Which lengths are comparable and how to build a calibration set is covered in <a href="/en/garmin/swolf">Garmin SWOLF</a>.</p>
+
+  <p><b>Check the pool length before you start.</b> In a pool the watch builds distance and pace on it; the details are in <a href="/zapis-plavaniya-v-basseyne" hreflang="ru">how to record a pool swim (in Russian)</a>.</p>
+
+  <h2>Frequently asked questions</h2>
+
+  <p><b>How do I calculate swim pace per 100?</b><br>
+  Divide the time by the distance and multiply by 100. 400 yards in 8:00 is 2:00 per 100 yards. The Fizkult calculator also shows the pace per 100 meters for the same swim: 2:11.</p>
+
+  <p><b>How do I convert pace per 100 yards to pace per 100 meters?</b><br>
+  A yard is 0.9144 meters, so divide your pace per 100 yards by 0.9144. To go the other way, multiply by 0.9144. 2:00 per 100 meters is 1:50 per 100 yards.</p>
+
+  <p><b>How do I calculate SWOLF?</b><br>
+  Add the time of one length in seconds to the number of strokes on it: 23 seconds and 14 strokes make 37. Use the stroke count the watch keeps, which is full cycles of the arm wearing it.</p>
+
+  <p><b>What helps SWOLF more: one stroke fewer or one second faster?</b><br>
+  For the number itself there is no difference: from 37 you get 36 either way. For the swim there is: a saved second changes your pace, a saved stroke at the same time does not. Choose by what the set is for.</p>
+
+  <p><b>How do I work out my time for a distance from my pace?</b><br>
+  Multiply the pace by the distance and divide by 100: 400 yards at 2:00 per 100 yards is 8:00. In the calculator choose “Find time”: it also shows the other distances from 50 to 1500 at the same pace.</p>
+
+  <h2>Sources</h2>
+
+  <ol>
+    <li id="source-1">Forerunner 970 Owner's Manual, Swimming section (English edition v7, November 2026). Verbatim: “A stroke is counted every time your arm wearing the watch completes a full cycle”; “Your swolf score is the sum of the time for one pool length and the number of strokes for that length. For example, 30 seconds plus 15 strokes equals a swolf score of 45”. The manual publishes no norm for the score. Checked 1 December 2026. <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/RU-RU/GUID-AC68D94C-821E-4567-8705-F433CDEA5525.html" rel="nofollow noopener" target="_blank">Russian edition, v6</a> · <a href="https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-AC68D94C-821E-4567-8705-F433CDEA5525.html" rel="nofollow noopener" target="_blank">English edition</a></li>
+    <li id="source-2">Mooney R. et al., PLOS ONE, 2017;12(2):e0170902. Ten national-level swimmers (5 male, 5 female, 15.3 ± 1.3 years), a 1,500 m protocol covering all four strokes in a 25 m pool, video with manual labelling as the criterion. Garmin landed within one stroke of the true count on 62.5% of lengths. Caveat: this was the 2017 Garmin Swim, not a current watch, and the percentage cannot be carried across to your model literally. <a href="https://doi.org/10.1371/journal.pone.0170902" rel="nofollow noopener" target="_blank">doi.org</a></li>
+  </ol>
+
+  <div class="cta">
+    <div class="kicker">Fizkult in Telegram</div>
+    <h2>A calculator finds the pace. After the swim you see the laps</h2>
+    <p>Seven days of full Pro. After a swim a summary arrives: distance and time, average and best pace per hundred, heart rate, strokes per minute, and how many of the total minutes you were actually swimming. Under it is the “🔁 Laps” button, if the recording has at least two intervals: for a pool that is time and heart rate for each. A breakdown in words follows.</p>
+    <p>The summary with the laps button comes during the trial week, on Basic and on Pro; the breakdown in words is there during the trial week, on Basic (up to three workouts a week) and on Pro (no limit). On the Light plan, the morning note is all that remains of the product. Fizkult does not calculate SWOLF, and the reason is plain: the provider sends an average stroke rate for the whole swim, while SWOLF needs strokes and time for each length. Until that field exists there is nothing to count it from — read it on your watch.</p>
+    <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_calc_swim_pace">Connect your watch in Telegram →</a>
+    <p class="note" style="margin-bottom:0">This is a coach's read, not a medical one. If you are not recovering, see a doctor.</p>
+  </div>
+
+  <p style="margin-top:32px"><a href="/en/garmin/swolf">Garmin SWOLF</a> — the score, from primary sources. <a href="/zapis-plavaniya-v-basseyne" hreflang="ru">Pool recording</a> (in Russian) — pool length, rest and drills. <a href="/plavanie-na-otkrytoy-vode" hreflang="ru">Open water</a> (in Russian) — what changes outside the pool.</p>
+
+  <a class="back" href="/en/">← Home</a>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // Числа и логика у двух языков общие, различаются только строки: см.
+  // CALC_PAIRS в scripts/check-locale-parity.py. Все надписи — в объекте T.
+  var YD = 0.9144;
+  var DISTS = [50, 100, 200, 400, 800, 1500];
+  var POOLS = { m25: { len: 25, unit: "m" }, m50: { len: 50, unit: "m" }, y25: { len: 25, unit: "yd" } };
+  var DEC = ".";
+  var T = {
+    pool0: "y25",
+    time0: "1:32",
+    m: "m",
+    yd: "yd",
+    s: " s",
+    paceM: "Pace per 100 m",
+    paceYd: "Pace per 100 yd",
+    hintM: "Distance in meters.",
+    hintYd: "Distance in yards.",
+    needDistTime: "Needs a distance and a time.",
+    needDistPace: "Needs a distance and a pace.",
+    tooFar: "Distance over 100,000 — check what you typed.",
+    tooFast: "Faster than 40 seconds per 100 meters — check what you typed.",
+    empty: "Enter a distance and a time",
+    needLap: "Needs a length time and a stroke count.",
+    badStrokes: "Strokes are a whole number, two or more.",
+    swEmpty: "Enter a time and strokes",
+    lenChanged: "The pool length changed — enter the time and strokes for it.",
+    now: "As it is",
+    lessStroke: "One stroke fewer",
+    lessSecond: "One second faster"
+  };
+
+  var mode = "pace";
+  var pool = T.pool0;
+  // Длина дорожки, для которой человек вписал свои числа; null — стоит пример.
+  var typedLen = null;
+  var el = {};
+  ["p-m25", "p-m50", "p-y25", "m-pace", "m-time", "preset", "dist", "time", "pace",
+   "l-pace", "hint-dist", "o-pm", "o-py", "o-time", "o-len", "err", "rows",
+   "len", "lap", "strokes", "o-swolf", "sw-err", "sw-rows"]
+    .forEach(function (id) { el[id] = document.getElementById(id); });
+
+  function unit() { return POOLS[pool].unit; }
+  function meters(u) { return u === "yd" ? YD : 1; }
+
+  function num(v) {
+    v = String(v).replace(",", ".").trim();
+    if (!v) return NaN;
+    var n = Number(v);
+    return isFinite(n) && n > 0 ? n : NaN;
+  }
+
+  // "1:23:45" | "8:00" | "45" -> секунды. Голые цифры длиннее двух знаков
+  // читаются справа налево парами: 800 -> 8:00.
+  function parseClock(v) {
+    v = String(v).trim();
+    if (/^\d+$/.test(v) && v.length > 2) {
+      var out = [], rest = v;
+      while (rest.length > 2) {
+        out.unshift(rest.slice(-2));
+        rest = rest.slice(0, -2);
+      }
+      out.unshift(rest);
+      v = out.join(":");
+    }
+    if (!v) return NaN;
+    var parts = v.split(":");
+    if (parts.length > 3) return NaN;
+    var mult = [1, 60, 3600], total = 0;
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[parts.length - 1 - i].trim();
+      if (p === "" || !/^\d+([.,]\d+)?$/.test(p)) return NaN;
+      var n = Number(p.replace(",", "."));
+      if (i < parts.length - 1 && n >= 60) return NaN;
+      total += n * mult[i];
+    }
+    return total > 0 ? total : NaN;
+  }
+
+  function fmtClock(sec) {
+    if (!isFinite(sec) || sec <= 0) return "—";
+    sec = Math.round(sec);
+    var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    var mm = h > 0 && m < 10 ? "0" + m : String(m), ss = s < 10 ? "0" + s : String(s);
+    return h > 0 ? h + ":" + mm + ":" + ss : mm + ":" + ss;
+  }
+
+  function fmtNum(v) {
+    return String(Math.round(v * 10) / 10).replace(".", DEC);
+  }
+
+  function uname(u) { return u === "yd" ? T.yd : T.m; }
+
+  function fail(msg) {
+    el.err.textContent = msg;
+    el.err.hidden = false;
+    el["o-pm"].textContent = "—";
+    el["o-py"].textContent = "—";
+    el["o-time"].textContent = "—";
+    el["o-len"].textContent = "—";
+    el.rows.innerHTML = '<tr><td colspan="3">' + T.empty + "</td></tr>";
+  }
+
+  // Темп в поле — секунды на 100 единиц выбранного бассейна.
+  function calc() {
+    el.err.hidden = true;
+    var d = num(el.dist.value);
+    var t = parseClock(el.time.value);
+    var p = parseClock(el.pace.value);
+
+    if (mode === "pace") {
+      if (!isFinite(d) || !isFinite(t)) return fail(T.needDistTime);
+      p = t / d * 100;
+      el.pace.value = fmtClock(p);
+    } else {
+      if (!isFinite(d) || !isFinite(p)) return fail(T.needDistPace);
+      t = d * p / 100;
+      el.time.value = fmtClock(t);
+    }
+
+    if (d > 100000) return fail(T.tooFar);
+    var perMeter = p / 100 / meters(unit());
+    if (perMeter < 0.4) return fail(T.tooFast);
+
+    el["o-pm"].textContent = fmtClock(perMeter * 100);
+    el["o-py"].textContent = fmtClock(perMeter * YD * 100);
+    el["o-time"].textContent = fmtClock(t);
+    el["o-len"].textContent = fmtNum(d / POOLS[pool].len);
+
+    var html = "";
+    for (var i = 0; i < DISTS.length; i++) {
+      var x = DISTS[i];
+      html += "<tr" + (x === d ? ' class="mark"' : "") + "><td>" + x + " " + uname(unit()) +
+        '</td><td class="num">' + fmtClock(x * p / 100) +
+        '</td><td class="num">' + fmtNum(x / POOLS[pool].len) + "</td></tr>";
+    }
+    el.rows.innerHTML = html;
+  }
+
+  function swFail(msg) {
+    el["sw-err"].textContent = msg;
+    el["sw-err"].hidden = false;
+    el["o-swolf"].textContent = "—";
+    el["sw-rows"].innerHTML = '<tr><td colspan="5">' + T.swEmpty + "</td></tr>";
+  }
+
+  function swolf() {
+    el["sw-err"].hidden = true;
+    var len = POOLS[pool].len;
+    var sec = num(el.lap.value);
+    var n = num(el.strokes.value);
+    if (!isFinite(sec) || !isFinite(n)) return swFail(T.needLap);
+    if (n !== Math.floor(n) || n < 2) return swFail(T.badStrokes);
+    if (sec / len / meters(unit()) < 0.4) return swFail(T.tooFast);
+
+    el["o-swolf"].textContent = fmtNum(sec + n);
+    if (typedLen !== null && typedLen !== len) {
+      el["sw-err"].textContent = T.lenChanged;
+      el["sw-err"].hidden = false;
+    }
+
+    function row(name, s, k) {
+      return "<tr><td>" + name + '</td><td class="num">' + fmtNum(s) + T.s +
+        '</td><td class="num">' + k + '</td><td class="num">' + fmtNum(s + k) +
+        '</td><td class="num">' + fmtClock(s / len * 100) + "</td></tr>";
+    }
+    el["sw-rows"].innerHTML = row(T.now, sec, n) + row(T.lessStroke, sec, n - 1) + row(T.lessSecond, sec - 1, n);
+  }
+
+  function setMode(next) {
+    mode = next;
+    el["m-pace"].setAttribute("aria-pressed", String(next === "pace"));
+    el["m-time"].setAttribute("aria-pressed", String(next === "time"));
+    el.pace.readOnly = next === "pace";
+    el.time.readOnly = next === "time";
+    calc();
+  }
+
+  function paint() {
+    ["m25", "m50", "y25"].forEach(function (k) {
+      el["p-" + k].setAttribute("aria-pressed", String(k === pool));
+    });
+    el.len.value = pool;
+    el["l-pace"].textContent = unit() === "yd" ? T.paceYd : T.paceM;
+    el["hint-dist"].textContent = unit() === "yd" ? T.hintYd : T.hintM;
+  }
+
+  // Бассейн задаёт единицу: число дистанции остаётся тем же, что набрано.
+  // Скорость человека от переключателя не меняется, поэтому заданный темп
+  // переводится, а не переносится цифрами.
+  function setPool(next) {
+    if (next === pool || !POOLS[next]) return;
+    var p = parseClock(el.pace.value) / meters(unit());
+    pool = next;
+    paint();
+    if (mode === "time" && isFinite(p)) el.pace.value = fmtClock(p * meters(unit()));
+    calc();
+    // Нетронутый пример пересчитывается под длину дорожки, темп остаётся прежним.
+    if (typedLen === null) {
+      var k = POOLS[pool].len / 25;
+      el.lap.value = el.lap.defaultValue * k;
+      el.strokes.value = el.strokes.defaultValue * k;
+    }
+    swolf();
+  }
+
+  el.preset.addEventListener("change", function () {
+    if (el.preset.value) {
+      el.dist.value = el.preset.value;
+      calc();
+    }
+  });
+  el.dist.addEventListener("input", function () {
+    el.preset.value = "";
+    calc();
+  });
+  ["time", "pace"].forEach(function (id) {
+    el[id].addEventListener("input", calc);
+    el[id].addEventListener("change", function () {
+      var sec = parseClock(el[id].value);
+      if (isFinite(sec)) el[id].value = fmtClock(sec);
+    });
+  });
+  ["lap", "strokes"].forEach(function (id) {
+    el[id].addEventListener("input", function () {
+      typedLen = POOLS[pool].len;
+      swolf();
+    });
+  });
+  el.len.addEventListener("change", function () { setPool(el.len.value); });
+  el["p-m25"].addEventListener("click", function () { setPool("m25"); });
+  el["p-m50"].addEventListener("click", function () { setPool("m50"); });
+  el["p-y25"].addEventListener("click", function () { setPool("y25"); });
+  el["m-pace"].addEventListener("click", function () { setMode("pace"); });
+  el["m-time"].addEventListener("click", function () { setMode("time"); });
+
+  el.dist.value = el.preset.value;
+  el.time.value = T.time0;
+  paint();
+  setMode("pace");
+  swolf();
+})();
+</script>
+</body>
+</html>

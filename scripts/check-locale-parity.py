@@ -364,6 +364,8 @@ CALC_PAIRS = [
     ("calc/predict.html", "en/calc/predict.html", "/en/calc/predict", "/calc/predict"),
     ("calc/hr-zones.html", "en/calc/hr-zones.html", "/en/calc/hr-zones", "/calc/hr-zones"),
     ("calc/bmi.html", "en/calc/bmi.html", "/en/calc/bmi", "/calc/bmi"),
+    ("calc/power-zones.html", "en/calc/power-zones.html", "/en/calc/power-zones", "/calc/power-zones"),
+    ("calc/swim-pace.html", "en/calc/swim-pace.html", "/en/calc/swim-pace", "/calc/swim-pace"),
 ]
 
 #: Строковый литерал и строчный комментарий — всё, чем двум языкам разрешено

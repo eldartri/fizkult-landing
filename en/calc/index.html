@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Running calculators: pace, race time, heart rate zones, BMI</title>
-<meta name="description" content="Four calculators that do not just return a number but say what it means and where it stops working. Pace and a split table, race time from Riegel’s formula, heart rate zones on two scales at once, body mass index with a second measure beside it. Everything runs in your browser: the numbers you type never leave it.">
+<title>Running calculators: pace, race time, heart rate zones, power zones, BMI</title>
+<meta name="description" content="Six calculators that do not just return a number but say what it means and where it stops working. Pace and a split table, race time from Riegel’s formula, heart rate zones on two scales at once, power zones from your FTP, body mass index with a second measure beside it. Everything runs in your browser.">
 <link rel="canonical" href="https://fizkult.ai/en/calc/">
 <link rel="alternate" hreflang="ru" href="https://fizkult.ai/calc/">
 <link rel="alternate" hreflang="en" href="https://fizkult.ai/en/calc/">
@@ -15,7 +15,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ru_RU">
 <meta property="og:title" content="Running calculators — with the reading that comes after the number">
-<meta property="og:description" content="Pace, race time, heart rate zones, BMI. Runs in your browser; your numbers never leave it.">
+<meta property="og:description" content="Pace, race time, heart rate zones, power zones, BMI. Runs in your browser.">
 <meta property="og:url" content="https://fizkult.ai/en/calc/">
 <meta property="og:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="Fizkult — a personal coach in Telegram">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Running calculators — with the reading that comes after the number">
-<meta name="twitter:description" content="Pace, race time, heart rate zones, BMI. Runs in your browser; your numbers never leave it.">
+<meta name="twitter:description" content="Pace, race time, heart rate zones, power zones, BMI. Runs in your browser.">
 <meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,7 +77,7 @@
     {
       "@type": "CollectionPage",
       "name": "Running calculators",
-      "description": "Four running calculators with the reading that follows: pace and splits, race time prediction, heart rate zones, body mass index.",
+      "description": "Six running and cycling calculators with the reading that follows: pace and splits, race time prediction, heart rate zones, power zones, body mass index.",
       "inLanguage": "en",
       "url": "https://fizkult.ai/en/calc/",
       "isPartOf": { "@type": "WebSite", "name": "Fizkult", "url": "https://fizkult.ai/" },
@@ -86,6 +86,8 @@
         { "@type": "WebApplication", "name": "Running pace calculator", "url": "https://fizkult.ai/en/calc/pace", "applicationCategory": "SportsApplication", "inLanguage": "en" },
         { "@type": "WebApplication", "name": "Race time predictor", "url": "https://fizkult.ai/en/calc/predict", "applicationCategory": "SportsApplication", "inLanguage": "en" },
         { "@type": "WebApplication", "name": "Heart Rate Zone Calculator", "url": "https://fizkult.ai/en/calc/hr-zones", "applicationCategory": "SportsApplication", "inLanguage": "en" },
+        { "@type": "WebApplication", "name": "Cycling Power Zones Calculator by FTP", "url": "https://fizkult.ai/en/calc/power-zones", "applicationCategory": "SportsApplication", "inLanguage": "en" },
+        { "@type": "WebApplication", "name": "Swim Pace and SWOLF Calculator", "url": "https://fizkult.ai/en/calc/swim-pace", "applicationCategory": "SportsApplication", "inLanguage": "en" },
         { "@type": "WebApplication", "name": "BMI Calculator", "url": "https://fizkult.ai/en/calc/bmi", "applicationCategory": "SportsApplication", "inLanguage": "en" }
       ]
     },
@@ -125,7 +127,7 @@
 
   <h1>Running calculators</h1>
 
-  <p class="lead">A calculator that hands you one number and goes quiet leaves you exactly where you started. These four do the same arithmetic as any other, and then explain what the number is built from, what data the formula stands on, and where it is known to be wrong. Nothing is sent anywhere: the maths runs in your browser and the fields stay with you.</p>
+  <p class="lead">A calculator that hands you one number and goes quiet leaves you exactly where you started. These six do the same arithmetic as any other, and then explain what the number is built from, what data the formula stands on, and where it is known to be wrong. The maths runs in your browser: the numbers are not sent to our server, are stored nowhere, and the fields and the result are excluded from analytics session recording.</p>
 
   <div class="item">
     <div class="no">Pace</div>
@@ -155,6 +157,24 @@
   </div>
 
   <div class="item">
+    <div class="no">Power</div>
+    <h2><a href="/en/calc/power-zones">Power Zones Calculator</a></h2>
+    <p>Splits your FTP into the six Coggan zones in watts; add your weight and every boundary also appears in watts per kilogram. Alongside: what to do with the table in a workout and why a fresh measurement matters more than precise boundaries.</p>
+    <div class="links">
+      <a href="/en/calc/power-zones">Open</a>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="no">Swim</div>
+    <h2><a href="/en/calc/swim-pace">Swim pace and SWOLF calculator</a></h2>
+    <p>Turns a swim into pace per hundred metres and back, in metres and yards, and works out the SWOLF of a length. Next to it, how two swims of different speed land on the same score — the score misses that difference, the pace shows it.</p>
+    <div class="links">
+      <a href="/en/calc/swim-pace">Open</a>
+    </div>
+  </div>
+
+  <div class="item">
     <div class="no">BMI</div>
     <h2><a href="/en/calc/bmi">BMI Calculator</a></h2>
     <p>Body mass index, and a second measure alongside it — waist-to-height ratio, the one muscle throws off far less. The WHO bands are shown not as index numbers but as a corridor of pounds for your height, so you can see at once that forty-five pounds fit inside "normal weight".</p>
@@ -166,7 +186,7 @@
 
   <div class="rule">
     <p class="note">The set keeps growing: threshold pace, power to pace, a table of equivalent efforts. A calculator shows up here once there is something to say about it beyond the arithmetic.</p>
-    <p class="note">Every page names its formula and its sources outright: Riegel, Tanaka, the WHO. Where the source ends and our own explanation begins is marked in the text.</p>
+    <p class="note">Every page names its formula and its sources outright: Riegel, Tanaka, Coggan, the WHO. Where the source ends and our own explanation begins is marked in the text.</p>
   </div>
 
   <div class="cta">
