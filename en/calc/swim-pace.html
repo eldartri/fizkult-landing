@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Swim pace and SWOLF calculator</title>
-<meta name="description" content="Pace per 100 meters and per 100 yards from distance and time, times for 50–1500 from a target pace, and SWOLF for one length next to the pace of that length. 25 m, 50 m or 25 yd pool. Computed in your browser.">
+<meta name="description" content="Pace per 100 meters and per 100 yards from distance and time, times for 50–1500 from a target pace, and SWOLF for one length with two routes to a lower number. 25 m, 50 m or 25 yd pool. Computed in your browser.">
 <link rel="canonical" href="https://fizkult.ai/en/calc/swim-pace">
 <link rel="alternate" hreflang="ru" href="https://fizkult.ai/calc/swim-pace">
 <link rel="alternate" hreflang="en" href="https://fizkult.ai/en/calc/swim-pace">
@@ -15,7 +15,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ru_RU">
 <meta property="og:title" content="Swim pace and SWOLF calculator">
-<meta property="og:description" content="Pace per 100, times over distance and SWOLF: one stroke fewer and one second faster give the same score, not the same pace.">
+<meta property="og:description" content="Pace per 100, times over distance and SWOLF: what one stroke fewer does and what one second faster does.">
 <meta property="og:url" content="https://fizkult.ai/en/calc/swim-pace">
 <meta property="og:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="Fizkult — a personal coach in Telegram">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Swim pace and SWOLF calculator">
-<meta name="twitter:description" content="Pace per 100, times over distance and SWOLF: one stroke fewer and one second faster give the same score, not the same pace.">
+<meta name="twitter:description" content="Pace per 100, times over distance and SWOLF: what one stroke fewer does and what one second faster does.">
 <meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-en-v2.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -99,7 +99,7 @@
       "applicationCategory": "SportsApplication",
       "operatingSystem": "Any browser",
       "inLanguage": "en",
-      "description": "Gives pace per 100 meters and per 100 yards from distance and time, times for 50, 100, 200, 400, 800 and 1500 from a target pace, and SWOLF for one length in 25 m, 50 m and 25 yd pools. Everything is computed in the browser.",
+      "description": "Gives pace per 100 meters and per 100 yards from distance and time, times for 50, 100, 200, 400, 800 and 1500 from a target pace, and SWOLF for one length in 25 m, 50 m and 25 yd pools. Everything is computed in the browser; the values you type are not sent anywhere.",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -165,10 +165,10 @@
         },
         {
           "@type": "Question",
-          "name": "How do I work out my time for a distance from my pace?",
+          "name": "Can I compare my SWOLF with someone else's?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Multiply the pace by the distance and divide by 100: 400 yards at 2:00 per 100 yards is 8:00. In the calculator choose “Find time”: it also shows the other distances from 50 to 1500 at the same pace."
+            "text": "Better not. Garmin publishes no norms, and the number carries your strokes, your push-off and the length of that particular pool. Compare with yourself: same pool, same stroke, same purpose."
           }
         }
       ]
@@ -202,9 +202,9 @@
 
   <h1>Swim pace and SWOLF calculator</h1>
 
-  <p class="lead">Distance and time give you pace per 100 meters and per 100 yards; a pace gives you times from 50 to 1500. Below is SWOLF for one length with the pace of that length beside it: the pace shows a difference the score hides. It runs right in your browser: the numbers you type are not sent to our server, are stored nowhere, and the fields and the result are excluded from analytics session recording.</p>
+  <p class="lead">Distance and time give you pace per 100 meters and per 100 yards; a pace gives you times from 50 to 1500. Below is SWOLF for one length and the two ways to bring it down: one stroke fewer or one second faster. Everything is computed right in your browser: the numbers you type are not sent anywhere.</p>
 
-  <div class="calc ym-hide-content">
+  <div class="calc">
     <div class="modes" role="group" aria-label="What to calculate">
       <button type="button" id="m-pace" aria-pressed="true">Find pace</button>
       <button type="button" id="m-time" aria-pressed="false">Find time</button>
@@ -222,9 +222,9 @@
         <select id="preset">
           <option value="">Custom distance</option>
           <option value="50">50</option>
-          <option value="100" selected>100</option>
+          <option value="100">100</option>
           <option value="200">200</option>
-          <option value="400">400</option>
+          <option value="400" selected>400</option>
           <option value="800">800</option>
           <option value="1500">1500</option>
         </select>
@@ -265,21 +265,21 @@
   <table>
     <thead><tr><th>Distance</th><th>Time</th><th>Lengths</th></tr></thead>
     <tbody id="rows">
-      <tr><td>50 yd</td><td class="num">0:46</td><td class="num">2</td></tr>
-      <tr class="mark"><td>100 yd</td><td class="num">1:32</td><td class="num">4</td></tr>
-      <tr><td>200 yd</td><td class="num">3:04</td><td class="num">8</td></tr>
-      <tr><td>400 yd</td><td class="num">6:08</td><td class="num">16</td></tr>
-      <tr><td>800 yd</td><td class="num">12:16</td><td class="num">32</td></tr>
-      <tr><td>1500 yd</td><td class="num">23:00</td><td class="num">60</td></tr>
+      <tr><td>50 yd</td><td class="num">1:00</td><td class="num">2</td></tr>
+      <tr><td>100 yd</td><td class="num">2:00</td><td class="num">4</td></tr>
+      <tr><td>200 yd</td><td class="num">4:00</td><td class="num">8</td></tr>
+      <tr class="mark"><td>400 yd</td><td class="num">8:00</td><td class="num">16</td></tr>
+      <tr><td>800 yd</td><td class="num">16:00</td><td class="num">32</td></tr>
+      <tr><td>1500 yd</td><td class="num">30:00</td><td class="num">60</td></tr>
     </tbody>
   </table>
   </div>
 
-  <h2>SWOLF misses the difference, pace shows it</h2>
+  <h2>SWOLF: two routes to one number</h2>
 
-  <p>SWOLF is the time of one length in seconds plus the strokes on it. Take a length of 25 in 23 seconds with 14 strokes. Drop a stroke or take off a second, and either way you get 36. With one stroke fewer, though, you are still swimming at 1:32 per hundred, while one second faster puts you at 1:28. So read the score together with the pace of the length: the pace tells you whether you got any faster.</p>
+  <p>The time of one length in seconds plus the strokes on it. What the score is and how the watch counts it is covered in <a href="/en/garmin/swolf">Garmin SWOLF</a>.</p>
 
-  <div class="calc ym-hide-content">
+  <div class="calc">
     <div class="fields">
       <div class="field">
         <label for="len">Pool length</label>
@@ -309,7 +309,7 @@
 
   <div class="scroll">
   <table>
-    <thead><tr><th>Option</th><th>Time</th><th>Strokes</th><th>SWOLF</th><th>Length pace per 100 (m or yd)</th></tr></thead>
+    <thead><tr><th>Option</th><th>Time</th><th>Strokes</th><th>SWOLF</th><th>Pace per 100</th></tr></thead>
     <tbody id="sw-rows">
       <tr><td>As it is</td><td class="num">23 s</td><td class="num">14</td><td class="num">37</td><td class="num">1:32</td></tr>
       <tr><td>One stroke fewer</td><td class="num">23 s</td><td class="num">13</td><td class="num">36</td><td class="num">1:32</td></tr>
@@ -318,7 +318,7 @@
   </table>
   </div>
 
-  <p>Compare the score only with your own: why, and what the number is on the watch, is covered in <a href="/en/garmin/swolf">Garmin SWOLF</a>.</p>
+  <p class="note">The pace in this table is a single length scaled to a hundred, push-off included. Do not compare it with the pace of a whole swim from the calculator above.</p>
 
   <h2>What to do with the number at your next session</h2>
 
@@ -329,6 +329,10 @@
   <p><b>Do not trust a single length.</b> In a test of the Garmin Swim watch, the stroke count matched video to within one stroke on 62.5% of lengths <a href="#source-2">[2]</a>. A difference of one stroke on one length can be a counting error, so look at several lengths in a row. Which lengths are comparable and how to build a calibration set is covered in <a href="/en/garmin/swolf">Garmin SWOLF</a>.</p>
 
   <p><b>Check the pool length before you start.</b> In a pool the watch builds distance and pace on it; the details are in <a href="/zapis-plavaniya-v-basseyne" hreflang="ru">how to record a pool swim (in Russian)</a>.</p>
+
+  <h2>Why to compare only with yourself</h2>
+
+  <p>The score makes no allowance for who is swimming: it holds your strokes, your push-off and your glide. Someone else's 37 and your 37 can come from very different swimming, and Garmin publishes no scale to place them on. Your 37 against your own 39 in the same pool, same stroke and same purpose is a comparison where only you change. Move to another pool and start a new series. Open water uses different segments, and the swim itself is recorded differently: <a href="/plavanie-na-otkrytoy-vode" hreflang="ru">open water swimming (in Russian)</a>.</p>
 
   <h2>Frequently asked questions</h2>
 
@@ -344,8 +348,8 @@
   <p><b>What helps SWOLF more: one stroke fewer or one second faster?</b><br>
   For the number itself there is no difference: from 37 you get 36 either way. For the swim there is: a saved second changes your pace, a saved stroke at the same time does not. Choose by what the set is for.</p>
 
-  <p><b>How do I work out my time for a distance from my pace?</b><br>
-  Multiply the pace by the distance and divide by 100: 400 yards at 2:00 per 100 yards is 8:00. In the calculator choose “Find time”: it also shows the other distances from 50 to 1500 at the same pace.</p>
+  <p><b>Can I compare my SWOLF with someone else's?</b><br>
+  Better not. Garmin publishes no norms, and the number carries your strokes, your push-off and the length of that particular pool. Compare with yourself: same pool, same stroke, same purpose.</p>
 
   <h2>Sources</h2>
 
@@ -358,7 +362,7 @@
     <div class="kicker">Fizkult in Telegram</div>
     <h2>A calculator finds the pace. After the swim you see the laps</h2>
     <p>Seven days of full Pro. After a swim a summary arrives: distance and time, average and best pace per hundred, heart rate, strokes per minute, and how many of the total minutes you were actually swimming. Under it is the “🔁 Laps” button, if the recording has at least two intervals: for a pool that is time and heart rate for each. A breakdown in words follows.</p>
-    <p>The summary with the laps button comes during the trial week, on Basic and on Pro; the breakdown in words is there during the trial week, on Basic (up to three workouts a week) and on Pro (no limit). On the Light plan, the morning note is all that remains of the product. Fizkult does not calculate SWOLF, and the reason is plain: the provider sends an average stroke rate for the whole swim, while SWOLF needs strokes and time for each length. Until that field exists there is nothing to count it from — read it on your watch.</p>
+    <p>The summary with the laps button comes during the trial week, on Basic and on Pro; the breakdown in words covers up to three workouts a week on Basic and has no limit on Pro and in the trial week. Light is the morning note. Fizkult does not calculate SWOLF — read it on your watch.</p>
     <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_en_calc_swim_pace">Connect your watch in Telegram →</a>
     <p class="note" style="margin-bottom:0">This is a coach's read, not a medical one. If you are not recovering, see a doctor.</p>
   </div>
@@ -380,7 +384,7 @@
   var DEC = ".";
   var T = {
     pool0: "y25",
-    time0: "1:32",
+    time0: "8:00",
     m: "m",
     yd: "yd",
     s: " s",
@@ -396,7 +400,6 @@
     needLap: "Needs a length time and a stroke count.",
     badStrokes: "Strokes are a whole number, two or more.",
     swEmpty: "Enter a time and strokes",
-    lenChanged: "The pool length changed — enter the time and strokes for it.",
     now: "As it is",
     lessStroke: "One stroke fewer",
     lessSecond: "One second faster"
@@ -404,8 +407,6 @@
 
   var mode = "pace";
   var pool = T.pool0;
-  // Длина дорожки, для которой человек вписал свои числа; null — стоит пример.
-  var typedLen = null;
   var el = {};
   ["p-m25", "p-m50", "p-y25", "m-pace", "m-time", "preset", "dist", "time", "pace",
    "l-pace", "hint-dist", "o-pm", "o-py", "o-time", "o-len", "err", "rows",
@@ -526,10 +527,6 @@
     if (sec / len / meters(unit()) < 0.4) return swFail(T.tooFast);
 
     el["o-swolf"].textContent = fmtNum(sec + n);
-    if (typedLen !== null && typedLen !== len) {
-      el["sw-err"].textContent = T.lenChanged;
-      el["sw-err"].hidden = false;
-    }
 
     function row(name, s, k) {
       return "<tr><td>" + name + '</td><td class="num">' + fmtNum(s) + T.s +
@@ -567,12 +564,6 @@
     paint();
     if (mode === "time" && isFinite(p)) el.pace.value = fmtClock(p * meters(unit()));
     calc();
-    // Нетронутый пример пересчитывается под длину дорожки, темп остаётся прежним.
-    if (typedLen === null) {
-      var k = POOLS[pool].len / 25;
-      el.lap.value = el.lap.defaultValue * k;
-      el.strokes.value = el.strokes.defaultValue * k;
-    }
     swolf();
   }
 
@@ -594,10 +585,7 @@
     });
   });
   ["lap", "strokes"].forEach(function (id) {
-    el[id].addEventListener("input", function () {
-      typedLen = POOLS[pool].len;
-      swolf();
-    });
+    el[id].addEventListener("input", swolf);
   });
   el.len.addEventListener("change", function () { setPool(el.len.value); });
   el["p-m25"].addEventListener("click", function () { setPool("m25"); });

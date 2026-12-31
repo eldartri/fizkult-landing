@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Калькулятор темпа в плавании и SWOLF</title>
-<meta name="description" content="Темп на 100 метров и на 100 ярдов по дистанции и времени, время на 50–1500 по заданному темпу и SWOLF отрезка рядом с темпом этой дорожки. Бассейн 25 и 50 м или 25 ярдов. Считается в браузере.">
+<meta name="description" content="Темп на 100 метров и на 100 ярдов по дистанции и времени, время на 50–1500 по заданному темпу и SWOLF отрезка с двумя путями к меньшему числу. Бассейн 25 и 50 м или 25 ярдов. Считается в браузере.">
 <link rel="canonical" href="https://fizkult.ai/calc/swim-pace">
 <link rel="alternate" hreflang="ru" href="https://fizkult.ai/calc/swim-pace">
 <link rel="alternate" hreflang="en" href="https://fizkult.ai/en/calc/swim-pace">
@@ -15,7 +15,7 @@
 <meta property="og:locale" content="ru_RU">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="Калькулятор темпа в плавании и SWOLF">
-<meta property="og:description" content="Темп на 100, время на дистанциях и SWOLF: минус гребок и минус секунда дают один балл, но разный темп.">
+<meta property="og:description" content="Темп на 100, время на дистанциях и SWOLF: что даёт минус гребок и что — минус секунда.">
 <meta property="og:url" content="https://fizkult.ai/calc/swim-pace">
 <meta property="og:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="Физкульт — личный тренер в Telegram">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Калькулятор темпа в плавании и SWOLF">
-<meta name="twitter:description" content="Темп на 100, время на дистанциях и SWOLF: минус гребок и минус секунда дают один балл, но разный темп.">
+<meta name="twitter:description" content="Темп на 100, время на дистанциях и SWOLF: что даёт минус гребок и что — минус секунда.">
 <meta name="twitter:image" content="https://fizkult.ai/assets/og/og-share-v2.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -99,7 +99,7 @@
       "applicationCategory": "SportsApplication",
       "operatingSystem": "Любой браузер",
       "inLanguage": "ru",
-      "description": "Считает темп на 100 метров и на 100 ярдов по дистанции и времени, время на 50, 100, 200, 400, 800 и 1500 по заданному темпу и SWOLF отрезка для бассейнов 25 м, 50 м и 25 ярдов. Расчёт идёт в браузере.",
+      "description": "Считает темп на 100 метров и на 100 ярдов по дистанции и времени, время на 50, 100, 200, 400, 800 и 1500 по заданному темпу и SWOLF отрезка для бассейнов 25 м, 50 м и 25 ярдов. Расчёт идёт в браузере, введённые значения никуда не отправляются.",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -165,10 +165,10 @@
         },
         {
           "@type": "Question",
-          "name": "Как посчитать время на дистанции по темпу?",
+          "name": "Можно ли сравнить свой SWOLF с чужим?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Умножь темп на дистанцию и раздели на 100: 400 метров в темпе 2:00 на 100 метров — это 8:00. В калькуляторе выбери «Считать время»: он покажет и остальные дистанции от 50 до 1500 в том же темпе."
+            "text": "Не стоит. Garmin норм не публикует, а в число входят твои гребки, твоё отталкивание и длина конкретного бассейна. Сравнивай с собой: тот же бассейн, тот же стиль, та же задача."
           }
         }
       ]
@@ -202,9 +202,9 @@
 
   <h1>Калькулятор темпа в плавании и SWOLF</h1>
 
-  <p class="lead">Дистанция и время дают темп на 100 метров и на 100 ярдов, а темп — время на дистанциях от 50 до 1500. Ниже SWOLF одного отрезка и рядом темп этой дорожки: он показывает разницу, которую балл прячет. Считается прямо в браузере: введённые числа не уходят на наш сервер, нигде не сохраняются, а поля и результат закрыты от записи сеанса аналитикой.</p>
+  <p class="lead">Дистанция и время дают темп на 100 метров и на 100 ярдов, а темп — время на дистанциях от 50 до 1500. Ниже SWOLF одного отрезка и два пути сделать его меньше: убрать гребок или выиграть секунду. Считается прямо в браузере: введённые числа никуда не отправляются.</p>
 
-  <div class="calc ym-hide-content">
+  <div class="calc">
     <div class="modes" role="group" aria-label="Что считаем">
       <button type="button" id="m-pace" aria-pressed="true">Считать темп</button>
       <button type="button" id="m-time" aria-pressed="false">Считать время</button>
@@ -222,9 +222,9 @@
         <select id="preset">
           <option value="">Своя дистанция</option>
           <option value="50">50</option>
-          <option value="100" selected>100</option>
+          <option value="100">100</option>
           <option value="200">200</option>
-          <option value="400">400</option>
+          <option value="400" selected>400</option>
           <option value="800">800</option>
           <option value="1500">1500</option>
         </select>
@@ -265,21 +265,21 @@
   <table>
     <thead><tr><th>Дистанция</th><th>Время</th><th>Дорожек</th></tr></thead>
     <tbody id="rows">
-      <tr><td>50 м</td><td class="num">0:46</td><td class="num">2</td></tr>
-      <tr class="mark"><td>100 м</td><td class="num">1:32</td><td class="num">4</td></tr>
-      <tr><td>200 м</td><td class="num">3:04</td><td class="num">8</td></tr>
-      <tr><td>400 м</td><td class="num">6:08</td><td class="num">16</td></tr>
-      <tr><td>800 м</td><td class="num">12:16</td><td class="num">32</td></tr>
-      <tr><td>1500 м</td><td class="num">23:00</td><td class="num">60</td></tr>
+      <tr><td>50 м</td><td class="num">1:00</td><td class="num">2</td></tr>
+      <tr><td>100 м</td><td class="num">2:00</td><td class="num">4</td></tr>
+      <tr><td>200 м</td><td class="num">4:00</td><td class="num">8</td></tr>
+      <tr class="mark"><td>400 м</td><td class="num">8:00</td><td class="num">16</td></tr>
+      <tr><td>800 м</td><td class="num">16:00</td><td class="num">32</td></tr>
+      <tr><td>1500 м</td><td class="num">30:00</td><td class="num">60</td></tr>
     </tbody>
   </table>
   </div>
 
-  <h2>SWOLF не видит разницы, темп видит</h2>
+  <h2>SWOLF: два пути к одному числу</h2>
 
-  <p>SWOLF — это время одной дорожки в секундах плюс гребки на ней. Возьми дорожку 25 за 23 секунды с 14 гребками. Убери гребок или сними секунду — оба раза получится 36. Но с одним гребком меньше ты плывёшь с прежним темпом, 1:32 на сотню, а на секунду быстрее — уже 1:28. Поэтому смотри на балл вместе с темпом дорожки: по нему видно, прибавил ты в скорости или нет.</p>
+  <p>Время одной дорожки в секундах плюс гребки на ней. Что это за балл и как его считают часы — в разборе <a href="/garmin/swolf">SWOLF в часах</a>.</p>
 
-  <div class="calc ym-hide-content">
+  <div class="calc">
     <div class="fields">
       <div class="field">
         <label for="len">Длина бассейна</label>
@@ -309,7 +309,7 @@
 
   <div class="scroll">
   <table>
-    <thead><tr><th>Вариант</th><th>Время</th><th>Гребки</th><th>SWOLF</th><th>Темп дорожки на 100 (м или ярдов)</th></tr></thead>
+    <thead><tr><th>Вариант</th><th>Время</th><th>Гребки</th><th>SWOLF</th><th>Темп на 100</th></tr></thead>
     <tbody id="sw-rows">
       <tr><td>Как сейчас</td><td class="num">23 с</td><td class="num">14</td><td class="num">37</td><td class="num">1:32</td></tr>
       <tr><td>Минус гребок</td><td class="num">23 с</td><td class="num">13</td><td class="num">36</td><td class="num">1:32</td></tr>
@@ -318,7 +318,7 @@
   </table>
   </div>
 
-  <p>Сравнивать балл стоит только со своим: почему так и что это за число в часах — в разборе <a href="/garmin/swolf">SWOLF в часах</a>.</p>
+  <p class="note">Темп в этой таблице — пересчёт одной дорожки на сотню вместе с толчком от стенки. С темпом всего заплыва из верхнего калькулятора его не сравнивай.</p>
 
   <h2>Что делать с числом на следующей тренировке</h2>
 
@@ -329,6 +329,10 @@
   <p><b>Не верь одной дорожке.</b> В замере счёта часов Garmin Swim число гребков совпало с видеозаписью с точностью до одного на 62,5 % дорожек <a href="#source-2">[2]</a>. Разница в один гребок на одной дорожке может быть ошибкой счёта, поэтому смотри несколько дорожек подряд. Какие из них сравнимы между собой и как собрать калибровочную серию — в разборе <a href="/garmin/swolf">SWOLF в часах</a>.</p>
 
   <p><b>Проверь длину дорожки до старта.</b> Дистанцию и темп часы в бассейне строят от неё: подробности в тексте <a href="/zapis-plavaniya-v-basseyne">как записать плавание в бассейне</a>.</p>
+
+  <h2>Почему сравнивать стоит только с собой</h2>
+
+  <p>В балле нет поправки на то, кто плывёт: в него входят твои гребки, твой толчок от стенки и твоё скольжение. Чужое 37 и твоё 37 могут быть получены совсем разным плаванием, а опубликованной шкалы, на которую их можно положить, у Garmin нет. Зато твоё 37 против твоего же 39 в том же бассейне, тем же стилем и с той же задачей — это сравнение, в котором меняешься только ты. Переехал в другой бассейн — начинай новый ряд. На открытой воде отрезки другие, и сам заплыв пишется иначе: <a href="/plavanie-na-otkrytoy-vode">плавание на открытой воде</a>.</p>
 
   <h2>Частые вопросы</h2>
 
@@ -344,8 +348,8 @@
   <p><b>Что лучше для SWOLF: убрать гребок или выиграть секунду?</b><br>
   Для самого числа разницы нет: из 37 в обоих случаях получится 36. Для плавания разница есть: выигранная секунда меняет темп, а убранный гребок при том же времени — нет. Выбирай по задаче серии.</p>
 
-  <p><b>Как посчитать время на дистанции по темпу?</b><br>
-  Умножь темп на дистанцию и раздели на 100: 400 метров в темпе 2:00 на 100 метров — это 8:00. В калькуляторе выбери «Считать время»: он покажет и остальные дистанции от 50 до 1500 в том же темпе.</p>
+  <p><b>Можно ли сравнить свой SWOLF с чужим?</b><br>
+  Не стоит. Garmin норм не публикует, а в число входят твои гребки, твоё отталкивание и длина конкретного бассейна. Сравнивай с собой: тот же бассейн, тот же стиль, та же задача.</p>
 
   <h2>Откуда это известно</h2>
 
@@ -358,7 +362,7 @@
     <div class="kicker">Физкульт в Telegram</div>
     <h2>Калькулятор считает темп. После заплыва видно отрезки</h2>
     <p>Семь дней полного Pro. После заплыва приходит сводка: дистанция и время, средний и лучший темп на сотню, пульс, гребки в минуту и сколько минут из общего времени ты действительно плыл. Под ней — кнопка «🔁 Круги», если отрезков в записи не меньше двух: для бассейна это время и пульс по каждому. Следом приходит разбор словами.</p>
-    <p>Сводка с кнопкой кругов приходит в пробную неделю, на Basic и на Pro; разбор словами есть в пробную неделю, на Basic (до трёх тренировок в неделю) и на Pro (без предела). На тарифе Light из всего продукта остаётся утреннее письмо. SWOLF Физкульт не считает, и причина прямая: от провайдера приходит средний темп гребка за весь заплыв, а SWOLF требует гребков и времени по каждому отрезку бассейна. Пока такого поля нет, число брать неоткуда — смотри его на часах.</p>
+    <p>Сводка с кнопкой кругов приходит в пробную неделю, на Basic и на Pro; разбор словами на Basic — до трёх тренировок в неделю, на Pro и в пробную неделю без предела. Light — это утро. SWOLF Физкульт не считает — его смотри на часах.</p>
     <a class="btn" href="https://t.me/fizkult_ai_bot?start=site_calc_swim_pace">Подключить часы в Telegram →</a>
     <p class="note" style="margin-bottom:0">Это тренерский разбор, не медицинский. Если самочувствие не восстанавливается — покажись врачу.</p>
   </div>
@@ -380,7 +384,7 @@
   var DEC = ",";
   var T = {
     pool0: "m25",
-    time0: "1:32",
+    time0: "8:00",
     m: "м",
     yd: "ярдов",
     s: " с",
@@ -396,7 +400,6 @@
     needLap: "Нужны время отрезка и число гребков.",
     badStrokes: "Гребки — целое число, не меньше двух.",
     swEmpty: "Введи время и гребки",
-    lenChanged: "Длина дорожки сменилась — впиши время и гребки для неё.",
     now: "Как сейчас",
     lessStroke: "Минус гребок",
     lessSecond: "Минус секунда"
@@ -404,8 +407,6 @@
 
   var mode = "pace";
   var pool = T.pool0;
-  // Длина дорожки, для которой человек вписал свои числа; null — стоит пример.
-  var typedLen = null;
   var el = {};
   ["p-m25", "p-m50", "p-y25", "m-pace", "m-time", "preset", "dist", "time", "pace",
    "l-pace", "hint-dist", "o-pm", "o-py", "o-time", "o-len", "err", "rows",
@@ -526,10 +527,6 @@
     if (sec / len / meters(unit()) < 0.4) return swFail(T.tooFast);
 
     el["o-swolf"].textContent = fmtNum(sec + n);
-    if (typedLen !== null && typedLen !== len) {
-      el["sw-err"].textContent = T.lenChanged;
-      el["sw-err"].hidden = false;
-    }
 
     function row(name, s, k) {
       return "<tr><td>" + name + '</td><td class="num">' + fmtNum(s) + T.s +
@@ -567,12 +564,6 @@
     paint();
     if (mode === "time" && isFinite(p)) el.pace.value = fmtClock(p * meters(unit()));
     calc();
-    // Нетронутый пример пересчитывается под длину дорожки, темп остаётся прежним.
-    if (typedLen === null) {
-      var k = POOLS[pool].len / 25;
-      el.lap.value = el.lap.defaultValue * k;
-      el.strokes.value = el.strokes.defaultValue * k;
-    }
     swolf();
   }
 
@@ -594,10 +585,7 @@
     });
   });
   ["lap", "strokes"].forEach(function (id) {
-    el[id].addEventListener("input", function () {
-      typedLen = POOLS[pool].len;
-      swolf();
-    });
+    el[id].addEventListener("input", swolf);
   });
   el.len.addEventListener("change", function () { setPool(el.len.value); });
   el["p-m25"].addEventListener("click", function () { setPool("m25"); });

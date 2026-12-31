@@ -47,6 +47,15 @@ LDJSON = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
 # каталоге разборов, поэтому автосбором ниже не ловится, и её FAQ остался бы
 # несверенным — ровно та дыра, которую закрывали 21.11.
 FAQ_PAGES = [
+    # 31.12.2026 — партия «чужие баллы»: разборы метрик Strava, Google Health
+    # и Samsung. Лежат в корне, автосбором ниже не ловятся, поэтому поимённо.
+    "strava-relative-effort.html",
+    "strava-fitness-freshness.html",
+    "strava-gap.html",
+    "fitbit-readiness-score.html",
+    "fitbit-sleep-score.html",
+    "fitbit-active-zone-minutes.html",
+    "samsung-energy-score.html",
     "fizkult-dlya-trenera.html",
     "en/apple-watch-vo2-max.html",
     "en/apple-watch-training-load.html",
@@ -203,6 +212,13 @@ PRICE_PAGES = ["tarify.html", "en/pricing.html"]
 # `/tarify.html` на `/tarify`, поэтому в карте стоит адрес без расширения,
 # а на диске лежит файл с ним.
 SITEMAP_FILES = {
+    "https://fizkult.ai/strava-relative-effort": "strava-relative-effort.html",
+    "https://fizkult.ai/strava-fitness-freshness": "strava-fitness-freshness.html",
+    "https://fizkult.ai/strava-gap": "strava-gap.html",
+    "https://fizkult.ai/fitbit-readiness-score": "fitbit-readiness-score.html",
+    "https://fizkult.ai/fitbit-sleep-score": "fitbit-sleep-score.html",
+    "https://fizkult.ai/fitbit-active-zone-minutes": "fitbit-active-zone-minutes.html",
+    "https://fizkult.ai/samsung-energy-score": "samsung-energy-score.html",
     "https://fizkult.ai/fizkult-dlya-trenera": "fizkult-dlya-trenera.html",
     "https://fizkult.ai/en/apple-watch-vo2-max": "en/apple-watch-vo2-max.html",
     "https://fizkult.ai/en/apple-watch-training-load": "en/apple-watch-training-load.html",
@@ -731,6 +747,45 @@ def main() -> int:
                 f"{rel}: ни canonical, ни noindex — страница публична и ни за что "
                 "не отвечает"
             )
+
+    # Показанное в демонстрации число обязано помещаться в формулу продукта.
+    #
+    # Заведено 31.12.2026, после второго случая за двое суток. 30.12 таблица
+    # зон мощности разошлась с продуктом на два ватта: считали руками с
+    # округлением вниз, продукт округляет вверх. 31.12 экономичность бега
+    # оказалась напечатана тремя порядками на трёх английских страницах —
+    # 1.3, 11.4 и 118.4 метра в минуту на удар, — и два числа из трёх не
+    # просто неверны, а невозможны: 11.4 требует темпа 35 с/км, 118.4 —
+    # скорости около звуковой. Оба раза число сочинили правдоподобным на
+    # вид, и оба раза его не поймал ни один барьер: brand-guardian сверяет
+    # утверждение, red-team — убедительность, сторож парности сравнивает
+    # оформление побайтно и прозу не читает вовсе.
+    #
+    # Поэтому проверка механическая и узкая: у двух величин, у которых
+    # формула задаёт физические границы, число сверяется с границами.
+    # `metrics/efficiency.py` продукта: бег — `GAP × 60 / средний пульс`,
+    # GAP в м/с (числитель не бывает выше ~300 м/мин, знаменатель ниже
+    # ~120 уд/мин на ровной аэробной работе, где величина только и
+    # печатается); вело — `нормализованная мощность / средний пульс`.
+    # Границы взяты шире реального разброса: ловим порядок, а не вкус.
+    DEMO_RANGES = (
+        (r"([0-9]+[.,][0-9]+)\s*(?:m/min per heartbeat|м/мин на удар)", 0.8, 2.5,
+         "экономичность бега в метрах в минуту на удар"),
+        (r"([0-9]+[.,][0-9]+)\s*(?:W per beat|Вт на удар)", 0.5, 4.0,
+         "экономичность на велосипеде в ваттах на удар"),
+    )
+    for path in sorted(sum((list(ROOT.glob(g)) for g in PAGE_GLOBS), [])):
+        rel = str(path.relative_to(ROOT))
+        text = path.read_text(encoding="utf-8")
+        for pattern, low, high, name in DEMO_RANGES:
+            for raw in re.findall(pattern, text):
+                value = float(raw.replace(",", "."))
+                if not low <= value <= high:
+                    problems.append(
+                        f"{rel}: {name} — {raw}. Формула продукта даёт "
+                        f"{low}–{high}; показанное число вне порядка, "
+                        "посчитай его той же формулой, что и продукт"
+                    )
 
     if problems:
         print("\nРАСХОЖДЕНИЯ:\n")

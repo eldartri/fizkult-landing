@@ -23,7 +23,7 @@
 
   <url>
     <loc>https://fizkult.ai/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/"/>
@@ -38,7 +38,7 @@
   -->
   <url>
     <loc>https://fizkult.ai/how/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/how/"/>
@@ -48,7 +48,7 @@
 
   <url>
     <loc>https://fizkult.ai/en/how/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/how/"/>
@@ -68,63 +68,63 @@
   -->
   <url>
     <loc>https://fizkult.ai/ai-trener-po-begu</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://fizkult.ai/onlajn-trener</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://fizkult.ai/velotrenirovki</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://fizkult.ai/analiz-trenirovki</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://fizkult.ai/beg-s-nulya</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://fizkult.ai/podgotovka-k-polumarafonu</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://fizkult.ai/sportivnye-chasy</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://fizkult.ai/garmin-connect</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://fizkult.ai/trenirovki-po-pulsu</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -138,7 +138,7 @@
 
   <url>
     <loc>https://fizkult.ai/trener-v-telegram</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -173,21 +173,21 @@
 
   <url>
     <loc>https://fizkult.ai/trenirovki-zimoj</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://fizkult.ai/vosstanovlenie-posle-trenirovki</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://fizkult.ai/forma-i-ustalost</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -208,7 +208,7 @@
 
   <url>
     <loc>https://fizkult.ai/tarify</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/tarify"/>
@@ -218,7 +218,7 @@
 
   <url>
     <loc>https://fizkult.ai/en/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/"/>
@@ -228,7 +228,7 @@
 
   <url>
     <loc>https://fizkult.ai/en/pricing</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/tarify"/>
@@ -573,7 +573,7 @@
   </url>
 <url>
     <loc>https://fizkult.ai/calc/swim-pace</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/calc/swim-pace"/>
@@ -591,7 +591,7 @@
   </url>
 <url>
     <loc>https://fizkult.ai/en/calc/swim-pace</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/calc/swim-pace"/>
@@ -1070,7 +1070,7 @@
 
   <url>
     <loc>https://fizkult.ai/en/garmin/running-economy</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/running-economy"/>
@@ -1090,7 +1090,7 @@
 
   <url>
     <loc>https://fizkult.ai/en/garmin/recovery-heart-rate</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/recovery-heart-rate"/>
@@ -1140,7 +1140,7 @@
 
   <url>
     <loc>https://fizkult.ai/garmin/daily-suggested-workouts</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/daily-suggested-workouts"/>
@@ -1150,7 +1150,7 @@
 
   <url>
     <loc>https://fizkult.ai/en/garmin/daily-suggested-workouts</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/garmin/daily-suggested-workouts"/>
@@ -1348,13 +1348,13 @@
   -->
   <url>
     <loc>https://fizkult.ai/how/start</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://fizkult.ai/how/club</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1384,14 +1384,14 @@
   -->
   <url>
     <loc>https://fizkult.ai/how/google-health</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
     <loc>https://fizkult.ai/chasy-kakie-dannye-otdayut</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1428,19 +1428,19 @@
   </url>
   <url>
     <loc>https://fizkult.ai/porog-laktata</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://fizkult.ai/gotovnost-k-trenirovke</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://fizkult.ai/dreif-pulsa</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1464,7 +1464,7 @@
   </url>
   <url>
     <loc>https://fizkult.ai/rost-nedelnogo-obema</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1542,7 +1542,7 @@
   </url>
 <url>
     <loc>https://fizkult.ai/intervaly-na-velosipede</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1566,19 +1566,19 @@
   </url>
   <url>
     <loc>https://fizkult.ai/dlinnaya-velopoezdka</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://fizkult.ai/pervyj-triatlon</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://fizkult.ai/brik-trenirovki</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1590,13 +1590,13 @@
   </url>
   <url>
     <loc>https://fizkult.ai/plavanie-na-otkrytoy-vode</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://fizkult.ai/ahillovo-suhozhilie</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1677,7 +1677,7 @@
   </url>
   <url>
     <loc>https://fizkult.ai/coros-running-fitness</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/coros-running-fitness"/>
@@ -1686,7 +1686,7 @@
   </url>
   <url>
     <loc>https://fizkult.ai/coros-training-load</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/coros-training-load"/>
@@ -1695,7 +1695,7 @@
   </url>
   <url>
     <loc>https://fizkult.ai/dlina-shaga</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1713,7 +1713,7 @@
   </url>
   <url>
     <loc>https://fizkult.ai/hammerhead-karoo</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/hammerhead-karoo"/>
@@ -1731,7 +1731,7 @@
   </url>
   <url>
     <loc>https://fizkult.ai/kak-merit-hrv-pravilno</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/kak-merit-hrv-pravilno"/>
@@ -1740,7 +1740,7 @@
   </url>
   <url>
     <loc>https://fizkult.ai/karbonovye-krossovki</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/karbonovye-krossovki"/>
@@ -1749,7 +1749,7 @@
   </url>
   <url>
     <loc>https://fizkult.ai/kholodovye-vanny</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/kholodovye-vanny"/>
@@ -1758,7 +1758,7 @@
   </url>
   <url>
     <loc>https://fizkult.ai/kolco-ili-chasy</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/kolco-ili-chasy"/>
@@ -1767,13 +1767,13 @@
   </url>
   <url>
     <loc>https://fizkult.ai/koleno-beguna</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://fizkult.ai/kompressionnaya-odezhda</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1860,7 +1860,7 @@
   </url>
   <url>
     <loc>https://fizkult.ai/postanovka-stopy</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1884,7 +1884,7 @@
   </url>
   <url>
     <loc>https://fizkult.ai/rmssd-i-drugie-metriki-hrv</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/rmssd-i-drugie-metriki-hrv"/>
@@ -1893,7 +1893,7 @@
   </url>
   <url>
     <loc>https://fizkult.ai/sauna-i-vynoslivost</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/sauna-i-vynoslivost"/>
@@ -1902,7 +1902,7 @@
   </url>
   <url>
     <loc>https://fizkult.ai/shiny-goleni</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1917,7 +1917,7 @@
   </url>
   <url>
     <loc>https://fizkult.ai/suunto-progress-i-epoc</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/suunto-progress-i-epoc"/>
@@ -1998,7 +1998,7 @@
   </url>
   <url>
     <loc>https://fizkult.ai/en/apple-watch-training-load</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/apple-watch-training-load"/>
@@ -2052,7 +2052,7 @@
   </url>
   <url>
     <loc>https://fizkult.ai/en/coros-running-fitness-vo2max</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/coros-running-fitness"/>
@@ -2061,7 +2061,7 @@
   </url>
   <url>
     <loc>https://fizkult.ai/en/coros-weekly-training-load</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/coros-training-load"/>
@@ -2088,7 +2088,7 @@
   </url>
   <url>
     <loc>https://fizkult.ai/en/hrv-measurement-protocol</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/kak-merit-hrv-pravilno"/>
@@ -2097,7 +2097,7 @@
   </url>
   <url>
     <loc>https://fizkult.ai/en/carbon-plated-shoes</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/karbonovye-krossovki"/>
@@ -2106,7 +2106,7 @@
   </url>
   <url>
     <loc>https://fizkult.ai/en/cold-water-immersion</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/kholodovye-vanny"/>
@@ -2115,7 +2115,7 @@
   </url>
   <url>
     <loc>https://fizkult.ai/en/ring-or-watch</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/kolco-ili-chasy"/>
@@ -2133,7 +2133,7 @@
   </url>
   <url>
     <loc>https://fizkult.ai/en/polar-fitness-test</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/polar-fitness-test"/>
@@ -2160,7 +2160,7 @@
   </url>
   <url>
     <loc>https://fizkult.ai/en/polar-running-index</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/polar-running-index"/>
@@ -2187,7 +2187,7 @@
   </url>
   <url>
     <loc>https://fizkult.ai/en/rmssd-vs-sdnn</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/rmssd-i-drugie-metriki-hrv"/>
@@ -2196,7 +2196,7 @@
   </url>
   <url>
     <loc>https://fizkult.ai/en/sauna-and-endurance</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/sauna-i-vynoslivost"/>
@@ -2214,7 +2214,7 @@
   </url>
   <url>
     <loc>https://fizkult.ai/en/suunto-epoc-training-effect</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/suunto-progress-i-epoc"/>
@@ -2247,5 +2247,47 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://fizkult.ai/whoop-strain-i-recovery"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://fizkult.ai/en/whoop-strain-and-recovery"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fizkult.ai/whoop-strain-i-recovery"/>
+  </url>
+  <url>
+    <loc>https://fizkult.ai/strava-relative-effort</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fizkult.ai/strava-fitness-freshness</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fizkult.ai/strava-gap</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fizkult.ai/fitbit-readiness-score</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fizkult.ai/fitbit-sleep-score</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fizkult.ai/fitbit-active-zone-minutes</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fizkult.ai/samsung-energy-score</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>
